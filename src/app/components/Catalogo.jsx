@@ -2,11 +2,13 @@
 import { useState } from "react";
 export default function Catalogo({ projetos }) {
   const [filtro, selecionar] = useState("Todos");
-  const filtrados = projetos.filter(
-    (p) => filtro === "Todos" || p.grupo === filtro,
-  );
+  const [busca, setBusca] = useState("");
+  const normalizar = texto => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const termo = normalizar(busca.trim());
+  const filtrados = projetos.filter(p => (filtro === "Todos" || p.grupo === filtro) && normalizar([p.nome, p.grupo, p.resumo].join(" ")).includes(termo));
   return (
-    <>
+    <div className="catalog-browser">
+      <label className="catalog-search">Pesquisar outros projetos<input type="search" value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Ex.: Python, dados, automação"/></label>
       <div
         className="actions"
         role="group"
@@ -23,19 +25,20 @@ export default function Catalogo({ projetos }) {
           </button>
         ))}
       </div>
-      <p role="status">
+      <p className="filter-count" role="status">
         {filtrados.length} {filtrados.length === 1 ? "projeto" : "projetos"}
       </p>
-      <div className="rows">
+      {filtrados.length === 0 && <p className="empty-state">Nenhum projeto corresponde à busca. <button type="button" onClick={()=>{setBusca("");selecionar("Todos");}}>Limpar busca</button></p>}
+      <div className="catalog-grid">
         {filtrados.map((p) => (
-          <div key={p.nome}>
+          <article key={p.nome} className="catalog-card"><span className="kicker">{p.grupo}</span>
             <h3>
               <a data-evento="github_click" href={p.url}>{p.nome} ↗</a>
             </h3>
             <p>{p.resumo}</p>
-          </div>
+          </article>
         ))}
       </div>
-    </>
+    </div>
   );
 }
