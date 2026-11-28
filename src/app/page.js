@@ -35,14 +35,14 @@ export default function Home() {
             Desenvolvedor <em>full stack.</em>
           </h1>
           <p className="lead">
-            Desenvolvo aplicações web, mobile e APIs que transformam problemas reais em sistemas funcionais. Do planejamento à publicação.
+            Construo aplicações web, mobile e APIs com Java, Spring Boot, React e Next.js. Busco uma oportunidade como desenvolvedor para contribuir com produtos reais e evoluir em equipe.
           </p>
           <div className="actions">
             <a className="button primary" href="#projetos">
-              Ver projetos ↓
+              Conhecer meu trabalho ↓
             </a>
             <a className="button" data-evento="contact_click" href="#contato">
-              Entrar em contato
+              Conversar sobre uma vaga
             </a>
             <Link className="button resume-cta" href="/curriculo">Currículo →</Link>
             <ResumeDownload/>
@@ -51,9 +51,18 @@ export default function Home() {
         </div>
         <aside className="profile-card" aria-label="Perfil de Miguel Petherson">
           <div className="profile-photo" role="img" aria-label="Foto de perfil de Miguel Petherson"><span aria-hidden="true">MP</span></div>
-          <div><p className="kicker">Desenvolvimento de software</p><h2>Miguel Petherson</h2><p>Estudante de Análise e Desenvolvimento de Sistemas · UNINASSAU</p></div>
+          <div><p className="kicker">Aberto a oportunidades em desenvolvimento</p><h2>Miguel Petherson</h2><p>Estudante de Análise e Desenvolvimento de Sistemas · UNINASSAU</p></div>
           <div className="profile-links"><a data-evento="github_click" href="https://github.com/pethersonzada">GitHub ↗</a><a data-evento="linkedin_click" href="https://www.linkedin.com/in/pethersonzada/">LinkedIn ↗</a></div>
         </aside>
+      </section>
+      <section className="recruiter-quick" aria-labelledby="recruiter-title">
+        <p className="kicker">Perfil técnico</p>
+        <h2 id="recruiter-title">Da interface à API.</h2>
+        <div className="recruiter-grid">
+          <article><span className="kicker">01 / Backend</span><h3>Java e Spring Boot</h3><p>APIs, regras de negócio e integração com aplicações clientes.</p><Link href="/projetos/bevans">Ver aplicação prática →</Link></article>
+          <article><span className="kicker">02 / Frontend</span><h3>React e Next.js</h3><p>Interfaces web e mobile, fluxos de navegação e consumo de APIs.</p><a href="https://bevans-webapp.vercel.app/" data-evento="demo_click">Abrir plataforma →</a></article>
+          <article><span className="kicker">03 / Engenharia</span><h3>Python e testes</h3><p>Separação de responsabilidades, automação e tratamento de falhas.</p><Link href="/projetos/helpdesk-ti">Ver estudo de caso →</Link></article>
+        </div>
       </section>
       <section className="flagship" aria-labelledby="flagship-title">
         <div className="flagship-copy"><p className="kicker">Projeto em destaque / 01</p><h2 id="flagship-title">BeVans</h2><p className="lead">Um ecossistema para organizar o transporte por vans.</p><p>Aplicativo Android, plataforma web, API Java e assistente de suporte. Desenvolvimento técnico de ponta a ponta, apresentado na faculdade em novembro de 2026.</p><div className="actions"><Link className="button primary" href="/projetos/bevans">Explorar o projeto →</Link><Link className="button" href="/projetos/bevans#demonstracao">Ver demonstração</Link><a className="button" data-evento="demo_click" href="https://bevans-webapp.vercel.app/">Visitar plataforma ↗</a></div></div>
@@ -98,8 +107,8 @@ export default function Home() {
       </section>
       <Evidence/>
       <section id="servicos">
-        <p className="kicker section-index">03 / Serviços</p>
-        <h2>Como posso ajudar</h2>
+        <p className="kicker section-index">03 / Colaboração</p>
+        <h2>Como posso contribuir com sua equipe</h2>
         <div className="rows">
           {[
             [
@@ -122,11 +131,10 @@ export default function Home() {
           ))}
         </div>
         <p>
-          O primeiro passo é entender quem usa o processo e onde ele trava. Com
-          isso, definimos o escopo e uma proposta de entrega.
+          Busco trabalhar em equipe, entender requisitos, implementar soluções e aprender com revisão de código e feedback técnico.
         </p>
         <a className="textlink" data-evento="service_interest" href="#contato">
-          Conversar sobre um projeto →
+          Conversar sobre oportunidades →
         </a>
       </section>
       <section id="sobre">
@@ -147,6 +155,30 @@ export default function Home() {
         <div className="skill-grid">{[["Backend","Java · Spring Boot · Python · FastAPI"],["Frontend e mobile","React · Next.js · React Native · Expo"],["Dados e infraestrutura","PostgreSQL · SQL · Firebase · Docker · Oracle Cloud"]].map(([title,body])=><article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
       </section>
       <Trajectory/>
+      <style>{`
+        .hero { position:relative; isolation:isolate; }
+        .hero::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 80% 30%, #ffca8012, transparent 65%); }
+        .recruiter-quick { padding-block:clamp(2rem,4vw,3.5rem); }
+        .recruiter-quick h2 { margin-top:.45rem; }
+        .recruiter-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+        .recruiter-grid article { display:flex; flex-direction:column; gap:.8rem; padding:clamp(1rem,2.5vw,1.75rem); border:1px solid var(--line); border-radius:16px; background:var(--panel); min-width:0; }
+        .recruiter-grid a { margin-top:auto; min-height:44px; display:flex; align-items:center; font-weight:600; }
+        .hero-stack span { transition: border-color .2s, transform .2s; }
+        .feature,.project,.profile-card,.recruiter-grid article { transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
+        .feature img,.project-visual img { transition:transform .45s cubic-bezier(.2,.7,.2,1); }
+        @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+          .feature:hover,.project:hover,.recruiter-grid article:hover,.profile-card:hover { transform:translateY(-4px); border-color:var(--amber); box-shadow:0 12px 30px #0002; }
+          .feature:hover img,.project:hover .project-visual img { transform:scale(1.035); }
+          .hero-stack span:hover { transform:translateY(-2px); border-color:var(--amber); }
+        }
+        @media (prefers-reduced-motion:no-preference) {
+          html { scroll-behavior:smooth; }
+          .hero > div,.hero > aside { animation:portfolio-enter .55s ease-out both; }
+          .hero > aside { animation-delay:.1s; }
+          @keyframes portfolio-enter { from { opacity:.65; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+        }
+        @media(max-width:760px) { .recruiter-grid { grid-template-columns:1fr; } }
+      `}</style>
     </>
   );
 }
