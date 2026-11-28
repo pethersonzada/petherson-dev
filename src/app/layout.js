@@ -14,7 +14,9 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-display", displa
 export const metadata = {
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   metadataBase: new URL(origin),
-  title: { default: "Miguel Petherson", template: "%s | Miguel Petherson" },
+  title: { default: "Miguel Petherson | Desenvolvedor Fullstack", template: "%s | Miguel Petherson" },
+  description: "Portfólio de desenvolvimento fullstack com projetos Java, Spring Boot, React, Next.js, React Native e Python. Estudos de caso, currículo e contato profissional.",
+  applicationName: "Portfólio Miguel Petherson",
 };
 export default function Layout({ children }) {
   return (
