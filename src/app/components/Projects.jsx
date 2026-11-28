@@ -24,17 +24,17 @@ export function GalleryImage({ item, mobile = false }) {
 export function ProjectCard({ project }) {
   return (
     <article className="project">
-      <div className={"project-visual"+(project.slug==="bevans"?" mobile-visual":"")} aria-hidden="true">
+      <Link href={`/projetos/${project.slug}`} tabIndex={-1} className={"project-visual"+(project.slug==="bevans"?" mobile-visual":"")} aria-hidden="true">
         <Image src={"/cases/"+project.images[0][0]+".webp"} alt="" width={project.slug==="bevans"?355:1280} height={project.slug==="bevans"?770:850} sizes="(max-width: 760px) 90vw, 360px"/>
         {project.slug==="bevans" && <Image src="/cases/rotas.webp" alt="" width={355} height={770} sizes="(max-width: 760px) 35vw, 140px"/>}
-      </div>
+      </Link>
       <div className="project-content">
       <span className="kicker">{project.type}</span>
       <h3>
         <Link href={`/projetos/${project.slug}`}>{project.name}</Link>
       </h3>
       <p>{project.summary}</p>
-      <p className="stack">{project.stack.slice(0, 3).join(" · ")}</p>
+      <ul className="project-tags" aria-label="Tecnologias">{project.stack.slice(0, 5).map(tech => <li key={tech}>{tech}</li>)}</ul>
       <Link className="textlink" href={`/projetos/${project.slug}`}>
         Ver case {project.name} →
       </Link>

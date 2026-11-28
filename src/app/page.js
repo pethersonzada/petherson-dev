@@ -7,7 +7,7 @@ import { cases } from "./data/cases";
 import { pageMeta, origin } from "./data/site";
 import { ProjectCard } from "./components/Projects";
 export const metadata = pageMeta(
-  "Miguel Petherson | Desenvolvedor Fullstack",
+  "Desenvolvedor Fullstack",
   "Conheça Miguel Petherson e seus projetos de aplicações web, mobile e APIs, com código, telas reais e decisões técnicas.",
   "/",
 );
@@ -155,30 +155,7 @@ export default function Home() {
         <div className="skill-grid">{[["Backend","Java · Spring Boot · Python · FastAPI"],["Frontend e mobile","React · Next.js · React Native · Expo"],["Dados e infraestrutura","PostgreSQL · SQL · Firebase · Docker · Oracle Cloud"]].map(([title,body])=><article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
       </section>
       <Trajectory/>
-      <style>{`
-        .hero { position:relative; isolation:isolate; }
-        .hero::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 80% 30%, #ffca8012, transparent 65%); }
-        .recruiter-quick { padding-block:clamp(2rem,4vw,3.5rem); }
-        .recruiter-quick h2 { margin-top:.45rem; }
-        .recruiter-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
-        .recruiter-grid article { display:flex; flex-direction:column; gap:.8rem; padding:clamp(1rem,2.5vw,1.75rem); border:1px solid var(--line); border-radius:16px; background:var(--panel); min-width:0; }
-        .recruiter-grid a { margin-top:auto; min-height:44px; display:flex; align-items:center; font-weight:600; }
-        .hero-stack span { transition: border-color .2s, transform .2s; }
-        .feature,.project,.profile-card,.recruiter-grid article { transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
-        .feature img,.project-visual img { transition:transform .45s cubic-bezier(.2,.7,.2,1); }
-        @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-          .feature:hover,.project:hover,.recruiter-grid article:hover,.profile-card:hover { transform:translateY(-4px); border-color:var(--amber); box-shadow:0 12px 30px #0002; }
-          .feature:hover img,.project:hover .project-visual img { transform:scale(1.035); }
-          .hero-stack span:hover { transform:translateY(-2px); border-color:var(--amber); }
-        }
-        @media (prefers-reduced-motion:no-preference) {
-          html { scroll-behavior:smooth; }
-          .hero > div,.hero > aside { animation:portfolio-enter .55s ease-out both; }
-          .hero > aside { animation-delay:.1s; }
-          @keyframes portfolio-enter { from { opacity:.65; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-        }
-        @media(max-width:760px) { .recruiter-grid { grid-template-columns:1fr; } }
-      `}</style>
+
     </>
   );
 }

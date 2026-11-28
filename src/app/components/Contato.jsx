@@ -15,18 +15,17 @@ export default function Contato() {
   }
   return (
     <section id="contato" className="contact">
+      <p className="kicker">Contato profissional</p>
       <h2>Fale comigo</h2>
       <p>
-        Para conversar sobre uma vaga, envie a descrição da função. Para um
-        projeto, conte qual tarefa você quer facilitar e quem vai usar o
-        sistema.
+        Estou aberto a oportunidades em desenvolvimento de software. Envie a descrição da vaga ou me chame no LinkedIn para conversarmos.
       </p>
       <div className="actions">
-        <a data-evento="email_click" href={`mailto:${email}`}>{email}</a>
+        <a className="button primary" data-evento="email_click" href={`mailto:${email}`}>{email}</a>
         <button type="button" onClick={copiar}>
           Copiar e-mail
         </button>
-        <a data-evento="linkedin_click" href="https://www.linkedin.com/in/pethersonzada">LinkedIn ↗</a>
+        <a className="button" data-evento="linkedin_click" href="https://www.linkedin.com/in/pethersonzada">LinkedIn ↗</a>
       </div>
       <small role="status">{status}</small>
     </section>

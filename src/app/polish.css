@@ -118,3 +118,62 @@ button:disabled{opacity:.55;cursor:not-allowed}
  .resume-paper p{font-size:9pt;margin:0 0 2pt}
  .resume-paper section{padding:6pt 0;border-color:#ddd;break-inside:avoid}
 }
+
+/* Interações e apresentação orientadas ao recrutamento. */
+
+        .hero { position:relative; isolation:isolate; }
+        .hero::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 80% 30%, #ffca8012, transparent 65%); }
+        .recruiter-quick { padding-block:clamp(2rem,4vw,3.5rem); }
+        .recruiter-quick h2 { margin-top:.45rem; }
+        .recruiter-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+        .recruiter-grid article { display:flex; flex-direction:column; gap:.8rem; padding:clamp(1rem,2.5vw,1.75rem); border:1px solid var(--line); border-radius:16px; background:var(--panel); min-width:0; }
+        .recruiter-grid a { margin-top:auto; min-height:44px; display:flex; align-items:center; font-weight:600; }
+        .hero-stack span { transition: border-color .2s, transform .2s; }
+        .feature,.project,.profile-card,.recruiter-grid article { transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
+        .feature img,.project-visual img { transition:transform .45s cubic-bezier(.2,.7,.2,1); }
+        @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+          .feature:hover,.project:hover,.recruiter-grid article:hover,.profile-card:hover { transform:translateY(-4px); border-color:var(--amber); box-shadow:0 12px 30px #0002; }
+          .feature:hover img,.project:hover .project-visual img { transform:scale(1.035); }
+          .hero-stack span:hover { transform:translateY(-2px); border-color:var(--amber); }
+        }
+        @media (prefers-reduced-motion:no-preference) {
+          html { scroll-behavior:smooth; }
+          .hero > div,.hero > aside { animation:portfolio-enter .55s ease-out both; }
+          .hero > aside { animation-delay:.1s; }
+          @keyframes portfolio-enter { from { opacity:.65; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+        }
+        @media(max-width:760px) { .recruiter-grid { grid-template-columns:1fr; } }
+      
+:root { --radius-lg: 24px; }
+body { background: radial-gradient(ellipse at 88% 0%, var(--soft) 0%, transparent 42rem), var(--bg); }
+.hero { min-height: min(620px, 80vh); }
+.hero::before { background: radial-gradient(ellipse at 75% 30%, color-mix(in srgb, var(--amber) 9%, transparent), transparent 65%); }
+.hero .lead { max-width: 52ch; }
+.hero .actions { align-items: stretch; }
+.hero-stack span { background:var(--panel); }
+.profile-card { border-radius:var(--radius-lg); }
+.recruiter-grid article { box-shadow:var(--shadow); }
+.flagship .feature { border-radius:var(--radius-lg); }
+.project { border-radius:18px; }
+.project-tags { display:flex; flex-wrap:wrap; list-style:none; padding:0; margin:auto 0 0; gap:.35rem; }
+.project-tags li { font-size:.74rem; color:var(--dim); border:1px solid var(--line); border-radius:99px; padding:.3rem .55rem; line-height:1.4; }
+.filter-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; align-items:end; gap:.8rem; padding:1rem; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+.filter-controls label { display:grid; gap:.35rem; font-size:.85rem; font-weight:650; min-width:0; }
+.filter-controls input,.filter-controls select { width:100%; min-height:44px; font:inherit; padding:.65rem .75rem; color:var(--ink); background:var(--bg); border:1px solid var(--control-border); border-radius:8px; }
+.filter-count { margin:1rem 0; font-size:.9rem; }
+.empty-state { padding:2rem; border:1px dashed var(--control-border); border-radius:12px; }
+.case-navigation { display:flex; flex-wrap:wrap; gap:.5rem 1rem; border-block:1px solid var(--line); padding:.75rem 0; }
+.case-navigation a { min-height:44px; display:inline-flex; align-items:center; font-size:.9rem; font-weight:650; }
+.engineering-overview { padding-block:2.5rem; }
+.engineering-overview h2 { margin-top:.4rem; }
+.case header .stack { color:var(--amber); }
+.contact { padding:clamp(1.5rem,4vw,3rem); margin-block:2rem; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--profile-surface); }
+.contact h2 { margin-top:.45rem; }
+.contact .actions a { justify-content:center; }
+@media (max-width:760px) {
+ .hero { min-height:0; }
+ .filter-controls { grid-template-columns:1fr; }
+ .filter-controls button { justify-self:start; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+@media print { body { background:#fff!important; } .contact { display:none!important; } }

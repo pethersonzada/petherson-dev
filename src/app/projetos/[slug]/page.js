@@ -39,8 +39,23 @@ export default async function Case({ params }) {
             ))}
           </div>
         </header>
+        <nav className="case-navigation" aria-label="Nesta página">
+          {mobile && <a href="#demonstracao">Demonstração</a>}
+          <a href="#decisoes">Decisões técnicas</a>
+          <a href="#telas">Telas</a>
+          {mobile && <a href="#arquitetura">Arquitetura</a>}
+          <a href="#codigo">Código</a>
+        </nav>
+        {mobile && <section className="engineering-overview" aria-labelledby="engineering-title">
+          <p className="kicker">Visão de engenharia</p><h2 id="engineering-title">Um produto, várias camadas.</h2>
+          <div className="recruiter-grid">
+            <article><span className="kicker">01 / Clientes</span><h3>Android e Web</h3><p>React Native, Expo e Next.js para os fluxos de passageiros e motoristas.</p></article>
+            <article><span className="kicker">02 / Backend</span><h3>API Spring Boot</h3><p>Validação de identidade Firebase, regras de acesso e organização das viagens.</p></article>
+            <article><span className="kicker">03 / Persistência</span><h3>PostgreSQL</h3><p>Separação de turma, presença e execução de viagem. A homologação em emuladores foi registrada; o teste de campo permanece pendente.</p></article>
+          </div>
+        </section>}
         {mobile&&<DemoBevans/>}
-        <section>
+        <section id="telas">
           <h2>Telas do projeto</h2>
           <div className={mobile ? "gallery mobile" : "gallery"}>
             {p.images.map((item) => (
@@ -48,7 +63,7 @@ export default async function Case({ params }) {
             ))}
           </div>
         </section>
-        <div className="casebody">
+        <div className="casebody" id="decisoes">
           {p.sections.map(([title, body]) => (
             <section key={title}>
               <h2>{title}</h2>
@@ -57,7 +72,7 @@ export default async function Case({ params }) {
           ))}
         </div>
         {mobile && (
-          <section>
+          <section id="arquitetura">
             <h2>Arquitetura do BeVans</h2>
             <figure className="architecture">
               <Image
@@ -70,7 +85,7 @@ export default async function Case({ params }) {
             </figure>
           </section>
         )}
-        <section>
+        <section id="codigo">
           <h2>Código e demonstração</h2>
           <div className="actions">
             {p.links.map(([label, url]) => (
