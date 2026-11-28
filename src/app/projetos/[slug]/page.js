@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cases } from "../../data/cases";
 import { pageMeta } from "../../data/site";
-import { GalleryImage } from "../../components/Projects";
+import ProjectGallery from "../../components/ProjectGallery";
+import EngineeringLab from "../../components/EngineeringLab";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return cases.map(({ slug }) => ({ slug }));
@@ -41,6 +42,7 @@ export default async function Case({ params }) {
         </header>
         <nav className="case-navigation" aria-label="Nesta página">
           {mobile && <a href="#demonstracao">Demonstração</a>}
+          <a href="#laboratorio">Fluxo interativo</a>
           <a href="#decisoes">Decisões técnicas</a>
           <a href="#telas">Telas</a>
           {mobile && <a href="#arquitetura">Arquitetura</a>}
@@ -55,13 +57,10 @@ export default async function Case({ params }) {
           </div>
         </section>}
         {mobile&&<DemoBevans/>}
+        <EngineeringLab slug={p.slug}/>
         <section id="telas">
           <h2>Telas do projeto</h2>
-          <div className={mobile ? "gallery mobile" : "gallery"}>
-            {p.images.map((item) => (
-              <GalleryImage key={item[0]} item={item} mobile={mobile} />
-            ))}
-          </div>
+          <ProjectGallery images={p.images} mobile={mobile}/>
         </section>
         <div className="casebody" id="decisoes">
           {p.sections.map(([title, body]) => (

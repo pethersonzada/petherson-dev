@@ -177,3 +177,54 @@ body { background: radial-gradient(ellipse at 88% 0%, var(--soft) 0%, transparen
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 @media print { body { background:#fff!important; } .contact { display:none!important; } }
+
+/* Vitrine técnica, navegação e exploração de interfaces. */
+.hero { min-height:0; padding-block:clamp(3rem,7vw,6rem); }
+.hero-proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; padding-block:1.3rem; margin-top:1.2rem; border-block:1px solid var(--line); }
+.hero-proof div { display:grid; gap:.15rem; min-width:0; }
+.hero-proof strong { font-size:clamp(.9rem,1.6vw,1.15rem); color:var(--ink); line-height:1.3; }
+.hero-proof span { font-size:.75rem; color:var(--dim); }
+.flagship-tags { margin-top:1.15rem; }
+.flagship { padding:clamp(2rem,4vw,4rem); border:1px solid var(--line); border-radius:28px; background:var(--panel); margin-block:1.5rem; box-shadow:var(--shadow); }
+.flagship .devices { background:radial-gradient(ellipse at 50% 100%,#48667b,#293d4d 56%,#1b232b); }
+.project-links { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem 1rem; }
+.project-visual:focus-visible { outline-offset:-5px; }
+.gallery-trigger { padding:0; border:0; width:100%; display:grid; justify-items:center; gap:.5rem; background:transparent; }
+.gallery-zoom { color:var(--amber); font-size:.82rem; min-height:44px; display:flex; align-items:center; }
+.gallery-dialog { width:min(940px,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); overflow:auto; padding:clamp(.8rem,2vw,1.5rem); color:var(--ink); background:var(--panel); border:1px solid var(--control-border); border-radius:18px; box-shadow:0 20px 60px #0005; }
+.gallery-dialog::backdrop { background:#000b; }
+.gallery-dialog-header,.gallery-dialog-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; }
+.gallery-dialog-header h2 { font-size:1.25rem; margin:0; }
+.gallery-full-image { display:grid; place-items:center; background:var(--soft); border-radius:12px; margin-block:1rem; padding:.5rem; }
+.gallery-full-image img { width:auto; height:auto; max-width:100%; max-height:55vh; object-fit:contain; }
+.gallery-caption { margin-bottom:1rem; font-size:.9rem; }
+.gallery-dialog-actions .textlink { font-size:.83rem; }
+.lab-layout { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:1rem; margin-top:1.5rem; }
+.lab-steps { display:grid; align-content:start; gap:.55rem; }
+.lab-steps button { text-align:left; display:flex; align-items:center; gap:.8rem; min-height:56px; }
+.lab-steps button span { font:600 .8rem var(--mono); }
+.lab-output { border:1px solid var(--line); border-radius:16px; background:var(--panel); padding:1.2rem; min-width:0; }
+.lab-toolbar { display:flex; justify-content:space-between; gap:1rem; font: .8rem var(--mono); color:var(--dim); padding-bottom:.8rem; border-bottom:1px solid var(--line); }
+.lab-content { padding-block:1.5rem; min-height:175px; }
+.lab-content h3 { margin-block:.5rem; }
+.lab-progress { display:flex; gap:.35rem; }
+.lab-progress span { height:4px; border-radius:4px; flex:1; background:var(--line); }
+.lab-progress span.complete { background:var(--amber); }
+.catalog-search { display:grid; gap:.4rem; max-width:480px; font-size:.9rem; font-weight:650; }
+.catalog-search input { width:100%; min-height:44px; padding:.7rem .85rem; font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--control-border); border-radius:9px; }
+.catalog-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+.catalog-card { border:1px solid var(--line); border-radius:14px; background:var(--panel); padding:1.3rem; display:grid; align-content:start; gap:.65rem; min-width:0; }
+.catalog-card h3 { font-size:1.15rem; line-height:1.35; }
+.catalog-card h3 a { color:var(--ink); text-decoration:none; }
+.catalog-card h3 a:hover { text-decoration:underline; }
+.catalog-card p { font-size:.9rem; }
+.footer-caption { font-size:.78rem; margin-top:.3rem; }
+@media(max-width:760px) {
+ .flagship { padding:1.2rem; border-radius:20px; }
+ .lab-layout,.catalog-grid { grid-template-columns:1fr; }
+ .hero-proof { gap:.5rem; }
+ .hero-proof strong { font-size:.85rem; }
+}
+@media(max-width:380px) { .hero-proof { grid-template-columns:1fr; } .gallery-dialog-actions { justify-content:flex-start; } }
+@media(prefers-reduced-motion:no-preference) { .catalog-card { transition:border-color .18s ease,transform .18s ease; } }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) { .catalog-card:hover { border-color:var(--amber); transform:translateY(-2px); } }

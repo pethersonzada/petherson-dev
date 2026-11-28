@@ -36,7 +36,7 @@ export default function Layout({ children }) {
           </Link>
           <nav aria-label="Principal">
             <Link href="/projetos">Projetos</Link>
-            <Link href="/#servicos">Serviços</Link>
+            <Link href="/#servicos">Colaboração</Link>
             <Link href="/#sobre">Sobre</Link>
             <Link href="/curriculo">Currículo</Link>
             <a data-evento="contact_click" href="#contato">Contato</a>
@@ -48,7 +48,7 @@ export default function Layout({ children }) {
           <Contato />
         </main>
         <footer className="wrap bar">
-          <span>© {new Date().getFullYear()} Miguel Petherson</span>
+          <div><span>© {new Date().getFullYear()} Miguel Petherson</span><p className="footer-caption">Portfólio de desenvolvimento de software · Pernambuco, Brasil</p></div><Link href="/curriculo">Currículo</Link><a data-evento="linkedin_click" href="https://www.linkedin.com/in/pethersonzada/">LinkedIn ↗</a>
           <a data-evento="github_click" href="https://github.com/pethersonzada">GitHub ↗</a>
         </footer>
         <Medicao slugs={cases.map(p => p.slug)} />

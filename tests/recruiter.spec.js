@@ -19,3 +19,36 @@ test("BeVans oferece navegação técnica em telas pequenas", async ({page}) => 
   await expect(page.getByRole("heading",{name:"Arquitetura do BeVans"})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
+
+test("Galeria amplia imagens e restaura foco ao fechar", async ({page}) => {
+  await page.goto("/projetos/bevans");
+  const trigger=page.getByRole("button",{name:/Ampliar imagem:/}).first();
+  await trigger.click();
+  const dialog=page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("status")).toContainText("1 de 3");
+  await dialog.getByRole("button",{name:"Próxima →"}).click();
+  await expect(dialog.getByRole("status")).toContainText("2 de 3");
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+test("Fluxo técnico demonstra a falha documentada do inventário", async ({page}) => {
+  await page.goto("/projetos/helpdesk-ti");
+  const lab=page.locator("#laboratorio");
+  await lab.getByRole("button",{name:"Inventário indisponível"}).click();
+  await expect(lab.getByText("HTTP 503",{exact:true})).toBeVisible();
+  await lab.getByRole("button",{name:"Operação independente"}).click();
+  await expect(lab.getByText(/Listar chamados e abrir um chamado sem equipamento/)).toBeVisible();
+});
+test("Catálogo combina busca textual e categorias", async ({page}) => {
+  await page.goto("/projetos");
+  const catalog=page.locator(".catalog-browser");
+  await catalog.getByRole("button",{name:"Automação",exact:true}).click();
+  await catalog.getByLabel("Pesquisar outros projetos").fill("Python");
+  await expect(catalog.locator(".catalog-card")).toHaveCount(1);
+  await catalog.getByLabel("Pesquisar outros projetos").fill("sem correspondência");
+  await expect(catalog.locator(".catalog-card")).toHaveCount(0);
+  await catalog.getByRole("button",{name:"Limpar busca"}).click();
+  await expect(catalog.locator(".catalog-card")).toHaveCount(7);
+});
