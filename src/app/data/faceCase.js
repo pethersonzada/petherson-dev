@@ -32,11 +32,11 @@ export const faceCase={
     ],
     [
       "Arquitetura e o que eu construí",
-      "Organizei três aplicações: landing page e formulário comercial em Next.js na Vercel, API REST FastAPI no Render com PostgreSQL 17 no Neon para solicitações comerciais e Face Recognition Studio 0.3.2 em Python, Tkinter e OpenCV. O desktop oferece presença manual ou comparação facial experimental, descritores locais, intervalo entre registros e exportação CSV/XLSX. SQLite é o armazenamento primário, inclusive offline. O desktop consulta apenas a saúde da API; não envia biometria nem registros de presença."
+      "Construí uma landing page Next.js, uma API FastAPI para contatos comerciais com PostgreSQL no Neon e um aplicativo Python para presença manual ou comparação facial experimental. A presença e a biometria ficam no SQLite local, inclusive sem internet. O desktop consulta apenas a disponibilidade da API."
     ],
     [
       "Evidências e testes",
-      "Frontend CI 46262478026, backend CI 46262164175, validação desktop 46262116931 e distribuição Windows x64 46262116851 aprovados. A integração em produção 46261227516 confirmou SQLite, saúde da API e formulário sintético HTTP 202; a execução posterior 46262116872 consta como falha. Vercel registrou o frontend em produção como READY. Não há benchmark de precisão, homologação de campo ou clientes comprovados."
+      "Testes do frontend, API e desktop passaram; o pacote Windows x64 foi gerado. A integração ponta a ponta com dados fictícios confirmou presença local, disponibilidade da API e envio do formulário em produção. A primeira tentativa falhou na verificação Open Graph e passou na reexecução. Não há precisão biométrica medida nem homologação de campo."
     ],
     [
       "Decisões técnicas: isolamento e privacidade",
@@ -89,7 +89,7 @@ export const faceCase={
       "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46261227516"
     ],
     [
-      "Teste ponta a ponta posterior com falha",
+      "Teste ponta a ponta reexecutado e aprovado",
       "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46262116872"
     ],
     [
@@ -132,11 +132,11 @@ export const englishFaceCase={
     ],
     [
       "Architecture and what I built",
-      "I organized three applications: a Next.js landing page and commercial form on Vercel, a FastAPI REST API on Render with PostgreSQL 17 on Neon for commercial inquiries, and Face Recognition Studio 0.3.2 using Python, Tkinter and OpenCV. The desktop supports manual attendance or experimental facial comparison, local descriptors, a cooldown and CSV/XLSX exports. SQLite is the primary store, including offline operation. The desktop only checks API health; it does not transmit biometrics or attendance records."
+      "I built a Next.js landing page, a FastAPI commercial contact API with PostgreSQL on Neon, and a Python app for manual attendance or experimental facial comparison. Attendance and biometrics remain in local SQLite, even offline. The desktop only checks API availability."
     ],
     [
       "Evidence and tests",
-      "Frontend CI 46262478026, backend CI 46262164175, desktop validation 46262116931 and Windows x64 distribution 46262116851 passed. Production integration run 46261227516 confirmed SQLite, API health and a synthetic HTTP 202 form submission; subsequent run 46262116872 is recorded as failed. Vercel reported the production frontend as READY. No accuracy benchmark, field acceptance or verified customers are established."
+      "Frontend, API and desktop tests passed; the Windows x64 package was built. End-to-end integration with fictional data confirmed local attendance, API availability and production form submission. The first attempt failed the Open Graph check and passed on retry. No measured biometric accuracy or field acceptance is established."
     ],
     [
       "Technical decisions: isolation and privacy",
@@ -189,7 +189,7 @@ export const englishFaceCase={
       "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46261227516"
     ],
     [
-      "Subsequent failed end-to-end test",
+      "Passing end-to-end retry",
       "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46262116872"
     ],
     [
