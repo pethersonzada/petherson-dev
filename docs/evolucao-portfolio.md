@@ -9,3 +9,9 @@
 - PDF: manter o arquivo previamente aprovado em public/Miguel-Petherson-Curriculo.pdf, SHA-256 4f32c5e5520b0e8dc17b19e50132cff4f5c8364db77798a664dbad50903ea6f9.
 - Umami: coleta continua desligada sem ID público e consentimento.
 - Search Console: verificar propriedade e inspecionar URLs; o sitemap agora inclui português e inglês.
+
+## Configuração na Vercel
+Em Settings > Environment Variables, adicionar NEXT_PUBLIC_UMAMI_WEBSITE_ID (UUID do site Umami, após autorização) e NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION (somente o valor content da tag HTML). A variável GOOGLE_SITE_VERIFICATION continua aceita para compatibilidade. Sem valores, a medição fica desligada e a tag de verificação não é emitida. Fazer novo deploy após configurar.
+
+## Diagnóstico de CI
+Run 46204428186: 25 aprovados e 11 falhas; build estático de 17 páginas aprovado. Dez testes apontam label-content-name-mismatch; o teste da demonstração encontra dois botões Próxima. Corrigir rótulos globais e restringir seletor ao componente, mantendo Axe ativo. Relatórios de falha ficam disponíveis como artefato.

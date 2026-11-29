@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swa
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata = {
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined },
   metadataBase: new URL(origin),
   title: { default: "Miguel Petherson | Desenvolvedor Fullstack", template: "%s | Miguel Petherson" },
   description: "Portfólio de desenvolvimento fullstack com projetos Java, Spring Boot, React, Next.js, React Native e Python. Estudos de caso, currículo e contato profissional.",

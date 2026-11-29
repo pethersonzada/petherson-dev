@@ -32,7 +32,7 @@ for (const route of routes) {
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"])
       .analyze();
-    expect(result.violations.map((v) => v.id)).toEqual([]);
+    expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
     expect(errors).toEqual([]);
   });
 }
@@ -173,7 +173,7 @@ test("Temas respeitam o sistema e persistem as escolhas", async ({page}) => {
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme","light");
   const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
-  expect(result.violations.map(v=>v.id)).toEqual([]);
+  expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
   await page.getByRole("button",{name:/Tema: Claro/}).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
   await page.getByRole("button",{name:/Tema: Escuro/}).click();
@@ -198,5 +198,5 @@ test("Demonstração BeVans permite percorrer as capturas reais",async({page})=>
   await expect(page.locator(".demo-copy h3")).toHaveText("Confirmar a criação");
   await page.locator("#demonstracao").getByRole("button",{name:"03 Consultar rotas públicas"}).click();
   await expect(page.locator(".demo-copy h3")).toHaveText("Consultar rotas públicas");
-  await expect(page.getByRole("button",{name:"Próxima →"})).toBeDisabled();
+  await expect(page.locator("#demonstracao").getByRole("button",{name:"Próxima →"})).toBeDisabled();
 });
