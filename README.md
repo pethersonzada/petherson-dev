@@ -18,7 +18,7 @@ Next.js App Router, React, CSS, next/font e imagens otimizadas. Home e cases com
 
 ## Fontes dos cases
 - BeVans: [backend](https://github.com/pethersonzada/bevans-backend), [Android](https://github.com/pethersonzada/bevans-frontend), [web](https://github.com/pethersonzada/bevans-webapp). [CI backend](https://github.com/pethersonzada/bevans-backend/actions/runs/46163405092). Cadastro público fechado; GPS em campo pendente.
-- Marketplace: [código](https://github.com/pethersonzada/marketplace-services/tree/dd648ad7d006b54832604979b69a86b2b92442d8), [CI](https://github.com/pethersonzada/marketplace-services/actions/runs/46217209095). Modo database implementado; demonstração pública não comprova banco hospedado. Pagamentos reais fora do escopo.
+- Marketplace: [código](https://github.com/pethersonzada/marketplace-services/tree/324dc41c692e5886f8dddce7f0a554d738ff64a0), [CI](https://github.com/pethersonzada/marketplace-services/actions/runs/46257695260). Modo database implementado; demonstração pública não comprova banco hospedado. Pagamentos reais fora do escopo.
 - HelpDesk TI: [código e testes](https://github.com/pethersonzada/helpdesk-ti). Ambiente local Docker Compose.
 
 ## Qualidade e publicação
@@ -32,4 +32,5 @@ Sem essas variáveis o site continua funcionando. Configure na Vercel e publique
 - DevProof: [código](https://github.com/pethersonzada/devproof) e [CI](https://github.com/pethersonzada/devproof/actions/runs/45881233576). MVP com evidências rastreáveis; sem cobrança ativa.
 - RM Control: [frontend](https://github.com/pethersonzada/rm-control-frontend) e [backend](https://github.com/pethersonzada/rm-control-backend). Homologação exclusivamente com dados sintéticos.
 
-- Face Capture: [código](https://github.com/pethersonzada/face-capture). Experimento local de visão computacional com embeddings e LBPH; sem benchmark ou implantação comprovada.
+- Face Recognition: [frontend](https://github.com/pethersonzada/face-recognition-frontend), [API](https://github.com/pethersonzada/face-recognition-backend), [desktop](https://github.com/pethersonzada/face-recognition-desktop), [produção](https://face-recognition-frontend-rho.vercel.app), [integração aprovada](https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46261227516) e [distribuição Windows x64](https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46262116851). SQLite é a fonte de presença; a API comercial não recebe biometria. Sem homologação de campo; a execução posterior de integração consta como falha.
+- OCI Instance Hunter: [código](https://github.com/pethersonzada/oci-instance-hunter). Automação com SDK OCI, limites de execução e backoff; sem afirmação de provisionamento bem-sucedido.

@@ -46,10 +46,10 @@ test("Catálogo combina busca textual e categorias", async ({page}) => {
   await page.goto("/projetos");
   const catalog=page.locator(".catalog-browser");
   await catalog.getByRole("button",{name:"Automação",exact:true}).click();
-  await catalog.getByLabel("Pesquisar outros projetos").fill("Python");
+  await catalog.getByLabel("Pesquisar outros projetos").fill("OCI Instance Hunter");
   await expect(catalog.locator(".catalog-card")).toHaveCount(1);
   await catalog.getByLabel("Pesquisar outros projetos").fill("sem correspondência");
   await expect(catalog.locator(".catalog-card")).toHaveCount(0);
   await catalog.getByRole("button",{name:"Limpar busca"}).click();
-  await expect(catalog.locator(".catalog-card")).toHaveCount(6);
+  await expect(catalog.locator(".catalog-card")).toHaveCount(7);
 });
