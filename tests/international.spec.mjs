@@ -27,7 +27,7 @@ for(const prefix of ["","/en"]) {
    const nodes=page.locator(".architecture-controls button");
    await nodes.last().click();
    await expect(nodes.last()).toHaveAttribute("aria-pressed","true");
-   await expect(page.locator(".architecture-detail h3")).toBeVisible();
+   await expect(page.locator("#arquitetura .architecture-detail h3")).toBeVisible();
    const trigger=page.locator(".gallery-trigger").first();
    await trigger.click();
    const dialog=page.getByRole("dialog");

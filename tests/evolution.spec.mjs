@@ -2,23 +2,23 @@ import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("Quick navigation searches and opens projects by keyboard",async({page})=>{
  await page.setViewportSize({width:360,height:800});await page.goto("/");
- await page.getByRole("button",{name:"Navegação rápida (Ctrl+K)"}).focus();await page.keyboard.press("Control+k");
+ await page.getByRole("button",{name:"Navegação rápida (Ctrl K)"}).focus();await page.keyboard.press("Control+k");
  const dialog=page.getByRole("dialog",{name:"Navegação rápida"});await expect(dialog).toBeVisible();
  await dialog.getByRole("searchbox").fill("BeVans");
  await expect(dialog.getByRole("button",{name:"BeVans",exact:true})).toBeVisible();
  await dialog.getByRole("searchbox").press("Enter");
  await expect(page).toHaveURL(/\/projetos\/bevans$/);
- await page.getByRole("button",{name:"Navegação rápida (Ctrl+K)"}).click();
+ await page.getByRole("button",{name:"Navegação rápida (Ctrl K)"}).click();
  await expect(dialog).toBeVisible();
  const result=await new AxeBuilder({page}).include(".quick-dialog").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  expect(result.violations.map(v=>v.id)).toEqual([]);
  await page.keyboard.press("Escape");await expect(dialog).not.toBeVisible();
 });
 test("Quick navigation switches language and offers resume download",async({page})=>{
- await page.goto("/");await page.getByRole("button",{name:"Navegação rápida (Ctrl+K)"}).click();
+ await page.goto("/");await page.getByRole("button",{name:"Navegação rápida (Ctrl K)"}).click();
  await page.getByRole("searchbox",{name:"Buscar páginas, projetos e ações"}).fill("Mudar para inglês");
  await page.getByRole("button",{name:"Mudar para inglês"}).click();await expect(page).toHaveURL(/\/en$/);
- await page.getByRole("button",{name:"Quick navigation (Ctrl+K)"}).click();await page.getByRole("searchbox").fill("Download Resume PDF");
+ await page.getByRole("button",{name:"Quick navigation (Ctrl K)"}).click();await page.getByRole("searchbox").fill("Download Resume PDF");
  const pending=page.waitForEvent("download");await page.getByRole("button",{name:"Download Resume PDF"}).click();
  expect((await pending).suggestedFilename()).toBe("Miguel-Petherson-Resume.pdf");
 });
