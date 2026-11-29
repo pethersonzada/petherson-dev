@@ -9,6 +9,7 @@ import "./polish.css";
 import "./resume-print.css";
 import "./case-print.css";
 import "./executive.css";
+import "./content-refinement.css";
 
 import { origin } from "./data/site";
 const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "optional" });

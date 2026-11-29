@@ -10,7 +10,7 @@ export default function QuickNavDialog({en=false,home,pt,english,projects,onClos
   {label:en?"Home":"Início",href:home},{label:en?"All projects":"Todos os projetos",href:prefix+"/projetos"},
   ...projects.map(p=>({label:p.name,href:prefix+"/projetos/"+p.slug,keywords:p.stack.join(" ")})),
   ...projects.map(p=>({label:p.name+" · "+(en?"API reference":"Documentação da API"),href:prefix+"/projetos/"+p.slug+"#api"})),
-  {label:en?"About me":"Sobre mim",href:home+"#sobre"},{label:en?"Collaboration":"Colaboração",href:home+"#servicos"},
+  {label:en?"About me":"Sobre mim",href:home+"#sobre"},
   {label:en?"Contact":"Contato",href:home+"#contato"},{label:en?"View Resume":"Ver currículo",href:prefix+"/curriculo"},
   {label:en?"Download Resume PDF":"Baixar currículo PDF",href:en?"/Miguel-Petherson-Resume.pdf":"/Miguel-Petherson-Curriculo.pdf",download:true},
   {label:en?"Switch to Portuguese":"Mudar para inglês",href:en?pt:english,language:en?"pt-BR":"en"}
