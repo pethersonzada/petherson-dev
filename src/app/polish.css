@@ -76,14 +76,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .resume-paper h2{font-size:1.3rem;margin-bottom:.6rem}
 .resume-paper h3{font-size:1rem;line-height:1.45;margin:.65rem 0 .2rem}
 .resume-paper p{font-size:.94rem;max-width:none}
-@media(min-width:761px) and (prefers-reduced-motion:no-preference){
-  .hero>div,.profile-card{animation:portfolio-in .48s ease-out both}
-  .profile-card{animation-delay:.07s}
-  .project,.feature,.button,.profile-links a{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-  .project:hover,.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-  .button:hover{transform:translateY(-1px)}
-}
-@keyframes portfolio-in{from{transform:translateY(9px);opacity:0}to{transform:translateY(0);opacity:1}}
 @media(max-width:900px){
  header.bar nav{margin-left:0;order:3;width:100%;justify-content:space-between;gap:.4rem .7rem}
  header.bar{justify-content:space-between}
@@ -122,7 +114,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 /* Interações e apresentação orientadas ao recrutamento. */
 
         .hero { position:relative; isolation:isolate; }
-        .hero::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 80% 30%, #ffca8012, transparent 65%); }
+        .hero::before { display:none; }
         .recruiter-quick { padding-block:clamp(2rem,4vw,3.5rem); }
         .recruiter-quick h2 { margin-top:.45rem; }
         .recruiter-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
@@ -131,23 +123,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
         .hero-stack span { transition: border-color .2s, transform .2s; }
         .feature,.project,.profile-card,.recruiter-grid article { transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
         .feature img,.project-visual img { transition:transform .45s cubic-bezier(.2,.7,.2,1); }
-        @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-          .feature:hover,.project:hover,.recruiter-grid article:hover,.profile-card:hover { transform:translateY(-4px); border-color:var(--amber); box-shadow:0 12px 30px #0002; }
-          .feature:hover img,.project:hover .project-visual img { transform:scale(1.035); }
-          .hero-stack span:hover { transform:translateY(-2px); border-color:var(--amber); }
-        }
-        @media (prefers-reduced-motion:no-preference) {
-          html { scroll-behavior:smooth; }
-          .hero > div,.hero > aside { animation:portfolio-enter .55s ease-out both; }
-          .hero > aside { animation-delay:.1s; }
-          @keyframes portfolio-enter { from { opacity:.65; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-        }
         @media(max-width:760px) { .recruiter-grid { grid-template-columns:1fr; } }
       
 :root { --radius-lg: 24px; }
 body { background: radial-gradient(ellipse at 88% 0%, var(--soft) 0%, transparent 42rem), var(--bg); }
 .hero { min-height: min(620px, 80vh); }
-.hero::before { background: radial-gradient(ellipse at 75% 30%, color-mix(in srgb, var(--amber) 9%, transparent), transparent 65%); }
+.hero::before { display:none; }
 .hero .lead { max-width: 52ch; }
 .hero .actions { align-items: stretch; }
 .hero-stack span { background:var(--panel); }
@@ -227,7 +208,7 @@ body { background: radial-gradient(ellipse at 88% 0%, var(--soft) 0%, transparen
 }
 @media(max-width:380px) { .hero-proof { grid-template-columns:1fr; } .gallery-dialog-actions { justify-content:flex-start; } }
 @media(prefers-reduced-motion:no-preference) { .catalog-card { transition:border-color .18s ease,transform .18s ease; } }
-@media(hover:hover) and (prefers-reduced-motion:no-preference) { .catalog-card:hover { border-color:var(--amber); transform:translateY(-2px); } }
+
 
 /* Editorial engineering portfolio. Mobile is the baseline. */
 :root{--blueprint:color-mix(in srgb,var(--line) 70%,transparent);--section-gap:clamp(2.75rem,7vw,6rem)}
@@ -239,7 +220,7 @@ section{padding-block:var(--section-gap);scroll-margin-top:1.25rem}
 .hero{gap:1.75rem;min-height:0;padding-block:clamp(2.5rem,6vw,5rem)}
 .hero h1{font-size:clamp(2.5rem,10vw,5.65rem);letter-spacing:-.065em;line-height:1.02}
 .hero .lead{max-width:48ch}
-.hero::before{background-image:radial-gradient(ellipse at 85% 20%,color-mix(in srgb,var(--amber) 9%,transparent),transparent 66%),linear-gradient(var(--blueprint) 1px,transparent 1px),linear-gradient(90deg,var(--blueprint) 1px,transparent 1px);background-size:100% 100%,44px 44px,44px 44px;mask-image:radial-gradient(ellipse at 78% 38%,#000 0%,transparent 72%)}
+.hero::before { display:none; }
 .hero-proof{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
 .hero-proof strong{font-size:clamp(.8rem,2.8vw,1.15rem);overflow-wrap:anywhere}
 .hero-proof span{font-size:.73rem;line-height:1.45}
@@ -329,12 +310,6 @@ header.bar nav a{font-size:.82rem}
  .gallery-dialog-header button{padding:.55rem .65rem}
 }
 @media(max-width:340px){.hero-proof{grid-template-columns:1fr}.header-controls{margin-left:auto}}
-@supports(animation-timeline:view()){
- @media(prefers-reduced-motion:no-preference){
-  .project,.evidence-grid article,.github-card{animation:scroll-entry linear both;animation-timeline:view();animation-range:entry 0% entry 24%}
-  @keyframes scroll-entry{from{opacity:.85;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
- }
-}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{header.bar,.header-controls,.github-activity{display:none!important}}
 
@@ -386,7 +361,7 @@ header.bar nav a{font-size:.82rem}
 @media print{.quick-dialog,.quick-trigger{display:none!important}}
 
 /* Avoid an expensive composited mask and scroll animations during mobile first paint. */
-@media(max-width:760px){.hero::before{mask-image:none;background-image:radial-gradient(ellipse at 85% 20%,color-mix(in srgb,var(--amber) 8%,transparent),transparent 65%);background-size:100% 100%}.project,.evidence-grid article,.github-card{animation:none!important;transform:none!important}}
+@media(max-width:760px){.hero::before { display:none; }.project,.evidence-grid article,.github-card{animation:none!important;transform:none!important}}
 
 /* Offscreen home sections retain semantic content while deferring layout and paint. */
 @supports(content-visibility:auto){@media screen{html[data-defer-paint="true"] .hero~section:not(.flagship){content-visibility:auto;contain-intrinsic-size:auto 520px}}}
