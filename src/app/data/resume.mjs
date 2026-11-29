@@ -38,15 +38,15 @@ export const resumes = {
         "items": [
           {
             "title": "BeVans | Transporte universitário",
-            "body": "Desenvolvi fluxos de presença e viagem para passageiros e motoristas. Integrei o app em React Native e Expo à API Spring Boot com autenticação Firebase e persistência em PostgreSQL."
+            "body": "Idealizei e construí a base técnica do BeVans: Android/React Native, API Spring Boot, PostgreSQL, Firebase e web Next.js. Liderei a arquitetura e o desenvolvimento de ponta a ponta."
           },
           {
             "title": "HelpDesk TI | Arquitetura de software",
             "body": "Configurei o gateway e os bancos SQLite por serviço. Adaptei chamadas HTTP entre serviços FastAPI e escrevi testes de integração e autorização, incluindo indisponibilidade do inventário."
           },
           {
-            "title": "Marketplace de Serviços | Protótipo acadêmico",
-            "body": "Implementei páginas de serviços em Next.js e React. O protótipo usa dados compartilhados, totais em centavos, checkout sem coleta de cartão, testes unitários e CI; sem backend persistente."
+            "title": "Marketplace de Serviços | Full stack acadêmico",
+            "body": "Evoluí o projeto para Next.js, Prisma e PostgreSQL, com sessões, estados auditáveis e restrição de conflitos de agenda. CI com banco aprovado; deploy público demonstrativo, sem cobrança."
           }
         ]
       },
@@ -87,7 +87,7 @@ export const resumes = {
   "en": {
     "lang": "en",
     "name": "Miguel Petherson Silva",
-    "subtitle": "Full-stack development | Web, mobile and APIs",
+    "subtitle": "Junior full-stack developer | Internship or junior role",
     "location": "Bezerros, PE, Brazil",
     "contact": [
       {
@@ -122,15 +122,15 @@ export const resumes = {
         "items": [
           {
             "title": "BeVans | University transportation",
-            "body": "Developed attendance and trip flows for passengers and drivers. Integrated React Native and Expo with a Spring Boot API, Firebase authentication and PostgreSQL."
+            "body": "Conceived and led end-to-end development of BeVans: React Native Android app, Spring Boot API, PostgreSQL, Firebase and Next.js web dashboard."
           },
           {
             "title": "HelpDesk TI | Software architecture",
             "body": "Configured the gateway and per-service SQLite databases. Adapted HTTP calls between FastAPI services and wrote integration and authorization tests, including inventory outages."
           },
           {
-            "title": "Service Marketplace | Academic prototype",
-            "body": "Implemented service pages in Next.js and React. The prototype uses shared demo data, integer-cent totals, checkout without card collection, unit tests and CI; no persistent backend."
+            "title": "Service Marketplace | Academic full-stack project",
+            "body": "Evolved the project into Next.js, Prisma and PostgreSQL with sessions, audited states and booking conflict constraints. Database CI passed; public demo, no payment processing."
           }
         ]
       },
