@@ -1,0 +1,40 @@
+name: Capturas dos projetos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/capturas-projetos.yml', 'scripts/capture-projects.mjs']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: pethersonzada/rm-control-frontend
+          ref: 2e2d4670b27b2e0fbe669f2c71598837a76bd246
+          path: .capture-rm
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build RM Control synthetic demo
+        working-directory: .capture-rm
+        run: npm ci && npm run build:demo
+      - name: Capture public DevProof and local RM demo
+        run: |
+          (cd .capture-rm && npm run preview -- --port 4173 --strictPort) > /tmp/rm-demo.log 2>&1 &
+          node scripts/capture-projects.mjs
+      - uses: actions/upload-artifact@v6
+        with:
+          name: project-screenshots
+          path: .capture-output/*.jpg
+          if-no-files-found: error
+          retention-days: 7

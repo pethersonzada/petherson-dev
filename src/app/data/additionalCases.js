@@ -42,6 +42,10 @@ export const additionalCases=[
     ],
     "links": [
       [
+        "Abrir DevProof",
+        "https://devproof-six.vercel.app"
+      ],
+      [
         "Código do DevProof",
         "https://github.com/pethersonzada/devproof"
       ],
@@ -117,6 +121,10 @@ export const additionalCases=[
       [
         "CI do backend",
         "https://github.com/pethersonzada/rm-control-backend/actions/runs/45927722606"
+      ],
+      [
+        "Ambiente de homologação (requer acesso)",
+        "https://rm-control-frontend.vercel.app"
       ]
     ]
   }
@@ -164,6 +172,10 @@ export const additionalEnglishCases=[
       ]
     ],
     "links": [
+      [
+        "Open DevProof",
+        "https://devproof-six.vercel.app"
+      ],
       [
         "DevProof source",
         "https://github.com/pethersonzada/devproof"
@@ -240,6 +252,10 @@ export const additionalEnglishCases=[
       [
         "Backend CI",
         "https://github.com/pethersonzada/rm-control-backend/actions/runs/45927722606"
+      ],
+      [
+        "Test environment (access required)",
+        "https://rm-control-frontend.vercel.app"
       ]
     ]
   }
