@@ -9,7 +9,16 @@ export const additionalCases=[
       "GitHub REST API",
       "Playwright"
     ],
-    "images": [],
+    "images": [
+      [
+        "devproof-home",
+        "Página inicial do DevProof, com importação de repositórios públicos do GitHub."
+      ],
+      [
+        "devproof-resume",
+        "Editor de currículo com prévia e exportação em PDF, usando dados de demonstração."
+      ]
+    ],
     "repository": "https://github.com/pethersonzada/devproof",
     "languages": [
       "TypeScript",
@@ -73,7 +82,20 @@ export const additionalCases=[
       "Alembic",
       "Docker"
     ],
-    "images": [],
+    "images": [
+      [
+        "rm-control-overview",
+        "Painel de operações e financeiro no modo demonstrativo."
+      ],
+      [
+        "rm-control-import",
+        "Prévia de importação com conferência de chamados e dados sintéticos."
+      ],
+      [
+        "rm-control-tickets",
+        "Listagem de chamados com filtros e exportação CSV, no modo demonstrativo."
+      ]
+    ],
     "repository": "https://github.com/pethersonzada/rm-control-backend",
     "languages": [
       "Python",
@@ -140,7 +162,16 @@ export const additionalEnglishCases=[
       "GitHub REST API",
       "Playwright"
     ],
-    "images": [],
+    "images": [
+      [
+        "devproof-home",
+        "DevProof home screen for importing public GitHub repositories."
+      ],
+      [
+        "devproof-resume",
+        "Resume editor with preview and PDF export, using demonstration data."
+      ]
+    ],
     "repository": "https://github.com/pethersonzada/devproof",
     "languages": [
       "TypeScript",
@@ -204,7 +235,20 @@ export const additionalEnglishCases=[
       "Alembic",
       "Docker"
     ],
-    "images": [],
+    "images": [
+      [
+        "rm-control-overview",
+        "Operations and finance dashboard in demo mode."
+      ],
+      [
+        "rm-control-import",
+        "Import preview with ticket validation and synthetic data."
+      ],
+      [
+        "rm-control-tickets",
+        "Ticket list with filters and CSV export in demo mode."
+      ]
+    ],
     "repository": "https://github.com/pethersonzada/rm-control-backend",
     "languages": [
       "Python",
