@@ -18,7 +18,7 @@ Next.js App Router, React, CSS, next/font e imagens otimizadas. Home e cases com
 
 ## Seis estudos de caso / Six case studies
 
-Destaques da home / Home highlights: BeVans, DevProof, Marketplace.
+Destaques da home / Home highlights: BeVans, DevProof, Marketplace. A branch `revisao-portfolio` executa validações sem deploy automático. / The review branch runs checks without automatic deployment.
 
 - BeVans: [PT](https://petherson-dev.vercel.app/projetos/bevans) · [EN](https://petherson-dev.vercel.app/en/projetos/bevans) · [Android](https://github.com/pethersonzada/bevans-frontend) · [API](https://github.com/pethersonzada/bevans-backend) · [Web](https://github.com/pethersonzada/bevans-webapp) · [CI](https://github.com/pethersonzada/bevans-backend/actions/runs/46163405092). Cadastro público fechado; GPS em campo pendente. / Public registration closed; GPS field testing pending.
 - DevProof: [PT](https://petherson-dev.vercel.app/projetos/devproof) · [EN](https://petherson-dev.vercel.app/en/projetos/devproof) · [código/source](https://github.com/pethersonzada/devproof) · [CI](https://github.com/pethersonzada/devproof/actions/runs/45881233576).

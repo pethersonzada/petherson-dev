@@ -19,8 +19,9 @@ for(const en of [false,true]){
    await page.goto(prefix+"/projetos/"+slug);
    await expect(page.locator("#detalhes")).not.toHaveAttribute("open","");
    await expect(page.locator("#arquitetura")).not.toBeVisible();
-   const ids=await page.locator(".casebody > section").evaluateAll(nodes=>nodes.map(n=>n.id));
+   const ids=await page.locator("#decisoes > section").evaluateAll(nodes=>nodes.map(n=>n.id));
    expect(ids).toEqual(["problema","contribuicao","evidencias"]);
+   await expect(page.locator("#detalhes .casebody > section")).toHaveCount(2);
    await expect(page.locator(".case-navigation a")).toHaveText(prefix?["Problem","Contribution","Evidence","Screenshots","Source"]:["Problema","Minha parte","Evidências","Telas","Código"]);
    await expect(page.locator(".case header .project-share, .case header .case-print-button")).toHaveCount(0);
    await expect(page.locator(".case-actions .project-share")).toBeVisible();
