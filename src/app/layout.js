@@ -13,7 +13,7 @@ import "./content-refinement.css";
 
 import { origin } from "./data/site";
 const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "optional" });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-display", display: "swap", preload: false });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-display", display: "optional", preload: false });
 
 export const metadata = {
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined },
