@@ -14,8 +14,8 @@ test("Estudos de caso podem ser filtrados por tecnologia e busca", async ({page}
 test("BeVans oferece navegação técnica em telas pequenas", async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto("/projetos/bevans");
-  await page.getByRole("navigation",{name:"Nesta página"}).getByRole("link",{name:"Arquitetura"}).click();
-  await expect(page).toHaveURL(/#arquitetura$/);
+  await page.locator("#detalhes > summary").click();
+  await expect(page.locator("#detalhes")).toHaveAttribute("open","");
   await expect(page.getByRole("heading",{name:"Arquitetura do BeVans"})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });

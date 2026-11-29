@@ -42,7 +42,7 @@ export const resumes = {
           },
           {
             "title": "Face Recognition | Web e desktop",
-            "body": "Next.js na Vercel, FastAPI no Render, PostgreSQL e desktop Python/SQLite offline. Validação sintética ponta a ponta e pacote Windows x64; biometria local."
+            "body": "Next.js na Vercel, FastAPI no Render, PostgreSQL e desktop Python/SQLite offline. Integração ponta a ponta aprovada com dados fictícios; pacote Windows x64 e biometria local."
           },
           {
             "title": "HelpDesk TI | Arquitetura de software",
@@ -50,7 +50,7 @@ export const resumes = {
           },
           {
             "title": "Marketplace de Serviços | Full stack acadêmico",
-            "body": "Evoluí o projeto para Next.js, Prisma e PostgreSQL, com sessões, estados auditáveis e restrição de conflitos de agenda. Design System responsivo; 30 testes e Playwright aprovados no CI de referência. Sem cobrança real."
+            "body": "Evoluí o projeto para Next.js, Prisma e PostgreSQL: pedidos, orçamentos e reservas sem sobreposição de horários no banco. Testes de integração e navegação aprovados; sem pagamentos reais."
           }
         ]
       },
@@ -130,7 +130,7 @@ export const resumes = {
           },
           {
             "title": "Face Recognition | Web and desktop",
-            "body": "Next.js on Vercel, FastAPI on Render, PostgreSQL and offline Python/SQLite desktop. Synthetic end-to-end validation and Windows x64 package; local biometrics."
+            "body": "Next.js on Vercel, FastAPI on Render, PostgreSQL and offline Python/SQLite desktop. End-to-end integration passed with fictional data; Windows x64 package and local biometrics."
           },
           {
             "title": "HelpDesk TI | Software architecture",
@@ -138,7 +138,7 @@ export const resumes = {
           },
           {
             "title": "Service Marketplace | Academic full-stack project",
-            "body": "Evolved the project into Next.js, Prisma and PostgreSQL with sessions, audited states and booking conflict constraints. Responsive design system; 30 tests and Playwright passed in reference CI. No real payments."
+            "body": "Evolved the project into Next.js, Prisma and PostgreSQL: requests, quotes and bookings with database-enforced scheduling conflicts prevented. Integration and browser tests passed; no real payments."
           }
         ]
       },

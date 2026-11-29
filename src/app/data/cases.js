@@ -29,7 +29,7 @@ const originalCases = [
   ],
   [
     "Evidências e testes",
-    "O GitHub Actions registrou 412 execuções de testes da suíte principal e 151 de integração com PostgreSQL, todas aprovadas. Testei também a criação de turma e o reconhecimento da mesma viagem em dois emuladores Android. O cadastro público está fechado e falta testar o GPS em campo."
+    "O CI aprovou 412 casos executados na suíte de API simulada e 151 na suíte distinta de integração com PostgreSQL descartável, sem falhas ou testes ignorados. Testei a criação de turma e a mesma viagem em dois emuladores Android. Cadastro público fechado; GPS em campo pendente."
   ],
   [
     "Decisões técnicas: presença e execução",
@@ -69,7 +69,7 @@ const originalCases = [
     name: "Marketplace de Serviços",
     type: "Projeto acadêmico full stack",
     summary:
-      "Marketplace de prestadores com pedidos, orçamentos e agendamento. A versão pública é demonstrativa.",
+      "Pedidos, orçamentos e reservas, com bloqueio de horários sobrepostos no banco. A demonstração pública não usa pagamentos reais.",
     stack: ["Next.js", "TypeScript", "React", "PostgreSQL", "Prisma", "Zod"],
     sections: [
   [
@@ -78,11 +78,11 @@ const originalCases = [
   ],
   [
     "O que eu construí",
-    "O projeto começou como uma interface em Next.js. Evoluí o sistema com PostgreSQL, Prisma, migrations e autenticação por sessão. Implementei pedidos, orçamentos, reservas e avaliações no modo com banco, além de um Design System com Inter, componentes responsivos, demonstração isolada no navegador, recuperação de senha com tokens descartáveis em hash e limites de escrita. A revisão 324dc41 inclui identidade visual oficial e onboarding demo; sem DATABASE_URL, a produção pode iniciar em demo. Falha de banco configurado não aciona troca silenciosa. Envio real de recuperação exige Resend configurado."
+    "Evoluí uma interface Next.js para um sistema com Prisma, PostgreSQL, autenticação por sessão, pedidos, orçamentos, reservas e avaliações. Implementei uma demonstração isolada, recuperação de senha e limites de escrita."
   ],
   [
     "Evidências e testes",
-    "O CI aprovou os 30 testes unitários, de API e PostgreSQL e os fluxos Playwright no commit 5240678. As seis capturas WebP vêm do Chromium executado com PostgreSQL descartável, contas fictícias e uma contratação auditada. A implantação pública foi verificada em modo demo; banco hospedado e pagamentos reais não foram confirmados."
+    "Testes automatizados de API, banco e navegação passaram. As telas mostram uma contratação com dados fictícios em PostgreSQL descartável. A demonstração pública não usa pagamentos reais; banco hospedado não foi confirmado."
   ],
   [
     "Decisões técnicas: estados auditáveis",
@@ -90,7 +90,7 @@ const originalCases = [
   ],
   [
     "Decisões técnicas: concorrência e dinheiro",
-    "Transação e restrição de exclusão GiST impedem sobreposição de reservas ativas por prestador; horários adjacentes são permitidos. Preços em centavos inteiros, sem aritmética monetária de ponto flutuante."
+    "Transação e restrição de exclusão GiST impedem sobreposição de reservas ativas por prestador; horários adjacentes são permitidos. Preços em centavos inteiros. O modo demo é escolhido sem banco configurado; falhas de um banco configurado não trocam os dados silenciosamente. Envio de recuperação por e-mail exige Resend configurado."
   ]
 ],
     images: [
@@ -146,7 +146,7 @@ const originalCases = [
   ],
   [
     "Evidências e testes",
-    "O teste de falha do Inventário documenta HTTP 503 ao abrir chamado vinculado a equipamento. Listar chamados e criar chamado sem equipamento continuam disponíveis. Execução local em Docker Compose; hospedagem pública não comprovada."
+    "O teste de indisponibilidade confirma que chamados ligados a equipamentos falham de forma controlada quando o inventário para. Chamados independentes continuam funcionando. Testado localmente em Docker Compose; hospedagem pública não comprovada."
   ],
   [
     "Decisões técnicas: persistência independente",

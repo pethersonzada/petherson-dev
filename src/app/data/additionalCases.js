@@ -38,7 +38,7 @@ export const additionalCases=[
       ],
       [
         "Evidências e testes",
-        "O GitHub Actions executa checagem de tipos, testes do motor e da API, build e Playwright com respostas simuladas. A execução de referência foi aprovada. O MVP não exige conta, não usa banco de dados nem serviço de IA e ainda não tem cobrança ativa."
+        "Testes automatizados do motor, da API e de navegação com respostas simuladas passaram no CI. O MVP não exige conta, não usa banco de dados nem serviço de IA e ainda não tem cobrança ativa."
       ],
       [
         "Decisão técnica: evidência rastreável",
@@ -116,7 +116,7 @@ export const additionalCases=[
       ],
       [
         "Evidências e testes",
-        "Os CIs de frontend e backend passaram. O frontend inclui jornada com API real e PostgreSQL descartável, identidade simulada e dados sintéticos, cobrindo isolamento de loja, chamados, exportação XLSX e importação. Os ambientes atuais são exclusivamente de teste; não há uso corporativo autorizado comprovado."
+        "Os testes de frontend e backend passaram no CI. A integração com API e PostgreSQL descartável usa dados fictícios e verifica isolamento de lojas, chamados, importação e exportação XLSX. Os ambientes atuais são exclusivamente de teste; não há uso corporativo autorizado comprovado."
       ],
       [
         "Decisão técnica: importação segura",
@@ -191,7 +191,7 @@ export const additionalEnglishCases=[
       ],
       [
         "Evidence and tests",
-        "GitHub Actions runs type checks, engine and API tests, builds and Playwright with mocked responses. The reference run passed. The MVP requires no account, database or AI service and has no active billing."
+        "Automated engine, API and browser tests with mocked responses passed in CI. The MVP requires no account, database or AI service and has no active billing."
       ],
       [
         "Technical decision: traceable evidence",
@@ -269,7 +269,7 @@ export const additionalEnglishCases=[
       ],
       [
         "Evidence and tests",
-        "The frontend and backend CI runs passed. Frontend integration tests use the real API and a disposable PostgreSQL database, simulated identity and synthetic data. They cover store isolation, tickets, XLSX export and import. Current environments are for testing only; authorized corporate use has not been established."
+        "Frontend and backend tests passed in CI. Integration with an API and disposable PostgreSQL uses fictional data to verify store isolation, tickets, XLSX import and export. Current environments are for testing only; authorized corporate use has not been established."
       ],
       [
         "Technical decision: safe imports",
