@@ -5,6 +5,7 @@ import { Header, Contact, Footer } from "./components/LanguageChrome";
 import "./globals.css";
 import "./typography.css";
 import "./polish.css";
+import "./resume-print.css";
 
 import { origin } from "./data/site";
 const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });

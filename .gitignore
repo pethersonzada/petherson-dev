@@ -40,3 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /test-results/
+
+# Generated automatically from the published resume data.
+/public/Miguel-Petherson-Curriculo.pdf
+/public/Miguel-Petherson-Resume.pdf
+/public/Miguel-Petherson-*.pdf.tmp

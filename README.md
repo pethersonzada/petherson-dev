@@ -9,7 +9,7 @@ Portfólio pessoal de Miguel Petherson, estudante de Análise e Desenvolvimento 
 - Temas automático, claro e escuro, persistidos localmente; animações respeitam preferência por movimento reduzido.
 - Trajetória acadêmica e profissional; currículo web em /curriculo com impressão ou salvamento em PDF.
 - Demonstração guiada com capturas reais do BeVans e seção de evidências técnicas.
-- O PDF original aprovado só aparece como download se estiver em public/Miguel-Petherson-Curriculo.pdf e corresponder ao SHA-256 da issue #20. Não substituir por um arquivo diferente.
+- Currículo HTML e PDFs em português e inglês gerados da mesma fonte em cada build, sem upload manual.
 
 ## Executar
 
@@ -24,8 +24,8 @@ Abra http://localhost:3000. Para testar a versão de produção:
 
 ```sh
 npm run lint
-npm run build
 npx playwright install --with-deps chromium
+npm run build
 npm test
 npm start
 ```
@@ -50,7 +50,7 @@ O projeto mantém JavaScript e o App Router do Next.js. A organização por regi
 
 ## Revisão e deploy
 
-Abra PR para a main e confira o job de validação. Inspecione a prévia da Vercel quando a integração disponibilizá-la. A publicação em produção depende de aprovação do responsável. Para desfazer uma integração aprovada, reverta o commit de merge por PR e valide o novo build. A mudança é estática e dispensa migração de dados.
+As alterações são publicadas na main, com GitHub Actions e deploy automático da Vercel. Confira ambos os resultados. Para desfazer uma alteração, reverta o commit e valide o novo build. A mudança é estática e dispensa migração de dados.
 
 [Produção](https://petherson-dev.vercel.app) · [Backlog](https://github.com/pethersonzada/petherson-dev/issues) · [Auditoria e evidências](docs/auditoria.md)
 
@@ -64,17 +64,25 @@ Sem configuração, o evento DOM `portfolio:evento` existe apenas na aba. O adap
 | contact_click / service_interest | Acesso à seção de contato pela navegação ou hero / pela seção de serviços |
 | email_click / email_copy | Abertura do cliente de e-mail / cópia concluída |
 | linkedin_click / github_click / demo_click | Abertura do canal ou destino correspondente |
-| resume_download | Reservado para o link do PDF após aprovação do titular |
+| resume_download | Download de um PDF gerado pelo build |
 
-Para conferir na prévia, registre um listener para `portfolio:evento` no console e navegue por links internos. O teste Playwright instala o listener antes de carregar a página. Os sinais desaparecem ao encerrar a aba. Ativar um destino exige a decisão da issue #21. No plano Hobby, o Vercel Web Analytics oferece visualizações; eventos personalizados dependem de plano compatível. [Limites oficiais](https://vercel.com/docs/analytics/limits-and-pricing)
+Para conferir na prévia, registre um listener para `portfolio:evento` no console e navegue por links internos. O teste Playwright instala o listener antes de carregar a página. Os sinais desaparecem ao encerrar a aba. Ativar um destino exige autorização do titular e consentimento do visitante. No plano Hobby, o Vercel Web Analytics oferece visualizações; eventos personalizados dependem de plano compatível. [Limites oficiais](https://vercel.com/docs/analytics/limits-and-pricing)
 
 Após aprovação de um provedor, acompanhe visitantes e origem no painel agregado. Compare entradas por slug. Para taxas por visita, use sessões com abertura de case, interação em CTA, download ou ação de contato divididas pelas sessões elegíveis no mesmo intervalo. Se houver apenas totais de eventos, reporte **interações por visita**, que pode exceder 100%. Deduplicar pessoas ou somar vários cliques como leads distorce o resultado. Registre conversas, entrevistas e propostas à parte.
 
 ## Currículo, SEO e manutenção
 
-A página de currículo e o componente de download já estão implementados. Coloque o PDF aprovado da issue #20 em `public/Miguel-Petherson-Curriculo.pdf`; o componente valida o SHA-256 antes de expor o link. Teste a resposta HTTP, o tipo PDF, a extração de texto, o download em desktop e a abertura no celular antes de integrar. Não versione rascunhos com dados pessoais.
+O conteúdo publicado do currículo está em `src/app/data/resume.mjs`. `npm run build` executa `prebuild`, que chama `scripts/generate-resume-pdf.mjs` e gera os dois PDFs A4, com texto selecionável, em public/. O Chromium renderiza o mesmo componente React usado na página HTML, com CSS de impressão compartilhado. O CI exige Chromium; em ambientes de build sem bibliotecas de navegador, a alternativa portátil em Node gera um PDF de texto a partir dos mesmos dados. Cada arquivo é validado como PDF de uma página, gravado atomicamente e tem SHA-256 registrado no log. Os binários são ignorados pelo Git. Não há upload nem commit automático de arquivos. Use `npm run generate:resume` para gerar localmente. O build da Vercel usa `npm run build` explicitamente. Os testes verificam MIME, integridade dos bytes, downloads em desktop e mobile e o evento local.
 
-No [Search Console](https://search.google.com/search-console/), adicione a propriedade por **prefixo de URL** `https://petherson-dev.vercel.app/`. Escolha a verificação por tag HTML. Configure **somente o valor content** como `GOOGLE_SITE_VERIFICATION` no projeto Vercel, ambiente Production, e faça um novo build após aprovação. Confira a meta tag no HTML e clique em Verificar. Em Sitemaps, envie `sitemap.xml`; em Inspeção de URL, verifique as cinco URLs do sitemap, teste a URL publicada e solicite indexação se apropriado. A confirmação de propriedade e a indexação são independentes. [Guia de verificação](https://support.google.com/webmasters/answer/9008080)
+### Integrações opcionais
+
+Em Vercel > Settings > Environment Variables (Production), configure:
+- `NEXT_PUBLIC_UMAMI_WEBSITE_ID`: UUID do site Umami, após autorizar coleta. O consentimento do visitante continua obrigatório; sem ID, o transporte permanece desativado.
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: somente o valor content da tag HTML de verificação. `GOOGLE_SITE_VERIFICATION` continua aceito por compatibilidade.
+
+Ambas podem ficar vazias; não são requisitos de instalação, build ou publicação. Após definir os valores, faça novo deploy. A ativação real dos serviços externos, os relatórios de conversão, a verificação de propriedade e o teste físico TalkBack/VoiceOver ficam como tarefas operacionais separadas, não como bloqueio de código.
+
+No [Search Console](https://search.google.com/search-console/), adicione a propriedade por **prefixo de URL** `https://petherson-dev.vercel.app/`. Escolha a verificação por tag HTML. Configure **somente o valor content** como `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` no projeto Vercel, ambiente Production, e faça um novo build após aprovação. Confira a meta tag no HTML e clique em Verificar. Em Sitemaps, envie `sitemap.xml`; em Inspeção de URL, verifique as 12 URLs do sitemap, teste a URL publicada e solicite indexação se apropriado. A confirmação de propriedade e a indexação são independentes. [Guia de verificação](https://support.google.com/webmasters/answer/9008080)
 
 Em cada revisão de dependências rode `npm audit`, confira cadeias afetadas e repita o CI. A política em `next.config.mjs` bloqueia enquadramento, objetos embutidos e base externa. Não estabelece uma allowlist de scripts. Reavalie se incluir scripts externos ou formulários. A aplicação não requer segredos de runtime.
 
