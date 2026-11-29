@@ -66,7 +66,7 @@ test("English metadata, sitemap and Resume",async({page,request})=>{
 });
 
 test("English pages consistently use Resume and translated labels",async({page})=>{
- for(const route of ["/en","/en/projetos","/en/curriculo","/en/projetos/bevans","/en/projetos/helpdesk-ti","/en/projetos/marketplace-de-servicos","/en/projetos/devproof","/en/projetos/rm-control"]){
+ for(const route of ["/en","/en/projetos","/en/curriculo","/en/projetos/bevans","/en/projetos/helpdesk-ti","/en/projetos/marketplace-de-servicos","/en/projetos/devproof","/en/projetos/rm-control","/en/projetos/face-capture"]){
   await page.goto(route);
   await expect(page.locator("html")).toHaveAttribute("lang","en");
   await expect(page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Resume",exact:true})).toBeVisible();

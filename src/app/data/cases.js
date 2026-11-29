@@ -1,3 +1,4 @@
+import {faceCase} from "./faceCase";
 import {additionalCases} from "./additionalCases";
 const github = "https://github.com/pethersonzada/";
 const originalCases = [
@@ -152,4 +153,4 @@ const originalCases = [
   },
 ];
 
-export const cases=[originalCases[0],...additionalCases,...originalCases.slice(1)];
+export const cases=[originalCases[0],...additionalCases,...originalCases.slice(1),faceCase];

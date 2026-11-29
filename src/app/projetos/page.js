@@ -21,7 +21,7 @@ export default function Projetos() {
       </section>
       <section>
         <h2>Outros projetos</h2>
-        <Catalogo projetos={projetos} />
+        <Catalogo projetos={projetos.filter(p=>!p.url.endsWith("/face-capture"))} />
       </section>
     </>
   );
