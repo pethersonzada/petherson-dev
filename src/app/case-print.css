@@ -8,7 +8,7 @@
 .case-print-button{margin-top:1rem}
 @media print{
  body:has(.case) header.bar,body:has(.case) footer,body:has(.case) .contact,body:has(.case) .medicao,body:has(.case) .skip,body:has(.case) main>nav,body:has(.case) main>a,body:has(.case) main>div[lang]>nav,body:has(.case) main>div[lang]>a{display:none!important}
- .case .case-navigation,.case .actions,.case .project-share,.case .case-print-button,.case #arquitetura,.case #demonstracao,.case #laboratorio,.case #infraestrutura,.case #api,.case #adrs,.case #telas,.case #codigo{display:none!important}
+ .case .case-navigation,.case .actions,.case .project-share,.case .case-print-button,.case #arquitetura,.case #demonstracao,.case #laboratorio,.case #infraestrutura,.case #api,.case #adrs,.case #playground,.case #telas,.case #codigo{display:none!important}
  .case-dossier{display:block!important}
  .case,.case *{color:#171717!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
  .case{font:10.5pt/1.4 Arial,sans-serif!important;width:100%;max-width:none}
@@ -20,3 +20,12 @@
  .case .casebody{display:block!important}
  .case-dossier pre{border:1px solid #ccc;padding:3mm}
 }
+
+.playground-body{margin-top:1rem;display:grid;gap:1rem;min-width:0}
+.playground-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.75rem}
+.playground-fields label,.playground-editor{display:grid;gap:.4rem}
+.playground-fields select,.playground-editor textarea{max-width:100%;min-width:0;width:100%;padding:.7rem;background:var(--bg);color:var(--ink);border:1px solid var(--control-border);border-radius:8px;font:inherit}
+.playground-editor textarea{font-family:var(--mono);resize:vertical}
+.playground-result{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;min-width:0}
+.playground-result pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .8rem/1.6 var(--mono);background:var(--bg);color:var(--ink);padding:.75rem;border-radius:8px}
+.playground-result small{display:block;margin-top:.5rem}
