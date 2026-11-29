@@ -100,6 +100,7 @@ test("Sinais locais usam apenas o nome da ação e o slug conhecido", async ({ p
   });
   await page.goto("/projetos?email=dado-privado");
   await page.getByRole("link", { name: "Ver case BeVans" }).click();
+  await expect.poll(()=>page.evaluate(()=>window.sinais.map(e=>e.nome))).toEqual(["project_view","case_study_view"]);
   await page.getByRole("link", { name: "Contato", exact: true }).click();
   expect(await page.evaluate(() => window.sinais)).toEqual([
     { nome: "project_view", propriedades: {} },
@@ -147,6 +148,7 @@ test("Ativações de canais emitem um sinal por ação", async ({ page, context,
     "contact_click", "email_click", "linkedin_click", "github_click", "email_copy",
   ]);
   await page.getByRole("link", {name:"Ver BeVans",exact:true}).click();
+  await expect.poll(()=>page.evaluate(()=>window.sinais.at(-1))).toBe("case_study_view");
   await page.locator('a[data-evento="demo_click"]').first().click();
   expect(await page.evaluate(() => window.sinais.slice(-2))).toEqual(["case_study_view","demo_click"]);
 });

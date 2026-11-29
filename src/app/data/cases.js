@@ -78,11 +78,11 @@ const originalCases = [
   ],
   [
     "O que eu construí",
-    "O projeto começou como uma interface em Next.js. Evoluí o sistema com PostgreSQL, Prisma, migrations e autenticação por sessão. Implementei pedidos, orçamentos, reservas e avaliações no modo com banco, além de um Design System com Inter, componentes responsivos e marca própria."
+    "O projeto começou como uma interface em Next.js. Evoluí o sistema com PostgreSQL, Prisma, migrations e autenticação por sessão. Implementei pedidos, orçamentos, reservas e avaliações no modo com banco, além de um Design System com Inter, componentes responsivos, demonstração isolada no navegador, recuperação de senha com tokens descartáveis em hash e limites de escrita."
   ],
   [
     "Evidências e testes",
-    "O CI aprovou os 28 testes unitários, de API e PostgreSQL e os fluxos Playwright no commit 1c41c63. As seis capturas WebP vêm do Chromium executado com PostgreSQL descartável, contas fictícias e uma contratação auditada. O site público é documentado como demonstração; banco hospedado e pagamentos reais não foram confirmados."
+    "O CI aprovou os 30 testes unitários, de API e PostgreSQL e os fluxos Playwright no commit 5240678. As seis capturas WebP vêm do Chromium executado com PostgreSQL descartável, contas fictícias e uma contratação auditada. A implantação pública foi verificada em modo demo; banco hospedado e pagamentos reais não foram confirmados."
   ],
   [
     "Decisões técnicas: estados auditáveis",
@@ -125,7 +125,7 @@ const originalCases = [
         "https://marketplace-services-zeta.vercel.app/home",
       ],
       ["Código e arquivo Figma", github + "marketplace-services"],
-      ["CI de qualidade e banco", "https://github.com/pethersonzada/marketplace-services/actions/runs/46218131070"],
+      ["CI de qualidade e banco", "https://github.com/pethersonzada/marketplace-services/actions/runs/46257083732"],
     ],
   },
   {

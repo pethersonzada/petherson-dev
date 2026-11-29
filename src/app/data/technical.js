@@ -3,7 +3,7 @@ const source=(repo,sha,path)=>root+repo+"/blob/"+sha+"/"+path;
 const b=(path)=>source("bevans-backend","f5faea25140a3e0ae00ae5b6b4a217122d37f9ee",path);
 const h=(path)=>source("helpdesk-ti","005c74c72ff3714430e68d7562110074810abd75",path);
 const w=(path)=>source("bevans-webapp","db59047e026dfad895406070f3c7ee8c9ebb9d45",path);
-const m=(path)=>source("marketplace-services","1c41c6376c7d1f7f6a7fe478fa508806507b0062",path);
+const m=(path)=>source("marketplace-services","524067864a1a6d1168cd2f48e49159ec50335110",path);
 export const technical={
  bevans:{
   repo:root+"bevans-backend",languages:["Java","TypeScript"],infra:[
@@ -36,7 +36,7 @@ export const technical={
  "marketplace-de-servicos":{
  repo:root+"marketplace-services",languages:["TypeScript","JavaScript","SQL","CSS"],infra:[
  ["GitHub Actions","Quality · PostgreSQL","CI aprovado: lint, testes, build, auditoria e integração com banco efêmero.","CI passed: lint, tests, build, audit and ephemeral database integration.",m(".github/workflows/marketplace.yml")],
- ["Next.js","App Router · API","Modo demo ou database; Route Handlers e módulos de domínio.","Demo or database mode; route handlers and domain modules.",m("README.md")],
+ ["Next.js","App Router · API","Modo demo isolado no navegador ou database; Route Handlers, recuperação de conta e limites de escrita.","Isolated browser demo or database mode; route handlers, password recovery and write limits.",m("README.md")],
  ["Vercel","Demo","Deploy público demonstrativo; banco hospedado não confirmado.","Public demo deployment; hosted database not confirmed.",m("README.md")],
  ["PostgreSQL","Prisma · migrations","Sessões, estados, orçamentos e reservas; constraints de integridade.","Sessions, states, quotes and bookings; integrity constraints.",m("Code/marketplace_services_nextjs/prisma/schema.prisma")],
  ["Booking","GiST · transações","Exclusão de intervalos ativos sobrepostos por prestador.","Excludes overlapping active time ranges per provider.",m("Code/marketplace_services_nextjs/prisma/migrations/20261129000000_initial/migration.sql")]
