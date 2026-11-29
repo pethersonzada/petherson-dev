@@ -33,22 +33,27 @@ const scenarios = {
   },
 };
 
-export default function EngineeringLab({ slug }) {
+const englishScenarios={
+ bevans:{title:"From attendance to trip",intro:"Explore the conceptual flow. These examples illustrate the documented model without API calls.",steps:[{label:"Identity",technology:"Firebase → Spring Boot",detail:"The client sends its token. The API validates identity and access rules before changing data."},{label:"Attendance",technology:"App → API",detail:"Passengers select outbound, return or both. Attendance is tied to date and direction."},{label:"Trip execution",technology:"Spring Boot → PostgreSQL",detail:"The driver starts a trip with planned stops. Groups, attendance and executions are separate entities."},{label:"Location",technology:"API → Clients",detail:"Clients query trip position and distinguish fresh from older data. GPS field tests remain pending."}]},
+ "helpdesk-ti":{title:"How the system responds to failure",intro:"Illustrative simulation based on documented behavior and integration tests.",steps:[{label:"Services available",technology:"Gateway → Services",detail:"The gateway routes requests to the responsible service. Each persists its own data."},{label:"Inventory unavailable",technology:"HTTP 503",detail:"Equipment-linked tickets depend on Inventory and return unavailable when that service stops."},{label:"Independent operation",technology:"Tickets → SQLite",detail:"Listing tickets and opening tickets without equipment remain available. Independent operations are unaffected."}]},
+ "marketplace-de-servicos":{title:"From selection to checkout",intro:"Illustrative prototype flow, without real payment or data collection.",steps:[{label:"Catalog",technology:"Next.js · React",detail:"The user browses categories and finds a provider profile."},{label:"Simulated payment",technology:"React state",detail:"The selected payment method is stored in component state."},{label:"Validation",technology:"Form",detail:"Card confirmation checks fields and displays a message when information is missing."},{label:"Confirmation",technology:"Navigation",detail:"Completion leads to a confirmation screen. The prototype does not charge anything."}]}
+};
+export default function EngineeringLab({ slug, en=false }) {
   const [index, setIndex] = useState(0);
-  const scenario = scenarios[slug];
+  const scenario = (en?englishScenarios:scenarios)[slug];
   if(!scenario) return null;
   const step = scenario.steps[index];
   return <section id="laboratorio" className="engineering-lab" aria-labelledby="lab-title">
-    <p className="kicker">Experiência interativa</p><h2 id="lab-title">{scenario.title}</h2><p>{scenario.intro}</p>
+    <p className="kicker">{en?"Interactive experience":"Experiência interativa"}</p><h2 id="lab-title">{scenario.title}</h2><p>{scenario.intro}</p>
     <div className="lab-layout">
-      <div className="lab-steps" role="group" aria-label="Etapas do fluxo técnico">
+      <div className="lab-steps" role="group" aria-label={en?"Technical flow steps":"Etapas do fluxo técnico"}>
         {scenario.steps.map((item, i) => <button key={item.label} type="button" aria-pressed={index === i} onClick={() => setIndex(i)}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{item.label}</button>)}
       </div>
       <div className="lab-output">
-        <div className="lab-toolbar"><span>Fluxo documentado</span><span>{index+1}/{scenario.steps.length}</span></div>
+        <div className="lab-toolbar"><span>{en?"Documented flow":"Fluxo documentado"}</span><span>{index+1}/{scenario.steps.length}</span></div>
         <div className="lab-content" aria-live="polite" aria-atomic="true"><p className="kicker">{step.technology}</p><h3>{step.label}</h3><p>{step.detail}</p></div>
         <div className="lab-progress" aria-hidden="true">{scenario.steps.map((s,i)=><span key={s.label} className={i<=index?"complete":""}/>)}</div>
-        <div className="actions"><button type="button" disabled={index===0} onClick={()=>setIndex(i=>i-1)}>← Anterior</button><button type="button" disabled={index===scenario.steps.length-1} onClick={()=>setIndex(i=>i+1)}>Próxima →</button></div>
+        <div className="actions"><button type="button" disabled={index===0} onClick={()=>setIndex(i=>i-1)}>{en?"← Previous":"← Anterior"}</button><button type="button" disabled={index===scenario.steps.length-1} onClick={()=>setIndex(i=>i+1)}>{en?"Next →":"Próxima →"}</button></div>
       </div>
     </div>
   </section>;

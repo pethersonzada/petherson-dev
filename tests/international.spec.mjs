@@ -1,0 +1,60 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("Language switch preserves the corresponding route and preference",async({page})=>{
+ await page.goto("/projetos/bevans");
+ await page.getByRole("link",{name:"English",exact:true}).click();
+ await expect(page).toHaveURL(/\/en\/projetos\/bevans$/);
+ await expect(page.locator("html")).toHaveAttribute("lang","en");
+ await expect(page.getByRole("heading",{name:"Interactive architecture"})).toBeVisible();
+ await expect(page.locator('link[hreflang="pt-BR"]')).toHaveAttribute("href","https://petherson-dev.vercel.app/projetos/bevans");
+ expect(await page.evaluate(()=>localStorage.getItem("portfolio:language"))).toBe("en");
+ await page.reload();
+ await expect(page.locator("html")).toHaveAttribute("lang","en");
+ await page.getByRole("link",{name:"Português",exact:true}).click();
+ await expect(page).toHaveURL(/\/projetos\/bevans$/);
+ await expect(page.locator("html")).toHaveAttribute("lang","pt-BR");
+ expect(await page.evaluate(()=>localStorage.getItem("portfolio:language"))).toBe("pt-BR");
+});
+for(const prefix of ["","/en"]) {
+ for(const slug of ["bevans","helpdesk-ti","marketplace-de-servicos"]){
+ test("Mobile architecture and gallery "+prefix+"/"+slug,async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto(prefix+"/projetos/"+slug);
+  for(const width of [360,375,390,430]){
+   await page.setViewportSize({width,height:800});
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+   const nodes=page.locator(".architecture-controls button");
+   await nodes.last().click();
+   await expect(nodes.last()).toHaveAttribute("aria-pressed","true");
+   await expect(page.locator(".architecture-detail h3")).toBeVisible();
+   const trigger=page.locator(".gallery-trigger").first();
+   await trigger.click();
+   const dialog=page.getByRole("dialog");
+   await expect(dialog).toBeVisible();
+   expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
+   await page.keyboard.press("Escape");
+   await expect(dialog).not.toBeVisible();
+   await expect(trigger).toBeFocused();
+  }
+ });
+ }
+ test("Home, navigation and accessibility "+prefix,async({page})=>{
+  await page.setViewportSize({width:360,height:800});
+  await page.goto(prefix||"/");
+  await expect(page.locator("h1")).toHaveCount(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  expect(result.violations.map(v=>v.id)).toEqual([]);
+  await page.getByRole("navigation",{name:prefix?"Main navigation":"Principal"}).getByRole("link",{name:prefix?"Projects":"Projetos",exact:true}).click();
+  await expect(page).toHaveURL(new RegExp(prefix+"/projetos$"));
+ });
+}
+test("English metadata, sitemap and résumé fallback",async({page,request})=>{
+ await page.goto("/en/curriculo");
+ await expect(page.locator("html")).toHaveAttribute("lang","en");
+ await expect(page.getByRole("button",{name:"Print or save as PDF"})).toBeVisible();
+ await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href","https://petherson-dev.vercel.app/en/curriculo");
+ const xml=await (await request.get("/sitemap.xml")).text();
+ expect(xml).toContain("https://petherson-dev.vercel.app/en/projetos/bevans");
+});

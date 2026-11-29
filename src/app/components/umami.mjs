@@ -8,10 +8,12 @@ export function siteConfigurado(id) {
 
 // O caminho enviado é reconstruído a partir das rotas públicas permitidas.
 export function enviar({ id, aceito, hostname, caminho, slugs, sinal, fetcher }) {
-  if (!aceito || hostname !== host || !siteConfigurado(id)) return;
-  const projeto = slugs.find(slug => caminho === "/projetos/" + slug);
-  if (!projeto && caminho !== "/" && caminho !== "/projetos") return;
-  const payload = { website: id, hostname: host, url: projeto ? "/projetos/" + projeto : caminho };
+  if (!aceito || hostname !== host || !siteConfigurado(id) || typeof caminho !== "string") return;
+  const en = caminho === "/en" || caminho.startsWith("/en/");
+  const local = en ? (caminho.slice(3) || "/") : caminho;
+  const projeto = slugs.find(slug => local === "/projetos/" + slug);
+  if (!projeto && !["/","/projetos","/curriculo"].includes(local)) return;
+  const payload = { website: id, hostname: host, url: caminho };
   if (sinal !== undefined) {
     if (!nomes.has(sinal?.nome)) return;
     payload.name = sinal.nome;

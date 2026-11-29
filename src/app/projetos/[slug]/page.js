@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ArchitectureMap from "../../components/ArchitectureMap";
 import DemoBevans from "../../components/DemoBevans";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -45,17 +45,10 @@ export default async function Case({ params }) {
           <a href="#laboratorio">Fluxo interativo</a>
           <a href="#decisoes">Decisões técnicas</a>
           <a href="#telas">Telas</a>
-          {mobile && <a href="#arquitetura">Arquitetura</a>}
+          <a href="#arquitetura">Arquitetura</a>
           <a href="#codigo">Código</a>
         </nav>
-        {mobile && <section className="engineering-overview" aria-labelledby="engineering-title">
-          <p className="kicker">Visão de engenharia</p><h2 id="engineering-title">Um produto, várias camadas.</h2>
-          <div className="recruiter-grid">
-            <article><span className="kicker">01 / Clientes</span><h3>Android e Web</h3><p>React Native, Expo e Next.js para os fluxos de passageiros e motoristas.</p></article>
-            <article><span className="kicker">02 / Backend</span><h3>API Spring Boot</h3><p>Validação de identidade Firebase, regras de acesso e organização das viagens.</p></article>
-            <article><span className="kicker">03 / Persistência</span><h3>PostgreSQL</h3><p>Separação de turma, presença e execução de viagem. A homologação em emuladores foi registrada; o teste de campo permanece pendente.</p></article>
-          </div>
-        </section>}
+        <ArchitectureMap slug={p.slug}/>
         {mobile&&<DemoBevans/>}
         <EngineeringLab slug={p.slug}/>
         <section id="telas">
@@ -63,6 +56,7 @@ export default async function Case({ params }) {
           <ProjectGallery images={p.images} mobile={mobile}/>
         </section>
         <div className="casebody" id="decisoes">
+          <h2 className="case-story-title">Problema real, arquitetura, decisões e aprendizados</h2>
           {p.sections.map(([title, body]) => (
             <section key={title}>
               <h2>{title}</h2>
@@ -70,20 +64,7 @@ export default async function Case({ params }) {
             </section>
           ))}
         </div>
-        {mobile && (
-          <section id="arquitetura">
-            <h2>Arquitetura do BeVans</h2>
-            <figure className="architecture">
-              <Image
-                unoptimized
-                src="/arquitetura.svg"
-                width="680"
-                height="350"
-                alt="O app Expo e o webapp Next.js autenticam usuários no Firebase e enviam tokens à API Spring Boot. A API valida a identidade e persiste turmas, presenças e viagens no PostgreSQL."
-              />
-            </figure>
-          </section>
-        )}
+
         <section id="codigo">
           <h2>Código e demonstração</h2>
           <div className="actions">

@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Trajectory from "./components/Trajectory";
 import Evidence from "./components/Evidence";
+import GithubActivity from "./components/GithubActivity";
 import ResumeDownload from "./components/ResumeDownload";
 import Link from "next/link";
 import { cases } from "./data/cases";
 import { pageMeta, origin } from "./data/site";
 import { ProjectCard } from "./components/Projects";
+export const revalidate = 3600;
 export const metadata = pageMeta(
   "Desenvolvedor Fullstack",
   "Conheça Miguel Petherson e seus projetos de aplicações web, mobile e APIs, com código, telas reais e decisões técnicas.",
@@ -107,6 +109,7 @@ export default function Home() {
         </div>
       </section>
       <Evidence/>
+      <GithubActivity/>
       <section id="servicos">
         <p className="kicker section-index">03 / Colaboração</p>
         <h2>Como posso contribuir com sua equipe</h2>

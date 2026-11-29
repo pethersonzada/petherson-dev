@@ -23,7 +23,7 @@ for (const route of routes) {
         `overflow em ${width}`,
       ).toBeLessThanOrEqual(width);
     }
-    for (const img of await page.locator("main img").all()) {
+    for (const img of await page.locator("main img:visible").all()) {
       await img.scrollIntoViewIfNeeded();
       await expect
         .poll(() => img.evaluate((i) => i.complete && i.naturalWidth > 0))
@@ -42,11 +42,11 @@ test("Navegação por teclado, filtro e retorno ao case", async ({ page }) => {
   await expect(page.getByText("Pular para o conteúdo")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  await page.getByRole("link", { name: "Ver projetos ↓", exact: true }).click();
+  await page.getByRole("link", { name: "Conhecer meu trabalho ↓", exact: true }).click();
   await expect(page).toHaveURL(/#projetos$/);
   await page.getByRole("link", { name: "Catálogo completo" }).click();
   await page.getByRole("button", { name: "Automação" }).click();
-  await expect(page.getByRole("status").first()).toHaveText("1 projeto");
+  await expect(page.locator(".catalog-browser").getByRole("status")).toHaveText("1 projeto");
   await page.getByRole("link", { name: "Ver case BeVans" }).click();
   await expect(page.locator("h1")).toHaveText("BeVans");
   await page.getByRole("link", { name: "Todos os projetos" }).click();
@@ -55,7 +55,7 @@ test("Navegação por teclado, filtro e retorno ao case", async ({ page }) => {
 test("Contato por e-mail e feedback da cópia", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
-  await page.getByRole("link", { name: "Entrar em contato" }).click();
+  await page.getByRole("link", { name: "Conversar sobre uma vaga" }).click();
   const email = page.getByRole("link", { name: "pethersonzada@gmail.com" });
   await expect(email).toHaveAttribute("href", "mailto:pethersonzada@gmail.com");
   await page.getByRole("button", { name: "Copiar e-mail" }).click();
@@ -74,7 +74,7 @@ test("Sitemap, canonical, imagem social e robots", async ({
     const url = "https://petherson-dev.vercel.app" + route;
     expect(sitemap).toContain(url);
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
-    expect(new URL(canonical).href).toBe(url);
+    expect(new URL(canonical).href).toBe(new URL(url).href);
     expect(
       await page.locator('meta[property="og:image"]').getAttribute("content"),
     ).toContain("/social.png");
@@ -194,9 +194,9 @@ test("Trajetória e currículo exibem formação e experiência verificáveis",a
 test("Demonstração BeVans permite percorrer as capturas reais",async({page})=>{
   await page.goto("/projetos/bevans#demonstracao");
   await expect(page.locator(".demo-copy h3")).toHaveText("Planejar a turma");
-  await page.getByRole("button",{name:"Próxima →"}).click();
+  await page.locator("#demonstracao").getByRole("button",{name:"Próxima →"}).click();
   await expect(page.locator(".demo-copy h3")).toHaveText("Confirmar a criação");
-  await page.getByRole("button",{name:"03 Consultar rotas públicas"}).click();
+  await page.locator("#demonstracao").getByRole("button",{name:"03 Consultar rotas públicas"}).click();
   await expect(page.locator(".demo-copy h3")).toHaveText("Consultar rotas públicas");
   await expect(page.getByRole("button",{name:"Próxima →"})).toBeDisabled();
 });
