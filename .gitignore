@@ -45,3 +45,5 @@ next-env.d.ts
 /public/Miguel-Petherson-Curriculo.pdf
 /public/Miguel-Petherson-Resume.pdf
 /public/Miguel-Petherson-*.pdf.tmp
+
+/.lighthouseci/

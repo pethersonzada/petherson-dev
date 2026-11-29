@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import ThemeSwitch from "./ThemeSwitch";
 import Contato from "./Contato";
+import QuickNav from "./QuickNav";
 
 export function useLanguage() {
  const path=usePathname() || "/";
@@ -11,7 +12,7 @@ export function useLanguage() {
  const pt=en?(path.slice(3)||"/"):path;
  return {en,pt,english:pt==="/" ? "/en" : "/en"+pt,home:en?"/en":"/"};
 }
-export function Header(){
+export function Header({projects,englishProjects}){
  const {en,pt,english,home}=useLanguage();
  useEffect(()=>{
   document.documentElement.lang=en?"en":"pt-BR";
@@ -27,7 +28,7 @@ export function Header(){
  <header className="bar wrap">
   <Link className="brand" href={home} aria-label={en?"petherson. Miguel Petherson, home":"petherson. Miguel Petherson, início"}><svg className="brand-mark" aria-hidden="true" width="39" height="39" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="currentColor"/><path d="M12 45V19h7l10 14 10-14h7v26h-7V30L29 43 19 30v15Z" fill="var(--bg)"/><circle cx="53" cy="45" r="5" fill="var(--amber)"/></svg><span className="brand-name">petherson<span>.</span></span></Link>
   <nav aria-label={en?"Main navigation":"Principal"}><Link href={en?"/en/projetos":"/projetos"}>{en?"Projects":"Projetos"}</Link><Link href={home+"#servicos"}>{en?"Collaboration":"Colaboração"}</Link><Link href={home+"#sobre"}>{en?"About":"Sobre"}</Link><Link href={en?"/en/curriculo":"/curriculo"}>{en?"Resume":"Currículo"}</Link><a data-evento="contact_click" href="#contato">{en?"Contact":"Contato"}</a></nav>
-  <div className="header-controls"><div className="language-switch" role="group" aria-label={en?"Language":"Idioma"}><Link href={pt} lang="pt-BR" aria-label="PT Português" aria-current={!en?"true":undefined} onClick={()=>save("pt-BR")}>PT</Link><Link href={english} lang="en" aria-label="EN English" aria-current={en?"true":undefined} onClick={()=>save("en")}>EN</Link></div><ThemeSwitch en={en}/></div>
+  <div className="header-controls"><div className="language-switch" role="group" aria-label={en?"Language":"Idioma"}><Link href={pt} lang="pt-BR" aria-label="PT Português" aria-current={!en?"true":undefined} onClick={()=>save("pt-BR")}>PT</Link><Link href={english} lang="en" aria-label="EN English" aria-current={en?"true":undefined} onClick={()=>save("en")}>EN</Link></div><ThemeSwitch en={en}/><QuickNav key={String(en)} en={en} home={home} pt={pt} english={english} projects={en?englishProjects:projects}/></div>
  </header></>;
 }
 export function Contact(){const {en}=useLanguage();return <Contato key={String(en)} en={en}/>;}

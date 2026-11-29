@@ -1,5 +1,10 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+async function prepareClipboard(page, context, browserName) {
+ if(browserName==="chromium"){await context.grantPermissions(["clipboard-read","clipboard-write"]);return;}
+ // Browser permission APIs differ; exercise the same application path with a deterministic Clipboard API.
+ await page.addInitScript(()=>{let value="";Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{value=text;},readText:async()=>value}});});
+}
 const routes = [
   "/",
   "/projetos",
@@ -52,8 +57,8 @@ test("Navegação por teclado, filtro e retorno ao case", async ({ page }) => {
   await page.getByRole("link", { name: "Todos os projetos" }).click();
   await expect(page.locator("h1")).toHaveText("Projetos");
 });
-test("Contato por e-mail e feedback da cópia", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("Contato por e-mail e feedback da cópia", async ({ page, context, browserName }) => {
+  await prepareClipboard(page,context,browserName);
   await page.goto("/");
   await page.getByRole("link", { name: "Conversar sobre uma vaga" }).click();
   const email = page.getByRole("link", { name: "pethersonzada@gmail.com" });
@@ -119,8 +124,8 @@ test("Cabeçalhos de defesa e 404 preservam a navegação", async ({page}) => {
   await expect(page).toHaveURL(/\/projetos$/);
 });
 
-test("Ativações de canais emitem um sinal por ação", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("Ativações de canais emitem um sinal por ação", async ({ page, context, browserName }) => {
+  await prepareClipboard(page,context,browserName);
   await page.addInitScript(() => {
     window.sinais = [];
     window.addEventListener("portfolio:evento", e => window.sinais.push(e.detail.nome));
