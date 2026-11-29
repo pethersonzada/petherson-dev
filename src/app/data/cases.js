@@ -78,11 +78,11 @@ const originalCases = [
   ],
   [
     "O que eu construí",
-    "O projeto começou como uma interface em Next.js. Evoluí o sistema com PostgreSQL, Prisma, migrations e autenticação por sessão. Implementei pedidos, orçamentos, reservas e avaliações no modo com banco."
+    "O projeto começou como uma interface em Next.js. Evoluí o sistema com PostgreSQL, Prisma, migrations e autenticação por sessão. Implementei pedidos, orçamentos, reservas e avaliações no modo com banco, além de um Design System com Inter, componentes responsivos e marca própria."
   ],
   [
     "Evidências e testes",
-    "O CI aprovou testes unitários, da API, do PostgreSQL e de navegador no commit dd648ad. As novas capturas mostram o modo demo e o ambiente de teste com banco. O site público continua demonstrativo, sem cobrança real ou banco hospedado confirmado."
+    "O CI aprovou os 28 testes unitários, de API e PostgreSQL e os fluxos Playwright no commit 1c41c63. As seis capturas WebP vêm do Chromium executado com PostgreSQL descartável, contas fictícias e uma contratação auditada. O site público é documentado como demonstração; banco hospedado e pagamentos reais não foram confirmados."
   ],
   [
     "Decisões técnicas: estados auditáveis",
@@ -94,17 +94,38 @@ const originalCases = [
   ]
 ],
     images: [
-      ["marketplace-home", "Página inicial do Marketplace no modo demonstrativo."],
-      ["marketplace-categories", "Catálogo de categorias no modo demonstrativo."],
-      ["marketplace-request", "Solicitação de serviço no ambiente de CI com PostgreSQL e dados de teste."],
-    ],
+  [
+    "marketplace",
+    "Home com busca e categorias, em ambiente PostgreSQL de teste."
+  ],
+  [
+    "marketplace-categoria",
+    "Categorias de serviços com navegação por especialidade."
+  ],
+  [
+    "marketplace-catalogo",
+    "Catálogo com profissionais e preços fictícios persistidos."
+  ],
+  [
+    "marketplace-perfil",
+    "Perfil profissional dinâmico com serviço e avaliação de teste."
+  ],
+  [
+    "marketplace-dashboard",
+    "Dashboard do cliente de teste com solicitações e estados."
+  ],
+  [
+    "marketplace-timeline",
+    "Timeline auditada da contratação concluída no ambiente de CI."
+  ]
+],
     links: [
       [
         "Explorar o protótipo",
         "https://marketplace-services-zeta.vercel.app/home",
       ],
       ["Código e arquivo Figma", github + "marketplace-services"],
-      ["CI de qualidade e banco", "https://github.com/pethersonzada/marketplace-services/actions/runs/46217209095"],
+      ["CI de qualidade e banco", "https://github.com/pethersonzada/marketplace-services/actions/runs/46218131070"],
     ],
   },
   {
