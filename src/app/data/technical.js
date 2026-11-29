@@ -3,7 +3,7 @@ const source=(repo,sha,path)=>root+repo+"/blob/"+sha+"/"+path;
 const b=(path)=>source("bevans-backend","f5faea25140a3e0ae00ae5b6b4a217122d37f9ee",path);
 const h=(path)=>source("helpdesk-ti","005c74c72ff3714430e68d7562110074810abd75",path);
 const w=(path)=>source("bevans-webapp","db59047e026dfad895406070f3c7ee8c9ebb9d45",path);
-const m=(path)=>source("marketplace-services","dd648ad7d006b54832604979b69a86b2b92442d8",path);
+const m=(path)=>source("marketplace-services","1c41c6376c7d1f7f6a7fe478fa508806507b0062",path);
 export const technical={
  bevans:{
   repo:root+"bevans-backend",languages:["Java","TypeScript"],infra:[
