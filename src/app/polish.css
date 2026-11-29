@@ -390,3 +390,5 @@ header.bar nav a{font-size:.82rem}
 
 /* Offscreen home sections retain semantic content while deferring layout and paint. */
 @supports(content-visibility:auto){@media screen{.hero~section:not(.flagship){content-visibility:auto;contain-intrinsic-size:auto 520px}}}
+
+@supports(content-visibility:auto){@media screen{.hero~section.flagship{content-visibility:auto;contain-intrinsic-size:auto 520px}.case #laboratorio,.case #telas,.case #infraestrutura,.case #api,.case #playground,.case #adrs,.case .casebody{content-visibility:auto;contain-intrinsic-size:auto 500px}}}

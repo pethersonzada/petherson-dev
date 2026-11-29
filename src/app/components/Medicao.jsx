@@ -10,9 +10,6 @@ export function sinalizar(nome, propriedades = {}) {
   }));
 }
 
-const acoes = new Set(["contact_click", "email_click", "linkedin_click", "github_click",
-  "resume_download", "demo_click", "service_interest"]);
-
 function observar(atualizar) {
   window.addEventListener("storage", atualizar);
   window.addEventListener("portfolio:preferencia", atualizar);
@@ -65,16 +62,6 @@ export default function Medicao({ slugs }) {
     if (projeto) sinalizar("case_study_view", { projeto });
   }, [path, localPath, slugs]);
 
-  useEffect(() => {
-    function aoClicar(event) {
-      const link = event.target.closest?.("a[data-evento]");
-      if (!link || !acoes.has(link.dataset.evento)) return;
-      const projeto = slugs.find(slug => localPath === "/projetos/" + slug);
-      sinalizar(link.dataset.evento, projeto ? { projeto } : {});
-    }
-    document.addEventListener("click", aoClicar);
-    return () => document.removeEventListener("click", aoClicar);
-  }, [path, localPath, slugs]);
   if (!disponivel) return null;
   return <label className="wrap medicao"><input type="checkbox" checked={aceito} onChange={e => {
     const valor = e.target.checked;
