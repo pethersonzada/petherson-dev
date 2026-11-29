@@ -21,8 +21,8 @@ export const faceCase={
   "summary": "Registro de presença local, alternativa manual e plataforma comercial independente da biometria.",
   "images": [
     [
-      "face-recognition-brand",
-      "Logo oficial do Face Recognition com moldura de captura e símbolo de verificação; não é uma captura da interface."
+      "face-recognition-landing",
+      "Captura da landing page publicada do Face Recognition, com logo oficial, chamada de presença local e painel desktop ilustrativo."
     ]
   ],
   "sections": [
@@ -32,7 +32,7 @@ export const faceCase={
     ],
     [
       "Arquitetura e o que eu construí",
-      "Organizei três aplicações: landing page e formulário comercial em Next.js na Vercel, API REST FastAPI no Render com PostgreSQL no Neon para solicitações comerciais e Face Recognition Studio 0.3.2 em Python, Tkinter e OpenCV. O desktop oferece presença manual ou comparação facial experimental, descritores locais, intervalo entre registros e exportação CSV/XLSX. SQLite é o armazenamento primário, inclusive offline. O desktop consulta apenas a saúde da API; não envia biometria nem registros de presença."
+      "Organizei três aplicações: landing page e formulário comercial em Next.js na Vercel, API REST FastAPI no Render com PostgreSQL 17 no Neon para solicitações comerciais e Face Recognition Studio 0.3.2 em Python, Tkinter e OpenCV. O desktop oferece presença manual ou comparação facial experimental, descritores locais, intervalo entre registros e exportação CSV/XLSX. SQLite é o armazenamento primário, inclusive offline. O desktop consulta apenas a saúde da API; não envia biometria nem registros de presença."
     ],
     [
       "Evidências e testes",
@@ -121,8 +121,8 @@ export const englishFaceCase={
   "summary": "Local attendance, manual alternative and a commercial platform independent of biometric data.",
   "images": [
     [
-      "face-recognition-brand",
-      "Official Face Recognition logo with capture frame and check mark; not an interface screenshot."
+      "face-recognition-landing",
+      "Screenshot of the live Face Recognition landing page, with official logo, local attendance headline and illustrative desktop panel."
     ]
   ],
   "sections": [
@@ -132,7 +132,7 @@ export const englishFaceCase={
     ],
     [
       "Architecture and what I built",
-      "I organized three applications: a Next.js landing page and commercial form on Vercel, a FastAPI REST API on Render with PostgreSQL on Neon for commercial inquiries, and Face Recognition Studio 0.3.2 using Python, Tkinter and OpenCV. The desktop supports manual attendance or experimental facial comparison, local descriptors, a cooldown and CSV/XLSX exports. SQLite is the primary store, including offline operation. The desktop only checks API health; it does not transmit biometrics or attendance records."
+      "I organized three applications: a Next.js landing page and commercial form on Vercel, a FastAPI REST API on Render with PostgreSQL 17 on Neon for commercial inquiries, and Face Recognition Studio 0.3.2 using Python, Tkinter and OpenCV. The desktop supports manual attendance or experimental facial comparison, local descriptors, a cooldown and CSV/XLSX exports. SQLite is the primary store, including offline operation. The desktop only checks API health; it does not transmit biometrics or attendance records."
     ],
     [
       "Evidence and tests",

@@ -14,9 +14,4 @@ try{
  const bytes=await readFile(path);
  if(bytes.length<12000)throw Error("Unexpectedly small screenshot");
  console.log("Capture generated: "+path+" ("+bytes.length+" bytes)");
- // Optional transfer for review through public CI logs. The screenshot is a public page, with no submitted data.
- if(process.env.CAPTURE_LOG_BASE64==="1"){
-  const encoded=bytes.toString("base64");
-  for(let offset=0;offset<encoded.length;offset+=4096)console.log("CAPTURE_JPEG "+encoded.slice(offset,offset+4096));
- }
 }finally{await browser.close();}

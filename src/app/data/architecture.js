@@ -62,7 +62,7 @@ architecture["face-recognition"]={
       "No application encryption or synchronization."
     ],
     [
-      "PostgreSQL",
+      "PostgreSQL 17",
       "Neon",
       "Solicitações comerciais.",
       "Commercial inquiries.",
