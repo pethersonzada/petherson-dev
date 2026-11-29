@@ -17,35 +17,27 @@ export const cases = [
       "Oracle Cloud",
     ],
     sections: [
-      [
-        "Problema real: presença que muda o roteiro",
-        "Uma lista fixa de alunos diz pouco sobre quem vai hoje. No BeVans, a presença pertence a uma data e a um sentido. O motorista organiza a turma, aprova passageiros e abre uma execução da viagem com as paradas previstas.",
-      ],
-      [
-        "Minha contribuição",
-        "Fui responsável por todo o desenvolvimento técnico do BeVans: aplicativo Android, backend Java, banco de dados, plataforma web, assistente de suporte e infraestrutura. O projeto foi apresentado pelo grupo na UNINASSAU em novembro de 2026. Entre as decisões técnicas estão o cálculo da próxima parada do passageiro e a adaptação do painel web a telas pequenas.",
-      ],
-      [
-        "Arquitetura e solução: do cadastro ao embarque",
-        "O motorista define capacidade, origem e destino e revisa a turma antes de salvar. O passageiro solicita vínculo e informa se vai, volta ou faz os dois trechos. Separar turma, presença e execução permite iniciar outra viagem no mesmo dia.",
-      ],
-      [
-        "Decisão técnica: ordenação das paradas",
-        "Na API de rotas públicas, o OR-Tools mantém o primeiro e o último ponto e busca uma sequência para os intermediários. O custo usa distância geográfica. Trânsito e duração real do percurso ficam fora desse cálculo.",
-      ],
-      [
-        "Decisão técnica: identidade e localização",
-        "O cliente envia o token do Firebase à API. O backend valida a identidade e aplica as regras de acesso. Durante a execução, os clientes consultam posições da viagem. A interface distingue posição atualizada de registro antigo.",
-      ],
-      [
-        "Aprendizados e validação",
-        "Na homologação documentada com dois emuladores Android, a turma sobreviveu ao reinício do app. As duas contas reconheceram a mesma viagem de ida. A equipe preparou vínculo e presença via HTTP nessa rodada.",
-      ],
-      [
-        "Limitações e próximos testes",
-        "A evidência de emulador cobre a troca de dados. Avaliar atualização de GPS, desvio de rota e chegada ao ponto durante um percurso físico exige um teste de campo.",
-      ],
-    ],
+  [
+    "O problema real",
+    "Uma lista fixa não informa quem vai hoje. O motorista precisa saber quais passageiros e paradas fazem parte de cada viagem, na ida e na volta."
+  ],
+  [
+    "O que eu construí",
+    "Idealizei, arquitetei e desenvolvi o ecossistema BeVans de ponta a ponta: app Android em React Native, API REST em Java Spring Boot, PostgreSQL, autenticação Firebase e painel web em Next.js. Conduzi a base técnica e o repositório principal do projeto acadêmico. Separei turma, presença e execução para permitir viagens independentes no mesmo dia."
+  ],
+  [
+    "Evidências e testes",
+    "No CI do backend, 412 execuções de testes na suíte principal e 151 na integração PostgreSQL passaram sem falhas ou erros. A homologação com dois emuladores confirmou persistência da turma após reinício e reconhecimento da mesma viagem. Cadastro público fechado; teste de GPS em campo pendente."
+  ],
+  [
+    "Decisões técnicas: presença e execução",
+    "Separei turma, presença por data/sentido e execução para que alterações de presença não confundam viagens distintas."
+  ],
+  [
+    "Decisões técnicas: identidade e roteiro",
+    "A API valida tokens Firebase e autorização de recursos. O OR-Tools mantém extremos fixos e ordena pontos intermediários por distância geográfica, sem prometer previsão de trânsito."
+  ]
+],
     images: [
       [
         "revisao",
@@ -58,6 +50,7 @@ export const cases = [
       ["Abrir o BeVans na web", "https://bevans-webapp.vercel.app"],
       ["Código do app", github + "bevans-frontend"],
       ["Código da API", github + "bevans-backend"],
+      ["CI do backend", "https://github.com/pethersonzada/bevans-backend/actions/runs/46163405092"],
       ["Código do webapp", github + "bevans-webapp"],
       ["Agente de suporte", github + "bevans-agente"],
       [
@@ -69,28 +62,32 @@ export const cases = [
   {
     slug: "marketplace-de-servicos",
     name: "Marketplace de Serviços",
-    type: "Protótipo acadêmico de interface",
+    type: "Projeto acadêmico full stack",
     summary:
-      "Protótipo de catálogo de prestadores e checkout seguro de demonstração, com cálculos em centavos e testes unitários.",
-    stack: ["Next.js", "React", "CSS", "Figma"],
+      "Catálogo, solicitações, orçamentos e agenda com PostgreSQL e Prisma; deploy público demonstrativo.",
+    stack: ["Next.js", "TypeScript", "React", "PostgreSQL", "Prisma", "Zod"],
     sections: [
-      [
-        "Problema real: da busca ao pedido",
-        "Na disciplina de Front-End Frameworks, o desafio foi mostrar como alguém encontra um serviço doméstico e chega ao resumo do pedido. O repositório reúne o arquivo de design e as telas implementadas.",
-      ],
-      [
-        "Minha contribuição",
-        "Implementei páginas de serviços, adaptei a navegação e os cupons para telas menores e acrescentei confirmações aos formulários. Categorias, perfis, cupons e checkout têm componentes próprios, organizados por etapa da jornada.",
-      ],
-      [
-        "Arquitetura e decisões técnicas: checkout",
-        "O App Router organiza a jornada. A escolha de pagamento permanece no estado React, sem campos de cartão ou coleta de dados financeiros. O módulo demo.mjs centraliza itens demonstrativos, métodos e categorias; calcula totais em centavos inteiros e rejeita valores negativos, fracionários ou fora do intervalo seguro.",
-      ],
-      [
-        "Aprendizados e limites da demonstração",
-        "Cinco testes unitários com node:test cobrem totais, preços inválidos, métodos e validação de rascunhos. O GitHub Actions executa npm ci, lint, testes e build. O protótipo não tem backend persistente, autenticação real, cobrança ou contratação. A centralização do catálogo completo e testes de navegador ainda são evolução futura.",
-      ],
-    ],
+  [
+    "O problema real",
+    "Encontrar um prestador é só o início: orçamento, aceite e agenda precisam manter regras consistentes e evitar reservas simultâneas."
+  ],
+  [
+    "O que eu construí",
+    "Evoluí o projeto acadêmico em equipe de uma interface Next.js para uma arquitetura full-stack com Route Handlers, Prisma ORM, PostgreSQL, migrations e autenticação por sessão revogável. O modo database implementa catálogo, solicitações, orçamentos, agenda e avaliações."
+  ],
+  [
+    "Evidências e testes",
+    "CI de qualidade e banco aprovado no commit dd648ad: migrations, seed repetível, testes unitários, API, integração PostgreSQL e smoke de navegador. O endereço público permanece demonstrativo, sem banco hospedado confirmado. Checkout sem coleta de cartão ou cobrança real."
+  ],
+  [
+    "Decisões técnicas: estados auditáveis",
+    "Transições de solicitação são validadas e registradas em StatusEvent com autor e data. Índice parcial garante um único orçamento aceito."
+  ],
+  [
+    "Decisões técnicas: concorrência e dinheiro",
+    "Transação e restrição de exclusão GiST impedem sobreposição de reservas ativas por prestador; horários adjacentes são permitidos. Preços em centavos inteiros, sem aritmética monetária de ponto flutuante."
+  ]
+],
     images: [
       ["marketplace", "Página inicial do protótipo com categorias e serviços."],
       [
@@ -104,6 +101,7 @@ export const cases = [
         "https://marketplace-services-zeta.vercel.app/home",
       ],
       ["Código e arquivo Figma", github + "marketplace-services"],
+      ["CI de qualidade e banco", "https://github.com/pethersonzada/marketplace-services/actions/runs/46217209095"],
     ],
   },
   {
@@ -114,27 +112,27 @@ export const cases = [
       "Chamados, usuários e equipamentos em três serviços. Uma falha no inventário afeta só as operações que dependem dele.",
     stack: ["Python", "FastAPI", "SQLAlchemy", "SQLite", "Docker Compose"],
     sections: [
-      [
-        "Problema real: de um sistema a três serviços",
-        "O desafio foi dividir um help desk monolítico sem obrigar o usuário a trocar de interface. O gateway preserva os caminhos usados pela tela e encaminha as requisições para Usuários, Inventário ou Chamados.",
-      ],
-      [
-        "Minha contribuição",
-        "Configurei o gateway e os bancos por serviço, adaptei as chamadas HTTP e escrevi testes de integração e autorização. O repositório conserva o monólito para comparação com a versão executada pelo Docker Compose.",
-      ],
-      [
-        "Arquitetura e solução: dados e autorização",
-        "Cada serviço grava no próprio SQLite. O chamado guarda referências lógicas ao solicitante e ao equipamento. Quando precisa consultar outro serviço, encaminha o JWT da pessoa autenticada e limita o tempo de espera.",
-      ],
-      [
-        "Decisão técnica: indisponibilidade do inventário",
-        "Abrir um chamado vinculado a equipamento exige consultar Inventário. Se ele parar, a operação retorna HTTP 503. Listar chamados e abrir um chamado sem equipamento continuam disponíveis. A suíte inclui um teste específico para essa falha.",
-      ],
-      [
-        "Aprendizados e limitações",
-        "Uma mudança de perfil pode levar até a expiração do token para surtir efeito nos serviços consumidores. As notificações ficam no serviço de chamados. O projeto documenta a fila assíncrona como evolução futura.",
-      ],
-    ],
+  [
+    "O problema real",
+    "Dividir um help desk monolítico em serviços sem exigir que o usuário troque de interface."
+  ],
+  [
+    "O que eu construí",
+    "Configurei o gateway e bancos SQLite por serviço, adaptei chamadas HTTP e escrevi testes de integração e autorização no projeto acadêmico. O monólito original permanece para comparação."
+  ],
+  [
+    "Evidências e testes",
+    "O teste de falha do Inventário documenta HTTP 503 ao abrir chamado vinculado a equipamento. Listar chamados e criar chamado sem equipamento continuam disponíveis. Execução local em Docker Compose; hospedagem pública não comprovada."
+  ],
+  [
+    "Decisões técnicas: persistência independente",
+    "Cada serviço grava no próprio SQLite. Referências lógicas e consultas HTTP substituem dependência direta entre bancos."
+  ],
+  [
+    "Decisões técnicas: falha parcial e autorização",
+    "Requisições encaminham JWT e têm timeout. Operações dependentes falham de forma controlada; mudanças de perfil podem demorar até a expiração do token. Fila assíncrona permanece evolução futura."
+  ]
+],
     images: [
       [
         "painel",
