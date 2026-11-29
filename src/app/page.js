@@ -16,6 +16,8 @@ export const metadata = pageMeta(
 const schema = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": origin + "/#person",
+  jobTitle: "Desenvolvedor full stack",
   name: "Miguel Petherson Silva",
   url: origin,
   sameAs: [
@@ -70,7 +72,7 @@ export default function Home() {
               src="/cases/revisao.webp"
               width={355}
               height={770}
-              sizes="(max-width: 600px) 34vw, 180px"
+              sizes="(max-width: 760px) 34vw, 180px"
               alt="Revisão dos dados de uma turma no Android"
             />
             <Image

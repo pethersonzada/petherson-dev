@@ -6,15 +6,26 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verificar:
+    name: Playwright (${{ matrix.browser }})
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       NEXT_TELEMETRY_DISABLED: 1
       REQUIRE_CHROMIUM: 1
+      PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -22,18 +33,16 @@ jobs:
       - uses: actions/cache@v5
         with:
           path: .next/cache
-          key: ${{ runner.os }}-next-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'scripts/**', 'next.config.mjs') }}
-          restore-keys: |
-            ${{ runner.os }}-next-${{ hashFiles('package-lock.json') }}-
+          key: ${{ runner.os }}-next-${{ matrix.browser }}-${{ hashFiles('package-lock.json','src/**','scripts/**') }}
       - run: npm ci
       - run: npm run lint
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium ${{ matrix.browser }}
       - run: npm run build
       - run: npm test
       - uses: actions/upload-artifact@v6
         if: failure()
         with:
-          name: playwright-failures
+          name: playwright-failures-${{ matrix.browser }}
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7

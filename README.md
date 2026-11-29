@@ -89,3 +89,12 @@ Em cada revisão de dependências rode `npm audit`, confira cadeias afetadas e r
 [Auditoria final, roteiro assistivo e limitações](docs/auditoria-final.md) · [Textos e plano de divulgação](docs/divulgacao.md)
 
 [Estado de lançamento, escolha do provedor e passos de ativação](docs/lancamento.md)
+
+## Qualidade contínua e documentação técnica
+
+- Ctrl/Cmd+K abre a navegação rápida; projetos podem ser compartilhados pela URL canônica.
+- As páginas de casos compartilham um componente, incluem JSON-LD e uma referência de infraestrutura e APIs com links para fontes versionadas. Exemplos são somente leitura, não chamam serviços externos. O Marketplace não possui API de pagamento comprovada. A configuração efetiva da VM do BeVans não foi inspecionada.
+- Instale os três navegadores: `npx playwright install --with-deps chromium firefox webkit`. `npm test` executa a suíte em todos; `PLAYWRIGHT_BROWSER=chromium npm test` restringe uma execução local. Clipboard nativo no Chromium, API simulada em Firefox/WebKit devido a diferenças nas permissões de automação.
+- Lighthouse CI usa duas medições de três páginas, com meta de performance 95 (aviso) e limites obrigatórios de acessibilidade e SEO 95, boas práticas 90. Consulte os relatórios do workflow; não são métricas de usuários reais.
+- CodeQL analisa JavaScript/TypeScript e publica resultados na aba Security; Dependabot verifica dependências npm e Actions semanalmente e pode abrir PRs automáticos de atualização, sujeitos à revisão.
+- A disponibilidade é verificada a cada seis horas por HTTP e assinatura dos PDFs. O workflow não comprova a saúde dos serviços externos dos projetos; os horários agendados pelo GitHub não têm garantia de pontualidade.

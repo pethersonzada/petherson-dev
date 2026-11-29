@@ -1,6 +1,7 @@
 import { Inter, Manrope } from "next/font/google";
 import Medicao from "./components/Medicao";
 import { cases } from "./data/cases";
+import { englishCases } from "./data/english";
 import { Header, Contact, Footer } from "./components/LanguageChrome";
 import "./globals.css";
 import "./typography.css";
@@ -23,7 +24,7 @@ export default function Layout({ children }) {
     <html lang="pt-BR" suppressHydrationWarning className={`${inter.variable} ${manrope.variable}`}>
       <body>
         <script dangerouslySetInnerHTML={{__html:`try{document.documentElement.lang=location.pathname==="/en"||location.pathname.startsWith("/en/")?"en":"pt-BR";var t=localStorage.getItem("portfolio:theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{}`}}/>
-        <Header/>
+        <Header projects={cases.map(({slug,name,stack})=>({slug,name,stack}))} englishProjects={englishCases.map(({slug,name,stack})=>({slug,name,stack}))}/>
         <main className="wrap" id="conteudo" tabIndex={-1}>
           {children}
           <Contact/>
