@@ -20,3 +20,5 @@
 @media print{.advanced-details{display:none!important}}
 
 @media screen{.career-hero h1{max-width:22ch;font-size:clamp(2.2rem,4.5vw,4rem)}.career-hero .lead{max-width:58ch}.gallery img{opacity:1;filter:none}.gallery-trigger img{object-fit:contain;height:auto}.career-flagship .devices img{object-fit:contain;height:auto}.career-profile .profile-photo img{object-position:center}.career-hero{gap:clamp(1rem,3vw,2.5rem)}@media(max-width:760px){.career-hero h1{font-size:clamp(2rem,7vw,2.7rem)}.career-profile{gap:.7rem}.career-profile .profile-links{flex-basis:auto}.career-hero .lead{line-height:1.55}.career-hero .actions{gap:.55rem}.career-hero .profile-card{margin-top:.5rem}}}
+
+@media screen{.project-wordmark{display:grid;place-content:center;gap:.5rem;text-align:center;min-height:180px;width:100%;padding:1.5rem;color:var(--ink);background:var(--soft)}.project-wordmark strong{font-size:clamp(1.65rem,4vw,2.5rem);letter-spacing:-.04em}.project-wordmark small{font-size:.8rem;color:var(--dim)}.project-visual:has(.project-wordmark){min-height:180px}}
