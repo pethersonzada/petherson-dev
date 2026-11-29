@@ -48,7 +48,7 @@ export default function Home() {
             <a className="button" data-evento="contact_click" href="#contato">
               Conversar sobre uma vaga
             </a>
-            <Link className="button resume-cta" href="/curriculo">Currículo →</Link>
+            <Link prefetch={false} className="button resume-cta" href="/curriculo">Currículo →</Link>
             <ResumeDownload/>
           </div>
           <div className="hero-proof" aria-label="Portfólio em números"><div><strong>{cases.length}</strong><span>estudos de caso</span></div><div><strong>Web + mobile</strong><span>aplicações e APIs</span></div><div><strong>Código aberto</strong><span>repositórios disponíveis</span></div></div>
@@ -61,8 +61,8 @@ export default function Home() {
         </aside>
       </section>
       <section className="flagship" aria-labelledby="flagship-title">
-        <div className="flagship-copy"><p className="kicker">Projeto em destaque / 01</p><h2 id="flagship-title">BeVans</h2><p className="lead">Um ecossistema para organizar o transporte por vans.</p><p>Aplicativo Android, plataforma web, API Java e assistente de suporte. Desenvolvimento técnico de ponta a ponta, apresentado na faculdade em novembro de 2026.</p><ul className="project-tags flagship-tags"><li>React Native</li><li>Spring Boot</li><li>PostgreSQL</li><li>Next.js</li></ul><div className="actions"><Link className="button primary" href="/projetos/bevans">Explorar o projeto →</Link><Link className="button" href="/projetos/bevans#demonstracao">Ver demonstração</Link><a className="button" data-evento="demo_click" href="https://bevans-webapp.vercel.app/">Visitar plataforma ↗</a></div></div>
-        <Link
+        <div className="flagship-copy"><p className="kicker">Projeto em destaque / 01</p><h2 id="flagship-title">BeVans</h2><p className="lead">Um ecossistema para organizar o transporte por vans.</p><p>Aplicativo Android, plataforma web, API Java e assistente de suporte. Desenvolvimento técnico de ponta a ponta, apresentado na faculdade em novembro de 2026.</p><ul className="project-tags flagship-tags"><li>React Native</li><li>Spring Boot</li><li>PostgreSQL</li><li>Next.js</li></ul><div className="actions"><Link prefetch={false} className="button primary" href="/projetos/bevans">Explorar o projeto →</Link><Link prefetch={false} className="button" href="/projetos/bevans#demonstracao">Ver demonstração</Link><a className="button" data-evento="demo_click" href="https://bevans-webapp.vercel.app/">Visitar plataforma ↗</a></div></div>
+        <Link prefetch={false}
           className="feature"
           href="/projetos/bevans"
           aria-labelledby="destaque-bevans"
@@ -93,7 +93,7 @@ export default function Home() {
         <p className="kicker section-index">02 / Projetos</p>
         <div className="heading">
           <h2>Projetos selecionados</h2>
-          <Link href="/projetos">Catálogo completo →</Link>
+          <Link prefetch={false} href="/projetos">Catálogo completo →</Link>
         </div>
         <div className="grid">
           {cases.map((p) => (
@@ -105,9 +105,9 @@ export default function Home() {
         <p className="kicker">Perfil técnico</p>
         <h2 id="recruiter-title">Da interface à API.</h2>
         <div className="recruiter-grid">
-          <article><span className="kicker">01 / Backend</span><h3>Java e Spring Boot</h3><p>APIs, regras de negócio e integração com aplicações clientes.</p><Link href="/projetos/bevans">Ver aplicação prática →</Link></article>
+          <article><span className="kicker">01 / Backend</span><h3>Java e Spring Boot</h3><p>APIs, regras de negócio e integração com aplicações clientes.</p><Link prefetch={false} href="/projetos/bevans">Ver aplicação prática →</Link></article>
           <article><span className="kicker">02 / Frontend</span><h3>React e Next.js</h3><p>Interfaces web e mobile, fluxos de navegação e consumo de APIs.</p><a href="https://bevans-webapp.vercel.app/" data-evento="demo_click">Abrir plataforma →</a></article>
-          <article><span className="kicker">03 / Engenharia</span><h3>Python e testes</h3><p>Separação de responsabilidades, automação e tratamento de falhas.</p><Link href="/projetos/helpdesk-ti">Ver estudo de caso →</Link></article>
+          <article><span className="kicker">03 / Engenharia</span><h3>Python e testes</h3><p>Separação de responsabilidades, automação e tratamento de falhas.</p><Link prefetch={false} href="/projetos/helpdesk-ti">Ver estudo de caso →</Link></article>
         </div>
       </section>
       <Evidence/>
@@ -152,10 +152,10 @@ export default function Home() {
           decidem o que cada pessoa pode consultar ou alterar.
         </p>
         <p>
-          No <Link href="/projetos/bevans">BeVans</Link>, integro mobile, mapas
-          e API Java. No <Link href="/projetos/helpdesk-ti">HelpDesk TI</Link>,
+          No <Link prefetch={false} href="/projetos/bevans">BeVans</Link>, integro mobile, mapas
+          e API Java. No <Link prefetch={false} href="/projetos/helpdesk-ti">HelpDesk TI</Link>,
           uso Python para separar serviços e testar falhas. Meu{" "}
-          <Link href="/projetos">catálogo</Link> também reúne experimentos de
+          <Link prefetch={false} href="/projetos">catálogo</Link> também reúne experimentos de
           análise de dados e automação.
         </p>
         <div className="skill-grid">{[["Backend","Java · Spring Boot · Python · FastAPI"],["Frontend e mobile","React · Next.js · React Native · Expo"],["Dados e infraestrutura","PostgreSQL · SQL · Firebase · Docker · Oracle Cloud"]].map(([title,body])=><article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>

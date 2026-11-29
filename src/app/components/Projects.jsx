@@ -1,26 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-export function GalleryImage({ item, mobile = false }) {
-  const [file, caption] = item;
-  return (
-    <figure>
-      <a href={`/cases/${file}.webp`} aria-label={`Ampliar imagem: ${caption}`}>
-        <Image
-          src={`/cases/${file}.webp`}
-          width={mobile ? 440 : 1280}
-          height={mobile ? 960 : 850}
-          sizes={
-            mobile
-              ? "(max-width: 600px) 85vw, 290px"
-              : "(max-width: 700px) 90vw, 540px"
-          }
-          alt={caption}
-        />
-      </a>
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
-}
 export function ProjectCard({ project, en=false }) {
   return (
     <article className="project">
