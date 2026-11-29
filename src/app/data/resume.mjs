@@ -41,6 +41,10 @@ export const resumes = {
             "body": "Criei o BeVans e desenvolvi a base técnica: app Android em React Native, API Spring Boot, PostgreSQL, Firebase e painel Next.js."
           },
           {
+            "title": "Face Recognition | Web e desktop",
+            "body": "Next.js na Vercel, FastAPI no Render, PostgreSQL e desktop Python/SQLite offline. Validação sintética ponta a ponta e pacote Windows x64; biometria local."
+          },
+          {
             "title": "HelpDesk TI | Arquitetura de software",
             "body": "Configurei o gateway e os bancos SQLite por serviço. Adaptei chamadas HTTP entre serviços FastAPI e escrevi testes de integração e autorização, incluindo indisponibilidade do inventário."
           },
@@ -123,6 +127,10 @@ export const resumes = {
           {
             "title": "BeVans | University transportation",
             "body": "Created BeVans and built its technical foundation: React Native Android app, Spring Boot API, PostgreSQL, Firebase and Next.js dashboard."
+          },
+          {
+            "title": "Face Recognition | Web and desktop",
+            "body": "Next.js on Vercel, FastAPI on Render, PostgreSQL and offline Python/SQLite desktop. Synthetic end-to-end validation and Windows x64 package; local biometrics."
           },
           {
             "title": "HelpDesk TI | Software architecture",

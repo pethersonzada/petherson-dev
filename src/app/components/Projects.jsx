@@ -5,7 +5,7 @@ export function ProjectCard({ project, en=false }) {
   return (
     <article className="project">
       <Link prefetch={false} href={`${en?"/en":""}/projetos/${project.slug}`} aria-label={(en?"Explore project ":"Explorar projeto ") + project.name} className={"project-visual"+(project.slug==="bevans"?" mobile-visual":"")}>
-        {project.images.length?<Image {...caseImage(project.images[0][0],project.slug==="bevans")} alt="" sizes={project.slug==="bevans"?"(max-width:760px) 35vw,140px":"(max-width:760px) 90vw,360px"}/>:<span className="project-wordmark" aria-hidden="true"><strong>{project.name}</strong></span>}
+        {project.images.length?<Image {...caseImage(project.images[0][0],project.slug==="bevans")} alt={project.slug==="face-recognition"?project.images[0][1]:""} sizes={project.slug==="bevans"?"(max-width:760px) 35vw,140px":"(max-width:760px) 90vw,360px"}/>:<span className="project-wordmark" aria-hidden="true"><strong>{project.name}</strong></span>}
         {project.slug==="bevans" && <Image {...caseImage("bevans-notificacoes",true)} alt="" sizes="(max-width: 760px) 35vw, 140px"/>}
       </Link>
       <div className="project-content">

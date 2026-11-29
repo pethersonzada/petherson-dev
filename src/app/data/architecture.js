@@ -26,3 +26,66 @@ export const architecture = {
  ],edges:[[0,1],[1,2],[2,3]]
  }
 };
+
+architecture["face-recognition"]={
+  "nodes": [
+    [
+      "Landing page",
+      "Next.js · Vercel",
+      "Site e formulário comercial, sem biometria.",
+      "Website and commercial form, no biometrics.",
+      "Divulgação separada da operação local.",
+      "Commercial site separated from local operations."
+    ],
+    [
+      "Desktop",
+      "Python · Tkinter",
+      "Presença manual e comparação experimental.",
+      "Manual attendance and experimental comparison.",
+      "Consulta apenas GET /health.",
+      "Calls GET /health only."
+    ],
+    [
+      "API REST",
+      "FastAPI · Render",
+      "Valida contatos e consentimento.",
+      "Validates commercial inquiries and consent.",
+      "Não recebe presença ou biometria.",
+      "Receives neither attendance nor biometrics."
+    ],
+    [
+      "SQLite",
+      "Local · offline",
+      "Cadastros, descritores e presença.",
+      "Enrollment, descriptors and attendance.",
+      "Sem criptografia própria ou sincronização.",
+      "No application encryption or synchronization."
+    ],
+    [
+      "PostgreSQL",
+      "Neon",
+      "Solicitações comerciais.",
+      "Commercial inquiries.",
+      "Organizações e terminais reservados para integração futura.",
+      "Organization and terminal tables reserved for future integration."
+    ]
+  ],
+  "edges": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      4
+    ]
+  ]
+};

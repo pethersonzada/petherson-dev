@@ -1,0 +1,34 @@
+import {test,expect} from "@playwright/test";
+for(const en of [false,true]){
+ test("Face Recognition bilingual case and engineering details "+(en?"EN":"PT"),async({page,request})=>{
+  const prefix=en?"/en":"";
+  await page.goto(prefix+"/projetos");
+  await expect(page.locator(".case-filter").getByRole("heading",{name:"Face Recognition",exact:true})).toBeVisible();
+  await page.goto(en?"/en/projects/face-recognition":"/projetos/face-recognition");
+  await expect(page).toHaveURL(new RegExp(prefix+"/projetos/face-recognition$"));
+  await expect(page.locator("html")).toHaveAttribute("lang",en?"en":"pt-BR");
+  await expect(page.getByRole("heading",{level:1,name:"Face Recognition"})).toBeVisible();
+  await expect(page.locator("#contribuicao")).toContainText("SQLite");
+  await expect(page.locator("#evidencias")).toContainText("46261227516");
+  await page.locator("#detalhes > summary").click();
+  await expect(page.locator("#arquitetura")).toBeVisible();
+  await page.locator("#api").getByRole("button",{name:"POST /v1/demo-requests"}).click();
+  await expect(page.locator("#api")).toContainText("202 Accepted");
+  await expect(page.locator("#adrs details")).toHaveCount(3);
+  await expect(page.locator("video")).toHaveCount(0);
+  for(const width of [1280,390,360]){
+   await page.setViewportSize({width,height:850});
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+   const trigger=page.locator("#telas .gallery-trigger").first();
+   await trigger.click();
+   const img=page.locator(".gallery-dialog img");
+   await expect(img).toBeVisible();
+   await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
+   await page.keyboard.press("Escape");
+   await expect(trigger).toBeFocused();
+  }
+  await page.goto(prefix+"/curriculo");
+  await expect(page.locator(".resume-paper")).toContainText("Face Recognition");
+  expect(await(await request.get("/sitemap.xml")).text()).toContain(prefix+"/projetos/face-recognition");
+ });
+}

@@ -1,110 +1,200 @@
 export const faceCase={
-  "slug": "face-capture",
-  "name": "Face Capture",
+  "slug": "face-recognition",
+  "name": "Face Recognition",
   "stack": [
+    "Next.js",
+    "FastAPI",
+    "PostgreSQL",
     "Python",
+    "SQLite",
     "OpenCV",
-    "MediaPipe",
-    "face_recognition",
-    "NumPy",
-    "LBPH"
+    "Tkinter",
+    "PyInstaller"
   ],
-  "images": [],
-  "repository": "https://github.com/pethersonzada/face-capture",
+  "repository": "https://github.com/pethersonzada/face-recognition-desktop",
   "languages": [
-    "Python"
+    "Python",
+    "JavaScript",
+    "SQL"
   ],
-  "type": "Projeto de visão computacional",
-  "summary": "Reconhecimento facial local por webcam, com duas abordagens: embeddings e LBPH.",
+  "type": "Ecossistema web e desktop experimental",
+  "summary": "Registro de presença local, alternativa manual e plataforma comercial independente da biometria.",
+  "images": [
+    [
+      "face-recognition-brand",
+      "Logo oficial do Face Recognition com moldura de captura e símbolo de verificação; não é uma captura da interface."
+    ]
+  ],
   "sections": [
     [
       "O problema real",
-      "O projeto surgiu da ideia de estudar alternativas à chamada manual em escolas. O objetivo técnico foi experimentar detecção e reconhecimento facial por webcam."
+      "Explorar um registro de presença supervisionado com webcam comum, sem depender de hardware biométrico dedicado ou internet contínua. O protótipo de estação única não foi homologado para controle de portas, vigilância ou uso com menores."
     ],
     [
-      "O que eu construí",
-      "Implementei dois scripts Python: um usa face_recognition e OpenCV para comparar embeddings; o outro combina MediaPipe e LBPH para capturar exemplos, treinar um modelo local e reconhecer rostos. O cadastro usa imagens locais."
+      "Arquitetura e o que eu construí",
+      "Organizei três aplicações: landing page e formulário comercial em Next.js na Vercel, API REST FastAPI no Render com PostgreSQL no Neon para solicitações comerciais e Face Recognition Studio 0.3.2 em Python, Tkinter e OpenCV. O desktop oferece presença manual ou comparação facial experimental, descritores locais, intervalo entre registros e exportação CSV/XLSX. SQLite é o armazenamento primário, inclusive offline. O desktop consulta apenas a saúde da API; não envia biometria nem registros de presença."
     ],
     [
-      "Evidências e limites",
-      "Os dois scripts estão disponíveis no GitHub. O código inclui tratamento de falhas de captura e imagens inválidas. Não há suíte automatizada, avaliação de precisão, validação em escola ou implantação comprovada. O portfólio não coleta imagens biométricas."
+      "Evidências e testes",
+      "Frontend CI 46262478026, backend CI 46262164175, validação desktop 46262116931 e distribuição Windows x64 46262116851 aprovados. A integração em produção 46261227516 confirmou SQLite, saúde da API e formulário sintético HTTP 202; a execução posterior 46262116872 consta como falha. Vercel registrou o frontend em produção como READY. Não há benchmark de precisão, homologação de campo ou clientes comprovados."
     ],
     [
-      "Decisão técnica: duas abordagens",
-      "Comparei uma abordagem de embeddings com um classificador de textura LBPH. O segundo exige treinamento local; não há benchmark que permita afirmar superioridade medida."
+      "Decisões técnicas: isolamento e privacidade",
+      "A API valida origem, consentimentos separados e aviso versionado; limita solicitações a 3 por e-mail e 100 globais por hora. O desktop armazena descritores sem copiar fotos, permite revogação e exclusão e oferece registro manual. SQLite não tem criptografia própria; responsabilidades, retenção e direitos exigem validação operacional e jurídica. Não há certificação LGPD."
     ],
     [
-      "Decisão técnica: processamento local",
-      "O processamento ocorre no computador, sem serviço externo. Antes de qualquer aplicação real, seriam necessários consentimento, proteção de dados biométricos, avaliação de erros e mecanismos de segurança."
+      "Decisões técnicas: distribuição e limites",
+      "O pacote Windows x64 portátil e não assinado inclui LBPH. Embeddings dlib exigem instalação separada. Autenticação administrativa, sincronização multiunidade, proteção contra fraude, assinatura e testes físicos em equipamento-alvo estão fora do MVP."
     ]
   ],
   "links": [
     [
-      "Código e documentação",
-      "https://github.com/pethersonzada/face-capture"
+      "Visitar plataforma",
+      "https://face-recognition-frontend-rho.vercel.app"
     ],
     [
-      "Script de embeddings",
-      "https://github.com/pethersonzada/face-capture/blob/be91f37c83faddc6264919fd034184eb6a9b1108/codigo-face_recognition.py"
+      "Código do desktop",
+      "https://github.com/pethersonzada/face-recognition-desktop"
     ],
     [
-      "Script LBPH",
-      "https://github.com/pethersonzada/face-capture/blob/be91f37c83faddc6264919fd034184eb6a9b1108/codigo-LBPH.py"
+      "Código do frontend",
+      "https://github.com/pethersonzada/face-recognition-frontend"
+    ],
+    [
+      "Código da API",
+      "https://github.com/pethersonzada/face-recognition-backend"
+    ],
+    [
+      "Saúde da API",
+      "https://face-recognition-backend-dt95.onrender.com/health"
+    ],
+    [
+      "CI frontend",
+      "https://github.com/pethersonzada/face-recognition-frontend/actions/runs/46262478026"
+    ],
+    [
+      "CI backend",
+      "https://github.com/pethersonzada/face-recognition-backend/actions/runs/46262164175"
+    ],
+    [
+      "CI validação desktop",
+      "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46262116931"
+    ],
+    [
+      "CI distribuição Windows x64",
+      "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46262116851"
+    ],
+    [
+      "Teste ponta a ponta aprovado",
+      "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46261227516"
+    ],
+    [
+      "Teste ponta a ponta posterior com falha",
+      "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46262116872"
+    ],
+    [
+      "Checklist de homologação",
+      "https://github.com/pethersonzada/face-recognition-desktop/blob/1759b723680e2946f8f7ec94f1360de95dc332df/docs/validacao-comercial.md"
     ]
   ]
 };
 export const englishFaceCase={
-  "slug": "face-capture",
-  "name": "Face Capture",
+  "slug": "face-recognition",
+  "name": "Face Recognition",
   "stack": [
+    "Next.js",
+    "FastAPI",
+    "PostgreSQL",
     "Python",
+    "SQLite",
     "OpenCV",
-    "MediaPipe",
-    "face_recognition",
-    "NumPy",
-    "LBPH"
+    "Tkinter",
+    "PyInstaller"
   ],
-  "images": [],
-  "repository": "https://github.com/pethersonzada/face-capture",
+  "repository": "https://github.com/pethersonzada/face-recognition-desktop",
   "languages": [
-    "Python"
+    "Python",
+    "JavaScript",
+    "SQL"
   ],
-  "type": "Computer vision project",
-  "summary": "Local webcam face recognition using two approaches: embeddings and LBPH.",
+  "type": "Experimental web and desktop ecosystem",
+  "summary": "Local attendance, manual alternative and a commercial platform independent of biometric data.",
+  "images": [
+    [
+      "face-recognition-brand",
+      "Official Face Recognition logo with capture frame and check mark; not an interface screenshot."
+    ]
+  ],
   "sections": [
     [
-      "The problem",
-      "The project began as an exploration of alternatives to manual school attendance. Its technical goal was to experiment with webcam face detection and recognition."
+      "The real problem",
+      "Explore supervised attendance using an ordinary webcam without dedicated biometric hardware or a continuous internet connection. This single-station prototype is not approved for door access control, surveillance or use with minors."
     ],
     [
-      "What I built",
-      "I implemented two Python scripts: one uses face_recognition and OpenCV to compare embeddings; the other combines MediaPipe and LBPH to capture samples, train a local model and recognize faces. Enrollment uses local images."
+      "Architecture and what I built",
+      "I organized three applications: a Next.js landing page and commercial form on Vercel, a FastAPI REST API on Render with PostgreSQL on Neon for commercial inquiries, and Face Recognition Studio 0.3.2 using Python, Tkinter and OpenCV. The desktop supports manual attendance or experimental facial comparison, local descriptors, a cooldown and CSV/XLSX exports. SQLite is the primary store, including offline operation. The desktop only checks API health; it does not transmit biometrics or attendance records."
     ],
     [
-      "Evidence and limitations",
-      "Both scripts are available on GitHub. The code handles capture failures and invalid images. No automated test suite, accuracy evaluation, school validation or deployment is established. This portfolio does not collect biometric images."
+      "Evidence and tests",
+      "Frontend CI 46262478026, backend CI 46262164175, desktop validation 46262116931 and Windows x64 distribution 46262116851 passed. Production integration run 46261227516 confirmed SQLite, API health and a synthetic HTTP 202 form submission; subsequent run 46262116872 is recorded as failed. Vercel reported the production frontend as READY. No accuracy benchmark, field acceptance or verified customers are established."
     ],
     [
-      "Technical decision: two approaches",
-      "I explored embeddings alongside an LBPH texture classifier. The latter requires local training; no benchmark establishes measured superiority."
+      "Technical decisions: isolation and privacy",
+      "The API validates origin, separate consent flags and a versioned notice; it limits requests to three per email and 100 globally per hour. The desktop stores descriptors without copying photos, supports revocation and deletion and offers manual attendance. SQLite has no application-level encryption; controller duties, retention and rights handling require operational and legal review. No LGPD certification is claimed."
     ],
     [
-      "Technical decision: local processing",
-      "Processing runs on the computer without an external service. Real-world use would require consent, biometric data protection, error evaluation and security safeguards."
+      "Technical decisions: distribution and limits",
+      "The portable unsigned Windows x64 package includes LBPH. Optional dlib embeddings require a separate installation. Administrative authentication, multi-site synchronization, fraud protection, signing and physical camera acceptance remain outside the MVP."
     ]
   ],
   "links": [
     [
-      "Source and documentation",
-      "https://github.com/pethersonzada/face-capture"
+      "Visit platform",
+      "https://face-recognition-frontend-rho.vercel.app"
     ],
     [
-      "Embedding script",
-      "https://github.com/pethersonzada/face-capture/blob/be91f37c83faddc6264919fd034184eb6a9b1108/codigo-face_recognition.py"
+      "Desktop source",
+      "https://github.com/pethersonzada/face-recognition-desktop"
     ],
     [
-      "LBPH script",
-      "https://github.com/pethersonzada/face-capture/blob/be91f37c83faddc6264919fd034184eb6a9b1108/codigo-LBPH.py"
+      "Frontend source",
+      "https://github.com/pethersonzada/face-recognition-frontend"
+    ],
+    [
+      "API source",
+      "https://github.com/pethersonzada/face-recognition-backend"
+    ],
+    [
+      "API health",
+      "https://face-recognition-backend-dt95.onrender.com/health"
+    ],
+    [
+      "Frontend CI",
+      "https://github.com/pethersonzada/face-recognition-frontend/actions/runs/46262478026"
+    ],
+    [
+      "Backend CI",
+      "https://github.com/pethersonzada/face-recognition-backend/actions/runs/46262164175"
+    ],
+    [
+      "Desktop validation CI",
+      "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46262116931"
+    ],
+    [
+      "Windows x64 distribution CI",
+      "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46262116851"
+    ],
+    [
+      "Passing end-to-end test",
+      "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46261227516"
+    ],
+    [
+      "Subsequent failed end-to-end test",
+      "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46262116872"
+    ],
+    [
+      "Acceptance checklist",
+      "https://github.com/pethersonzada/face-recognition-desktop/blob/1759b723680e2946f8f7ec94f1360de95dc332df/docs/validacao-comercial.md"
     ]
   ]
 };
