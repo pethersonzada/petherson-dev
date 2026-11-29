@@ -31,3 +31,5 @@ Sem essas variáveis o site continua funcionando. Configure na Vercel e publique
 
 - DevProof: [código](https://github.com/pethersonzada/devproof) e [CI](https://github.com/pethersonzada/devproof/actions/runs/45881233576). MVP com evidências rastreáveis; sem cobrança ativa.
 - RM Control: [frontend](https://github.com/pethersonzada/rm-control-frontend) e [backend](https://github.com/pethersonzada/rm-control-backend). Homologação exclusivamente com dados sintéticos.
+
+- Face Capture: [código](https://github.com/pethersonzada/face-capture). Experimento local de visão computacional com embeddings e LBPH; sem benchmark ou implantação comprovada.
