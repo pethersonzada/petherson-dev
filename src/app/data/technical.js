@@ -84,7 +84,7 @@ technical["face-recognition"]={
       "https://github.com/pethersonzada/face-recognition-desktop/blob/1759b723680e2946f8f7ec94f1360de95dc332df/face_capture/storage.py"
     ],
     [
-      "PostgreSQL",
+      "PostgreSQL 17",
       "Neon",
       "Solicitações comerciais. Organizações e terminais reservados para integração futura.",
       "Commercial inquiries. Organization and terminal tables reserved for future integration.",

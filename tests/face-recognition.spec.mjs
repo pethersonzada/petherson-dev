@@ -16,6 +16,11 @@ for(const en of [false,true]){
   await expect(page.locator("#api")).toContainText("202 Accepted");
   await expect(page.locator("#adrs details")).toHaveCount(3);
   await expect(page.locator("video")).toHaveCount(0);
+  const screenshot=await request.get("/cases/face-recognition-landing.jpg");
+  expect(screenshot.status()).toBe(200);
+  expect(screenshot.headers()["content-type"]).toContain("image/jpeg");
+  expect((await screenshot.body()).length).toBeGreaterThan(12000);
+  await expect(page.locator("#telas img").first()).toHaveAttribute("alt",en?/live Face Recognition landing page/:/landing page publicada/);
   for(const width of [1280,390,360]){
    await page.setViewportSize({width,height:850});
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
