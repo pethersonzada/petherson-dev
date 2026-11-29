@@ -46,3 +46,110 @@ export const technical={
  ]
  }
 };
+
+technical["face-recognition"]={
+  "repo": "https://github.com/pethersonzada/face-recognition-desktop",
+  "languages": [
+    "Python",
+    "JavaScript",
+    "SQL"
+  ],
+  "infra": [
+    [
+      "Landing page",
+      "Next.js · Vercel",
+      "Site e formulário comercial, sem biometria. Divulgação separada da operação local.",
+      "Website and commercial form, no biometrics. Commercial site separated from local operations.",
+      "https://github.com/pethersonzada/face-recognition-frontend/blob/97e7a5ec148d73e0ff78692d9187694d8d1b4271/README.md"
+    ],
+    [
+      "Desktop",
+      "Python · Tkinter",
+      "Presença manual e comparação experimental. Consulta apenas GET /health.",
+      "Manual attendance and experimental comparison. Calls GET /health only.",
+      "https://github.com/pethersonzada/face-recognition-desktop/blob/1759b723680e2946f8f7ec94f1360de95dc332df/face_capture/cloud.py"
+    ],
+    [
+      "API REST",
+      "FastAPI · Render",
+      "Valida contatos e consentimento. Não recebe presença ou biometria.",
+      "Validates commercial inquiries and consent. Receives neither attendance nor biometrics.",
+      "https://github.com/pethersonzada/face-recognition-backend/blob/6a78d5a4fdf9c9eed7d2357349396c5b621510cd/app.py"
+    ],
+    [
+      "SQLite",
+      "Local · offline",
+      "Cadastros, descritores e presença. Sem criptografia própria ou sincronização.",
+      "Enrollment, descriptors and attendance. No application encryption or synchronization.",
+      "https://github.com/pethersonzada/face-recognition-desktop/blob/1759b723680e2946f8f7ec94f1360de95dc332df/face_capture/storage.py"
+    ],
+    [
+      "PostgreSQL",
+      "Neon",
+      "Solicitações comerciais. Organizações e terminais reservados para integração futura.",
+      "Commercial inquiries. Organization and terminal tables reserved for future integration.",
+      "https://github.com/pethersonzada/face-recognition-backend/blob/6a78d5a4fdf9c9eed7d2357349396c5b621510cd/schema.sql"
+    ],
+    [
+      "GitHub Actions",
+      "CI · PyInstaller",
+      "Validação e distribuição Windows x64 aprovadas.",
+      "Windows x64 validation and distribution passed.",
+      "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46262116851"
+    ]
+  ],
+  "edges": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      5,
+      1
+    ]
+  ],
+  "api": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "auth": [
+        "Público",
+        "Public"
+      ],
+      "request": "GET /health",
+      "response": "200 OK\n{\"status\":\"ok\"}",
+      "desc": [
+        "Consulta SELECT 1; retorna 503 se o banco estiver indisponível.",
+        "Runs SELECT 1; returns 503 if the database is unavailable."
+      ],
+      "source": "https://github.com/pethersonzada/face-recognition-backend/blob/6a78d5a4fdf9c9eed7d2357349396c5b621510cd/app.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/demo-requests",
+      "auth": [
+        "Origem autorizada e consentimentos explícitos",
+        "Allowed origin and explicit consent flags"
+      ],
+      "request": "POST /v1/demo-requests\nContent-Type: application/json\nOrigin: <allowed-origin>\n\n{\"name\":\"Example User\",\"email\":\"demo@example.invalid\",\"organization\":\"Example\",\"message\":\"\",\"consent\":true,\"international_consent\":true,\"privacy_version\":\"2026-11-v2\",\"purpose\":\"demo\",\"website\":\"\"}",
+      "response": "202 Accepted\n{\"status\":\"received\"}",
+      "desc": [
+        "Exemplo sintético sem envio. Pode retornar 422, 403, 429 ou 503.",
+        "Synthetic example without submission. May return 422, 403, 429 or 503."
+      ],
+      "source": "https://github.com/pethersonzada/face-recognition-backend/blob/6a78d5a4fdf9c9eed7d2357349396c5b621510cd/app.py"
+    }
+  ]
+};

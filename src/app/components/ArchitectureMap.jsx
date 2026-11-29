@@ -6,8 +6,9 @@ export default function ArchitectureMap({slug, en=false}) {
  const [active,setActive]=useState(0);
  const id=useId().replace(/[^a-zA-Z0-9_-]/g,"");
  if(!model)return null;
- const branching=slug==="helpdesk-ti";
- const positions=branching?[[1,1],[1,2],[0,3],[1,3],[2,3]]:slug==="bevans"?[[1,1],[0,2],[2,2],[2,3]]:[[1,1],[1,2],[1,3],[1,4]];
+ const face=slug==="face-recognition";
+ const branching=slug==="helpdesk-ti"||face;
+ const positions=face?[[0,1],[2,1],[0,2],[2,2],[0,3]]:branching?[[1,1],[1,2],[0,3],[1,3],[2,3]]:slug==="bevans"?[[1,1],[0,2],[2,2],[2,3]]:[[1,1],[1,2],[1,3],[1,4]];
  const point=i=>[positions[i][0]*100+50,positions[i][1]*76-44];
  const current=model.nodes[active];
  return <section id="arquitetura" className="architecture-section" aria-labelledby="architecture-title">

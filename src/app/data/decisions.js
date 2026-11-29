@@ -15,3 +15,78 @@ export const decisions={
  {id:"ADR-01",title:["Estados auditáveis","Audited states"],context:["Aceite de orçamento e transições exigem consistência.","Quote acceptance and transitions require consistency."],options:["Estado local versus máquina de estados persistente.","Local state versus a persistent state machine."],decision:["StatusEvent registra transições; índice parcial garante um aceite.","StatusEvent records transitions; partial unique index ensures one acceptance."],cost:["Rastreabilidade; exige transações, migrations e testes de autorização.","Traceability; requires transactions, migrations and authorization tests."],source:m+"Code/marketplace_services_nextjs/prisma/schema.prisma"},
  {id:"ADR-02",title:["Concorrência na agenda","Booking concurrency"],context:["Requisições simultâneas podem reservar horários conflitantes.","Concurrent requests may book conflicting slots."],options:["Verificação na aplicação versus garantia adicional no banco.","Application check versus an additional database guarantee."],decision:["Transação e exclusão GiST por prestador e intervalo ativo.","Transaction and GiST exclusion by provider and active time range."],cost:["Protege integridade; exige PostgreSQL e migrations específicas.","Protects integrity; requires PostgreSQL and specific migrations."],source:m+"Code/marketplace_services_nextjs/prisma/migrations/20261129000000_initial/migration.sql"}]
 };
+
+decisions["face-recognition"]=[
+  {
+    "id": "ADR-01",
+    "title": [
+      "SQLite como fonte local",
+      "SQLite as local source"
+    ],
+    "context": [
+      "Presença precisa continuar offline.",
+      "Attendance must continue offline."
+    ],
+    "options": [
+      "Banco local versus API remota.",
+      "Local store versus remote API."
+    ],
+    "decision": [
+      "SQLite com transações e cooldown persistido.",
+      "SQLite with transactions and persistent cooldown."
+    ],
+    "cost": [
+      "Independência de rede; sem sincronização ou criptografia própria.",
+      "Network independence; no synchronization or application encryption."
+    ],
+    "source": "https://github.com/pethersonzada/face-recognition-desktop/blob/1759b723680e2946f8f7ec94f1360de95dc332df/face_capture/storage.py"
+  },
+  {
+    "id": "ADR-02",
+    "title": [
+      "Isolamento da biometria",
+      "Biometric isolation"
+    ],
+    "context": [
+      "Contato comercial e presença têm finalidades distintas.",
+      "Commercial inquiries and attendance have different purposes."
+    ],
+    "options": [
+      "API unificada versus domínios separados.",
+      "Unified API versus separate domains."
+    ],
+    "decision": [
+      "API recebe contatos; biometria e presença ficam locais.",
+      "API receives inquiries; biometrics and attendance remain local."
+    ],
+    "cost": [
+      "Menor exposição; proteção local e retenção continuam necessárias.",
+      "Reduced exposure; local protection and retention remain necessary."
+    ],
+    "source": "https://github.com/pethersonzada/face-recognition-backend/blob/6a78d5a4fdf9c9eed7d2357349396c5b621510cd/app.py"
+  },
+  {
+    "id": "ADR-03",
+    "title": [
+      "LBPH no Windows",
+      "LBPH on Windows"
+    ],
+    "context": [
+      "Pacote portátil exige dependências nativas.",
+      "Portable package requires native dependencies."
+    ],
+    "options": [
+      "LBPH empacotado versus dlib opcional.",
+      "Packaged LBPH versus optional dlib."
+    ],
+    "decision": [
+      "Distribuir LBPH; dlib exige instalação separada.",
+      "Ship LBPH; dlib requires separate installation."
+    ],
+    "cost": [
+      "Instalação mais simples; sem benchmark de precisão.",
+      "Simpler installation; no accuracy benchmark."
+    ],
+    "source": "https://github.com/pethersonzada/face-recognition-desktop/blob/1759b723680e2946f8f7ec94f1360de95dc332df/README.md"
+  }
+];
