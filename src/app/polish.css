@@ -387,3 +387,6 @@ header.bar nav a{font-size:.82rem}
 
 /* Avoid an expensive composited mask and scroll animations during mobile first paint. */
 @media(max-width:760px){.hero::before{mask-image:none;background-image:radial-gradient(ellipse at 85% 20%,color-mix(in srgb,var(--amber) 8%,transparent),transparent 65%);background-size:100% 100%}.project,.evidence-grid article,.github-card{animation:none!important;transform:none!important}}
+
+/* Offscreen home sections retain semantic content while deferring layout and paint. */
+@supports(content-visibility:auto){@media screen{.hero~section:not(.flagship){content-visibility:auto;contain-intrinsic-size:auto 520px}}}

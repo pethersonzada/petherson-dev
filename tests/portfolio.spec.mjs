@@ -177,13 +177,16 @@ test("Temas respeitam o sistema e persistem as escolhas", async ({page}) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme","light");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme","light");
-  const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
-  expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
   await page.getByRole("button",{name:/Tema: Claro/}).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
   await page.getByRole("button",{name:/Tema: Escuro/}).click();
   await page.emulateMedia({colorScheme:"light"});
   await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  // Retain the explicit light-theme audit, after the theme transitions.
+  await page.getByRole("button",{name:/Tema: Automático/}).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
 });
 test("Trajetória e currículo exibem formação e experiência verificáveis",async({page})=>{
   await page.goto("/");

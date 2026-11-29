@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "./StaticImage";
 import Link from "next/link";
 export function ProjectCard({ project, en=false }) {
   return (

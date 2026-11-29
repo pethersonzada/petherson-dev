@@ -10,7 +10,7 @@ import "./resume-print.css";
 import "./case-print.css";
 
 import { origin } from "./data/site";
-const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "optional" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata = {
