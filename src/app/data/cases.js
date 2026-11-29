@@ -71,7 +71,7 @@ export const cases = [
     name: "Marketplace de Serviços",
     type: "Protótipo acadêmico de interface",
     summary:
-      "Um catálogo de prestadores com navegação por categoria, perfil e simulação de pagamento.",
+      "Protótipo de catálogo de prestadores e checkout seguro de demonstração, com cálculos em centavos e testes unitários.",
     stack: ["Next.js", "React", "CSS", "Figma"],
     sections: [
       [
@@ -84,11 +84,11 @@ export const cases = [
       ],
       [
         "Arquitetura e decisões técnicas: checkout",
-        "A escolha do meio de pagamento vive no estado do componente React. Ao confirmar cartão, o componente verifica o preenchimento dos campos e mostra uma mensagem se faltar informação. A conclusão navega para uma tela de confirmação.",
+        "O App Router organiza a jornada. A escolha de pagamento permanece no estado React, sem campos de cartão ou coleta de dados financeiros. O módulo demo.mjs centraliza itens demonstrativos, métodos e categorias; calcula totais em centavos inteiros e rejeita valores negativos, fracionários ou fora do intervalo seguro.",
       ],
       [
         "Aprendizados e limites da demonstração",
-        "Dá para percorrer as categorias e avaliar textos, hierarquia e transições do pedido. O checkout é simulado. Cobrança, conciliação e persistência de transações ficam fora do escopo. Use apenas dados fictícios ao explorar a demo.",
+        "Cinco testes unitários com node:test cobrem totais, preços inválidos, métodos e validação de rascunhos. O GitHub Actions executa npm ci, lint, testes e build. O protótipo não tem backend persistente, autenticação real, cobrança ou contratação. A centralização do catálogo completo e testes de navegador ainda são evolução futura.",
       ],
     ],
     images: [

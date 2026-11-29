@@ -169,7 +169,7 @@ test("Tipografia editorial usa famílias distintas com fontes carregadas", async
   expect(fonts.body).not.toEqual(fonts.heading);
 });
 
-test("Temas respeitam o sistema e persistem as escolhas", async ({page}) => {
+test("Temas respeitam o sistema e persistem as escolhas", async ({page,browser}) => {
   await page.emulateMedia({colorScheme:"dark"});
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
@@ -185,8 +185,17 @@ test("Temas respeitam o sistema e persistem as escolhas", async ({page}) => {
   // Retain the explicit light-theme audit, after the theme transitions.
   await page.getByRole("button",{name:/Tema: Automático/}).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme","light");
-  const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
-  expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
+  // A fresh, light-theme context avoids retaining instrumented documents and media transitions.
+  const url=page.url();
+  await page.close();
+  const auditContext=await browser.newContext({colorScheme:"light"});
+  try {
+    const audit=await auditContext.newPage();
+    await audit.goto(url);
+    await expect(audit.locator("html")).toHaveAttribute("data-theme","light");
+    const result=await new AxeBuilder({page:audit}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+    expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
+  } finally { await auditContext.close(); }
 });
 test("Trajetória e currículo exibem formação e experiência verificáveis",async({page})=>{
   await page.goto("/");
