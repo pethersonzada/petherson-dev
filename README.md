@@ -28,3 +28,6 @@ GitHub Actions: lint, geração de PDFs, build, Playwright Chromium/Firefox/WebK
 - NEXT_PUBLIC_UMAMI_WEBSITE_ID: UUID Umami; transporte externo exige configuração e consentimento.
 - NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: valor da tag de verificação, com fallback GOOGLE_SITE_VERIFICATION.
 Sem essas variáveis o site continua funcionando. Configure na Vercel e publique novamente.
+
+- DevProof: [código](https://github.com/pethersonzada/devproof) e [CI](https://github.com/pethersonzada/devproof/actions/runs/45881233576). MVP com evidências rastreáveis; sem cobrança ativa.
+- RM Control: [frontend](https://github.com/pethersonzada/rm-control-frontend) e [backend](https://github.com/pethersonzada/rm-control-backend). Homologação exclusivamente com dados sintéticos.
