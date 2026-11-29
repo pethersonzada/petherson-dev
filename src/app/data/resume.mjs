@@ -46,7 +46,7 @@ export const resumes = {
           },
           {
             "title": "Marketplace de Serviços | Full stack acadêmico",
-            "body": "Evoluí o projeto para Next.js, Prisma e PostgreSQL, com sessões, estados auditáveis e restrição de conflitos de agenda. Design System responsivo; 28 testes e Playwright aprovados no CI de referência. Sem cobrança real."
+            "body": "Evoluí o projeto para Next.js, Prisma e PostgreSQL, com sessões, estados auditáveis e restrição de conflitos de agenda. Design System responsivo; 30 testes e Playwright aprovados no CI de referência. Sem cobrança real."
           }
         ]
       },
@@ -130,7 +130,7 @@ export const resumes = {
           },
           {
             "title": "Service Marketplace | Academic full-stack project",
-            "body": "Evolved the project into Next.js, Prisma and PostgreSQL with sessions, audited states and booking conflict constraints. Responsive design system; 28 tests and Playwright passed in reference CI. No real payments."
+            "body": "Evolved the project into Next.js, Prisma and PostgreSQL with sessions, audited states and booking conflict constraints. Responsive design system; 30 tests and Playwright passed in reference CI. No real payments."
           }
         ]
       },
