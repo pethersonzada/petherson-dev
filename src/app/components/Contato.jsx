@@ -22,7 +22,7 @@ export default function Contato({en=false}) {
       <p className="kicker">{en?"Professional contact":"Contato profissional"}</p>
       <h2>{en?"Get in touch":"Fale comigo"}</h2>
       <p>
-        {en?"I am open to software development opportunities. Send me the job description or connect on LinkedIn.":"Estou aberto a oportunidades em desenvolvimento de software. Envie a descrição da vaga ou me chame no LinkedIn para conversarmos."}
+        {en?"I am seeking an internship or junior full-stack role. Send me the job description or connect on LinkedIn.":"Busco estágio ou vaga de desenvolvedor full stack júnior. Envie a descrição da vaga ou me chame no LinkedIn."}
       </p>
       <div className="actions">
         <a className="button primary" data-evento="email_click" href={`mailto:${email}`}>{email}</a>
