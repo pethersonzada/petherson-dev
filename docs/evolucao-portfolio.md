@@ -15,3 +15,5 @@ Em Settings > Environment Variables, adicionar NEXT_PUBLIC_UMAMI_WEBSITE_ID (UUI
 
 ## Diagnóstico de CI
 Run 46204428186: 25 aprovados e 11 falhas; build estático de 17 páginas aprovado. Dez testes apontam label-content-name-mismatch; o teste da demonstração encontra dois botões Próxima. Corrigir rótulos globais e restringir seletor ao componente, mantendo Axe ativo. Relatórios de falha ficam disponíveis como artefato.
+
+A execução 46204915718 confirmou 35/36 testes aprovados; o único restante foi o nome acessível do link .feature na home inglesa. O nome agora inclui o texto visível BeVans Explore case. Cache v5 e upload-artifact v6 usam Node 24, conforme os action.yml oficiais.
