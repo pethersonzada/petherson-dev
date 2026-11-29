@@ -6,6 +6,8 @@ test("Language switch preserves the corresponding route and preference",async({p
  await page.getByRole("link",{name:"EN English",exact:true}).click();
  await expect(page).toHaveURL(/\/en\/projetos\/bevans$/);
  await expect(page.locator("html")).toHaveAttribute("lang","en");
+ await expect(page.locator("#detalhes")).not.toHaveAttribute("open","");
+ await page.locator("#detalhes > summary").click();
  await expect(page.getByRole("heading",{name:"Interactive architecture"})).toBeVisible();
  await expect(page.locator('link[hreflang="pt-BR"]')).toHaveAttribute("href","https://petherson-dev.vercel.app/projetos/bevans");
  expect(await page.evaluate(()=>localStorage.getItem("portfolio:language"))).toBe("en");
@@ -21,6 +23,7 @@ for(const prefix of ["","/en"]) {
  test("Mobile architecture and gallery "+prefix+"/"+slug,async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto(prefix+"/projetos/"+slug);
+  await page.locator("#detalhes > summary").click();
   for(const width of [360,375,390,430]){
    await page.setViewportSize({width,height:800});
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);

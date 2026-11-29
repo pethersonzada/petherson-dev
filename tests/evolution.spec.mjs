@@ -33,12 +33,12 @@ test("Canonical sharing supports clipboard and fallback",async({page})=>{
  await expect(page.getByRole("textbox",{name:"Project link"})).toHaveValue("https://petherson-dev.vercel.app/en/projetos/bevans");
 });
 test("Source-backed infrastructure and API documentation",async({page})=>{
- await page.goto("/projetos/bevans");await page.locator("#infraestrutura").getByRole("button",{name:/Oracle Cloud/}).click();
+ await page.goto("/projetos/bevans");await page.locator("#detalhes > summary").click();await page.locator("#infraestrutura").getByRole("button",{name:/Oracle Cloud/}).click();
  await expect(page.locator("#infraestrutura .architecture-detail")).toContainText("não foi verificado");
  await page.locator("#api").getByRole("button",{name:"POST /rota/confirmar"}).click();
  await expect(page.locator("#api")).toContainText("SUCESSO");await expect(page.locator("#api a")).toHaveAttribute("href",/RotaController\.java$/);
- await page.goto("/en/projetos/helpdesk-ti");await page.locator("#api").getByRole("button",{name:/503/}).click();await expect(page.locator("#api")).toContainText("503 Service Unavailable");
- await page.goto("/en/projetos/marketplace-de-servicos");await expect(page.locator("#api")).toContainText("No payment or business API");
+ await page.goto("/en/projetos/helpdesk-ti");await page.locator("#detalhes > summary").click();await page.locator("#api").getByRole("button",{name:/503/}).click();await expect(page.locator("#api")).toContainText("503 Service Unavailable");
+ await page.goto("/en/projetos/marketplace-de-servicos");await page.locator("#detalhes > summary").click();await expect(page.locator("#api")).toContainText("GET /api/auth/session");await page.locator("#api").getByRole("button",{name:"POST /api/requests/{id}/booking"}).click();await expect(page.locator("#api")).toContainText("201 Created");
 });
 test("Structured data uses real source repositories",async({page})=>{
  await page.goto("/");let data=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());expect(data["@type"]).toBe("Person");
