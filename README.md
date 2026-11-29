@@ -109,3 +109,6 @@ Sinais de clique locais passam a ser instalados antes da hidratação, em um lis
 
 ### Compatibilidade de renderização e Marketplace
 O adiamento de pintura por content-visibility é uma melhoria progressiva habilitada somente em Chromium compatível; outros motores conservam renderização normal e carregamento nativo das imagens. A auditoria de tema usa contexto novo e mantém as verificações Axe. Marketplace atualizado a partir do commit bfc143361c07931dbf7e0894f4d1af127d9679b4, com CI aprovado na execução 46211336181: checkout sem campos de cartão, dados demonstrativos compartilhados, centavos inteiros, cinco testes unitários, sem backend persistente.
+
+### Refinamento executivo
+A execução 46212623943 confirmou 159/159 testes (53 em cada motor), e CodeQL passou. Lighthouse anterior reprovou a Home em 69/96/96: o JSON mostra TBT de 2318,5 ms e uma tarefa longa de 1640 ms atribuída ao documento, não a um componente específico. O tema executivo elimina máscaras, fundos com grid, animações de entrada/scroll e sombras, simplifica superfícies e tags, e mantém os controles com foco visível, alvos mínimos, contraste e carregamento diferido por motor. O gate Lighthouse permanece 95 no pior de três resultados; nenhuma configuração de auditoria ou teste foi relaxada.

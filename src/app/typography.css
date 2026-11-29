@@ -20,7 +20,7 @@ h1,h2,h3 {
   line-height: 1.18;
   letter-spacing: -.032em;
   overflow-wrap: break-word;
-  text-wrap: balance;
+  text-wrap: wrap;
 }
 h1 {font-size: clamp(2.5rem, 5.4vw, 4.8rem);line-height: 1.1;letter-spacing: -.048em;}
 h2 {font-size: clamp(1.85rem, 3.25vw, 2.8rem);letter-spacing: -.035em;}
@@ -34,7 +34,7 @@ h3 {font-size: clamp(1.2rem, 1.65vw, 1.5rem);letter-spacing: -.025em;}
 .hero > div,.flagship-copy {min-width: 0;}
 .hero h1 em {font-weight: 650;letter-spacing: inherit;}
 .hero .lead,.lead {font-size: clamp(1.05rem, 1.35vw, 1.25rem);line-height: 1.65;letter-spacing: -.012em;}
-p {text-wrap: pretty;line-height: 1.7;}
+p {text-wrap: wrap;line-height: 1.7;}
 .kicker {font-family: var(--type-ui);font-size: .8rem;font-weight: 600;line-height: 1.5;letter-spacing: .055em;}
 .hero-eyebrow {font-size: .85rem;letter-spacing: .015em;}
 .section-index {font-variant-numeric: tabular-nums;letter-spacing: .055em;}
