@@ -3,7 +3,7 @@ export const resumes = {
   "pt": {
     "lang": "pt-BR",
     "name": "Miguel Petherson Silva",
-    "subtitle": "Desenvolvimento full stack | Web, mobile e APIs",
+    "subtitle": "Dev Full Stack Júnior | Estágio ou vaga júnior",
     "location": "Bezerros, PE",
     "contact": [
       {
@@ -113,7 +113,7 @@ export const resumes = {
         "items": [
           {
             "title": null,
-            "body": "Systems Analysis and Development student with web and mobile projects. I integrate interfaces, APIs and databases and test authentication, authorization and service failure flows."
+            "body": "Systems Analysis and Development student seeking an internship or junior full-stack role. Java, Spring Boot, React Native and Next.js."
           }
         ]
       },

@@ -3,7 +3,7 @@ const source=(repo,sha,path)=>root+repo+"/blob/"+sha+"/"+path;
 const b=(path)=>source("bevans-backend","f5faea25140a3e0ae00ae5b6b4a217122d37f9ee",path);
 const h=(path)=>source("helpdesk-ti","005c74c72ff3714430e68d7562110074810abd75",path);
 const w=(path)=>source("bevans-webapp","db59047e026dfad895406070f3c7ee8c9ebb9d45",path);
-const m=(path)=>source("marketplace-services","bfc143361c07931dbf7e0894f4d1af127d9679b4",path);
+const m=(path)=>source("marketplace-services","dd648ad7d006b54832604979b69a86b2b92442d8",path);
 export const technical={
  bevans:{
   repo:root+"bevans-backend",languages:["Java","TypeScript"],infra:[
@@ -34,11 +34,15 @@ export const technical={
   ]
  },
  "marketplace-de-servicos":{
-  repo:root+"marketplace-services",languages:["JavaScript","CSS"],infra:[
-   ["GitHub Actions","CI · Node.js","npm ci, ESLint, cinco testes unitários e build Next.js; execução de referência aprovada.","npm ci, ESLint, five unit tests and Next.js build; reference run passed.",m(".github/workflows/marketplace.yml")],
-   ["Next.js","React","Interface e navegação do protótipo.","Prototype interface and navigation.",m("Code/marketplace_services_nextjs/README.md")],
-   ["Vercel","Web","Endereço público documentado; implantação não faz parte do workflow de qualidade.","Documented public URL; deployment is not part of the quality workflow.",m("README.md")],
-   ["Checkout","React state · demo.mjs","Dados de demonstração compartilhados, total em centavos e escolha de método sem campos de cartão; sem backend persistente.","Shared demo data, integer-cent totals and method selection without card fields; no persistent backend.",m("Code/marketplace_services_nextjs/src/lib/demo.mjs")]
-  ],edges:[[0,1],[1,2],[2,3]],api:[]
+ repo:root+"marketplace-services",languages:["TypeScript","JavaScript","SQL","CSS"],infra:[
+ ["GitHub Actions","Quality · PostgreSQL","CI aprovado: lint, testes, build, auditoria e integração com banco efêmero.","CI passed: lint, tests, build, audit and ephemeral database integration.",m(".github/workflows/marketplace.yml")],
+ ["Next.js","App Router · API","Modo demo ou database; Route Handlers e módulos de domínio.","Demo or database mode; route handlers and domain modules.",m("README.md")],
+ ["Vercel","Demo","Deploy público demonstrativo; banco hospedado não confirmado.","Public demo deployment; hosted database not confirmed.",m("README.md")],
+ ["PostgreSQL","Prisma · migrations","Sessões, estados, orçamentos e reservas; constraints de integridade.","Sessions, states, quotes and bookings; integrity constraints.",m("Code/marketplace_services_nextjs/prisma/schema.prisma")],
+ ["Booking","GiST · transações","Exclusão de intervalos ativos sobrepostos por prestador.","Excludes overlapping active time ranges per provider.",m("Code/marketplace_services_nextjs/prisma/migrations/20261129000000_initial/migration.sql")]
+ ],edges:[[0,1],[1,2],[1,3],[3,4]],api:[
+ {method:"GET",path:"/api/auth/session",auth:["Cookie de sessão","Session cookie"],request:"GET /api/auth/session",response:'200 OK\n{"user":null}',desc:["Consulta a sessão no modo database; exemplo sem usuário autenticado.","Reads the session in database mode; unauthenticated example."],source:m("Code/marketplace_services_nextjs/src/app/api/auth/session/route.ts")},
+ {method:"POST",path:"/api/requests/{id}/booking",auth:["Sessão CUSTOMER e Origin válido","CUSTOMER session and valid Origin"],request:"POST /api/requests/{id}/booking\nContent-Type: application/json\nCookie: <session>\nOrigin: <app-origin>",response:"201 Created\n{ request: ... }",desc:["Resposta parcial: exige entrada validada por bookingSchema e transação de agenda. Não envia requisição.","Partial response: requires bookingSchema validation and a scheduling transaction. No request is sent."],source:m("Code/marketplace_services_nextjs/src/app/api/requests/[id]/booking/route.ts")}
+ ]
  }
 };
