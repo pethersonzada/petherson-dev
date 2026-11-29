@@ -26,9 +26,9 @@ test("Galeria amplia imagens e restaura foco ao fechar", async ({page}) => {
   await trigger.click();
   const dialog=page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("status")).toContainText("1 de 3");
+  await expect(dialog.getByRole("status")).toContainText("1 de 6");
   await dialog.getByRole("button",{name:"Próxima →"}).click();
-  await expect(dialog.getByRole("status")).toContainText("2 de 3");
+  await expect(dialog.getByRole("status")).toContainText("2 de 6");
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
