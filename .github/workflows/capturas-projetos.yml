@@ -36,5 +36,6 @@ jobs:
         with:
           name: project-screenshots
           path: .capture-output/*.jpg
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
