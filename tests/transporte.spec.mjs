@@ -28,6 +28,7 @@ test("Transporte exige consentimento, domínio oficial, rota conhecida e ID", as
 test("Verificação Google respeita o valor configurado no build", async ({page}) => {
   await page.goto("/");
   const tag=page.locator('meta[name="google-site-verification"]');
-  if (process.env.GOOGLE_SITE_VERIFICATION) await expect(tag).toHaveAttribute("content",process.env.GOOGLE_SITE_VERIFICATION);
+  const verification=process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  if (verification) await expect(tag).toHaveAttribute("content",verification);
   else await expect(tag).toHaveCount(0);
 });

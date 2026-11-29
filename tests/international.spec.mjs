@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test("Language switch preserves the corresponding route and preference",async({page})=>{
  await page.goto("/projetos/bevans");
- await page.getByRole("link",{name:"English",exact:true}).click();
+ await page.getByRole("link",{name:"EN English",exact:true}).click();
  await expect(page).toHaveURL(/\/en\/projetos\/bevans$/);
  await expect(page.locator("html")).toHaveAttribute("lang","en");
  await expect(page.getByRole("heading",{name:"Interactive architecture"})).toBeVisible();
@@ -11,7 +11,7 @@ test("Language switch preserves the corresponding route and preference",async({p
  expect(await page.evaluate(()=>localStorage.getItem("portfolio:language"))).toBe("en");
  await page.reload();
  await expect(page.locator("html")).toHaveAttribute("lang","en");
- await page.getByRole("link",{name:"Português",exact:true}).click();
+ await page.getByRole("link",{name:"PT Português",exact:true}).click();
  await expect(page).toHaveURL(/\/projetos\/bevans$/);
  await expect(page.locator("html")).toHaveAttribute("lang","pt-BR");
  expect(await page.evaluate(()=>localStorage.getItem("portfolio:language"))).toBe("pt-BR");
@@ -45,7 +45,7 @@ for(const prefix of ["","/en"]) {
   await expect(page.locator("h1")).toHaveCount(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
-  expect(result.violations.map(v=>v.id)).toEqual([]);
+  expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
   await page.getByRole("navigation",{name:prefix?"Main navigation":"Principal"}).getByRole("link",{name:prefix?"Projects":"Projetos",exact:true}).click();
   await expect(page).toHaveURL(new RegExp(prefix+"/projetos$"));
  });
