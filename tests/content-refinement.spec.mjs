@@ -3,12 +3,12 @@ for(const en of [false,true]){
  const prefix=en?"/en":"";
  test("Career home is concise and flagship begins above desktop fold "+prefix,async({page})=>{
   await page.setViewportSize({width:1366,height:768});await page.goto(prefix||"/");
-  await expect(page.locator("h1")).toContainText(en?"Junior full-stack developer":"Dev Full Stack Júnior");
+  await expect(page.locator("h1")).toContainText(en?"Junior full-stack developer":"Desenvolvedor Full Stack Júnior");
   await expect(page.locator(".career-hero .actions .button")).toHaveCount(2);
   await expect(page.locator("#projetos .project")).toHaveCount(2);
   await expect(page.locator("#projetos a[href$='/bevans']")).toHaveCount(0);
   await expect(page.locator("#servicos,.github-card")).toHaveCount(0);
-  const order=await page.locator("main > section").evaluateAll(nodes=>nodes.map(n=>n.id||"hero"));
+  const order=await page.locator("main > section, main > div[lang=en] > section").evaluateAll(nodes=>nodes.map(n=>n.id||"hero"));
   expect(order).toEqual(["hero","bevans","projetos","sobre","contato"]);
   expect(await page.locator("#flagship-title").evaluate(n=>n.getBoundingClientRect().top)).toBeLessThan(768);
   await page.setViewportSize({width:360,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
@@ -26,3 +26,5 @@ for(const en of [false,true]){
   await page.goto(prefix+"/projetos/bevans#arquitetura");await expect(page.locator("#detalhes")).toHaveAttribute("open","");await expect(page.locator("#arquitetura")).toBeVisible();
  });
 }
+
+test("New screenshot assets are real and gallery dimensions are declared",async({page,request})=>{for(const [slug,count] of [["bevans",6],["marketplace-de-servicos",3]]){await page.goto("/projetos/"+slug);await expect(page.locator("#telas .gallery-trigger")).toHaveCount(count);const trigger=page.locator("#telas .gallery-trigger").first();await trigger.click();const image=page.locator(".gallery-dialog img");await expect(image).toBeVisible();await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);await page.keyboard.press("Escape");}for(const name of ["bevans-login","bevans-motorista","bevans-notificacoes","marketplace-home","marketplace-categories","marketplace-request"]){const r=await request.get("/cases/"+name+".jpg");expect(r.status()).toBe(200);expect(r.headers()["content-type"]).toContain("image/jpeg");}});

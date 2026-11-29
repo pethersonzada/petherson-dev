@@ -29,7 +29,7 @@ export const resumes = {
         "items": [
           {
             "title": null,
-            "body": "Estudante de Análise e Desenvolvimento de Sistemas com projetos de aplicações web e mobile. Integro interfaces, APIs e bancos de dados e testo fluxos de autenticação, autorização e falha de serviços."
+            "body": "Estudante de ADS na UNINASSAU Caruaru, buscando estágio ou vaga júnior. Desenvolvo aplicações web e mobile com Java, Spring Boot, React Native e Next.js."
           }
         ]
       },
@@ -38,7 +38,7 @@ export const resumes = {
         "items": [
           {
             "title": "BeVans | Transporte universitário",
-            "body": "Idealizei e construí a base técnica do BeVans: Android/React Native, API Spring Boot, PostgreSQL, Firebase e web Next.js. Liderei a arquitetura e o desenvolvimento de ponta a ponta."
+            "body": "Criei o BeVans e desenvolvi a base técnica: app Android em React Native, API Spring Boot, PostgreSQL, Firebase e painel Next.js."
           },
           {
             "title": "HelpDesk TI | Arquitetura de software",
@@ -122,7 +122,7 @@ export const resumes = {
         "items": [
           {
             "title": "BeVans | University transportation",
-            "body": "Conceived and led end-to-end development of BeVans: React Native Android app, Spring Boot API, PostgreSQL, Firebase and Next.js web dashboard."
+            "body": "Created BeVans and built its technical foundation: React Native Android app, Spring Boot API, PostgreSQL, Firebase and Next.js dashboard."
           },
           {
             "title": "HelpDesk TI | Software architecture",

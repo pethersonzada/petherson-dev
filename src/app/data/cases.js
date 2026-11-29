@@ -19,15 +19,15 @@ export const cases = [
     sections: [
   [
     "O problema real",
-    "Uma lista fixa não informa quem vai hoje. O motorista precisa saber quais passageiros e paradas fazem parte de cada viagem, na ida e na volta."
+    "Uma lista de alunos não diz quem realmente vai pegar a van naquele dia. O motorista precisa saber quem confirmou presença e onde deve parar na ida e na volta."
   ],
   [
     "O que eu construí",
-    "Idealizei, arquitetei e desenvolvi o ecossistema BeVans de ponta a ponta: app Android em React Native, API REST em Java Spring Boot, PostgreSQL, autenticação Firebase e painel web em Next.js. Conduzi a base técnica e o repositório principal do projeto acadêmico. Separei turma, presença e execução para permitir viagens independentes no mesmo dia."
+    "Criei o BeVans e desenvolvi sua base técnica de ponta a ponta: app Android em React Native, API REST em Java e Spring Boot, PostgreSQL, login com Firebase e painel web em Next.js. No backend, separei turmas, confirmações de presença e viagens para que ida e volta funcionem de forma independente."
   ],
   [
     "Evidências e testes",
-    "No CI do backend, 412 execuções de testes na suíte principal e 151 na integração PostgreSQL passaram sem falhas ou erros. A homologação com dois emuladores confirmou persistência da turma após reinício e reconhecimento da mesma viagem. Cadastro público fechado; teste de GPS em campo pendente."
+    "O GitHub Actions registrou 412 execuções de testes da suíte principal e 151 de integração com PostgreSQL, todas aprovadas. Testei também a criação de turma e o reconhecimento da mesma viagem em dois emuladores Android. O cadastro público está fechado e falta testar o GPS em campo."
   ],
   [
     "Decisões técnicas: presença e execução",
@@ -39,6 +39,9 @@ export const cases = [
   ]
 ],
     images: [
+      ["bevans-motorista", "Painel do motorista: confirmações de ida e volta, passageiros e gestão da turma."],
+      ["bevans-notificacoes", "Avisos de início, embarque e encerramento das viagens."],
+      ["bevans-login", "Tela de login do aplicativo Android."],
       [
         "revisao",
         "Motorista revisa turno, capacidade e trajeto antes de criar a turma.",
@@ -64,20 +67,20 @@ export const cases = [
     name: "Marketplace de Serviços",
     type: "Projeto acadêmico full stack",
     summary:
-      "Catálogo, solicitações, orçamentos e agenda com PostgreSQL e Prisma; deploy público demonstrativo.",
+      "Marketplace de prestadores com pedidos, orçamentos e agendamento. A versão pública é demonstrativa.",
     stack: ["Next.js", "TypeScript", "React", "PostgreSQL", "Prisma", "Zod"],
     sections: [
   [
     "O problema real",
-    "Encontrar um prestador é só o início: orçamento, aceite e agenda precisam manter regras consistentes e evitar reservas simultâneas."
+    "Quem procura um serviço precisa encontrar um prestador, pedir orçamento e combinar um horário. O sistema precisa impedir que dois clientes reservem o mesmo horário."
   ],
   [
     "O que eu construí",
-    "Evoluí o projeto acadêmico em equipe de uma interface Next.js para uma arquitetura full-stack com Route Handlers, Prisma ORM, PostgreSQL, migrations e autenticação por sessão revogável. O modo database implementa catálogo, solicitações, orçamentos, agenda e avaliações."
+    "O projeto começou como uma interface em Next.js. Evoluí o sistema com PostgreSQL, Prisma, migrations e autenticação por sessão. Implementei pedidos, orçamentos, reservas e avaliações no modo com banco."
   ],
   [
     "Evidências e testes",
-    "CI de qualidade e banco aprovado no commit dd648ad: migrations, seed repetível, testes unitários, API, integração PostgreSQL e smoke de navegador. O endereço público permanece demonstrativo, sem banco hospedado confirmado. Checkout sem coleta de cartão ou cobrança real."
+    "O CI aprovou testes unitários, da API, do PostgreSQL e de navegador no commit dd648ad. As novas capturas mostram o modo demo e o ambiente de teste com banco. O site público continua demonstrativo, sem cobrança real ou banco hospedado confirmado."
   ],
   [
     "Decisões técnicas: estados auditáveis",
@@ -89,11 +92,9 @@ export const cases = [
   ]
 ],
     images: [
-      ["marketplace", "Página inicial do protótipo com categorias e serviços."],
-      [
-        "marketplace-categoria",
-        "Tela de categorias do marketplace em execução local.",
-      ],
+      ["marketplace-home", "Página inicial do Marketplace no modo demonstrativo."],
+      ["marketplace-categories", "Catálogo de categorias no modo demonstrativo."],
+      ["marketplace-request", "Solicitação de serviço no ambiente de CI com PostgreSQL e dados de teste."],
     ],
     links: [
       [
