@@ -1,0 +1,15 @@
+@page{size:A4;margin:12mm 14mm}
+@media print{
+ html,body{margin:0!important;padding:0!important;background:#fff!important;color:#161616!important}
+ .wrap{width:100%!important;max-width:none!important;margin:0!important}
+ .resume-paper{max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#fff!important;color:#161616!important;font-family:Arial,Helvetica,sans-serif!important}
+ .resume-paper :is(h1,h2,h3,p,a){font-family:Arial,Helvetica,sans-serif!important;color:#161616!important;letter-spacing:0!important;line-height:1.32!important;max-width:none!important;text-wrap:wrap!important}
+ .resume-paper h1{font-size:20pt!important;margin:0 0 4pt!important;font-weight:700}
+ .resume-paper h2{font-size:11pt!important;margin:0 0 3pt!important;font-weight:700}
+ .resume-paper h3{font-size:10pt!important;margin:4pt 0 2pt!important;font-weight:700}
+ .resume-paper p{font-size:9.5pt!important;margin:0 0 3pt!important;font-weight:400}
+ .resume-paper header{padding-bottom:5pt;border-bottom:1px solid #aaa}
+ .resume-paper section{padding:6pt 0!important;border-bottom:1px solid #ddd!important;break-inside:avoid}
+ .resume-paper section:last-child{border-bottom:0!important}
+ .resume-paper a{text-decoration:none}
+}

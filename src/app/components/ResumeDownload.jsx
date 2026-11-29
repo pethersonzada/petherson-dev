@@ -1,10 +1,11 @@
-import { existsSync,readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { createHash } from "node:crypto";
-const file="Miguel-Petherson-Curriculo.pdf";
-const approved="4f32c5e5520b0e8dc17b19e50132cff4f5c8364db77798a664dbad50903ea6f9";
-export default function ResumeDownload({en=false, fallback=false}){
-  const path=join(process.cwd(),"public",file);
-  if(!existsSync(path) || createHash("sha256").update(readFileSync(path)).digest("hex")!==approved) return fallback ? <p className="resume-fallback">{en?"A print-ready résumé is available below.":"O currículo abaixo está pronto para impressão ou para salvar em PDF."}</p> : null;
-  return <a className="button" href={"/"+file} download data-evento="resume_download">{en?"Download résumé PDF (PT-BR) ↓":"Baixar currículo PDF ↓"}</a>;
+import { resumes } from "../data/resume.mjs";
+
+// The production build must generate and validate both PDFs before Next runs.
+// In development the print-ready HTML remains usable even before generation.
+export default function ResumeDownload({en=false, fallback=false}) {
+ const file=resumes[en?"en":"pt"].filename;
+ if(process.env.NODE_ENV!=="production" && !existsSync(join(process.cwd(),"public",file))) return fallback ? <p className="resume-fallback">{en?"A print-ready Resume is available below.":"O currículo abaixo está pronto para impressão ou para salvar em PDF."}</p> : null;
+ return <a className="button" href={"/"+file} download data-evento="resume_download">{en?"Download Resume PDF ↓":"Baixar currículo PDF ↓"}</a>;
 }

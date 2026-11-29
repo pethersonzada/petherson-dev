@@ -50,11 +50,21 @@ for(const prefix of ["","/en"]) {
   await expect(page).toHaveURL(new RegExp(prefix+"/projetos$"));
  });
 }
-test("English metadata, sitemap and résumé fallback",async({page,request})=>{
+test("English metadata, sitemap and Resume",async({page,request})=>{
  await page.goto("/en/curriculo");
  await expect(page.locator("html")).toHaveAttribute("lang","en");
  await expect(page.getByRole("button",{name:"Print or save as PDF"})).toBeVisible();
  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href","https://petherson-dev.vercel.app/en/curriculo");
  const xml=await (await request.get("/sitemap.xml")).text();
  expect(xml).toContain("https://petherson-dev.vercel.app/en/projetos/bevans");
+});
+
+test("English pages consistently use Resume and translated labels",async({page})=>{
+ for(const route of ["/en","/en/projetos","/en/curriculo","/en/projetos/bevans","/en/projetos/helpdesk-ti","/en/projetos/marketplace-de-servicos"]){
+  await page.goto(route);
+  await expect(page.locator("html")).toHaveAttribute("lang","en");
+  await expect(page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Resume",exact:true})).toBeVisible();
+  expect(await page.locator("body").innerText()).not.toMatch(/r[éÉ]sum[éÉ]|\b(?:Currículo|Projetos selecionados|Fale comigo|Copiar e-mail|Telas do projeto|Próxima|Limpar filtros)\b/i);
+  expect(await page.title()).not.toMatch(/r[éÉ]sum[éÉ]/i);
+ }
 });
