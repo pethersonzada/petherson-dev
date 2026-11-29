@@ -47,8 +47,11 @@ test("Navegação por teclado, filtro e retorno ao case", async ({ page }) => {
   await expect(page.getByText("Pular para o conteúdo")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  await page.getByRole("link", { name: "Conhecer meu trabalho ↓", exact: true }).click();
-  await expect(page).toHaveURL(/#projetos$/);
+  await page.getByRole("link", { name: "Ver BeVans", exact: true }).click();
+  await expect(page).toHaveURL(/\/projetos\/bevans$/);
+  await page.getByRole("link",{name:"Todos os projetos"}).click();
+  await expect(page).toHaveURL(/\/projetos$/);
+  await page.goto("/");
   await page.getByRole("link", { name: "Catálogo completo" }).click();
   await page.getByRole("button", { name: "Automação" }).click();
   await expect(page.locator(".catalog-browser").getByRole("status")).toHaveText("1 projeto");
@@ -60,7 +63,7 @@ test("Navegação por teclado, filtro e retorno ao case", async ({ page }) => {
 test("Contato por e-mail e feedback da cópia", async ({ page, context, browserName }) => {
   await prepareClipboard(page,context,browserName);
   await page.goto("/");
-  await page.getByRole("link", { name: "Conversar sobre uma vaga" }).click();
+  await page.getByRole("navigation",{name:"Principal"}).getByRole("link",{name:"Contato",exact:true}).click();
   const email = page.getByRole("link", { name: "pethersonzada@gmail.com" });
   await expect(email).toHaveAttribute("href", "mailto:pethersonzada@gmail.com");
   await page.getByRole("button", { name: "Copiar e-mail" }).click();
@@ -135,15 +138,15 @@ test("Ativações de canais emitem um sinal por ação", async ({ page, context,
     }, true);
   });
   await page.goto("/");
-  for (const nome of ["service_interest", "email_click", "linkedin_click", "github_click"]) {
+  for (const nome of ["contact_click", "email_click", "linkedin_click", "github_click"]) {
     await page.locator(`a[data-evento="${nome}"]`).first().click();
   }
   await page.getByRole("button", {name:"Copiar e-mail"}).click();
   await expect(page.getByRole("status")).toHaveText("E-mail copiado.");
   expect(await page.evaluate(() => window.sinais)).toEqual([
-    "service_interest", "email_click", "linkedin_click", "github_click", "email_copy",
+    "contact_click", "email_click", "linkedin_click", "github_click", "email_copy",
   ]);
-  await page.getByRole("link", {name:"Ver case BeVans"}).click();
+  await page.getByRole("link", {name:"Ver BeVans",exact:true}).click();
   await page.locator('a[data-evento="demo_click"]').first().click();
   expect(await page.evaluate(() => window.sinais.slice(-2))).toEqual(["case_study_view","demo_click"]);
 });

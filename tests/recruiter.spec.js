@@ -35,6 +35,7 @@ test("Galeria amplia imagens e restaura foco ao fechar", async ({page}) => {
 });
 test("Fluxo técnico demonstra a falha documentada do inventário", async ({page}) => {
   await page.goto("/projetos/helpdesk-ti");
+  await page.locator("#detalhes > summary").click();
   const lab=page.locator("#laboratorio");
   await lab.getByRole("button",{name:"Inventário indisponível"}).click();
   await expect(lab.getByText("HTTP 503",{exact:true})).toBeVisible();
