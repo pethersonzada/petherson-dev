@@ -19,9 +19,9 @@ export const architecture = {
  },
  "marketplace-de-servicos":{
   nodes:[
-   ["Catálogo / Catalog","Next.js · React","Categorias e perfis organizam a busca.","Categories and profiles organize discovery.","Componentes por etapa facilitam evolução da interface.","Components per step make the interface easier to evolve."],
+   ["Catálogo / Catalog","Next.js · React","Categorias e perfis organizam a navegação; os itens de demonstração compartilham uma fonte de dados.","Categories and profiles organize navigation; demo items share a data source.","Componentes por etapa facilitam evolução da interface.","Components per step make the interface easier to evolve."],
    ["Checkout","React state","O meio de pagamento selecionado fica no estado local.","The selected payment method lives in local state.","Estado local resolve o protótipo; não persiste transações.","Local state suits the prototype; it does not persist transactions."],
-   ["Validação / Validation","Form","Campos necessários são conferidos antes da confirmação.","Required fields are checked before confirmation.","Validação de interface não substitui validação de servidor.","UI validation does not replace server-side validation."],
+   ["Validação / Validation","Form","Métodos de pagamento conhecidos e rascunhos são validados; o checkout não coleta cartão.","Known payment methods and drafts are validated; checkout does not collect card details.","Validação de interface não substitui validação de servidor.","UI validation does not replace server-side validation."],
    ["Confirmação / Confirmation","Next.js navigation","A conclusão leva à tela de confirmação.","Completion navigates to a confirmation screen.","Pagamento, cobrança e conciliação estão fora do escopo.","Payment processing, charging and reconciliation are out of scope."],
   ],edges:[[0,1],[1,2],[2,3]]
  }

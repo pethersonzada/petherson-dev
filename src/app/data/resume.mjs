@@ -46,7 +46,7 @@ export const resumes = {
           },
           {
             "title": "Marketplace de Serviços | Protótipo acadêmico",
-            "body": "Implementei páginas de serviços em Next.js e React. Adaptei navegação e cupons para telas menores e acrescentei confirmações aos formulários. O checkout simula a conclusão de um pedido."
+            "body": "Implementei páginas de serviços em Next.js e React. O protótipo usa dados compartilhados, totais em centavos, checkout sem coleta de cartão, testes unitários e CI; sem backend persistente."
           }
         ]
       },
@@ -130,7 +130,7 @@ export const resumes = {
           },
           {
             "title": "Service Marketplace | Academic prototype",
-            "body": "Implemented service pages in Next.js and React, adapted navigation and coupons for small screens and added form confirmations. Checkout simulates order completion."
+            "body": "Implemented service pages in Next.js and React. The prototype uses shared demo data, integer-cent totals, checkout without card collection, unit tests and CI; no persistent backend."
           }
         ]
       },

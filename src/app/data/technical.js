@@ -3,7 +3,7 @@ const source=(repo,sha,path)=>root+repo+"/blob/"+sha+"/"+path;
 const b=(path)=>source("bevans-backend","f5faea25140a3e0ae00ae5b6b4a217122d37f9ee",path);
 const h=(path)=>source("helpdesk-ti","005c74c72ff3714430e68d7562110074810abd75",path);
 const w=(path)=>source("bevans-webapp","db59047e026dfad895406070f3c7ee8c9ebb9d45",path);
-const m=(path)=>source("marketplace-services","f6c9228b2ee28d3e30ab9f0d7871ece0c51e3824",path);
+const m=(path)=>source("marketplace-services","bfc143361c07931dbf7e0894f4d1af127d9679b4",path);
 export const technical={
  bevans:{
   repo:root+"bevans-backend",languages:["Java","TypeScript"],infra:[
@@ -35,10 +35,10 @@ export const technical={
  },
  "marketplace-de-servicos":{
   repo:root+"marketplace-services",languages:["JavaScript","CSS"],infra:[
-   ["GitHub","Source","Código e arquivo de design no repositório.","Source code and design file in the repository.",m("README.md")],
+   ["GitHub Actions","CI · Node.js","npm ci, ESLint, cinco testes unitários e build Next.js; execução de referência aprovada.","npm ci, ESLint, five unit tests and Next.js build; reference run passed.",m(".github/workflows/marketplace.yml")],
    ["Next.js","React","Interface e navegação do protótipo.","Prototype interface and navigation.",m("Code/marketplace_services_nextjs/README.md")],
-   ["Vercel","Web","Endereço público documentado. Pipeline específico não comprovado.","Documented public URL. Specific pipeline not established.",m("README.md")],
-   ["Checkout","React state","Simulação local; sem banco ou integração de pagamento comprovados.","Local simulation; no verified database or payment integration.",m("README.md")]
+   ["Vercel","Web","Endereço público documentado; implantação não faz parte do workflow de qualidade.","Documented public URL; deployment is not part of the quality workflow.",m("README.md")],
+   ["Checkout","React state · demo.mjs","Dados de demonstração compartilhados, total em centavos e escolha de método sem campos de cartão; sem backend persistente.","Shared demo data, integer-cent totals and method selection without card fields; no persistent backend.",m("Code/marketplace_services_nextjs/src/lib/demo.mjs")]
   ],edges:[[0,1],[1,2],[2,3]],api:[]
  }
 };
