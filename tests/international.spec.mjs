@@ -44,10 +44,13 @@ for(const prefix of ["","/en"]) {
   await page.goto(prefix||"/");
   await expect(page.locator("h1")).toHaveCount(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
-  const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
-  expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
   await page.getByRole("navigation",{name:prefix?"Main navigation":"Principal"}).getByRole("link",{name:prefix?"Projects":"Projetos",exact:true}).click();
   await expect(page).toHaveURL(new RegExp(prefix+"/projetos$"));
+  // Audit in a fresh document after the functional navigation. Firefox has
+  // crashed when changing documents immediately after Axe instrumentation.
+  await page.goto(prefix||"/");
+  const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
  });
 }
 test("English metadata, sitemap and Resume",async({page,request})=>{
