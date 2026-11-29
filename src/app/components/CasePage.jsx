@@ -8,6 +8,7 @@ import ProjectShare from "./ProjectShare";
 import PrintCase from "./PrintCase";
 import DecisionRecords from "./DecisionRecords";
 import CaseDossier from "./CaseDossier";
+import PlaygroundLauncher from "./PlaygroundLauncher";
 import {technical} from "../data/technical";
 import {origin} from "../data/site";
 const eventFor=url=>new URL(url).hostname==="github.com"?"github_click":"demo_click";
@@ -15,10 +16,10 @@ export default function CasePage({project:p,projects,en=false}){
  const mobile=p.slug==="bevans",prefix=en?"/en":"",url=origin+prefix+"/projetos/"+p.slug;
  const source=technical[p.slug];
  const schema={"@context":"https://schema.org","@type":"SoftwareSourceCode",name:p.name,description:p.summary,url,codeRepository:source.repo,programmingLanguage:source.languages,author:{"@type":"Person","@id":origin+"/#person",name:"Miguel Petherson Silva"},inLanguage:en?"en":"pt-BR"};
- const anchors=[["arquitetura","Arquitetura","Architecture"],...(mobile?[["demonstracao","Demonstração","Demonstration"]]:[]),["laboratorio","Fluxo interativo","Interactive flow"],["infraestrutura","Infraestrutura","Infrastructure"],["api","API","API"],["adrs","ADRs","ADRs"],["decisoes","Decisões técnicas","Technical decisions"],["telas","Telas","Screenshots"],["codigo","Código","Source"]];
+ const anchors=[["arquitetura","Arquitetura","Architecture"],...(mobile?[["demonstracao","Demonstração","Demonstration"]]:[]),["laboratorio","Fluxo interativo","Interactive flow"],["infraestrutura","Infraestrutura","Infrastructure"],["api","API","API"],...(p.slug!=="marketplace-de-servicos"?[["playground","Playground","Playground"]]:[]),["adrs","ADRs","ADRs"],["decisoes","Decisões técnicas","Technical decisions"],["telas","Telas","Screenshots"],["codigo","Código","Source"]];
  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/><Link href={prefix+"/projetos"}>{en?"← All projects":"← Todos os projetos"}</Link><article className="case">
  <header><p className="kicker">{p.type}</p><h1>{p.name}</h1><p className="lead">{p.summary}</p><p className="stack">{p.stack.join(" · ")}</p><div className="actions">{p.links.slice(0,2).map(([label,url])=><a className="button" key={url} href={url} data-evento={eventFor(url)}>{label} ↗</a>)}</div><ProjectShare url={url} en={en}/><PrintCase en={en}/></header>
  <nav className="case-navigation" aria-label={en?"On this page":"Nesta página"}>{anchors.map(([id,pt,eng])=><a key={id} href={"#"+id}>{en?eng:pt}</a>)}</nav>
- <ArchitectureMap slug={p.slug} en={en}/>{mobile&&<DemoBevans en={en}/>}<EngineeringLab slug={p.slug} en={en}/><TechnicalDetails slug={p.slug} en={en}/><DecisionRecords slug={p.slug} en={en}/><CaseDossier project={p} en={en} url={url}/>
+ <ArchitectureMap slug={p.slug} en={en}/>{mobile&&<DemoBevans en={en}/>}<EngineeringLab slug={p.slug} en={en}/><TechnicalDetails slug={p.slug} en={en}/><PlaygroundLauncher slug={p.slug} en={en}/><DecisionRecords slug={p.slug} en={en}/><CaseDossier project={p} en={en} url={url}/>
  <section id="telas"><h2>{en?"Project screenshots":"Telas do projeto"}</h2><ProjectGallery images={p.images} mobile={mobile} en={en}/></section><div className="casebody" id="decisoes"><h2 className="case-story-title">{en?"Problem, architecture, decisions and lessons learned":"Problema real, arquitetura, decisões e aprendizados"}</h2>{p.sections.map(([title,body])=><section key={title}><h2>{title}</h2><p>{body}</p></section>)}</div><section id="codigo"><h2>{en?"Source and demonstration":"Código e demonstração"}</h2><div className="actions">{p.links.map(([label,url])=><a className="textlink" key={url} href={url} data-evento={eventFor(url)}>{label} ↗</a>)}</div></section></article><nav className="actions" aria-label={en?"Other case studies":"Outros estudos de caso"}>{projects.filter(c=>c.slug!==p.slug).map(c=><Link key={c.slug} href={prefix+"/projetos/"+c.slug}>{c.name} →</Link>)}</nav></>;
 }
