@@ -5,7 +5,7 @@ import ResumeDownload from "../components/ResumeDownload";
 export const metadata=pageMeta("Currículo","Formação, experiência, competências e projetos de Miguel Petherson Silva.","/curriculo");
 export default function Resume(){
  return <article className="resume-page">
-  <div className="resume-tools actions"><Link href="/">← Portfólio</Link><PrintResume/><ResumeDownload/></div>
+  <div className="resume-tools actions"><Link href="/">← Portfólio</Link><PrintResume/><ResumeDownload fallback/></div>
   <div className="resume-paper">
    <header><h1>Miguel Petherson Silva</h1><p className="lead">Desenvolvimento full stack | Web, mobile e APIs</p><p>Bezerros, PE · <a href="mailto:pethersonzada@gmail.com">pethersonzada@gmail.com</a></p><p><a href="https://petherson-dev.vercel.app">petherson-dev.vercel.app</a> · <a href="https://github.com/pethersonzada">github.com/pethersonzada</a> · <a href="https://www.linkedin.com/in/pethersonzada/">LinkedIn</a></p></header>
    <section><h2>Perfil</h2><p>Estudante de Análise e Desenvolvimento de Sistemas com projetos de aplicações web e mobile. Integro interfaces, APIs e bancos de dados e testo fluxos de autenticação, autorização e falha de serviços.</p></section>

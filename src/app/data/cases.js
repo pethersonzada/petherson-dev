@@ -18,7 +18,7 @@ export const cases = [
     ],
     sections: [
       [
-        "Presença que muda o roteiro",
+        "Problema real: presença que muda o roteiro",
         "Uma lista fixa de alunos diz pouco sobre quem vai hoje. No BeVans, a presença pertence a uma data e a um sentido. O motorista organiza a turma, aprova passageiros e abre uma execução da viagem com as paradas previstas.",
       ],
       [
@@ -26,23 +26,23 @@ export const cases = [
         "Fui responsável por todo o desenvolvimento técnico do BeVans: aplicativo Android, backend Java, banco de dados, plataforma web, assistente de suporte e infraestrutura. O projeto foi apresentado pelo grupo na UNINASSAU em novembro de 2026. Entre as decisões técnicas estão o cálculo da próxima parada do passageiro e a adaptação do painel web a telas pequenas.",
       ],
       [
-        "Do cadastro ao embarque",
+        "Arquitetura e solução: do cadastro ao embarque",
         "O motorista define capacidade, origem e destino e revisa a turma antes de salvar. O passageiro solicita vínculo e informa se vai, volta ou faz os dois trechos. Separar turma, presença e execução permite iniciar outra viagem no mesmo dia.",
       ],
       [
-        "Como as paradas são ordenadas",
+        "Decisão técnica: ordenação das paradas",
         "Na API de rotas públicas, o OR-Tools mantém o primeiro e o último ponto e busca uma sequência para os intermediários. O custo usa distância geográfica. Trânsito e duração real do percurso ficam fora desse cálculo.",
       ],
       [
-        "Identidade e localização",
+        "Decisão técnica: identidade e localização",
         "O cliente envia o token do Firebase à API. O backend valida a identidade e aplica as regras de acesso. Durante a execução, os clientes consultam posições da viagem. A interface distingue posição atualizada de registro antigo.",
       ],
       [
-        "O que foi validado",
+        "Aprendizados e validação",
         "Na homologação documentada com dois emuladores Android, a turma sobreviveu ao reinício do app. As duas contas reconheceram a mesma viagem de ida. A equipe preparou vínculo e presença via HTTP nessa rodada.",
       ],
       [
-        "Limite atual",
+        "Limitações e próximos testes",
         "A evidência de emulador cobre a troca de dados. Avaliar atualização de GPS, desvio de rota e chegada ao ponto durante um percurso físico exige um teste de campo.",
       ],
     ],
@@ -75,7 +75,7 @@ export const cases = [
     stack: ["Next.js", "React", "CSS", "Figma"],
     sections: [
       [
-        "Da busca ao pedido",
+        "Problema real: da busca ao pedido",
         "Na disciplina de Front-End Frameworks, o desafio foi mostrar como alguém encontra um serviço doméstico e chega ao resumo do pedido. O repositório reúne o arquivo de design e as telas implementadas.",
       ],
       [
@@ -83,11 +83,11 @@ export const cases = [
         "Implementei páginas de serviços, adaptei a navegação e os cupons para telas menores e acrescentei confirmações aos formulários. Categorias, perfis, cupons e checkout têm componentes próprios, organizados por etapa da jornada.",
       ],
       [
-        "Decisão de implementação",
+        "Arquitetura e decisões técnicas: checkout",
         "A escolha do meio de pagamento vive no estado do componente React. Ao confirmar cartão, o componente verifica o preenchimento dos campos e mostra uma mensagem se faltar informação. A conclusão navega para uma tela de confirmação.",
       ],
       [
-        "O que a demo permite avaliar",
+        "Aprendizados e limites da demonstração",
         "Dá para percorrer as categorias e avaliar textos, hierarquia e transições do pedido. O checkout é simulado. Cobrança, conciliação e persistência de transações ficam fora do escopo. Use apenas dados fictícios ao explorar a demo.",
       ],
     ],
@@ -115,7 +115,7 @@ export const cases = [
     stack: ["Python", "FastAPI", "SQLAlchemy", "SQLite", "Docker Compose"],
     sections: [
       [
-        "De um sistema a três serviços",
+        "Problema real: de um sistema a três serviços",
         "O desafio foi dividir um help desk monolítico sem obrigar o usuário a trocar de interface. O gateway preserva os caminhos usados pela tela e encaminha as requisições para Usuários, Inventário ou Chamados.",
       ],
       [
@@ -123,15 +123,15 @@ export const cases = [
         "Configurei o gateway e os bancos por serviço, adaptei as chamadas HTTP e escrevi testes de integração e autorização. O repositório conserva o monólito para comparação com a versão executada pelo Docker Compose.",
       ],
       [
-        "Dados e autorização",
+        "Arquitetura e solução: dados e autorização",
         "Cada serviço grava no próprio SQLite. O chamado guarda referências lógicas ao solicitante e ao equipamento. Quando precisa consultar outro serviço, encaminha o JWT da pessoa autenticada e limita o tempo de espera.",
       ],
       [
-        "Quando o inventário cai",
+        "Decisão técnica: indisponibilidade do inventário",
         "Abrir um chamado vinculado a equipamento exige consultar Inventário. Se ele parar, a operação retorna HTTP 503. Listar chamados e abrir um chamado sem equipamento continuam disponíveis. A suíte inclui um teste específico para essa falha.",
       ],
       [
-        "Limitação conhecida",
+        "Aprendizados e limitações",
         "Uma mudança de perfil pode levar até a expiração do token para surtir efeito nos serviços consumidores. As notificações ficam no serviço de chamados. O projeto documenta a fila assíncrona como evolução futura.",
       ],
     ],

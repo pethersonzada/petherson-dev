@@ -30,6 +30,8 @@ function lerPreferencia() {
 
 export default function Medicao({ slugs }) {
   const path = usePathname();
+  const en = path === "/en" || path.startsWith("/en/");
+  const localPath = en ? (path.slice(3) || "/") : path;
   const anterior = useRef(null);
   const ultimaMedida = useRef(null);
   const id = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
@@ -44,8 +46,8 @@ export default function Medicao({ slugs }) {
       ultimaMedida.current = path;
       enviar(contexto);
       // Também conta a entrada atual quando a pessoa consente no meio da visita.
-      if (path === "/projetos") enviar({ ...contexto, sinal: { nome: "project_view" } });
-      if (slugs.some(s => path === "/projetos/" + s)) enviar({ ...contexto, sinal: { nome: "case_study_view" } });
+      if (localPath === "/projetos") enviar({ ...contexto, sinal: { nome: "project_view" } });
+      if (slugs.some(s => localPath === "/projetos/" + s)) enviar({ ...contexto, sinal: { nome: "case_study_view" } });
     }
     function medir(event) {
       const nome = event.detail?.nome;
@@ -53,31 +55,31 @@ export default function Medicao({ slugs }) {
     }
     window.addEventListener("portfolio:evento", medir);
     return () => window.removeEventListener("portfolio:evento", medir);
-  }, [id, aceito, path, slugs]);
+  }, [id, aceito, path, localPath, slugs]);
 
   useEffect(() => {
     if (anterior.current === path) return;
     anterior.current = path;
-    if (path === "/projetos") sinalizar("project_view");
-    const projeto = slugs.find(slug => path === "/projetos/" + slug);
+    if (localPath === "/projetos") sinalizar("project_view");
+    const projeto = slugs.find(slug => localPath === "/projetos/" + slug);
     if (projeto) sinalizar("case_study_view", { projeto });
-  }, [path, slugs]);
+  }, [path, localPath, slugs]);
 
   useEffect(() => {
     function aoClicar(event) {
       const link = event.target.closest?.("a[data-evento]");
       if (!link || !acoes.has(link.dataset.evento)) return;
-      const projeto = slugs.find(slug => path === "/projetos/" + slug);
+      const projeto = slugs.find(slug => localPath === "/projetos/" + slug);
       sinalizar(link.dataset.evento, projeto ? { projeto } : {});
     }
     document.addEventListener("click", aoClicar);
     return () => document.removeEventListener("click", aoClicar);
-  }, [path, slugs]);
+  }, [path, localPath, slugs]);
   if (!disponivel) return null;
   return <label className="wrap medicao"><input type="checkbox" checked={aceito} onChange={e => {
     const valor = e.target.checked;
 
     try { localStorage.setItem("portfolio:medicao", valor ? "sim" : "nao"); } catch {}
     window.dispatchEvent(new Event("portfolio:preferencia"));
-  }} /> Permitir que Miguel meça páginas e cliques com Umami. Opcional. Retenção de até seis meses no painel. Desmarque para parar.</label>;
+  }} /> {en?"Allow Miguel to measure page views and clicks with Umami. Optional. Up to six months of retention in the dashboard. Uncheck to stop.":"Permitir que Miguel meça páginas e cliques com Umami. Opcional. Retenção de até seis meses no painel. Desmarque para parar."}</label>;
 }
