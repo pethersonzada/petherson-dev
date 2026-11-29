@@ -31,10 +31,10 @@ export const projetos = [
     "vought-connect",
   ],
   [
-    "Captura facial",
-    "Dados",
-    "Experimentos de reconhecimento facial com LBPH e face_recognition.",
-    "face-capture",
+    "OCI Instance Hunter",
+    "Automação",
+    "Script Python com SDK OCI, descoberta de imagem e domínio, tentativas limitadas e backoff para provisionamento; execução via GitHub Actions.",
+    "oci-instance-hunter",
   ],
   [
     "Cadastro automatizado",

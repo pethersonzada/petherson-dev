@@ -78,7 +78,7 @@ const originalCases = [
   ],
   [
     "O que eu construí",
-    "O projeto começou como uma interface em Next.js. Evoluí o sistema com PostgreSQL, Prisma, migrations e autenticação por sessão. Implementei pedidos, orçamentos, reservas e avaliações no modo com banco, além de um Design System com Inter, componentes responsivos, demonstração isolada no navegador, recuperação de senha com tokens descartáveis em hash e limites de escrita."
+    "O projeto começou como uma interface em Next.js. Evoluí o sistema com PostgreSQL, Prisma, migrations e autenticação por sessão. Implementei pedidos, orçamentos, reservas e avaliações no modo com banco, além de um Design System com Inter, componentes responsivos, demonstração isolada no navegador, recuperação de senha com tokens descartáveis em hash e limites de escrita. A revisão 324dc41 inclui identidade visual oficial e onboarding demo; sem DATABASE_URL, a produção pode iniciar em demo. Falha de banco configurado não aciona troca silenciosa. Envio real de recuperação exige Resend configurado."
   ],
   [
     "Evidências e testes",
@@ -125,7 +125,7 @@ const originalCases = [
         "https://marketplace-services-zeta.vercel.app/home",
       ],
       ["Código e arquivo Figma", github + "marketplace-services"],
-      ["CI de qualidade e banco", "https://github.com/pethersonzada/marketplace-services/actions/runs/46257083732"],
+      ["CI de qualidade e banco", "https://github.com/pethersonzada/marketplace-services/actions/runs/46257695260"],
     ],
   },
   {
