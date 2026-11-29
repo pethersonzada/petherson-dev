@@ -1,9 +1,13 @@
 "use client";
 import { sinalizar } from "./Medicao";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+const subscribe=()=>()=>{};
+const clientReady=()=>true;
+const serverReady=()=>false;
 const email = "pethersonzada@gmail.com";
 export default function Contato({en=false}) {
   const [status, setStatus] = useState("");
+  const ready=useSyncExternalStore(subscribe,clientReady,serverReady);
   async function copiar() {
     try {
       await navigator.clipboard.writeText(email);
@@ -22,7 +26,7 @@ export default function Contato({en=false}) {
       </p>
       <div className="actions">
         <a className="button primary" data-evento="email_click" href={`mailto:${email}`}>{email}</a>
-        <button type="button" onClick={copiar}>
+        <button type="button" disabled={!ready} onClick={copiar}>
           {en?"Copy email":"Copiar e-mail"}
         </button>
         <a className="button" data-evento="linkedin_click" href="https://www.linkedin.com/in/pethersonzada">LinkedIn ↗</a>
