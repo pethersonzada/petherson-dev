@@ -42,12 +42,12 @@ export const additionalCases=[
     ],
     "links": [
       [
-        "Abrir DevProof",
-        "https://devproof-six.vercel.app"
-      ],
-      [
         "Código do DevProof",
         "https://github.com/pethersonzada/devproof"
+      ],
+      [
+        "Abrir DevProof",
+        "https://devproof-six.vercel.app"
       ],
       [
         "CI do DevProof",
@@ -173,12 +173,12 @@ export const additionalEnglishCases=[
     ],
     "links": [
       [
-        "Open DevProof",
-        "https://devproof-six.vercel.app"
-      ],
-      [
         "DevProof source",
         "https://github.com/pethersonzada/devproof"
+      ],
+      [
+        "Open DevProof",
+        "https://devproof-six.vercel.app"
       ],
       [
         "DevProof CI",
