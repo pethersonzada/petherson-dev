@@ -54,7 +54,7 @@ test("Navegação por teclado, filtro e retorno ao case", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Catálogo completo" }).click();
   await page.getByRole("button", { name: "Automação" }).click();
-  await expect(page.locator(".catalog-browser").getByRole("status")).toHaveText("1 projeto");
+  await expect(page.locator(".catalog-browser").getByRole("status")).toHaveText("2 projetos");
   await page.getByRole("link", { name: "Ver case BeVans" }).click();
   await expect(page.locator("h1")).toHaveText("BeVans");
   await page.getByRole("link", { name: "Todos os projetos" }).click();
