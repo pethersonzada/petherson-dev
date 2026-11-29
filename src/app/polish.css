@@ -384,3 +384,6 @@ header.bar nav a{font-size:.82rem}
 @media(max-width:430px){.quick-trigger kbd{display:none}.header-controls{flex-shrink:1;gap:.25rem}.header-controls .language-switch a{min-width:38px}.quick-inner{padding:.8rem}}
 @media(max-width:360px){header.bar .header-controls{margin-left:auto}.brand .brand-name{font-size:.9rem}}
 @media print{.quick-dialog,.quick-trigger{display:none!important}}
+
+/* Avoid an expensive composited mask and scroll animations during mobile first paint. */
+@media(max-width:760px){.hero::before{mask-image:none;background-image:radial-gradient(ellipse at 85% 20%,color-mix(in srgb,var(--amber) 8%,transparent),transparent 65%);background-size:100% 100%}.project,.evidence-grid article,.github-card{animation:none!important;transform:none!important}}

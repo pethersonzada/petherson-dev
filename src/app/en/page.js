@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../components/StaticImage";
 import Link from "next/link";
 import { englishCases } from "../data/english";
 import { pageMeta, origin } from "../data/site";

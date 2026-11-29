@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  async redirects(){return [{source:"/en/projects",destination:"/en/projetos",permanent:true},{source:"/en/projects/:slug",destination:"/en/projetos/:slug",permanent:true}];},
   async headers() {
     return [{
       source: "/:path*",

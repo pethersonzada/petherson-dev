@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "./components/StaticImage";
 import Trajectory from "./components/Trajectory";
 import Evidence from "./components/Evidence";
 import GithubActivity from "./components/GithubActivity";
