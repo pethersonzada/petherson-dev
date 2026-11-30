@@ -208,3 +208,35 @@
   .route-catalog-end .button{width:100%}
  }
 }
+
+/* Finishing pass: keep the existing route typography, colors and layout. */
+@media screen{
+ .rota-home.career-hero h1{letter-spacing:-.018em;font-size:clamp(2rem,3.65vw,3.3rem);max-width:none}
+ .rota-home.career-hero h1>span{display:block}
+ .hero-nowrap{white-space:nowrap}
+ .rota-home .route-profile-links{align-items:baseline}
+ .rota-home .route-profile-links .resume-secondary{margin:0;line-height:inherit}
+ .route-progress .route-van{background:transparent!important;border:0!important;box-shadow:none!important;filter:none!important;outline:none!important}
+ [data-route-stop]::before{background:transparent;color:var(--ink);border:0}
+ .route-progress{z-index:2}
+ html:has(.rota-study),html:has(.rota-catalog){--route-paper:#faf7f0;--route-ink:#292827;--route-brick:#843429;--route-ochre:#d5a13c;--route-muted:#575451;--route-rule:#cec5b7;--bg:var(--route-paper);--ink:var(--route-ink);--dim:var(--route-muted);--line:var(--route-rule);--panel:#fffdf8;--soft:#f0ebe2;--control-border:#82786a;--amber:var(--route-brick);--accent-ink:#fff7e9;--type-title:var(--font-rota),Georgia,serif}
+ html[data-theme=dark]:has(.rota-study),html[data-theme=dark]:has(.rota-catalog){--route-paper:#1f2024;--route-ink:#f5f1e8;--route-muted:#c9c4bb;--route-rule:#68676a;--route-brick:#f0be82;--route-ochre:#e99371;--panel:#292a30;--soft:#313239;--control-border:#a09b94;--accent-ink:#25251e}
+ .rota-study>header{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);align-items:center;gap:2rem;padding:1.5rem 0 2rem}
+ .rota-study>header h1{font-family:var(--type-title);font-size:clamp(2.7rem,5.2vw,4.5rem);line-height:1.06;letter-spacing:-.035em}
+ .rota-study .route-case-copy{min-width:0}
+ .project-motif{margin:0;background:var(--project-surface);color:var(--project-strong);border:1px solid var(--project-accent);padding:1.2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:1rem}
+ .project-motif svg{width:100%;max-height:150px}
+ .project-motif figcaption{font-weight:750;font-size:1rem;overflow-wrap:anywhere}
+ .project-motif figcaption span{display:block;font-size:.77rem;font-weight:500;margin-top:.35rem}
+ .rota-study .advanced-details{border-block:3px double var(--line)}
+ .rota-study .case-navigation{border-top:3px double var(--line);border-bottom:1px solid var(--line)}
+ .rota-study #decisoes>section h2,.rota-study #telas>h2,.rota-study #codigo>h2{font-family:var(--type-title)}
+ .rota-catalog>h1{font-family:var(--type-title);font-size:clamp(2.6rem,5vw,4rem);margin-top:1rem}
+ .rota-catalog>section{border-top:3px double var(--line);padding-top:1.2rem;margin-top:1.8rem}
+ .rota-catalog .project-identity{border-radius:4px}
+ .catalog-motif{align-self:flex-end;margin-bottom:-1.8rem;width:48px;height:42px;color:var(--project-accent)}
+ .catalog-motif svg{width:100%;height:100%}
+ .rota-catalog .project-content .kicker{max-width:calc(100% - 52px)}
+ @media(min-width:1000px){.rota-home.career-hero h1>span{white-space:nowrap}.rota-home.career-hero h1{font-size:clamp(2.35rem,3.45vw,3.15rem)}}
+ @media(max-width:760px){.rota-home.career-hero h1{font-size:clamp(1.95rem,7.6vw,2.7rem);line-height:1.1}.road-landscape{max-height:110px}.road-engraving figcaption{font-size:.65rem}.rota-study>header{grid-template-columns:minmax(0,1fr);gap:1rem;padding:1.2rem 0}.project-motif{max-width:360px;padding:.8rem}.project-motif svg{max-height:90px}.rota-study>header h1{font-size:clamp(2.4rem,9.5vw,3.4rem)}}
+}

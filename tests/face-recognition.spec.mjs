@@ -9,7 +9,7 @@ for(const en of [false,true]){
   await expect(page.locator("html")).toHaveAttribute("lang",en?"en":"pt-BR");
   await expect(page.getByRole("heading",{level:1,name:"Face Recognition"})).toBeVisible();
   await expect(page.locator("#contribuicao")).toContainText("SQLite");
-  await expect(page.locator("#evidencias")).toContainText(en?"passed on retry":"passou na reexecução");
+  await expect(page.locator("#evidencias")).toContainText(en?"End-to-end integration with fictional data":"A integração ponta a ponta com dados fictícios");
   await expect(page.locator("#codigo a[href$=\"46262116872\"]")).toHaveText(en?/Passing end-to-end retry/:/reexecutado e aprovado/);
   await expect(page.locator("#evidencias")).not.toContainText(/\b\d{11}\b/);
   await page.locator("#detalhes > summary").click();
