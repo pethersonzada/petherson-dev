@@ -22,8 +22,10 @@ export const faceCase={
   "images": [
     [
       "face-recognition-landing",
-      "Captura da landing page publicada do Face Recognition, com logo oficial, chamada de presença local e painel desktop ilustrativo."
-    ]
+      "Captura da landing page do Face Recognition na revisão visual, com logo oficial e caderneta de presença ilustrativa."
+    ],
+    ["face-recognition-desktop","Janela real de operação local do aplicativo desktop, em ambiente de teste sem câmera ou pessoas reais."],
+    ["face-recognition-pessoas","Tela real de cadastro e biometria, com banco de teste vazio."]
   ],
   "sections": [
     [
@@ -89,7 +91,7 @@ export const faceCase={
       "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46261227516"
     ],
     [
-      "Teste ponta a ponta reexecutado e aprovado",
+      "Integração ponta a ponta aprovada",
       "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46262116872"
     ],
     [
@@ -122,8 +124,10 @@ export const englishFaceCase={
   "images": [
     [
       "face-recognition-landing",
-      "Screenshot of the live Face Recognition landing page, with official logo, local attendance headline and illustrative desktop panel."
-    ]
+      "Screenshot of the Face Recognition landing page in the visual review, with its official logo and illustrative attendance ledger."
+    ],
+    ["face-recognition-desktop","Actual local operation window of the desktop app, in a test environment without a camera or real people."],
+    ["face-recognition-pessoas","Actual enrollment and biometric registration screen, with an empty test database."]
   ],
   "sections": [
     [
@@ -189,7 +193,7 @@ export const englishFaceCase={
       "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46261227516"
     ],
     [
-      "Passing end-to-end retry",
+      "Passing end-to-end integration",
       "https://github.com/pethersonzada/face-recognition-desktop/actions/runs/46262116872"
     ],
     [
