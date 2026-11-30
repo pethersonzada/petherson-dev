@@ -116,3 +116,14 @@ for(const [width,height] of [[1366,768],[390,844],[360,800]])test("The route con
  await page.evaluate(()=>scrollTo(0,0));
  await expect.poll(coords).toEqual(frozen);
 });
+
+// The road is measured against the actual footer. No deferred section may substitute an estimated height.
+test("Home sections retain their full layout before scrolling",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/",{waitUntil:"domcontentloaded"});
+ await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
+ await page.evaluate(()=>document.fonts.ready);
+ const sections=await page.locator(".hero.rota-home~section").evaluateAll(nodes=>nodes.map(node=>({id:node.id,visibility:getComputedStyle(node).contentVisibility||"visible"})));
+ expect(sections.some(section=>section.id==="contato")).toBe(true);
+ expect(sections.every(section=>section.visibility==="visible")).toBe(true);
+});
