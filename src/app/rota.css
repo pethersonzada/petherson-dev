@@ -332,8 +332,8 @@
  .route-bevans.career-flagship{margin-top:0}
  .route-progress{position:absolute;pointer-events:none;overflow:visible;z-index:2}
  .route-continuation{overflow:hidden}
- .route-continuation [data-road-edge]{stroke-width:32px;stroke-linejoin:round;stroke-linecap:round}
- .route-continuation [data-road-fill]{stroke-width:25px;stroke-linejoin:round;stroke-linecap:round}
+ .route-continuation [data-road-edge]{stroke-width:32px;stroke-linejoin:round;stroke-linecap:butt}
+ .route-continuation [data-road-fill]{stroke-width:25px;stroke-linejoin:round;stroke-linecap:butt}
  .route-continuation [data-road-marking]{stroke-width:2.5px;stroke-dasharray:13 10}
  .route-progress .route-van{width:129px;height:auto;transform:translate(-50%,-50%) rotate(var(--van-angle,0deg)) scaleX(var(--van-flip,1));color:var(--home-wine)}
  @media(max-width:760px){

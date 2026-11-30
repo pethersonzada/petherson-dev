@@ -31,6 +31,9 @@ export default function RoadProgress(){
    svg.setAttribute("viewBox","0 0 "+width+" "+height);
    const origin=svg.getBoundingClientRect(),x0=origin.left,y0=origin.top;
    const m=landscape.getScreenCTM();if(!m)return;
+   // Match the foreground ribbon exactly at its open cross-section.
+   const scale=Math.hypot(m.a,m.b);
+   edge.style.strokeWidth=(34*scale)+"px";road.style.strokeWidth=(24*scale)+"px";marking.style.strokeWidth=(2.2*scale)+"px";
    const len=landscape.getTotalLength();
    const points=Array.from({length:97},(_,i)=>{
     const p=landscape.getPointAtLength(len*i/96);
@@ -54,7 +57,7 @@ export default function RoadProgress(){
      " C "+(rail+30)+" "+baseline+" "+rail+" "+(turn-45)+" "+rail+" "+turn+
      " C "+rail+" "+(turn+18)+" "+rail+" "+(stopY[0]-18)+" "+rail+" "+stopY[0];
     const tail=" L "+rail+" "+stopY[2];
-    const continuation="M "+x+" "+y+bend+tail;
+    const continuation="M "+(x+1)+" "+y+bend+tail;
     for(const path of [edge,road,marking])path.setAttribute("d",continuation);
     track.setAttribute("d",prefix+bend);
     firstLength=track.getTotalLength();

@@ -4,7 +4,7 @@ export function VanDrawing({className}){
 // Original vector engraving: sky, serra and road. The moving van is rendered
 // only by RoadProgress, on the same road centreline as this illustration.
 export function RoadEngraving(){
- return <svg className="road-landscape" aria-hidden="true" focusable="false" viewBox="0 0 540 300" preserveAspectRatio="xMidYMax meet">
+ return <svg className="road-landscape" aria-hidden="true" focusable="false" viewBox="0 0 540 300" preserveAspectRatio="xMaxYMax meet">
   <defs>
    <pattern id="rota-sky-cuts" width="96" height="27" patternUnits="userSpaceOnUse"><path d="M5 5h26m12 0h37M0 14h15m10 0h53m9 0h9M18 23h45m11 0h15" stroke="var(--route-paper)" strokeWidth="1.5" opacity=".56"/></pattern>
    <pattern id="rota-earth-cuts" width="17" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M4 1v15m8-7v14" stroke="var(--route-paper)" strokeWidth="1.8" opacity=".7"/></pattern>
