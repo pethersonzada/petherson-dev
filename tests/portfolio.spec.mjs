@@ -41,7 +41,7 @@ for (const route of routes) {
     expect(errors).toEqual([]);
   });
 }
-test("Navegação por teclado, filtro e retorno ao case", async ({ page }) => {
+test("Navegação por teclado e retorno ao catálogo", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
   await expect(page.getByText("Pular para o conteúdo")).toBeFocused();
@@ -51,8 +51,15 @@ test("Navegação por teclado, filtro e retorno ao case", async ({ page }) => {
   await expect(page).toHaveURL(/\/projetos\/bevans$/);
   await page.getByRole("link",{name:"Todos os projetos"}).click();
   await expect(page).toHaveURL(/\/projetos$/);
+  await expect(page.locator("h1")).toHaveText("Projetos");
+});
+// A segunda jornada começa em uma página nova, sem misturar goto com navegação SPA pendente.
+test("Catálogo, filtro e retorno ao case", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator(".route-index")).toBeVisible();
   await page.getByRole("link", { name: "Catálogo completo" }).click();
+  await expect(page).toHaveURL(/\/projetos$/);
+  await expect(page.locator("h1")).toHaveText("Projetos");
   await page.getByRole("button", { name: "Automação" }).click();
   await expect(page.locator(".catalog-browser").getByRole("status")).toHaveText("2 projetos");
   await page.getByRole("link", { name: "Ver case BeVans" }).click();
