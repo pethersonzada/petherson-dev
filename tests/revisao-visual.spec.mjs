@@ -9,6 +9,8 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[390,844]])
   await expect(page.locator("#projetos .project h3")).toHaveText(["DevProof",en?"Service Marketplace":"Marketplace de Serviços"]);
   await expect(page.locator(".career-hero .actions a")).toHaveCount(2);
   await expect(page.locator(".road-landscape")).toBeVisible();
+  await expect(page.getByRole("heading",{name:en?"Featured projects":"Projetos em destaque",exact:true})).toBeVisible();
+  await expect(page.getByRole("link",{name:en?/Browse all six cases/:/Ver os 6 estudos de caso/})).toBeVisible();
   await expect(page.locator("[data-route-stop]")).toHaveCount(3);
   await expect.poll(()=>page.locator(".route-progress").evaluate(el=>Math.abs(el.getBoundingClientRect().height-el.firstElementChild.getBoundingClientRect().height))).toBeLessThan(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
