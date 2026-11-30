@@ -1,0 +1,126 @@
+name: Atualizar capturas reais da rota
+on:
+  push:
+    branches: [revisao-portfolio]
+    paths: ['.github/workflows/revisao-capturas.yml']
+permissions:
+  contents: read
+jobs:
+  marketplace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperar capturas do CI aprovado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/marketplace-shots
+          gh run download 46405051233 --repo pethersonzada/marketplace-services --name portfolio-screenshots --dir /tmp/marketplace-shots
+          test "$(find /tmp/marketplace-shots -name '*.webp' | wc -l)" -eq 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots-marketplace
+          path: /tmp/marketplace-shots/*.webp
+  rm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: pethersonzada/rm-control-frontend
+          ref: bb1a7ff739bbb45944d82393ab84616867d0bce2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build:demo
+      - run: npx playwright install --with-deps chromium
+      - name: Capturar fluxo sintético local
+        run: |
+          mkdir -p /tmp/rm-shots
+          npm run preview -- --port 4173 --strictPort >/tmp/rm-preview.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 25); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import { expect } from '@playwright/test';
+          const browser=await chromium.launch();
+          try{
+            const page=await browser.newPage({viewport:{width:1280,height:850},reducedMotion:'reduce'});
+            await page.goto('http://127.0.0.1:4173');
+            await page.getByRole('link',{name:'Importar dados'}).click();
+            await page.getByLabel('Cenário de importação').selectOption('list');
+            await page.getByRole('button',{name:'Analisar dados'}).click();
+            await expect(page.getByRole('button',{name:'Confirmar importação'})).toBeVisible();
+            await page.screenshot({path:'/tmp/rm-shots/rm-control-import.jpg',type:'jpeg',quality:83,animations:'disabled'});
+            await page.getByRole('button',{name:'Confirmar importação'}).click();
+            await expect(page.getByText('1 chamado(s) salvo(s).')).toBeVisible();
+            for(const scenario of ['details','history']){
+              await page.getByLabel('Cenário de importação').selectOption(scenario);
+              await page.getByRole('button',{name:'Analisar dados'}).click();
+              await page.getByRole('button',{name:'Confirmar importação'}).click();
+              await expect(page.getByText('1 chamado(s) salvo(s).')).toBeVisible();
+            }
+            await page.getByRole('link',{name:'Visão geral'}).click();
+            await expect(page.locator('.dashboard-finance .recharts-surface').first()).toBeVisible();
+            await page.screenshot({path:'/tmp/rm-shots/rm-control-overview.jpg',type:'jpeg',quality:83,animations:'disabled'});
+            await page.getByRole('link',{name:'Chamados'}).click();
+            await expect(page.getByRole('button',{name:'90001'})).toBeVisible();
+            await page.screenshot({path:'/tmp/rm-shots/rm-control-tickets.jpg',type:'jpeg',quality:83,animations:'disabled'});
+          }finally{await browser.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots-rm
+          path: /tmp/rm-shots/*.jpg
+  face:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperar capturas aprovadas da revisão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/face-web /tmp/face-desktop /tmp/face-shots
+          gh run download 46409931380 --repo pethersonzada/face-recognition-frontend --name revisao-visual-face-web --dir /tmp/face-web
+          gh run download 46409950820 --repo pethersonzada/face-recognition-desktop --name revisao-visual-face-desktop --dir /tmp/face-desktop
+          python -m pip install pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          im=Image.open('/tmp/face-web/light-1366.png').convert('RGB')
+          im.crop((0,0,1280,850)).save('/tmp/face-shots/face-recognition-landing.jpg',quality=85)
+          for source,dest in [('depois-operacao.png','face-recognition-desktop'),('depois-pessoas.png','face-recognition-pessoas')]:
+              im=Image.open(Path('/tmp/face-desktop')/source).convert('RGB')
+              im.save(Path('/tmp/face-shots')/(dest+'.jpg'),quality=85)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots-face
+          path: /tmp/face-shots/*.jpg
+  importar:
+    needs: [marketplace, rm, face]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: revisao-portfolio
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shots-*
+          path: /tmp/rota-shots
+          merge-multiple: true
+      - name: Verificar e registrar somente as imagens
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(find /tmp/rota-shots -type f | wc -l)" -eq 12
+          for f in /tmp/rota-shots/*; do
+            case "$(basename "$f")" in marketplace*.webp|rm-control-*.jpg|face-recognition-*.jpg) cp "$f" public/cases/;; *) exit 1;; esac
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/cases
+          git diff --cached --stat
+          git diff --cached --quiet && exit 0
+          git commit -m 'Atualizando capturas reais com interfaces atuais e dados sintéticos'
+          git push origin HEAD:refs/heads/revisao-portfolio
