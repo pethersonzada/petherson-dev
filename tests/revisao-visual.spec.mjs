@@ -27,6 +27,7 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   if(width<=760){await expect(page.locator(".route-progress")).toHaveAttribute("data-mobile","true");await expect(page.locator(".route-continuation [data-road-fill]")).not.toHaveAttribute("d",/./);}else await expect(page.locator(".route-continuation [data-road-fill]")).toHaveAttribute("d",/^M /);
   const artwork=await page.locator(".road-landscape").boundingBox(),copy=await page.locator(".route-hero-copy").boundingBox();
   if(width>=1000)expect(artwork.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);else expect(artwork.y).toBeGreaterThanOrEqual(copy.y+copy.height-1);
+  const inkRight=await page.locator(".road-landscape").evaluate(svg=>new DOMPoint(540,150).matrixTransform(svg.getScreenCTM()).x);expect(Math.abs(inkRight-width)).toBeLessThanOrEqual(2);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:testInfo.outputPath("home.png"),animations:"disabled"});
