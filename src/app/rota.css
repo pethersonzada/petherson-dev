@@ -348,3 +348,20 @@
   .route-progress .route-van{width:84px}
  }
 }
+
+/* The home route reaches the footer; reserve a narrow, clear lane at every width. */
+@media screen{
+ html[data-defer-paint=true] .rota-home~section{content-visibility:visible;contain-intrinsic-size:none}
+ .rota-home .route-progress{left:calc((1168px - 100vw)/2);top:0;max-height:none}
+ @media(max-width:1320px){
+  html:has(.rota-home) main.wrap,html:has(.rota-home) footer.wrap{width:calc(100% - 92px);margin-left:76px;margin-right:16px}
+  .rota-home .route-progress{left:-76px}
+  .rota-home .route-engraving-panel.career-profile{margin-right:-16px}
+ }
+ @media(max-width:760px){
+  html:has(.rota-home) main.wrap,html:has(.rota-home) footer.wrap{width:calc(100% - 64px);margin-left:48px;margin-right:16px}
+  .rota-home .route-progress{left:-48px;max-height:none}
+  .rota-home .route-van{width:84px}
+  .rota-home.career-hero{padding-bottom:2.25rem}
+ }
+}

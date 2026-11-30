@@ -24,7 +24,8 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await expect(page.getByRole("link",{name:en?/Browse all six cases/:/Ver os 6 estudos de caso/})).toBeVisible();
   await expect(page.locator("[data-route-stop]")).toHaveCount(3);
   await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
-  if(width<=760){await expect(page.locator(".route-progress")).toHaveAttribute("data-mobile","true");await expect(page.locator(".route-continuation [data-road-fill]")).not.toHaveAttribute("d",/./);}else await expect(page.locator(".route-continuation [data-road-fill]")).toHaveAttribute("d",/^M /);
+  await expect(page.locator(".route-progress")).toHaveAttribute("data-mobile",String(width<=760));
+  await expect(page.locator(".route-continuation [data-road-fill]")).toHaveAttribute("d",/^M /);
   const artwork=await page.locator(".road-landscape").boundingBox(),copy=await page.locator(".route-hero-copy").boundingBox();
   if(width>=1000)expect(artwork.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);else expect(artwork.y).toBeGreaterThanOrEqual(copy.y+copy.height-1);
   const inkRight=await page.locator(".road-landscape").evaluate(svg=>new DOMPoint(540,150).matrixTransform(svg.getScreenCTM()).x);expect(Math.abs(inkRight-width)).toBeLessThanOrEqual(2);
