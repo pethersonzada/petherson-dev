@@ -223,3 +223,19 @@ test("Demonstração BeVans permite percorrer as capturas reais",async({page})=>
   await expect(page.locator(".demo-copy h3")).toHaveText("Consultar rotas públicas");
   await expect(page.locator("#demonstracao").getByRole("button",{name:"Próxima →"})).toBeDisabled();
 });
+
+
+test("Destaque BeVans mostra capturas reais do painel e GPS", async ({page}) => {
+  for (const route of ["/", "/en"]) {
+    await page.goto(route);
+    const showcase=page.locator(".bevans-showcase");
+    await expect(showcase).toHaveCount(1);
+    await expect(showcase.locator("img")).toHaveCount(2);
+    for (const name of ["bevans-painel-atual.jpg","bevans-rota-escura.jpg"]) {
+      const img=showcase.locator("img").filter({hasNotText:"never-matches-this"});
+      const sources=await img.evaluateAll(nodes=>nodes.map(n=>decodeURIComponent(n.getAttribute("src")||"")));
+      expect(sources.some(src=>src.includes(name))).toBeTruthy();
+    }
+    await expect(showcase).toHaveAttribute("href",route==="/" ? "/projetos/bevans" : "/en/projetos/bevans");
+  }
+});
