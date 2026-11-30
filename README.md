@@ -43,3 +43,7 @@ Sem essas variáveis o site continua funcionando. Configure na Vercel e publique
 - Conferir o download dos currículos PT e EN. / Check both résumé downloads.
 - Executar lint, build e testes antes da publicação. / Run lint, build and tests before release.
 - Após o deploy, conferir canonical, hreflang e links externos no domínio publicado. / Check canonical, hreflang and external links after deployment.
+
+### Revisão local / Local review
+
+Com `npm run dev` em execução, abra `http://localhost:3000` e `http://localhost:3000/en` (ou a porta informada pelo terminal). Verifique a navegação por teclado, os links de contato e os cases em ambas as línguas. / With the development server running, check keyboard navigation, contact links and case studies in both languages.
