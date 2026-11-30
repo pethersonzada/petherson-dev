@@ -10,11 +10,11 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[390,844]])
   await expect(page.locator(".career-hero .actions a")).toHaveCount(2);
   await expect(page.locator(".road-landscape")).toBeVisible();
   await expect(page.locator("[data-route-stop]")).toHaveCount(3);
-  await expect(page.locator(".route-progress-fill")).toHaveCSS("height",await page.locator(".route-progress").evaluate(el=>getComputedStyle(el).height));
+  await expect.poll(()=>page.locator(".route-progress").evaluate(el=>Math.abs(el.getBoundingClientRect().height-el.firstElementChild.getBoundingClientRect().height))).toBeLessThan(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:testInfo.outputPath("home.png"),animations:"disabled"});
-  if(browserName==="chromium"&&process.env.REVIEW_SCREENSHOTS==="1"&&!en)await logCapture(page,"home-"+width);
+  if(browserName==="chromium"&&process.env.REVIEW_SCREENSHOTS==="1"&&!en){await logCapture(page,"home-"+width);await page.screenshot({path:testInfo.outputPath("home-full.png"),fullPage:true,animations:"disabled"});}
   await page.emulateMedia({colorScheme:"dark"});
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
   await page.screenshot({path:testInfo.outputPath("home-dark.png"),animations:"disabled"});
@@ -32,6 +32,7 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[390,844]])
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
   await page.screenshot({path:testInfo.outputPath("case-dark.png"),animations:"disabled"});
   await page.emulateMedia({colorScheme:"light"});
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
   if(browserName==="chromium"&&process.env.REVIEW_SCREENSHOTS==="1"&&!en)await logCapture(page,"case-"+width);
  });
 }
