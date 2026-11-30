@@ -9,7 +9,9 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await expect(page.locator("#projetos .project h3")).toHaveText(["DevProof",en?"Service Marketplace":"Marketplace de Serviços"]);
   await expect(page.locator(".career-hero .actions a")).toHaveCount(2);
   await expect(page.locator(".road-landscape")).toBeVisible();
-  await expect(page.locator(".road-engraving figcaption")).not.toContainText(/Gravura original|Original engraving|Original SVG/);
+  await expect(page.locator(".road-engraving figcaption")).toHaveCount(0);
+  await expect(page.locator(".route-van")).toHaveCount(1);
+  await expect(page.locator(".route-stamp")).toHaveCount(0);
   await expect(page.locator(".route-van")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
   if(width>=1000){const lines=await page.locator("h1 > span").evaluateAll(nodes=>nodes.map(n=>({height:n.getBoundingClientRect().height,line:parseFloat(getComputedStyle(n).lineHeight)})));expect(lines.every(v=>Math.abs(v.height-v.line)<2)).toBe(true);}
   await expect(page.locator(".hero-nowrap")).toHaveCSS("white-space","nowrap");
@@ -18,7 +20,10 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await expect(page.getByRole("heading",{name:en?"Featured projects":"Projetos em destaque",exact:true})).toBeVisible();
   await expect(page.getByRole("link",{name:en?/Browse all six cases/:/Ver os 6 estudos de caso/})).toBeVisible();
   await expect(page.locator("[data-route-stop]")).toHaveCount(3);
-  await expect.poll(()=>page.locator(".route-progress").evaluate(el=>Math.abs(el.getBoundingClientRect().height-el.firstElementChild.getBoundingClientRect().height))).toBeLessThan(1);
+  await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
+  await expect(page.locator(".route-continuation [data-road-fill]")).toHaveAttribute("d",/^M /);
+  const artwork=await page.locator(".road-landscape").boundingBox(),copy=await page.locator(".route-hero-copy").boundingBox();
+  if(width>=1000)expect(artwork.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);else expect(artwork.y).toBeGreaterThanOrEqual(copy.y+copy.height-1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:testInfo.outputPath("home.png"),animations:"disabled"});
