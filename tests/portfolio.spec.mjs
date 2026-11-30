@@ -237,5 +237,17 @@ test("Destaque BeVans mostra capturas reais do painel e GPS", async ({page}) => 
       expect(sources.some(src=>src.includes(name))).toBeTruthy();
     }
     await expect(showcase).toHaveAttribute("href",route==="/" ? "/projetos/bevans" : "/en/projetos/bevans");
+    await expect(showcase).toHaveCSS("background-image","none");
+    await expect(showcase).toHaveCSS("box-shadow","none");
+    await expect(showcase.locator("figcaption")).toHaveCount(2);
+    for(const width of [1366,390]){
+      await page.setViewportSize({width,height:width===1366?768:844});
+      const figures=showcase.locator(".bevans-device");
+      for(const figure of await figures.all())await expect(figure).toHaveCSS("transform","none");
+      const [a,b]=await figures.locator("img").evaluateAll(nodes=>nodes.map(n=>({width:n.getBoundingClientRect().width,top:n.getBoundingClientRect().top})));
+      expect(Math.abs(a.width-b.width)).toBeLessThan(1);
+      expect(Math.abs(a.top-b.top)).toBeLessThan(1);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
   }
 });
