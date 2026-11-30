@@ -66,3 +66,29 @@ for(const width of [360,390,430,1366])test("Featured heading never overlaps BeVa
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  }
 });
+
+for(const [width,height] of [[1366,768],[390,844],[360,800]])test("The route continues after Marketplace through contact to the footer "+width,async({page})=>{
+ await page.setViewportSize({width,height});
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ await page.goto("/");await page.evaluate(()=>document.fonts.ready);
+ const van=page.locator(".route-van");await expect(van).toHaveCount(1);
+ await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
+ const coords=()=>van.evaluate(el=>({y:parseFloat(getComputedStyle(el).top),x:parseFloat(getComputedStyle(el).left)}));
+ await page.evaluate(()=>{const r=document.querySelector('[data-route-stop="03"]').getBoundingClientRect();scrollTo(0,scrollY+r.top+80-innerHeight*.43);});
+ await expect(van).toHaveAttribute("data-position","03");
+ const before=await coords();
+ await page.evaluate(()=>{const r=document.querySelector("#sobre").getBoundingClientRect();scrollTo(0,scrollY+r.top+60-innerHeight*.43);});
+ await expect.poll(async()=>(await coords()).y).toBeGreaterThan(before.y);
+ await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
+ await expect(van).toHaveAttribute("data-position","end");
+ const last=await van.boundingBox(),footer=await page.locator("footer").boundingBox();
+ expect(last.y+last.height/2).toBeGreaterThanOrEqual(footer.y);
+ expect(last.y+last.height/2).toBeLessThanOrEqual(footer.y+footer.height);
+ expect(last.x+last.width).toBeLessThanOrEqual(footer.x+2);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await expect(van).toHaveAttribute("data-position","hero");
+ const frozen=await coords();
+ await page.evaluate(()=>scrollTo(0,0));
+ await expect.poll(coords).toEqual(frozen);
+});
