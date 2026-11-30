@@ -37,3 +37,13 @@ GitHub Actions: lint, geração de PDFs, build, Playwright Chromium/Firefox/WebK
 - NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: valor da tag de verificação, com fallback GOOGLE_SITE_VERIFICATION.
 Sem essas variáveis o site continua funcionando. Configure na Vercel e publique novamente.
 
+## Checklist de publicação / Release checklist
+
+- Verificar navegação e links equivalentes em `/` e `/en`, incluindo os cases. / Check navigation and equivalent links in both languages.
+- Conferir o download dos currículos PT e EN. / Check both résumé downloads.
+- Executar lint, build e testes antes da publicação. / Run lint, build and tests before release.
+- Após o deploy, conferir canonical, hreflang e links externos no domínio publicado. / Check canonical, hreflang and external links after deployment.
+
+### Revisão local / Local review
+
+Com `npm run dev` em execução, abra `http://localhost:3000` e `http://localhost:3000/en` (ou a porta informada pelo terminal). Verifique a navegação por teclado, os links de contato e os cases em ambas as línguas. / With the development server running, check keyboard navigation, contact links and case studies in both languages.
