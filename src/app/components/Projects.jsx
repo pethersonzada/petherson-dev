@@ -1,15 +1,16 @@
 import {caseImage} from "../data/caseImages";
 import Image from "./StaticImage";
 import Link from "next/link";
-export function ProjectCard({ project, en=false }) {
+export function ProjectCard({ project, en=false, route=false }) {
   return (
-    <article className="project">
+    <article className={"project"+(route?" route-stop route-"+project.slug:"")} data-route-stop={route?(project.slug==="devproof"?"02":"03"):undefined}>
       <Link prefetch={false} href={`${en?"/en":""}/projetos/${project.slug}`} aria-label={(en?"Explore project ":"Explorar projeto ") + project.name} className={"project-visual"+(project.slug==="bevans"?" mobile-visual":"")}>
-        {project.images.length?<Image {...caseImage(project.images[0][0],project.slug==="bevans")} alt={project.slug==="face-recognition"?project.images[0][1]:""} sizes={project.slug==="bevans"?"(max-width:760px) 35vw,140px":"(max-width:760px) 90vw,360px"}/>:<span className="project-wordmark" aria-hidden="true"><strong>{project.name}</strong></span>}
+        {project.images.length?<Image {...caseImage(route&&project.slug==="devproof"?"devproof-resume":project.images[0][0],project.slug==="bevans")} alt={route&&project.slug==="devproof"?(en?"DevProof resume editor with demonstration data":"Editor de currículo do DevProof com dados demonstrativos"):project.slug==="face-recognition"||route?project.images[0][1]:""} sizes={project.slug==="bevans"?"(max-width:760px) 35vw,140px":"(max-width:760px) 90vw,360px"}/>:<span className="project-wordmark" aria-hidden="true"><strong>{project.name}</strong></span>}
+        {route&&project.slug==="devproof"&&<span className="route-stamp" aria-hidden="true">{en?"DOSSIER":"DOSSIÊ"}<br/>02 / DEVPROOF</span>}
         {project.slug==="bevans" && <Image {...caseImage("bevans-notificacoes",true)} alt="" sizes="(max-width: 760px) 35vw, 140px"/>}
       </Link>
       <div className="project-content">
-      <span className="kicker">{project.type}</span>
+      <span className="kicker">{route?(project.slug==="devproof"?(en?"Stop 02 / Evidence dossier":"Parada 02 / Dossiê de evidências"):(en?"Stop 03 / Service schedule":"Parada 03 / Agenda de serviços")):project.type}</span>
       <h3>
         <Link prefetch={false} href={`${en?"/en":""}/projetos/${project.slug}`}>{project.name}</Link>
       </h3>

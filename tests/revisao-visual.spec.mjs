@@ -2,16 +2,25 @@ import {test,expect} from "@playwright/test";
 for(const en of [false,true])for(const [width,height] of [[1366,768],[390,844]]){
  test("Recruiter review "+(en?"EN":"PT")+" "+width+"x"+height,async({page,browserName},testInfo)=>{
   await page.setViewportSize({width,height});
+  await page.emulateMedia({colorScheme:"light",reducedMotion:"reduce"});
   const prefix=en?"/en":"";
   await page.goto(prefix||"/");
   await expect(page.locator("h1")).toHaveText(en?"Junior full-stack dev: from Android app to Java API":"Dev full stack júnior: do app Android à API Java");
   await expect(page.locator("#projetos .project h3")).toHaveText(["DevProof",en?"Service Marketplace":"Marketplace de Serviços"]);
   await expect(page.locator(".career-hero .actions a")).toHaveCount(2);
+  await expect(page.locator(".road-landscape")).toBeVisible();
+  await expect(page.locator("[data-route-stop]")).toHaveCount(3);
+  await expect(page.locator(".route-progress-fill")).toHaveCSS("height",await page.locator(".route-progress").evaluate(el=>getComputedStyle(el).height));
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:testInfo.outputPath("home.png"),animations:"disabled"});
   if(browserName==="chromium"&&process.env.REVIEW_SCREENSHOTS==="1"&&!en)await logCapture(page,"home-"+width);
+  await page.emulateMedia({colorScheme:"dark"});
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await page.screenshot({path:testInfo.outputPath("home-dark.png"),animations:"disabled"});
+  await page.emulateMedia({colorScheme:"light"});
   await page.goto(prefix+"/projetos/bevans");
+  await expect(page.locator(".route-ticket")).toBeVisible();
   await expect(page.locator(".case-navigation a")).toHaveCount(5);
   await expect(page.locator("#detalhes")).not.toHaveAttribute("open","");
   await expect(page.locator(".case-actions .project-share")).toBeVisible();
@@ -19,6 +28,10 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[390,844]])
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:testInfo.outputPath("case.png"),animations:"disabled"});
+  await page.emulateMedia({colorScheme:"dark"});
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await page.screenshot({path:testInfo.outputPath("case-dark.png"),animations:"disabled"});
+  await page.emulateMedia({colorScheme:"light"});
   if(browserName==="chromium"&&process.env.REVIEW_SCREENSHOTS==="1"&&!en)await logCapture(page,"case-"+width);
  });
 }
