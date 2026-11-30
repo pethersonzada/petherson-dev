@@ -41,15 +41,18 @@ const originalCases = [
   ]
 ],
     images: [
-      ["bevans-motorista", "Painel do motorista: confirmações de ida e volta, passageiros e gestão da turma."],
-      ["bevans-notificacoes", "Avisos de início, embarque e encerramento das viagens."],
-      ["bevans-login", "Tela de login do aplicativo Android."],
-      [
-        "revisao",
-        "Motorista revisa turno, capacidade e trajeto antes de criar a turma.",
-      ],
-      ["turma", "Confirmação de criação da turma de teste no Android."],
-      ["rotas", "Filtros do catálogo de rotas públicas no tema escuro."],
+      ["bevans-painel-atual","Painel do motorista: confirmações de ida e volta, passageiros e gestão da turma."],
+      ["bevans-navegacao-escura","Navegação da viagem com instruções, próxima parada e previsão de chegada no tema escuro."],
+      ["bevans-navegacao-clara","Navegação durante a viagem no tema claro."],
+      ["bevans-rota-escura","Visão ampliada do percurso e das paradas no tema escuro."],
+      ["bevans-rota-clara","Visão ampliada do percurso e das paradas no tema claro."],
+      ["bevans-login-claro","Tela de login do aplicativo Android no tema claro."],
+      ["bevans-login-escuro","Tela de login do aplicativo Android no tema escuro."],
+      ["bevans-perfil-atual","Perfil do motorista e configurações da conta."],
+      ["bevans-notificacoes","Avisos de início, embarque e encerramento das viagens."],
+      ["revisao","Motorista revisa turno, capacidade e trajeto antes de criar a turma."],
+      ["turma","Confirmação de criação da turma de teste no Android."],
+      ["rotas","Filtros do catálogo de rotas públicas no tema escuro."],
     ],
     links: [
       ["Abrir o BeVans na web", "https://bevans-webapp.vercel.app"],
