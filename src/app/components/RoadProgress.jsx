@@ -3,7 +3,6 @@ import {useEffect,useRef} from "react";
 import {VanDrawing} from "./RoadArtwork";
 
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
-const ease=t=>t*t*(3-2*t);
 export default function RoadProgress(){
  const ref=useRef(null);
  useEffect(()=>{
@@ -19,7 +18,7 @@ export default function RoadProgress(){
   const track=svg.querySelector("[data-road-track]");
   const van=el.querySelector(".route-van");
   const media=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let frame=0,geometry,active=true,current=null,lastTime=0;
+  let frame=0,geometry,active=true,current=null,lastTime=0,previousRange=null;
   function measure(){
    const h=hero.getBoundingClientRect(),end=footer.getBoundingClientRect();
    const mobile=window.matchMedia("(max-width:760px)").matches;
@@ -57,46 +56,32 @@ export default function RoadProgress(){
    const firstLength=track.getTotalLength();
    track.setAttribute("d",prefix+bend+tail);
    const limit=track.getTotalLength();
-   const pageTop=h.top+window.scrollY;
-   const maxScroll=Math.max(1,end.bottom+window.scrollY-window.innerHeight);
-   const anchors=[{scroll:0,distance:artLength*.58}];
-   for(let i=0;i<3;i++){
-    const scroll=clamp(pageTop+stopY[i]+14-window.innerHeight*.43,0,maxScroll);
-    const distance=firstLength+stopY[i]-stopY[0];
-    if(scroll>anchors.at(-1).scroll&&scroll<maxScroll)anchors.push({scroll,distance,stop:String(i+1).padStart(2,"0")});
+   const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+   const start=artLength*.58;
+   const range=limit-start;
+   const marks=stopY.map(y=>firstLength+y-stopY[0]);
+   // Reflow preserves the van's relative progress rather than snapping it.
+   if(current!==null&&previousRange&&previousRange.range>0){
+    current=start+clamp((current-previousRange.start)/previousRange.range,0,1)*range;
    }
-   anchors.push({scroll:maxScroll,distance:limit,stop:"end"});
-   geometry={artLength,limit,anchors};
-   current=null;
+   previousRange={start,range};
+   geometry={start,range,limit,maxScroll,marks};
    el.dataset.ready="true";el.dataset.mobile=String(mobile);
-  }
-  function targetAt(scroll){
-   const {anchors}=geometry;
-   for(let i=1;i<anchors.length;i++){
-    const a=anchors[i-1],b=anchors[i];
-    if(scroll<=b.scroll||i===anchors.length-1){
-     const span=b.scroll-a.scroll;
-     // Short dwell at each project, with continuous position and velocity.
-     const lead=a.stop&&a.stop!=="end"?Math.min(22,span*.07):0;
-     const trail=b.stop&&b.stop!=="end"?Math.min(22,span*.07):0;
-     const t=clamp((scroll-a.scroll-lead)/Math.max(1,span-lead-trail),0,1);
-     return {distance:a.distance+(b.distance-a.distance)*ease(t),stop:t===0?(a.stop||"hero"):t===1?(b.stop||"travel"):"travel"};
-    }
-   }
   }
   function update(now){
    frame=0;if(!active)return;
    if(!geometry)measure();
    if(!geometry)return;
-   const {artLength,limit}=geometry;
+   const {start,range,limit,maxScroll,marks}=geometry;
    const reduced=media.matches;
-   const target=reduced?{distance:artLength*.58,stop:"hero"}:targetAt(window.scrollY);
+   const progress=reduced?0:clamp(window.scrollY/maxScroll,0,1);
+   const target=start+range*progress;
    const dt=lastTime?Math.min(64,Math.max(1,now-lastTime)):16;
    lastTime=now;
-   if(current===null||reduced)current=target.distance;
-   else current+=(target.distance-current)*(1-Math.exp(-dt/85));
-   const settled=Math.abs(target.distance-current)<.35;
-   if(settled)current=target.distance;
+   if(current===null||reduced)current=target;
+   else current+=(target-current)*(1-Math.exp(-dt/95));
+   const settled=Math.abs(target-current)<.35;
+   if(settled)current=target;
    const p=track.getPointAtLength(clamp(current,0,limit));
    const q=track.getPointAtLength(clamp(current+2,0,limit));
    const before=track.getPointAtLength(clamp(current-2,0,limit));
@@ -104,7 +89,10 @@ export default function RoadProgress(){
    const angle=Math.atan2(before.y-q.y,before.x-q.x)*180/Math.PI;
    van.style.setProperty("--van-x",p.x+"px");van.style.setProperty("--van-y",p.y+"px");
    van.style.setProperty("--van-angle",angle+"deg");van.style.setProperty("--van-flip","-1");
-   van.dataset.position=settled?target.stop:"travel";
+   const stop=marks.findIndex(mark=>Math.abs(mark-current)<3);
+   van.dataset.position=reduced||settled&&progress===0?"hero":settled&&progress===1?"end":stop>=0?String(stop+1).padStart(2,"0"):"travel";
+   van.dataset.distance=String(current);
+   van.dataset.settled=String(settled);
    if(!settled&&!reduced)schedule();
   }
   function schedule(){if(active&&!frame)frame=requestAnimationFrame(update);}
