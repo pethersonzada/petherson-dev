@@ -10,7 +10,7 @@ for(const en of [false,true]){
   await expect(page.getByRole("heading",{level:1,name:"Face Recognition"})).toBeVisible();
   await expect(page.locator("#contribuicao")).toContainText("SQLite");
   await expect(page.locator("#evidencias")).toContainText(en?"End-to-end integration with fictional data":"A integração ponta a ponta com dados fictícios");
-  await expect(page.locator("#codigo a[href$=\"46262116872\"]")).toHaveText(en?/Passing end-to-end retry/:/reexecutado e aprovado/);
+  await expect(page.locator("#codigo a[href$=\"46262116872\"]")).toHaveText(en?/Passing end-to-end integration/:/Integração ponta a ponta aprovada/);
   await expect(page.locator("#evidencias")).not.toContainText(/\b\d{11}\b/);
   await page.locator("#detalhes > summary").click();
   await expect(page.locator("#arquitetura")).toBeVisible();
@@ -22,7 +22,9 @@ for(const en of [false,true]){
   expect(screenshot.status()).toBe(200);
   expect(screenshot.headers()["content-type"]).toContain("image/jpeg");
   expect((await screenshot.body()).length).toBeGreaterThan(12000);
-  await expect(page.locator("#telas img").first()).toHaveAttribute("alt",en?/live Face Recognition landing page/:/landing page publicada/);
+  await expect(page.locator("#telas img").first()).toHaveAttribute("alt",en?/Face Recognition landing page in the visual review/:/landing page do Face Recognition na revisão visual/);
+  await expect(page.locator("#telas .gallery-trigger")).toHaveCount(3);
+  for(const file of ["face-recognition-desktop","face-recognition-pessoas"]){const image=await request.get("/cases/"+file+".jpg");expect(image.status()).toBe(200);expect(image.headers()["content-type"]).toContain("image/jpeg");expect((await image.body()).length).toBeGreaterThan(12000);}
   for(const width of [1280,390,360]){
    await page.setViewportSize({width,height:850});
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);

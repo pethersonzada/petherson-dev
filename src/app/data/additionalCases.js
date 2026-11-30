@@ -138,7 +138,7 @@ export const additionalCases=[
       ],
       [
         "CI do frontend",
-        "https://github.com/pethersonzada/rm-control-frontend/actions/runs/45928196553"
+        "https://github.com/pethersonzada/rm-control-frontend/actions/runs/46408739869"
       ],
       [
         "CI do backend",
@@ -291,7 +291,7 @@ export const additionalEnglishCases=[
       ],
       [
         "Frontend CI",
-        "https://github.com/pethersonzada/rm-control-frontend/actions/runs/45928196553"
+        "https://github.com/pethersonzada/rm-control-frontend/actions/runs/46408739869"
       ],
       [
         "Backend CI",
