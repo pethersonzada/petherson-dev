@@ -24,12 +24,13 @@ export default function RoadProgress(){
    const h=hero.getBoundingClientRect(),first=stops[0].getBoundingClientRect(),last=stops[2].getBoundingClientRect();
    const mobile=window.matchMedia("(max-width:760px)").matches;
    const gutter=mobile?16:26;
-   const x0=first.left-gutter*2,y0=h.top;
-   const width=Math.max(1,h.right-x0),height=Math.max(1,last.bottom-y0+8);
+   const requestedX=first.left-gutter*2,requestedY=h.top;
+   const width=Math.max(1,h.right-requestedX),height=Math.max(1,last.bottom-requestedY+8);
    el.style.left=(-gutter*2)+"px";
-   el.style.top=(y0-first.top)+"px";
+   el.style.top=(requestedY-first.top)+"px";
    el.style.width=width+"px";el.style.height=height+"px";
    svg.setAttribute("viewBox","0 0 "+width+" "+height);
+   const origin=svg.getBoundingClientRect(),x0=origin.left,y0=origin.top;
    const m=landscape.getScreenCTM();if(!m)return;
    const len=landscape.getTotalLength();
    const points=Array.from({length:49},(_,i)=>{
@@ -44,8 +45,9 @@ export default function RoadProgress(){
    const baseline=Math.max(y+12,copy.bottom-y0+15);
    const stopY=stops.map(stop=>stop.getBoundingClientRect().top-y0+(mobile?52:66));
    const turnY=Math.min(stopY[0]-12,baseline+42);
-   const bend=" C "+(x-25)+" "+(y+1)+" "+(x-34)+" "+baseline+" "+Math.max(rail+35,x-58)+" "+baseline+
-      " L "+(rail+35)+" "+baseline+" Q "+rail+" "+baseline+" "+rail+" "+turnY;
+   const bend=x>rail+100?" C "+(x-25)+" "+(y+1)+" "+(x-34)+" "+baseline+" "+(x-58)+" "+baseline+
+      " L "+(rail+35)+" "+baseline+" Q "+rail+" "+baseline+" "+rail+" "+turnY:
+      " C "+(rail+5)+" "+y+" "+rail+" "+(y+10)+" "+rail+" "+turnY;
    const continuation="M "+x+" "+y+bend+" L "+rail+" "+stopY[2];
    for(const path of [edge,road,marking])path.setAttribute("d",continuation);
    const prefix="M "+points.map(p=>p.join(" ")).join(" L ");
