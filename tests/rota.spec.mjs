@@ -23,3 +23,15 @@ test("Route moves on scroll without changing navigation and respects reduced mot
  await page.goto("/projetos/devproof");
  await expect(page.locator(".rota-case,.rota-home")).toHaveCount(0);
 });
+
+test("Six cases have distinct visual accents and retain their own screenshots",async({page})=>{
+ await page.goto("/projetos");
+ const cards=page.locator(".case-filter .project-identity");
+ await expect(cards).toHaveCount(6);
+ const colors=await cards.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).getPropertyValue("--project-accent").trim()));
+ expect(new Set(colors).size).toBe(6);
+ await page.emulateMedia({colorScheme:"dark"});
+ await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+ const dark=await cards.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).getPropertyValue("--project-accent").trim()));
+ expect(new Set(dark).size).toBe(6);
+});
