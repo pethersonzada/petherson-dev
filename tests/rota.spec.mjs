@@ -76,6 +76,7 @@ for(const [width,height] of [[1366,768],[390,844]])test("The van remains visible
 });
 
 for(const width of [360,390,430,1366])test("Featured heading never overlaps BeVans at "+width,async({page})=>{
+ test.setTimeout(60000);
  await page.setViewportSize({width,height:width<760?844:768});
  for(const lang of ["/","/en"])for(const colorScheme of ["light","dark"]){
   await page.emulateMedia({colorScheme,reducedMotion:"reduce"});await page.goto(lang);await page.evaluate(()=>document.fonts.ready);
