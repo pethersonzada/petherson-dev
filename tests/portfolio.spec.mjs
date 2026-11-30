@@ -170,7 +170,8 @@ test("Tipografia editorial usa famílias distintas com fontes carregadas", async
     heading: getComputedStyle(document.querySelector("h1")).fontFamily,
   }));
   expect(fonts.body.toLowerCase()).toContain("inter");
-  expect(fonts.heading.toLowerCase()).toContain("manrope");
+  expect(fonts.heading.toLowerCase()).toContain("fraunces");
+  expect(await page.evaluate(()=>document.fonts.check("800 32px "+getComputedStyle(document.querySelector("h1")).fontFamily.split(",")[0]))).toBe(true);
   expect(fonts.body).not.toEqual(fonts.heading);
 });
 
