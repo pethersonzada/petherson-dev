@@ -41,34 +41,38 @@ test("Six cases have distinct visual accents and retain their own screenshots",a
  expect(new Set(dark).size).toBe(6);
 });
 
-test("The single van travels equal path distances for equal scroll distances",async({page})=>{
- await page.setViewportSize({width:1366,height:768});
+for(const [width,height] of [[1366,768],[390,844]])test("The van remains visible and moves smoothly through the entire page "+width,async({page})=>{
+ await page.setViewportSize({width,height});
  await page.emulateMedia({reducedMotion:"no-preference"});
  await page.goto("/");await page.evaluate(()=>document.fonts.ready);
  const van=page.locator(".route-van");await expect(van).toHaveCount(1);
  await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
- const distances=[];
- for(const fraction of [0,.125,.25,.375,.5,.625,.75,.875,1]){
+ const positions=[];
+ for(const fraction of [0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1,.8,.6,.4,.2,0]){
   await page.evaluate(f=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f),fraction);
-  await expect.poll(async()=>van.evaluate((el,f)=>{
-   const progress=scrollY/(document.documentElement.scrollHeight-innerHeight);
-   return Math.abs(progress-f)<.002&&el.dataset.settled==="true";
-  },fraction)).toBe(true);
-  const distance=await van.evaluate(el=>Number(el.dataset.distance));
-  distances.push(distance);
-  const error=await van.evaluate(el=>{
+  // Wait for the animation to process the actual scroll, not a stale settled flag.
+  await expect.poll(()=>van.evaluate(el=>Math.abs(Number(el.dataset.scroll)-scrollY)<1&&el.dataset.settled==="true")).toBe(true);
+  const result=await van.evaluate(el=>{
    const track=document.querySelector("[data-road-track]");
-   const point=track.getPointAtLength(Number(el.dataset.distance));
-   return Math.hypot(point.x-parseFloat(getComputedStyle(el).left),point.y-parseFloat(getComputedStyle(el).top));
+   const distance=Number(el.dataset.distance);
+   const point=track.getPointAtLength(distance);
+   const r=el.getBoundingClientRect();
+   return {distance,scroll:scrollY,top:r.top,bottom:r.bottom,y:r.top+r.height/2,
+    error:Math.hypot(point.x-parseFloat(getComputedStyle(el).left),point.y-parseFloat(getComputedStyle(el).top))};
   });
-  expect(error).toBeLessThan(1);
+  expect(result.error).toBeLessThan(1);
+  expect(result.y).toBeGreaterThanOrEqual(0);
+  expect(result.y).toBeLessThanOrEqual(height);
+  expect(result.bottom).toBeGreaterThan(0);
+  expect(result.top).toBeLessThan(height);
+  positions.push(result);
  }
- const step=(distances.at(-1)-distances[0])/8;
- for(let i=1;i<distances.length;i++)expect(Math.abs(distances[i]-distances[i-1]-step)).toBeLessThan(3);
- await expect(van).toHaveAttribute("data-position","end");
- // Reversing scroll must return along the same path.
- await page.evaluate(()=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*.5));
- await expect.poll(async()=>Math.abs(Number(await van.getAttribute("data-distance"))-distances[4])).toBeLessThan(2);
+ for(let i=1;i<=10;i++)expect(positions[i].distance).toBeGreaterThanOrEqual(positions[i-1].distance-1);
+ for(let i=11;i<positions.length;i++)expect(positions[i].distance).toBeLessThanOrEqual(positions[i-1].distance+1);
+ // On the vertical road, equal scroll increments must yield a uniform pace.
+ const speeds=positions.slice(5,10).map((p,i)=> (p.distance-positions[i+4].distance)/(p.scroll-positions[i+4].scroll));
+ expect(Math.max(...speeds)-Math.min(...speeds)).toBeLessThan(.08);
+ await expect(van).toHaveAttribute("data-position","hero");
 });
 
 for(const width of [360,390,430,1366])test("Featured heading never overlaps BeVans at "+width,async({page})=>{

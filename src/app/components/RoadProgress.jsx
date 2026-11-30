@@ -60,26 +60,63 @@ export default function RoadProgress(){
    const start=artLength*.58;
    const range=limit-start;
    const marks=stopY.map(y=>firstLength+y-stopY[0]);
+   const pageTop=y0+window.scrollY;
+   const entryY=track.getPointAtLength(firstLength).y;
+   const finalY=track.getPointAtLength(limit).y;
+   const entryScroll=clamp(pageTop+entryY-window.innerHeight*.48,1,Math.max(1,maxScroll-1));
    // Reflow preserves the van's relative progress rather than snapping it.
    if(current!==null&&previousRange&&previousRange.range>0){
     current=start+clamp((current-previousRange.start)/previousRange.range,0,1)*range;
    }
    previousRange={start,range};
-   geometry={start,range,limit,maxScroll,marks};
+   geometry={start,range,limit,maxScroll,marks,firstLength,entryY,finalY,entryScroll};
    el.dataset.ready="true";el.dataset.mobile=String(mobile);
+  }
+  // Invert the centreline's vertical coordinate. On the straight margin
+  // this is exact; only the engraving and connecting bend need a search.
+  function distanceAtY(y){
+   const {start,limit,firstLength,entryY}=geometry;
+   if(y>=entryY)return clamp(firstLength+y-entryY,start,limit);
+   if(y<=track.getPointAtLength(start).y)return start;
+   let lo=start,hi=firstLength;
+   for(let i=0;i<18;i++){
+    const mid=(lo+hi)/2;
+    if(track.getPointAtLength(mid).y<y)lo=mid;else hi=mid;
+   }
+   return (lo+hi)/2;
   }
   function update(now){
    frame=0;if(!active)return;
    if(!geometry)measure();
    if(!geometry)return;
-   const {start,range,limit,maxScroll,marks}=geometry;
+   const {start,limit,maxScroll,marks,firstLength,entryScroll,entryY,finalY}=geometry;
    const reduced=media.matches;
-   const progress=reduced?0:clamp(window.scrollY/maxScroll,0,1);
-   const target=start+range*progress;
+   const scroll=clamp(window.scrollY,0,maxScroll);
+   const progress=reduced?0:scroll/maxScroll;
+   // The curve occupies its own initial scroll interval. Once on the
+   // margin, map scroll to vertical position, not total arc length.
+   let target=start;
+   if(!reduced){
+    if(scroll<=entryScroll)target=start+(firstLength-start)*scroll/entryScroll;
+    else{
+     const t=clamp((scroll-entryScroll)/Math.max(1,maxScroll-entryScroll),0,1);
+     target=distanceAtY(entryY+(finalY-entryY)*t);
+    }
+   }
    const dt=lastTime?Math.min(64,Math.max(1,now-lastTime)):16;
    lastTime=now;
    if(current===null||reduced)current=target;
    else current+=(target-current)*(1-Math.exp(-dt/95));
+   if(!reduced){
+    const top=svg.getBoundingClientRect().top;
+    const padding=Math.min(42,window.innerHeight*.12);
+    const lo=distanceAtY(padding-top);
+    const hi=distanceAtY(window.innerHeight-padding-top);
+    // Keep both the target and the eased position in the visible window.
+    // A fast wheel gesture must never leave the van several screens behind.
+    target=clamp(target,lo,Math.max(lo,hi));
+    current=clamp(current,lo,Math.max(lo,hi));
+   }
    const settled=Math.abs(target-current)<.35;
    if(settled)current=target;
    const p=track.getPointAtLength(clamp(current,0,limit));
@@ -93,6 +130,7 @@ export default function RoadProgress(){
    van.dataset.position=reduced||settled&&progress===0?"hero":settled&&progress===1?"end":stop>=0?String(stop+1).padStart(2,"0"):"travel";
    van.dataset.distance=String(current);
    van.dataset.settled=String(settled);
+   van.dataset.scroll=String(window.scrollY);
    if(!settled&&!reduced)schedule();
   }
   function schedule(){if(active&&!frame)frame=requestAnimationFrame(update);}
