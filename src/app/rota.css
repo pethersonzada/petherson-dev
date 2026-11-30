@@ -326,11 +326,11 @@
  .rota-home.career-hero{position:relative;padding-bottom:4.5rem;isolation:auto}
  .rota-home .route-engraving-panel.career-profile{margin-right:calc(-1 * max(16px,(100vw - 1168px)/2))}
  .rota-home .road-landscape{overflow:hidden}
- .route-index{position:relative;inset:auto;margin:0 0 32px 3.25rem;padding:0;gap:1rem;align-items:baseline;z-index:3}
+ .route-index{position:relative;inset:auto;margin:0 0 34px 3.25rem;padding:0;gap:1rem;align-items:baseline;z-index:3}
  .route-index h2{margin:0;line-height:1.18}
  .route-index a{white-space:nowrap;flex:none}
  .route-bevans.career-flagship{margin-top:0}
- .route-progress{position:absolute;pointer-events:none;overflow:visible;z-index:2}
+ .route-progress{position:absolute;pointer-events:none;max-width:100vw;overflow:hidden;z-index:2}
  .route-continuation{overflow:hidden}
  .route-continuation [data-road-edge]{stroke-width:32px;stroke-linejoin:round;stroke-linecap:butt}
  .route-continuation [data-road-fill]{stroke-width:25px;stroke-linejoin:round;stroke-linecap:butt}
@@ -340,10 +340,11 @@
   .rota-home.career-hero{padding-bottom:1.5rem}
   .rota-home .route-engraving-panel.career-profile{margin-right:-16px}
   .rota-home .road-landscape{width:100%;height:auto;max-height:156px}
-  .route-index{margin:0 0 20px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .route-index{margin:0 0 22px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
   .route-index h2{max-width:none;font-size:1.2rem}
   .route-index a{font-size:.82rem}
   .route-bevans.career-flagship,.route-projects{margin-left:0}
+  .route-progress{max-height:100%}
   .route-progress .route-van{width:84px}
  }
 }
