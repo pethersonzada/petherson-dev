@@ -1,6 +1,6 @@
 import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-for(const scheme of ["light","dark"])for(const url of ["/","/projetos/bevans"]){
+for(const scheme of ["light","dark"])for(const url of ["/","/projetos","/projetos/bevans","/projetos/devproof","/projetos/marketplace-de-servicos","/projetos/rm-control","/projetos/face-recognition","/projetos/helpdesk-ti"]){
  test("A rota has no WCAG AA violations in "+scheme+" "+url,async({page})=>{
   await page.emulateMedia({colorScheme:scheme,reducedMotion:"reduce"});
   await page.goto(url);
@@ -21,7 +21,8 @@ test("Route moves on scroll without changing navigation and respects reduced mot
  await page.emulateMedia({reducedMotion:"reduce"});
  await expect.poll(()=>van.evaluate(el=>parseFloat(getComputedStyle(el).top))).toBeLessThan(65);
  await page.goto("/projetos/devproof");
- await expect(page.locator(".rota-case,.rota-home")).toHaveCount(0);
+ await expect(page.locator(".rota-home")).toHaveCount(0);
+ await expect(page.locator(".rota-study.identity-devproof .project-motif")).toBeVisible();
 });
 
 test("Six cases have distinct visual accents and retain their own screenshots",async({page})=>{

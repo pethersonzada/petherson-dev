@@ -36,7 +36,7 @@ export const faceCase={
     ],
     [
       "Evidências e testes",
-      "Testes do frontend, API e desktop passaram; o pacote Windows x64 foi gerado. A integração ponta a ponta com dados fictícios confirmou presença local, disponibilidade da API e envio do formulário em produção. A primeira tentativa falhou na verificação Open Graph e passou na reexecução. Não há precisão biométrica medida nem homologação de campo."
+      "Testes do frontend, API e desktop passaram; o pacote Windows x64 foi gerado. A integração ponta a ponta com dados fictícios confirmou presença local, disponibilidade da API e envio do formulário em produção. Não há precisão biométrica medida nem homologação de campo."
     ],
     [
       "Decisões técnicas: isolamento e privacidade",
@@ -136,7 +136,7 @@ export const englishFaceCase={
     ],
     [
       "Evidence and tests",
-      "Frontend, API and desktop tests passed; the Windows x64 package was built. End-to-end integration with fictional data confirmed local attendance, API availability and production form submission. The first attempt failed the Open Graph check and passed on retry. No measured biometric accuracy or field acceptance is established."
+      "Frontend, API and desktop tests passed; the Windows x64 package was built. End-to-end integration with fictional data confirmed local attendance, API availability and production form submission. No measured biometric accuracy or field acceptance is established."
     ],
     [
       "Technical decisions: isolation and privacy",

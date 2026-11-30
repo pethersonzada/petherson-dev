@@ -11,7 +11,7 @@ export const metadata = pageMeta(
 );
 export default function Projetos() {
   return (
-    <>
+    <div className="rota-catalog">
       <Link href="/">← Início</Link>
       <h1>Projetos</h1>
       <p className="lead">Explore as aplicações, tecnologias e decisões de implementação que demonstram minha experiência prática em desenvolvimento.</p>
@@ -23,6 +23,6 @@ export default function Projetos() {
         <h2>Outros projetos</h2>
         <Catalogo projetos={projetos} />
       </section>
-    </>
+    </div>
   );
 }

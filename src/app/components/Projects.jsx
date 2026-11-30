@@ -1,6 +1,7 @@
 import {caseImage} from "../data/caseImages";
 import Image from "./StaticImage";
 import Link from "next/link";
+import {MotifDrawing} from "./ProjectMotif";
 export function ProjectCard({ project, en=false, route=false }) {
   return (
     <article className={"project project-identity identity-"+project.slug+(route?" route-stop route-"+project.slug:"")} data-route-stop={route?(project.slug==="devproof"?"02":"03"):undefined}>
@@ -10,7 +11,7 @@ export function ProjectCard({ project, en=false, route=false }) {
         {project.slug==="bevans" && <Image {...caseImage("bevans-notificacoes",true)} alt="" sizes="(max-width: 760px) 35vw, 140px"/>}
       </Link>
       <div className="project-content">
-      <span className="kicker">{route?(project.slug==="devproof"?(en?"02 / Career tools":"02 / Ferramenta de carreira"):(en?"03 / Service marketplace":"03 / Plataforma de serviços")):project.type}</span>
+      {!route&&<div className="catalog-motif" aria-hidden="true"><MotifDrawing slug={project.slug}/></div>}<span className="kicker">{route?(project.slug==="devproof"?(en?"02 / Career tools":"02 / Ferramenta de carreira"):(en?"03 / Service marketplace":"03 / Plataforma de serviços")):project.type}</span>
       <h3>
         <Link prefetch={false} href={`${en?"/en":""}/projetos/${project.slug}`}>{project.name}</Link>
       </h3>
