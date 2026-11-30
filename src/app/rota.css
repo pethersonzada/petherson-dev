@@ -318,3 +318,32 @@
   .route-bevans .flagship-copy{padding-top:0}
  }
 }
+
+/* Final geometry: heading in normal flow, landscape bleeds to the viewport edge. */
+@media screen{
+ html:has(.rota-home){--engrave-ridge:#843429}
+ html[data-theme=dark]:has(.rota-home){--engrave-wine:#53242f;--engrave-ridge:#70404a;--engrave-earth:#30272b;--route-ochre:#d5a13c;--route-road:#c89b48;--route-road-mark:#29231e}
+ .rota-home.career-hero{position:relative;padding-bottom:4.5rem;isolation:auto}
+ .rota-home .route-engraving-panel.career-profile{margin-right:calc(-1 * max(16px,(100vw - 1168px)/2))}
+ .rota-home .road-landscape{overflow:hidden}
+ .route-index{position:relative;inset:auto;margin:0 0 32px 3.25rem;padding:0;gap:1rem;align-items:baseline;z-index:3}
+ .route-index h2{margin:0;line-height:1.18}
+ .route-index a{white-space:nowrap;flex:none}
+ .route-bevans.career-flagship{margin-top:0}
+ .route-progress{position:absolute;pointer-events:none;overflow:visible;z-index:2}
+ .route-continuation{overflow:hidden}
+ .route-continuation [data-road-edge]{stroke-width:32px;stroke-linejoin:round;stroke-linecap:round}
+ .route-continuation [data-road-fill]{stroke-width:25px;stroke-linejoin:round;stroke-linecap:round}
+ .route-continuation [data-road-marking]{stroke-width:2.5px;stroke-dasharray:13 10}
+ .route-progress .route-van{width:129px;height:auto;transform:translate(-50%,-50%) rotate(var(--van-angle,0deg)) scaleX(var(--van-flip,1));color:var(--home-wine)}
+ @media(max-width:760px){
+  .rota-home.career-hero{padding-bottom:1.5rem}
+  .rota-home .route-engraving-panel.career-profile{margin-right:-16px}
+  .rota-home .road-landscape{width:100%;height:auto;max-height:156px}
+  .route-index{margin:0 0 20px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .route-index h2{max-width:none;font-size:1.2rem}
+  .route-index a{font-size:.82rem}
+  .route-bevans.career-flagship,.route-projects{margin-left:0}
+  .route-progress .route-van{width:84px}
+ }
+}

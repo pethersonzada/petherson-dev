@@ -1,5 +1,5 @@
 import {test,expect} from "@playwright/test";
-for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],[390,844]]){
+for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],[390,844],[360,800],[430,932]]){
  test("Recruiter review "+(en?"EN":"PT")+" "+width+"x"+height,async({page,browserName},testInfo)=>{
   await page.setViewportSize({width,height});
   await page.emulateMedia({colorScheme:"light",reducedMotion:"reduce"});
@@ -18,20 +18,25 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   const name=await page.locator(".hero-eyebrow").boundingBox(),title=await page.locator("h1").boundingBox();expect(name.y+name.height).toBeLessThanOrEqual(title.y+1);
   await expect(page.locator(".hero-location")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
   await expect(page.getByRole("heading",{name:en?"Featured projects":"Projetos em destaque",exact:true})).toBeVisible();
-  const index=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();expect(index.y+index.height).toBeLessThanOrEqual(card.y+1);
+  await page.evaluate(()=>document.fonts.ready);
+  const checkGap=async()=>{const index=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();expect(card.y-index.y-index.height).toBeGreaterThanOrEqual(width<=760?20:32);if(width<=760){const title=await page.locator(".route-index h2").boundingBox(),link=await page.locator(".route-index a").boundingBox();expect(link.y).toBeGreaterThanOrEqual(title.y+title.height);await expect(page.locator(".route-index a")).toHaveCSS("white-space","nowrap");}};
+  await checkGap();
   await expect(page.getByRole("link",{name:en?/Browse all six cases/:/Ver os 6 estudos de caso/})).toBeVisible();
   await expect(page.locator("[data-route-stop]")).toHaveCount(3);
   await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
-  await expect(page.locator(".route-continuation [data-road-fill]")).toHaveAttribute("d",/^M /);
+  if(width<=760){await expect(page.locator(".route-progress")).toHaveAttribute("data-mobile","true");await expect(page.locator(".route-continuation [data-road-fill]")).not.toHaveAttribute("d",/./);}else await expect(page.locator(".route-continuation [data-road-fill]")).toHaveAttribute("d",/^M /);
   const artwork=await page.locator(".road-landscape").boundingBox(),copy=await page.locator(".route-hero-copy").boundingBox();
   if(width>=1000)expect(artwork.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);else expect(artwork.y).toBeGreaterThanOrEqual(copy.y+copy.height-1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:testInfo.outputPath("home.png"),animations:"disabled"});
-  if(browserName==="chromium"&&!en)await page.screenshot({path:testInfo.outputPath("home-full.png"),fullPage:true,animations:"disabled"});
+  if(browserName==="chromium"&&!en){await page.screenshot({path:testInfo.outputPath("home-full.png"),fullPage:true,animations:"disabled"});await page.locator(".route-index").scrollIntoViewIfNeeded();await page.screenshot({path:testInfo.outputPath("home-feature.png"),animations:"disabled"});await page.evaluate(()=>scrollTo(0,0));}
   await page.emulateMedia({colorScheme:"dark"});
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await checkGap();
   await page.screenshot({path:testInfo.outputPath("home-dark.png"),animations:"disabled"});
+  if(browserName==="chromium"&&!en){await page.screenshot({path:testInfo.outputPath("home-full-dark.png"),fullPage:true,animations:"disabled"});await page.locator(".route-index").scrollIntoViewIfNeeded();await page.screenshot({path:testInfo.outputPath("home-feature-dark.png"),animations:"disabled"});}
+
   await page.emulateMedia({colorScheme:"light"});
   await page.goto(prefix+"/projetos/bevans");
   await expect(page.locator(".route-ticket")).toBeVisible();

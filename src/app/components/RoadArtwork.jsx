@@ -8,8 +8,9 @@ export function RoadEngraving(){
   <defs>
    <pattern id="rota-sky-cuts" width="96" height="27" patternUnits="userSpaceOnUse"><path d="M5 5h26m12 0h37M0 14h15m10 0h53m9 0h9M18 23h45m11 0h15" stroke="var(--route-paper)" strokeWidth="1.5" opacity=".56"/></pattern>
    <pattern id="rota-earth-cuts" width="17" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M4 1v15m8-7v14" stroke="var(--route-paper)" strokeWidth="1.8" opacity=".7"/></pattern>
-   <clipPath id="rota-sky-shape"><path d="M57 29 93 24 130 28 178 19 236 23 279 15 331 21 385 16 439 23 487 16 540 20V151H57L38 132 75 120 36 105 74 92 28 78 70 60 40 49Z"/></clipPath>
+   <clipPath id="rota-engraving-edge"><path d="M0 213 19 205 8 195 37 185 20 176 46 163 29 148 54 128 30 113 52 92 25 78 54 58 36 44 66 23 113 28 174 18 235 23 280 15 332 21 388 16 440 23 488 16 540 20V291L524 288 514 298 487 289 473 294 441 285 421 296 395 285 363 289 341 281 314 291 284 282 254 289 224 279 202 285 175 277 144 282 115 275 84 280 55 275 20 280 0 276 17 265 0 255 21 247 0 238Z"/></clipPath><clipPath id="rota-sky-shape"><path d="M57 29 93 24 130 28 178 19 236 23 279 15 331 21 385 16 439 23 487 16 540 20V151H57L38 132 75 120 36 105 74 92 28 78 70 60 40 49Z"/></clipPath>
   </defs>
+  <g clipPath="url(#rota-engraving-edge)">
   {/* Sky: an ink block with the cuts left by the gouge. */}
   <g clipPath="url(#rota-sky-shape)">
    <rect x="20" y="12" width="520" height="145" fill="var(--engrave-wine)"/>
@@ -19,7 +20,7 @@ export function RoadEngraving(){
    <path d="M65 75h95m91-26h53m-54 6h31m201-7h47M90 95h48m306 25h85" stroke="var(--route-paper)" strokeWidth="2.5"/>
   </g>
   {/* Serra: interlocking solid silhouettes and deliberately irregular cuts. */}
-  <path d="M0 212 48 183 95 169 126 147 167 156 217 113 246 86 278 89 317 124 352 139 390 120 430 91 455 98 493 130 540 123V245H0Z" fill="var(--engrave-wine)"/>
+  <path d="M0 212 48 183 95 169 126 147 167 156 217 113 246 86 278 89 317 124 352 139 390 120 430 91 455 98 493 130 540 123V245H0Z" fill="var(--engrave-ridge)"/>
   <path d="m0 212 53-27 48-15 28-16 36 13 53-41 29-29 28 3 39 34 39 15 39-17 40-30 22 7 40 32 46-12v17l-52 4-36-25-23-8-49 34-30 8-50-18-26-23-25-11-37 31-45 29-42-10-27 13-49 13Z" fill="var(--route-paper)"/>
   <path d="M0 232 67 211 121 196 163 185 203 177 244 147 275 134 301 145 335 172 373 163 414 140 450 127 481 143 540 156V300H0Z" fill="var(--engrave-earth)"/>
   <g stroke="var(--route-paper)" strokeWidth="3.4" strokeLinecap="round" fill="none">
@@ -35,9 +36,16 @@ export function RoadEngraving(){
    <path d="M531 290q-23-11-27-27 16 4 23 16-5-20 1-34 8 15 5 32l7-11v34h-10ZM119 249q-12-9-14-20 9 4 14 11-3-15 2-23 5 10 1 24 9-12 18-15-4 11-17 23Z"/>
    <path d="m325 281 5-12 4 8 5-16 4 14 10-7-6 16ZM62 244l6-10 5 8 7-13 5 11 8-3-5 9Z"/>
   </g>
-  <path d="M468 152C410 153 369 173 406 188C462 219 342 248 266 258C170 272 65 278 0 280" fill="none" stroke="var(--engrave-earth)" strokeWidth="24" strokeLinecap="butt"/>
-  <path data-landscape-road="" d="M468 152C410 153 369 173 406 188C462 219 342 248 266 258C170 272 65 278 0 280" fill="none" stroke="var(--route-road)" strokeWidth="18" strokeLinecap="butt"/>
-  <path d="M468 152C410 153 369 173 406 188C462 219 342 248 266 258C170 272 65 278 0 280" fill="none" stroke="var(--route-road-mark)" strokeWidth="2.2" strokeDasharray="12 10" strokeLinecap="round"/>
+  </g>
+  {/* Dry-cut fragments dissolve the left and lower edges into the paper. */}
+  <g fill="none" strokeLinecap="round">
+   <path d="m11 192 27-11m-26 28 39-13m-33 37 33-8m-44 15 27-6m41 42 46-4m23 10 33-5m44 11 47-5m41 8 27-4m45 5 39-4m31 4 41-6m17 7 30-7" stroke="var(--engrave-earth)" strokeWidth="2.4"/>
+   <path d="m2 224 17-5m13 23 25-6m20 49 28-3m64 11 30-5m77 5 36-4m52 4 27-3m84 6 34-4" stroke="var(--route-ochre)" strokeWidth="2"/>
+  </g>
+  {/* A tapered ribbon, narrow at the horizon and broad in the foreground. */}
+  <path d="M468 149C419 150 377 168 407 184C467 211 371 241 279 254C179 270 71 264 0 263L0 297C83 295 185 284 288 270C385 257 485 220 415 187C377 170 422 156 468 154Z" fill="var(--engrave-earth)"/>
+  <path d="M468 150C419 151 381 169 409 184C465 211 369 243 280 256C178 270 72 269 0 268L0 292C81 290 185 281 287 268C382 255 478 219 413 186C382 170 423 155 468 153Z" fill="var(--route-road)"/>
+  <path data-landscape-road="" d="M468 151.5C420 153 381 170 411 185C471 215 377 249 284 262C184 276 75 280 0 280" fill="none" stroke="var(--route-road-mark)" strokeWidth="2.2" strokeDasharray="12 10" strokeLinecap="round"/>
  </svg>;
 }
 export function RouteTicket({en=false}){
