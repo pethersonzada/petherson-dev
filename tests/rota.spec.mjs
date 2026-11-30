@@ -75,16 +75,19 @@ for(const [width,height] of [[1366,768],[390,844]])test("The van remains visible
  await expect(van).toHaveAttribute("data-position","hero");
 });
 
-for(const width of [360,390,430,1366])test("Featured heading never overlaps BeVans at "+width,async({page})=>{
- test.setTimeout(60000);
+// Cada combinação tem um contexto novo e seu próprio orçamento de tempo.
+for(const width of [360,390,430,1366])for(const lang of ["/","/en"])for(const colorScheme of ["light","dark"])test("Featured heading never overlaps BeVans at "+width+" "+lang+" "+colorScheme,async({page})=>{
  await page.setViewportSize({width,height:width<760?844:768});
- for(const lang of ["/","/en"])for(const colorScheme of ["light","dark"]){
-  await page.emulateMedia({colorScheme,reducedMotion:"reduce"});await page.goto(lang);await page.evaluate(()=>document.fonts.ready);
-  const head=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();
-  expect(card.y-head.y-head.height).toBeGreaterThanOrEqual(width<760?20:32);
-  if(width<760){const title=await page.locator(".route-index h2").boundingBox(),link=await page.locator(".route-index a").boundingBox();expect(link.y-title.y-title.height).toBeGreaterThanOrEqual(0);await expect(page.locator(".route-index a")).toHaveCSS("white-space","nowrap");}
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
- }
+ await page.emulateMedia({colorScheme,reducedMotion:"reduce"});
+ await page.goto(lang,{waitUntil:"domcontentloaded"});
+ await expect(page.locator("html")).toHaveAttribute("data-theme",colorScheme);
+ await expect(page.locator(".route-index")).toBeVisible();
+ await expect(page.locator("#bevans")).toBeVisible();
+ await page.evaluate(()=>document.fonts.ready);
+ const head=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();
+ expect(card.y-head.y-head.height).toBeGreaterThanOrEqual(width<760?20:32);
+ if(width<760){const title=await page.locator(".route-index h2").boundingBox(),link=await page.locator(".route-index a").boundingBox();expect(link.y-title.y-title.height).toBeGreaterThanOrEqual(0);await expect(page.locator(".route-index a")).toHaveCSS("white-space","nowrap");}
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
 
 for(const [width,height] of [[1366,768],[390,844],[360,800]])test("The route continues after Marketplace through contact to the footer "+width,async({page})=>{
