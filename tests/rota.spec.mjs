@@ -55,3 +55,14 @@ test("The single van follows the engraving centreline and pauses at every featur
   expect(p.x+p.width/2).toBeLessThan(target.x);
  }
 });
+
+for(const width of [360,390,430,1366])test("Featured heading never overlaps BeVans at "+width,async({page})=>{
+ await page.setViewportSize({width,height:width<760?844:768});
+ for(const lang of ["/","/en"])for(const colorScheme of ["light","dark"]){
+  await page.emulateMedia({colorScheme,reducedMotion:"reduce"});await page.goto(lang);await page.evaluate(()=>document.fonts.ready);
+  const head=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();
+  expect(card.y-head.y-head.height).toBeGreaterThanOrEqual(width<760?20:32);
+  if(width<760){const title=await page.locator(".route-index h2").boundingBox(),link=await page.locator(".route-index a").boundingBox();expect(link.y-title.y-title.height).toBeGreaterThanOrEqual(0);await expect(page.locator(".route-index a")).toHaveCSS("white-space","nowrap");}
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ }
+});

@@ -49,6 +49,9 @@ jobs:
             test-results/**/home.png
             test-results/**/case.png
             test-results/**/home-full.png
+            test-results/**/home-full-dark.png
+            test-results/**/home-feature.png
+            test-results/**/home-feature-dark.png
             test-results/**/home-dark.png
             test-results/**/case-dark.png
           if-no-files-found: ignore
