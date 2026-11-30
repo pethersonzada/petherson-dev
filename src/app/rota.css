@@ -365,3 +365,15 @@
   .rota-home.career-hero{padding-bottom:2.25rem}
  }
 }
+
+/* Keep the mobile introduction centred on the viewport, not on the route lane. */
+@media screen and (max-width:760px){
+ .rota-home.career-hero .route-hero-copy{
+  width:calc(100% + 32px);
+  margin-left:-32px;
+  text-align:center;
+ }
+ .rota-home.career-hero h1{margin-inline:auto;text-align:center}
+ .rota-home.career-hero .lead{margin-inline:auto}
+ .rota-home .actions,.rota-home .route-profile-links{justify-content:center}
+}

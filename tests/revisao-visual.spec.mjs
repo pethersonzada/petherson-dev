@@ -21,6 +21,17 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await page.evaluate(()=>document.fonts.ready);
   const checkGap=async()=>{const index=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();expect(card.y-index.y-index.height).toBeGreaterThanOrEqual(width<=760?20:32);if(width<=760){const title=await page.locator(".route-index h2").boundingBox(),link=await page.locator(".route-index a").boundingBox();expect(link.y).toBeGreaterThanOrEqual(title.y+title.height);await expect(page.locator(".route-index a")).toHaveCSS("white-space","nowrap");}};
   await checkGap();
+  const checkMobileHero=async()=>{
+   if(width>760)return;
+   const title=page.locator(".rota-home h1");
+   await expect(title).toHaveCSS("text-align","center");
+   for(const selector of [".route-hero-copy",".rota-home h1",".rota-home .actions"]){
+    const box=await page.locator(selector).boundingBox();
+    expect(Math.abs(box.x+box.width/2-width/2)).toBeLessThanOrEqual(2);
+   }
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  };
+  await checkMobileHero();
   await expect(page.getByRole("link",{name:en?/Browse all six cases/:/Ver os 6 estudos de caso/})).toBeVisible();
   await expect(page.locator("[data-route-stop]")).toHaveCount(3);
   await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
@@ -36,6 +47,7 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await page.emulateMedia({colorScheme:"dark"});
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
   await checkGap();
+  await checkMobileHero();
   await page.screenshot({path:testInfo.outputPath("home-dark.png"),animations:"disabled"});
   if(browserName==="chromium"&&!en){await page.screenshot({path:testInfo.outputPath("home-full-dark.png"),fullPage:true,animations:"disabled"});await page.locator(".route-index").scrollIntoViewIfNeeded();await page.screenshot({path:testInfo.outputPath("home-feature-dark.png"),animations:"disabled"});}
 
