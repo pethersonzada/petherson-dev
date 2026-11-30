@@ -89,9 +89,11 @@ export default function RoadProgress(){
    frame=0;if(!active)return;
    if(!geometry)measure();
    if(!geometry)return;
-   const {start,limit,maxScroll,marks,firstLength,entryScroll,entryY,finalY}=geometry;
+   const {start,limit,marks,firstLength,entryScroll,entryY,finalY}=geometry;
+   // Scroll extent can change after late image/font layout or browser rounding.
+   const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
    const reduced=media.matches;
-   const scroll=clamp(window.scrollY,0,maxScroll);
+   const scroll=window.scrollY>=maxScroll-1?maxScroll:clamp(window.scrollY,0,maxScroll);
    const progress=reduced?0:scroll/maxScroll;
    // The curve occupies its own initial scroll interval. Once on the
    // margin, map scroll to vertical position, not total arc length.
@@ -100,7 +102,7 @@ export default function RoadProgress(){
     if(scroll<=entryScroll)target=start+(firstLength-start)*scroll/entryScroll;
     else{
      const t=clamp((scroll-entryScroll)/Math.max(1,maxScroll-entryScroll),0,1);
-     target=distanceAtY(entryY+(finalY-entryY)*t);
+     target=t===1?limit:distanceAtY(entryY+(finalY-entryY)*t);
     }
    }
    const dt=lastTime?Math.min(64,Math.max(1,now-lastTime)):16;
