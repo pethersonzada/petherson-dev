@@ -306,3 +306,15 @@
   .route-progress .route-van{width:28px}
  }
 }
+
+@media screen{
+ .route-bevans.career-flagship{align-items:start}
+ .route-bevans .flagship-copy{padding-top:.75rem}
+ @media(max-width:760px){
+  .route-bevans.career-flagship{margin-top:4.4rem}
+  .route-index{top:-3.65rem;gap:.5rem;align-items:center;padding:0}
+  .route-index h2{font-size:1.05rem;line-height:1.13;max-width:55%}
+  .route-index a{font-size:.73rem;white-space:nowrap}
+  .route-bevans .flagship-copy{padding-top:0}
+ }
+}

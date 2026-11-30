@@ -18,6 +18,7 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   const name=await page.locator(".hero-eyebrow").boundingBox(),title=await page.locator("h1").boundingBox();expect(name.y+name.height).toBeLessThanOrEqual(title.y+1);
   await expect(page.locator(".hero-location")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
   await expect(page.getByRole("heading",{name:en?"Featured projects":"Projetos em destaque",exact:true})).toBeVisible();
+  const index=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();expect(index.y+index.height).toBeLessThanOrEqual(card.y+1);
   await expect(page.getByRole("link",{name:en?/Browse all six cases/:/Ver os 6 estudos de caso/})).toBeVisible();
   await expect(page.locator("[data-route-stop]")).toHaveCount(3);
   await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
