@@ -240,3 +240,10 @@
  @media(min-width:1000px){.rota-home.career-hero h1>span{white-space:nowrap}.rota-home.career-hero h1{font-size:clamp(2.35rem,3.45vw,3.15rem)}}
  @media(max-width:760px){.rota-home.career-hero h1{font-size:clamp(1.95rem,7.6vw,2.7rem);line-height:1.1}.road-landscape{max-height:110px}.road-engraving figcaption{font-size:.65rem}.rota-study>header{grid-template-columns:minmax(0,1fr);gap:1rem;padding:1.2rem 0}.project-motif{max-width:360px;padding:.8rem}.project-motif svg{max-height:90px}.rota-study>header h1{font-size:clamp(2.4rem,9.5vw,3.4rem)}}
 }
+
+@media screen{
+ .rota-home .hero-eyebrow{display:block;line-height:1.5}
+ .rota-home .hero-eyebrow>span.hero-location{display:inline;width:auto;height:auto;border-radius:0;background:transparent;box-shadow:none;white-space:normal}
+ [data-route-stop]::before{content:none}
+ @media(max-width:760px){.road-landscape{max-height:95px}.route-engraving-panel.career-profile{padding-top:.5rem}.rota-home.career-hero{gap:.85rem}}
+}
