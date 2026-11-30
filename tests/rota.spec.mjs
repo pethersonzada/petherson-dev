@@ -15,11 +15,15 @@ test("Route moves on scroll without changing navigation and respects reduced mot
  await page.goto("/");
  const van=page.locator(".route-van");
  await expect(van).toBeVisible();
+ await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
  const first=await van.evaluate(el=>parseFloat(getComputedStyle(el).top));
  await page.locator("[data-route-stop='03']").scrollIntoViewIfNeeded();
  await expect.poll(()=>van.evaluate(el=>parseFloat(getComputedStyle(el).top))).toBeGreaterThan(first);
  await page.emulateMedia({reducedMotion:"reduce"});
- await expect.poll(()=>van.evaluate(el=>parseFloat(getComputedStyle(el).top))).toBeLessThan(65);
+ await expect(van).toHaveAttribute("data-position","hero");
+ const frozen=await van.evaluate(el=>getComputedStyle(el).top);
+ await page.evaluate(()=>scrollTo(0,0));
+ await expect.poll(()=>van.evaluate(el=>getComputedStyle(el).top)).toBe(frozen);
  await page.goto("/projetos/devproof");
  await expect(page.locator(".rota-home")).toHaveCount(0);
  await expect(page.locator(".rota-study.identity-devproof .project-motif")).toBeVisible();
@@ -35,4 +39,19 @@ test("Six cases have distinct visual accents and retain their own screenshots",a
  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
  const dark=await cards.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).getPropertyValue("--project-accent").trim()));
  expect(new Set(dark).size).toBe(6);
+});
+
+test("The single van follows the engraving centreline and pauses at every featured stop",async({page})=>{
+ await page.setViewportSize({width:1366,height:768});
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ await page.goto("/");await page.evaluate(()=>document.fonts.ready);
+ const van=page.locator(".route-van");await expect(van).toHaveCount(1);
+ await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
+ for(const stop of ["01","02","03"]){
+  await page.evaluate(id=>{const target=document.querySelector('[data-route-stop="'+id+'"]');window.scrollTo(0,window.scrollY+target.getBoundingClientRect().top+80-window.innerHeight*.43);},stop);
+  await expect(van).toHaveAttribute("data-position",stop);
+  const p=await van.boundingBox(),target=await page.locator('[data-route-stop="'+stop+'"]').boundingBox();
+  expect(Math.abs(p.y+p.height/2-target.y-66)).toBeLessThan(3);
+  expect(p.x+p.width/2).toBeLessThan(target.x);
+ }
 });

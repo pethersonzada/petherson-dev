@@ -247,3 +247,62 @@
  [data-route-stop]::before{content:none}
  @media(max-width:760px){.road-landscape{max-height:95px}.route-engraving-panel.career-profile{padding-top:.5rem}.rota-home.career-hero{gap:.85rem}}
 }
+
+/* Xilogravura contínua: illustration is in its own column, never under copy. */
+@media screen{
+ html:has(.rota-home){--engrave-wine:#843429;--engrave-earth:#47312b;--route-road:#d5a13c;--route-road-mark:#faf7f0;--home-wine:#843429;--home-ochre:#d5a13c;--home-bevans-panel:#f2e7d2;--home-bevans-text:#653123}
+ html[data-theme=dark]:has(.rota-home){--engrave-wine:#a34d42;--engrave-earth:#786052;--route-road:#d5a13c;--route-road-mark:#29231e;--home-wine:#efa99a;--home-ochre:#e4b85e;--home-bevans-panel:#3b2c2a;--home-bevans-text:#f3d3aa}
+ .rota-home.career-hero{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(1rem,2.3vw,2rem);align-items:end;padding:1.9rem 0 2.75rem;animation:none!important;overflow:visible}
+ .route-hero-copy{min-width:0}
+ .rota-home.career-hero h1{font-size:clamp(2.15rem,3.35vw,3.05rem);letter-spacing:-.018em}
+ .rota-home.career-hero h1>span:last-child{color:var(--home-wine)}
+ .rota-home .route-engraving-panel.career-profile{border:0;padding:0;align-self:end;min-width:0;background:transparent}
+ .rota-home .road-engraving{max-width:none;width:100%;margin:0}
+ .rota-home .road-landscape{border:0;width:100%;height:auto;max-height:none;overflow:visible}
+ .route-bevans.career-flagship{margin-left:3.25rem;margin-top:3.65rem;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);border-top-color:var(--home-wine);gap:clamp(1rem,2.5vw,2rem);padding:clamp(1.1rem,2.7vw,2.1rem);overflow:visible}
+ .route-index{left:0;top:-3.2rem;border:0}
+ .route-index h2,.route-section-title{font-family:var(--type-title);font-size:clamp(1.3rem,2.3vw,1.85rem);letter-spacing:-.025em}
+ .route-bevans .flagship-copy .kicker,html[data-theme=dark] .route-bevans .flagship-copy .kicker{color:var(--home-wine)}
+ .route-bevans .flagship-copy h2{color:var(--home-wine)}
+ .route-bevans .flagship-copy .button.primary{background:#843429;border-color:#843429;color:#fff7e9}
+ .route-bevans .flagship-evidence{border-color:var(--home-ochre)}
+ .route-bevans .feature,.route-bevans .feature:hover,html[data-theme=dark] .route-bevans .feature,html[data-theme=dark] .route-bevans .feature:hover{background:var(--home-bevans-panel);color:var(--home-bevans-text);padding:clamp(.65rem,1.5vw,1.25rem)}
+ .route-bevans .devices{background:transparent;gap:clamp(.6rem,1.4vw,1.2rem)}
+ .route-bevans .devices img{width:44%;max-width:220px}
+ .route-bevans .featureCaption{padding-top:.75rem}
+ .route-projects{margin-left:3.25rem;padding-top:2.4rem}
+ .route-projects .grid{gap:2.2rem}
+ .route-projects .route-stop{padding:1.6rem 0 2.8rem;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
+ .route-projects .route-marketplace-de-servicos{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+ .route-about{padding-top:3rem}
+ .route-progress{position:absolute;left:-52px;top:0;width:0;height:0;background:none;pointer-events:none;z-index:2;overflow:visible;visibility:hidden}
+ .route-progress[data-ready=true]{visibility:visible}
+ .route-continuation{display:block;position:absolute;inset:0;overflow:visible}
+ .route-continuation [data-road-edge]{stroke:var(--engrave-earth);stroke-width:19px}
+ .route-continuation [data-road-fill]{stroke:var(--route-road);stroke-width:14px}
+ .route-continuation [data-road-marking]{stroke:var(--route-road-mark);stroke-width:2px;stroke-dasharray:9 8;stroke-linecap:round}
+ .route-progress .route-van{width:43px;height:auto;transform:translate(-50%,-50%);color:var(--home-wine);top:var(--van-y,0px)!important;left:var(--van-x,0px)!important}
+ .rota-home .route-profile-links{gap:.25rem .95rem}
+ .route-bevans .feature .devices img,.route-stop .project-visual img{transition:none!important;transform:none!important}
+ .rota-study .advanced-details,.rota-study .case-navigation,.rota-catalog>section{border-top:1px solid var(--line)}
+ .rota-study .advanced-details{border-bottom:1px solid var(--line)}
+ .rota-study .casebody section{padding-block:2rem}
+ .rota-study>header{animation:none!important}
+ .rota-study #telas .gallery{gap:1.5rem}
+ @media(max-width:1000px) and (min-width:761px){.rota-home.career-hero h1>span{white-space:normal}}
+ @media(max-width:760px){
+  .rota-home.career-hero{grid-template-columns:minmax(0,1fr);gap:.8rem;padding:1.25rem 0 1.75rem}
+  .rota-home.career-hero h1{font-size:clamp(1.95rem,7.6vw,2.7rem)}
+  .rota-home .road-landscape{height:142px;width:100%;max-height:142px}
+  .route-bevans.career-flagship{margin-left:2rem;margin-top:3.2rem;grid-template-columns:minmax(0,1fr);padding:1rem;gap:1.2rem}
+  .route-index{top:-2.8rem}
+  .route-index h2{font-size:1.1rem}
+  .route-projects{margin-left:2rem;padding-top:1.8rem}
+  .route-projects .route-stop,.route-projects .route-marketplace-de-servicos{grid-template-columns:minmax(0,1fr);gap:1.15rem;padding:1.1rem 0 1.8rem}
+  .route-projects .grid{gap:1.35rem}
+  .route-continuation [data-road-edge]{stroke-width:13px}
+  .route-continuation [data-road-fill]{stroke-width:9px}
+  .route-continuation [data-road-marking]{stroke-width:1.4px;stroke-dasharray:6 6}
+  .route-progress .route-van{width:28px}
+ }
+}
