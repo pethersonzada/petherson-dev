@@ -41,19 +41,34 @@ test("Six cases have distinct visual accents and retain their own screenshots",a
  expect(new Set(dark).size).toBe(6);
 });
 
-test("The single van follows the engraving centreline and pauses at every featured stop",async({page})=>{
+test("The single van travels equal path distances for equal scroll distances",async({page})=>{
  await page.setViewportSize({width:1366,height:768});
  await page.emulateMedia({reducedMotion:"no-preference"});
  await page.goto("/");await page.evaluate(()=>document.fonts.ready);
  const van=page.locator(".route-van");await expect(van).toHaveCount(1);
  await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
- for(const stop of ["01","02","03"]){
-  await page.evaluate(id=>{const target=document.querySelector('[data-route-stop="'+id+'"]');window.scrollTo(0,window.scrollY+target.getBoundingClientRect().top+80-window.innerHeight*.43);},stop);
-  await expect(van).toHaveAttribute("data-position",stop);
-  const p=await van.boundingBox(),target=await page.locator('[data-route-stop="'+stop+'"]').boundingBox();
-  expect(Math.abs(p.y+p.height/2-target.y-66)).toBeLessThan(3);
-  expect(p.x+p.width/2).toBeLessThan(target.x);
+ const distances=[];
+ for(const fraction of [0,.125,.25,.375,.5,.625,.75,.875,1]){
+  await page.evaluate(f=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f),fraction);
+  await expect.poll(async()=>van.evaluate((el,f)=>{
+   const progress=scrollY/(document.documentElement.scrollHeight-innerHeight);
+   return Math.abs(progress-f)<.002&&el.dataset.settled==="true";
+  },fraction)).toBe(true);
+  const distance=await van.evaluate(el=>Number(el.dataset.distance));
+  distances.push(distance);
+  const error=await van.evaluate(el=>{
+   const track=document.querySelector("[data-road-track]");
+   const point=track.getPointAtLength(Number(el.dataset.distance));
+   return Math.hypot(point.x-parseFloat(getComputedStyle(el).left),point.y-parseFloat(getComputedStyle(el).top));
+  });
+  expect(error).toBeLessThan(1);
  }
+ const step=(distances.at(-1)-distances[0])/8;
+ for(let i=1;i<distances.length;i++)expect(Math.abs(distances[i]-distances[i-1]-step)).toBeLessThan(3);
+ await expect(van).toHaveAttribute("data-position","end");
+ // Reversing scroll must return along the same path.
+ await page.evaluate(()=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*.5));
+ await expect.poll(async()=>Math.abs(Number(await van.getAttribute("data-distance"))-distances[4])).toBeLessThan(2);
 });
 
 for(const width of [360,390,430,1366])test("Featured heading never overlaps BeVans at "+width,async({page})=>{
@@ -75,11 +90,12 @@ for(const [width,height] of [[1366,768],[390,844],[360,800]])test("The route con
  await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
  const coords=()=>van.evaluate(el=>({y:parseFloat(getComputedStyle(el).top),x:parseFloat(getComputedStyle(el).left)}));
  await page.evaluate(()=>{const r=document.querySelector('[data-route-stop="03"]').getBoundingClientRect();scrollTo(0,scrollY+r.top+80-innerHeight*.43);});
- await expect(van).toHaveAttribute("data-position","03");
- const before=await coords();
- await page.evaluate(()=>{const r=document.querySelector("#sobre").getBoundingClientRect();scrollTo(0,scrollY+r.top+60-innerHeight*.43);});
- await expect.poll(async()=>(await coords()).y).toBeGreaterThan(before.y);
+ await expect.poll(async()=>(await coords()).y).toBeGreaterThan(100);
+ // Wait until the van reaches the vertical position of Marketplace, then
+ // check that it continues beyond this position and reaches the footer.
+ const marketplace=await page.locator('[data-route-stop="03"]').evaluate(el=>el.getBoundingClientRect().top-document.querySelector(".route-progress").getBoundingClientRect().top);
  await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
+ await expect.poll(async()=>(await coords()).y).toBeGreaterThan(marketplace+66);
  await expect(van).toHaveAttribute("data-position","end");
  const last=await van.boundingBox(),footer=await page.locator("footer").boundingBox();
  expect(last.y+last.height/2).toBeGreaterThanOrEqual(footer.y);
