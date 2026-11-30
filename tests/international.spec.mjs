@@ -9,7 +9,9 @@ test("Language switch preserves the corresponding route and preference",async({p
  await expect(page.locator("#detalhes")).not.toHaveAttribute("open","");
  await page.locator("#detalhes > summary").click();
  await expect(page.getByRole("heading",{name:"Interactive architecture"})).toBeVisible();
- await expect(page.locator('link[hreflang="pt-BR"]')).toHaveAttribute("href","https://petherson-dev.vercel.app/projetos/bevans");
+ // Next streams metadata during client navigation; verify the final unique tag.
+ const alternate=page.locator('link[hreflang="pt-BR"]');
+ await expect.poll(()=>alternate.evaluateAll(nodes=>nodes.map(node=>node.getAttribute("href")))).toEqual(["https://petherson-dev.vercel.app/projetos/bevans"]);
  expect(await page.evaluate(()=>localStorage.getItem("portfolio:language"))).toBe("en");
  await page.reload();
  await expect(page.locator("html")).toHaveAttribute("lang","en");
