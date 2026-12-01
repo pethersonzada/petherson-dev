@@ -238,7 +238,7 @@ test("Destaque BeVans mostra capturas reais do painel e GPS", async ({page}) => 
     const showcase=page.locator(".bevans-showcase");
     await expect(showcase).toHaveCount(1);
     await expect(showcase.locator("img")).toHaveCount(2);
-    for (const name of ["bevans-painel-atual.jpg","bevans-rota-escura.jpg"]) {
+    for (const name of ["bevans-painel-atual.jpg","bevans-rota-clara.jpg"]) {
       const img=showcase.locator("img").filter({hasNotText:"never-matches-this"});
       const sources=await img.evaluateAll(nodes=>nodes.map(n=>decodeURIComponent(n.getAttribute("src")||"")));
       expect(sources.some(src=>src.includes(name))).toBeTruthy();
