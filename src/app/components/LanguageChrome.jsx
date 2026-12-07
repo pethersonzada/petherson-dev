@@ -2,12 +2,13 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { assetPath } from "../data/assetPath";
 import ThemeSwitch from "./ThemeSwitch";
 import Contato from "./Contato";
 import QuickNav from "./QuickNav";
 
 export function useLanguage() {
- const path=usePathname() || "/";
+ const path=(usePathname() || "/").replace(/\/$/, "") || "/";
  const en=path==="/en" || path.startsWith("/en/");
  const pt=en?(path.slice(3)||"/"):path;
  return {en,pt,english:pt==="/" ? "/en" : "/en"+pt,home:en?"/en":"/"};
@@ -21,7 +22,7 @@ export function Header({projects,englishProjects}){
  useEffect(()=>{
   if(en){save("en");return;}
   // A direct deep link is authoritative; restore the preference only on the home page.
-  if(pt==="/"){try{if(localStorage.getItem("portfolio:language")==="en")location.replace("/en"+location.hash);}catch{}}
+  if(pt==="/"){try{if(localStorage.getItem("portfolio:language")==="en")location.replace(assetPath("/en")+location.hash);}catch{}}
  },[en,pt]);
  return <>
  <a className="skip" href="#conteudo">{en?"Skip to content":"Pular para o conteúdo"}</a>

@@ -2,6 +2,7 @@ import {existsSync} from "node:fs";
 import {join} from "node:path";
 import Link from "next/link";
 import Image from "./StaticImage";
+import { assetPath } from "../data/assetPath";
 import ResumeDownload from "./ResumeDownload";
 import {ProjectCard} from "./Projects";
 import Trajectory from "./Trajectory";
@@ -23,7 +24,7 @@ export default function PortfolioHome({projects,en=false}){
  <div className="route-profile-links profile-card"><span className="sr-only">Miguel Petherson</span><a data-evento="github_click" href="https://github.com/pethersonzada">GitHub ↗</a><a data-evento="linkedin_click" href="https://www.linkedin.com/in/pethersonzada/">LinkedIn ↗</a><Link prefetch={false} className="textlink resume-secondary" href={prefix+"/curriculo"}>{en?"View Resume online":"Ver currículo online"}</Link></div>
  </div><aside className="career-profile route-engraving-panel" aria-label={en?"Miguel Petherson profile":"Perfil de Miguel Petherson"}>
  <figure className="road-engraving" aria-hidden="true"><RoadEngraving/></figure>
- {photo&&<div className="route-portrait"><Image src="/profile.jpg" alt="Miguel Petherson" width={240} height={240} sizes="96px"/><span>Miguel Petherson</span></div>}
+ {photo&&<div className="route-portrait"><Image src={assetPath("/profile.jpg")} alt="Miguel Petherson" width={240} height={240} sizes="96px"/><span>Miguel Petherson</span></div>}
  </aside><RoadProgress/></section>
  <div className="route-index"><h2>{en?"Featured projects":"Projetos em destaque"}</h2><Link prefetch={false} href={prefix+"/projetos"}>{en?"Full catalog":"Catálogo completo"}&nbsp;→</Link></div>
  <section className="flagship career-flagship route-bevans identity-bevans" id="bevans" aria-labelledby="flagship-title" data-route-stop="01"><div className="flagship-copy"><p className="kicker">{en?"01 / Main project":"01 / Projeto principal"}</p><h2 id="flagship-title">BeVans</h2><p className="lead">{en?"University transportation by van":"Transporte universitário por vans"}</p><p>{en?"I created BeVans and built its Android app, Spring Boot API and web dashboard. Students confirm their trips, and drivers manage attendance and routes.":"Criei o BeVans e desenvolvi o app Android, a API em Spring Boot e o painel web. Os estudantes confirmam a ida e a volta, e o motorista organiza os embarques e as rotas."}</p><p className="flagship-evidence">{en?"API and PostgreSQL tests passed. Registration closed; GPS field testing pending.":"Testes de API e PostgreSQL aprovados. Cadastro fechado; teste de GPS em campo pendente."}</p><ul className="route-tech" aria-label={en?"Technologies":"Tecnologias"}>{["React Native","Spring Boot","PostgreSQL","Next.js"].map(t=><li key={t}>{t}</li>)}</ul><div className="actions"><Link prefetch={false} className="button primary" href={caseURL}>{en?"Explore project":"Explorar o projeto"} →</Link><a className="textlink" data-evento="demo_click" href="https://bevans-webapp.vercel.app/">{en?"Visit platform":"Visitar plataforma"} ↗</a></div></div>
