@@ -20,7 +20,7 @@ test("All localized routes share the canonical production origin and unique meta
    for(const item of json){const data=JSON.parse(item);if(data.url)expect(data.url).toMatch(/^https:\/\/petherson\.dev(?:\/|$)/);}
   }
  }
- expect(sitemap).not.toContain("petherson-dev.vercel.app");
+ for(const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g))expect(new URL(match[1]).origin).toBe(origin);
  await page.goto("/");await expect(page).toHaveURL(/\/$/);await expect(page).toHaveTitle("Miguel Petherson | Desenvolvedor Full Stack Júnior");
  await page.goto("/en");await expect(page).toHaveTitle("Miguel Petherson | Junior Full-Stack Developer");
 });

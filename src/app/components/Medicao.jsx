@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { enviar, siteConfigurado } from "./umami.mjs";
+import { enviar, siteConfigurado, host } from "./umami.mjs";
 import { usePathname } from "next/navigation";
 
 // Sinal local, sem SDK, persistência ou transporte para terceiros.
@@ -20,13 +20,13 @@ function observar(atualizar) {
 }
 
 function lerPreferencia() {
-  if (!siteConfigurado(process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID) || location.hostname !== "petherson-dev.vercel.app") return "indisponivel";
+  if (!siteConfigurado(process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID) || location.hostname !== host) return "indisponivel";
   try { return localStorage.getItem("portfolio:medicao") === "sim" ? "sim" : "nao"; }
   catch { return "indisponivel"; }
 }
 
 export default function Medicao({ slugs }) {
-  const path = usePathname();
+  const path = (usePathname() || "/").replace(/\/$/, "") || "/";
   const en = path === "/en" || path.startsWith("/en/");
   const localPath = en ? (path.slice(3) || "/") : path;
   const anterior = useRef(null);

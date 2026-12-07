@@ -1,4 +1,5 @@
-const host = "petherson-dev.vercel.app";
+import { SITE_URL } from "../data/siteOrigin.mjs";
+export const host = new URL(SITE_URL).hostname;
 const nomes = new Set(["project_view", "case_study_view", "contact_click", "email_click",
   "email_copy", "linkedin_click", "github_click", "resume_download", "demo_click", "service_interest"]);
 

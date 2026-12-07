@@ -5,10 +5,10 @@ test("Transporte exige consentimento, domínio oficial, rota conhecida e ID", as
   const envios = [];
   const contexto = {
     id: "00000000-0000-4000-8000-000000000001", aceito: true,
-    hostname: "petherson-dev.vercel.app", caminho: "/projetos/bevans",
+    hostname: "petherson.dev", caminho: "/projetos/bevans",
     slugs: ["bevans"], fetcher: async (url, options) => envios.push({url,options}),
   };
-  for (const mudanca of [{aceito:false},{id:""},{hostname:"preview.vercel.app"},
+  for (const mudanca of [{aceito:false},{id:""},{hostname:"preview.example.invalid"},
     {caminho:"/privado"},{caminho:"/projetos/bevans?token=teste"},{sinal:{nome:"invalido"}}]) {
     await enviar({...contexto,...mudanca});
   }
