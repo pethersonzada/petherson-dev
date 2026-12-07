@@ -1,4 +1,3 @@
-import { Inter } from "next/font/google";
 import {existsSync} from "node:fs";
 import {join} from "node:path";
 import Link from "next/link";
@@ -14,13 +13,11 @@ import {caseImage} from "../data/caseImages";
 import {origin} from "../data/site";
 import {RoadEngraving} from "./RoadArtwork";
 import RoadProgress from "./RoadProgress";
-const homeInter = Inter({ subsets: ["latin"], weight: ["400","700"], display: "optional" });
 export default function PortfolioHome({projects,en=false}){
  const prefix=en?"/en":"",caseURL=prefix+"/projetos/bevans";
  const photo=existsSync(join(process.cwd(),"public","profile.jpg"));
  const schema={"@context":"https://schema.org","@type":"Person","@id":origin+"/#person",name:"Miguel Petherson Silva",jobTitle:en?"Junior full-stack developer":"Desenvolvedor Full Stack Júnior",url:origin,sameAs:["https://github.com/pethersonzada","https://www.linkedin.com/in/pethersonzada"]};
  return <>
- <style>{`html:has(.rota-home){--font-body:${homeInter.style.fontFamily}}`}</style>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
  <section className="hero career-hero rota-home"><div className="route-hero-copy">
  <p className="kicker hero-eyebrow">Miguel Petherson Silva <span className="hero-location">· {en?"Caruaru, Pernambuco, Brazil":"Caruaru, Pernambuco"}</span></p>
