@@ -1,5 +1,7 @@
 import {test,expect} from "@playwright/test";
 const origin="https://petherson.dev";
+// Next serializes an origin-only root URL without its optional trailing slash.
+const canonicalUrl=value=>value?new URL(value).href:null;
 const routes=["/","/projetos","/curriculo",...["bevans","devproof","marketplace-de-servicos","rm-control","face-recognition","helpdesk-ti"].map(s=>"/projetos/"+s)];
 test("All localized routes share the canonical production origin and unique metadata",async({page,request})=>{
  const sitemap=await (await request.get("/sitemap.xml")).text();
@@ -7,10 +9,10 @@ test("All localized routes share the canonical production origin and unique meta
  for(const pt of routes){const en=pt==="/" ? "/en" : "/en"+pt;
   for(const route of [pt,en]){
    await page.goto(route);
-   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href",new URL(route,origin).href);
-   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content",new URL(route,origin).href);
+   await expect.poll(async()=>canonicalUrl(await page.locator('link[rel="canonical"]').getAttribute("href"))).toBe(new URL(route,origin).href);
+   await expect.poll(async()=>canonicalUrl(await page.locator('meta[property="og:url"]').getAttribute("content"))).toBe(new URL(route,origin).href);
    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content",origin+"/social.png");
-   for(const [lang,target] of [["pt-BR",pt],["en",en],["x-default",pt]])await expect(page.locator('link[hreflang="'+lang+'"]')).toHaveAttribute("href",origin+target);
+   for(const [lang,target] of [["pt-BR",pt],["en",en],["x-default",pt]])await expect.poll(async()=>canonicalUrl(await page.locator('link[hreflang="'+lang+'"]').getAttribute("href"))).toBe(new URL(target,origin).href);
    expect(sitemap).toContain(origin+route);
    const title=await page.title(),description=await page.locator('meta[name="description"]').getAttribute("content");
    expect(title).toBeTruthy();expect(description).toBeTruthy();expect(titles.has(title)).toBe(false);expect(descriptions.has(description)).toBe(false);titles.add(title);descriptions.add(description);
