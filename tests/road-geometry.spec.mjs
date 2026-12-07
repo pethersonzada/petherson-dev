@@ -1,6 +1,6 @@
 import {test,expect} from "@playwright/test";
 import {writeFile} from "node:fs/promises";
-import {projectEngravingPath,connectRoad} from "../src/app/data/roadGeometry.mjs";
+import {projectEngravingPath,connectRoad,createScrollMapping,distanceAtScroll} from "../src/app/data/roadGeometry.mjs";
 test("Original cubic geometry survives affine conversion",()=>{
  const art=projectEngravingPath("M468 151.5C420 153 381 170 411 185C471 215 377 249 284 262C184 276 75 280 0 280",{a:.5,b:0,c:0,d:.5,e:500,f:100},{x:100,y:20});
  expect(art.end).toEqual({x:400,y:220});expect(art.path.match(/C/g)).toHaveLength(3);expect(connectRoad(art,30,250,1000,50).endsWith("L 30 1000")).toBe(true);
@@ -19,14 +19,54 @@ for(const width of [375,768,1366,1440,320,760,761,999,1000])for(const en of [fal
  expect.soft(result.same).toBe(true);expect.soft(result.collisions).toEqual([]);if([375,768,1366,1440].includes(width))expect.soft(result.title).toBeLessThanOrEqual(744);expect.soft(result.overflow).toBe(false);
  const van=page.locator(".route-van");
  const measurements=[];
- for(const progress of [0,.1,.25,.5,.75,.9,1,.75,.5,.25,0]){
+ const fractions=[0,.025,.05,.075,.1,.15,.2,.25,.3,.4,.5,.6,.7,.75,.8,.9,.95,1];
+ for(const progress of [...fractions,...fractions.slice(0,-1).reverse()]){
   await page.evaluate(f=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f),progress);
   await expect.poll(()=>van.evaluate(n=>Math.abs(Number(n.dataset.scroll)-scrollY)<1&&n.dataset.settled==="true")).toBe(true);
-  const geometry=await van.evaluate(n=>{const path=document.querySelector("[data-road-track]"),length=path.getTotalLength(),distance=Number(n.dataset.distance),max=Math.max(1,document.documentElement.scrollHeight-innerHeight),expected=scrollY/max*length,p=path.getPointAtLength(expected),q=new DOMPoint(p.x,p.y).matrixTransform(path.getScreenCTM()),b=n.getBoundingClientRect();const before=path.getPointAtLength(Math.max(0,expected-1)),after=path.getPointAtLength(Math.min(length,expected+1)),angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI,actual=parseFloat(n.style.getPropertyValue("--van-angle"));
-  return {progress:scrollY/max,distanceError:Math.abs(distance-expected),positionError:Math.hypot(q.x-b.x-b.width/2,q.y-b.y-b.height/2),angleError:Math.abs(((actual-angle+540)%360)-180),screenCenterY:b.y+b.height/2,viewportHeight:innerHeight};});
+  const geometry=await van.evaluate(n=>{const path=document.querySelector("[data-road-track]"),length=path.getTotalLength(),distance=Number(n.dataset.distance),max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=path.getPointAtLength(distance),q=new DOMPoint(p.x,p.y).matrixTransform(path.getScreenCTM()),b=n.getBoundingClientRect();const before=path.getPointAtLength(Math.max(0,distance-1)),after=path.getPointAtLength(Math.min(length,distance+1)),angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI,actual=parseFloat(n.style.getPropertyValue("--van-angle"));
+  return {progress:scrollY/max,distance,length,positionError:Math.hypot(q.x-b.x-b.width/2,q.y-b.y-b.height/2),angleError:Math.abs(((actual-angle+540)%360)-180),screenCenterY:b.y+b.height/2,viewportHeight:innerHeight,top:b.top,bottom:b.bottom,left:b.left,right:b.right,viewportWidth:innerWidth};});
   measurements.push(geometry);
-  expect.soft(geometry.distanceError).toBeLessThanOrEqual(2);expect.soft(geometry.positionError).toBeLessThanOrEqual(2);
+  expect.soft(geometry.distance).toBeGreaterThanOrEqual(0);expect.soft(geometry.distance).toBeLessThanOrEqual(geometry.length);
+  expect.soft(geometry.positionError).toBeLessThanOrEqual(2);expect.soft(geometry.angleError).toBeLessThanOrEqual(1);
+  expect.soft(geometry.screenCenterY).toBeGreaterThanOrEqual(0);expect.soft(geometry.screenCenterY).toBeLessThanOrEqual(geometry.viewportHeight);
+  expect.soft(geometry.top).toBeGreaterThanOrEqual(-1);expect.soft(geometry.bottom).toBeLessThanOrEqual(geometry.viewportHeight+1);
+  expect.soft(geometry.left).toBeGreaterThanOrEqual(-1);expect.soft(geometry.right).toBeLessThanOrEqual(geometry.viewportWidth+1);
  }
+ const forward=measurements.slice(0,fractions.length),reverse=measurements.slice(fractions.length);
+ expect.soft(forward[0].distance).toBe(0);expect.soft(Math.abs(forward.at(-1).distance-forward.at(-1).length)).toBeLessThanOrEqual(2);
+ for(let i=1;i<forward.length;i++)expect.soft(forward[i].distance).toBeGreaterThanOrEqual(forward[i-1].distance);
+ for(let i=0;i<reverse.length;i++)expect.soft(Math.abs(reverse[i].distance-forward[forward.length-2-i].distance)).toBeLessThanOrEqual(2);
  await writeFile(testInfo.outputPath("geometry.json"),JSON.stringify({width,en,theme,...result,measurements},null,2));
  await page.emulateMedia({reducedMotion:"reduce"});await expect(van).toHaveAttribute("data-position","hero");await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await expect.poll(()=>van.evaluate(n=>Number(n.dataset.distance))).toBe(0);
+});
+
+test("Arc-length mapping is continuous, monotonic and reversible at the turn",()=>{
+ // 1200px of horizontal approach, then 3600px of straight vertical road.
+ const pointAt=d=>({x:Math.max(0,1200-d),y:400+Math.max(0,d-1200)});
+ const map=createScrollMapping({length:4800,verticalLength:3600,maxScroll:3360,viewportHeight:768,originY:0,vehicleRadius:24,pointAt});
+ expect(distanceAtScroll(map,0)).toBe(0);expect(distanceAtScroll(map,3360)).toBe(4800);
+ let previous=0;
+ for(let scroll=0;scroll<=3360;scroll++){
+  const d=distanceAtScroll(map,scroll),y=pointAt(d).y-scroll;
+  expect(d).toBeGreaterThanOrEqual(previous);expect(y).toBeGreaterThanOrEqual(24);expect(y).toBeLessThanOrEqual(744);
+  expect(d-previous).toBeLessThanOrEqual(7);previous=d;
+ }
+ expect(distanceAtScroll(map,map.turnScroll)).toBeCloseTo(map.turnDistance,8);
+ expect(Math.abs(distanceAtScroll(map,map.turnScroll+.001)-distanceAtScroll(map,map.turnScroll-.001))).toBeLessThan(.01);
+ const speed=(distanceAtScroll(map,2000)-distanceAtScroll(map,1600))/400;
+ expect((distanceAtScroll(map,2800)-distanceAtScroll(map,2400))/400).toBeCloseTo(speed,8);
+});
+for(const en of [false,true])test("Road recalibrates on portrait and landscape resize "+(en?"EN":"PT"),async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:"no-preference"});await page.goto(en?"/en":"/");
+ const road=page.locator(".route-progress"),van=page.locator(".route-van");
+ await expect(road).toHaveAttribute("data-ready","true");
+ for(const [width,height] of [[390,640],[844,600],[768,1024],[1440,900],[390,844]]){
+  await page.setViewportSize({width,height});await expect(road).toHaveAttribute("data-viewport",width+"x"+height);
+  for(const fraction of [0,.05,.15,.35,.6,.85,1,.5,0]){
+   await page.evaluate(f=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f),fraction);
+   await expect.poll(()=>van.evaluate(n=>Math.abs(Number(n.dataset.scroll)-scrollY)<1&&n.dataset.settled==="true")).toBe(true);
+   const v=await van.evaluate(n=>{const path=document.querySelector("[data-road-track]"),distance=Number(n.dataset.distance),p=path.getPointAtLength(distance),q=new DOMPoint(p.x,p.y).matrixTransform(path.getScreenCTM()),b=n.getBoundingClientRect();return {error:Math.hypot(q.x-b.x-b.width/2,q.y-b.y-b.height/2),top:b.top,bottom:b.bottom,left:b.left,right:b.right,overflow:document.documentElement.scrollWidth>innerWidth};});
+   expect.soft(v.error).toBeLessThanOrEqual(2);expect.soft(v.top).toBeGreaterThanOrEqual(-1);expect.soft(v.bottom).toBeLessThanOrEqual(height+1);expect.soft(v.left).toBeGreaterThanOrEqual(-1);expect.soft(v.right).toBeLessThanOrEqual(width+1);expect.soft(v.overflow).toBe(false);
+  }
+ }
 });
