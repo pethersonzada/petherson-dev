@@ -459,3 +459,11 @@
   .portrait-monogram{font-size:.95rem}
  }
 }
+
+@media screen{
+ .case-status{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:.12rem .45rem;font:700 .75rem/1.35 var(--type-ui);color:var(--ink);background:var(--soft);letter-spacing:0;text-transform:none}
+ .project-status-line{margin:.2rem 0}
+ .project-current-state{font-size:.9rem;line-height:1.5}
+ .trajectory h4{margin:1.1rem 0 .4rem;font-size:1rem}
+ .trajectory h5{font-size:1rem;margin:0;line-height:1.4}
+}
