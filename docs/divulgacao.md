@@ -4,7 +4,7 @@
 
 Publiquei meu portfólio de desenvolvimento fullstack. No BeVans, mostro como a confirmação de ida ou volta de um estudante chega ao roteiro do motorista. No HelpDesk TI, mostro o que acontece com os chamados quando o inventário fica indisponível. Cada case tem telas, código e uma explicação das decisões que tomei. Também incluí um protótipo de marketplace com o fluxo de contratação em React.
 
-Estudo Análise e Desenvolvimento de Sistemas na UNINASSAU Caruaru e quero conversar com equipes que desenvolvem aplicações web, mobile e APIs. Meu portfólio está em https://petherson-dev.vercel.app.
+Estudo Análise e Desenvolvimento de Sistemas na UNINASSAU Caruaru e quero conversar com equipes que desenvolvem aplicações web, mobile e APIs. Meu portfólio está em https://petherson.dev.
 
 ## Mensagem para recrutador
 
@@ -16,7 +16,7 @@ Oi, [nome]. Vi que vocês [processo observado]. Hoje, como a equipe acompanha [e
 
 ## Bio para GitHub
 
-Desenvolvimento fullstack com React, React Native, Spring Boot e FastAPI. Estudante de ADS na UNINASSAU Caruaru. Cases e código em petherson-dev.vercel.app.
+Desenvolvimento fullstack com React, React Native, Spring Boot e FastAPI. Estudante de ADS na UNINASSAU Caruaru. Cases e código em petherson.dev.
 
 ## Headline para LinkedIn
 
@@ -38,15 +38,15 @@ Sou Miguel Petherson, estudante de ADS e desenvolvedor fullstack. No BeVans, con
 
 Assunto: Candidatura a [vaga] | Miguel Petherson
 
-Olá, [nome]. Quero me candidatar à vaga de [função]. Vi que a equipe trabalha com [requisito específico]. No HelpDesk TI, configurei o gateway e os bancos por serviço e testei o que acontece quando o inventário fica indisponível. O case reúne a decisão técnica, o código e o teste: https://petherson-dev.vercel.app/projetos/helpdesk-ti. Posso explicar a implementação em uma conversa. Obrigado, Miguel.
+Olá, [nome]. Quero me candidatar à vaga de [função]. Vi que a equipe trabalha com [requisito específico]. No HelpDesk TI, configurei o gateway e os bancos por serviço e testei o que acontece quando o inventário fica indisponível. O case reúne a decisão técnica, o código e o teste: https://petherson.dev/projetos/helpdesk-ti. Posso explicar a implementação em uma conversa. Obrigado, Miguel.
 
-Para vagas mobile, substitua o exemplo pelo fluxo de presença do BeVans e use https://petherson-dev.vercel.app/projetos/bevans.
+Para vagas mobile, substitua o exemplo pelo fluxo de presença do BeVans e use https://petherson.dev/projetos/bevans.
 
 ## Prospecção para um cliente
 
 Assunto: Como vocês acompanham [processo]?
 
-Oi, [nome]. Vi [observação concreta sobre a operação da empresa]. Quando [situação], como vocês conferem [informação] hoje? Desenvolvo aplicações para organizar esse tipo de rotina. No BeVans, por exemplo, a confirmação do passageiro alimenta a lista da viagem do motorista. Se [problema observado] também tomar tempo por aí, podemos conversar por 15 minutos para entender o fluxo e avaliar se vale propor um sistema. Miguel | https://petherson-dev.vercel.app
+Oi, [nome]. Vi [observação concreta sobre a operação da empresa]. Quando [situação], como vocês conferem [informação] hoje? Desenvolvo aplicações para organizar esse tipo de rotina. No BeVans, por exemplo, a confirmação do passageiro alimenta a lista da viagem do motorista. Se [problema observado] também tomar tempo por aí, podemos conversar por 15 minutos para entender o fluxo e avaliar se vale propor um sistema. Miguel | https://petherson.dev
 
 ## Metas iniciais ajustáveis em 30 dias
 

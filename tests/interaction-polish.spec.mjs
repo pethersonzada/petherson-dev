@@ -1,0 +1,35 @@
+import {test,expect} from "@playwright/test";
+for(const en of [false,true]){
+ test("Copy feedback has stable bounds and resets "+(en?"EN":"PT"),async({page})=>{
+  await page.setViewportSize({width:375,height:768});
+  await page.addInitScript(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async v=>{window.copiedEmail=v;}}}));
+  await page.goto(en?"/en":"/");
+  const button=page.locator(".hero-contact .copy-email-button");
+  await expect(button).toBeEnabled();
+  const before=await button.boundingBox();
+  await button.click();
+  await expect(button).toHaveText(en?"Copy emailCopied!":"Copiar e-mailCopiado!");
+  await expect(button).toHaveAttribute("data-copied","true");
+  await expect(button.locator("svg path")).toHaveAttribute("d","m5 12 4 4L19 6");
+  expect(await page.evaluate(()=>window.copiedEmail)).toBe("pethersonzada@gmail.com");
+  const after=await button.boundingBox();
+  expect(Math.abs(after.width-before.width)).toBeLessThan(1);expect(Math.abs(after.height-before.height)).toBeLessThan(1);
+  await expect(button).toHaveAttribute("data-copied","false",{timeout:3500});
+  for(const selector of [".language-switch a",".theme-switch",".quick-trigger","header.bar nav a"]){
+   for(const control of await page.locator(selector).all()){const box=await control.boundingBox();expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);}
+  }
+ });
+ test("Case navigation follows sections and returns to catalog "+(en?"EN":"PT"),async({page})=>{
+  const base=en?"/en":"";
+  await page.setViewportSize({width:1440,height:900});await page.goto(base+"/projetos/bevans");
+  const nav=page.locator(".case-navigation");
+  await expect(nav.locator('[aria-current="location"]')).toHaveCount(1);
+  await page.locator("#evidencias").evaluate(n=>n.scrollIntoView({block:"start",behavior:"instant"}));
+  await expect(nav.locator('a[href="#evidencias"]')).toHaveAttribute("aria-current","location");
+  await nav.locator('a[href="#estado-atual"]').click();
+  await expect(nav.locator('a[href="#estado-atual"]')).toHaveAttribute("aria-current","location");
+  await expect(page.locator(".case-breadcrumb")).toHaveAttribute("href",base+"/projetos");
+  await expect(page.locator(".case-return")).toHaveAttribute("href",base+"/projetos");
+  await page.locator(".case-return").click();await expect(page).toHaveURL(new RegExp(base+"/projetos/?$"));
+ });
+}

@@ -138,3 +138,54 @@
  }
 }
 @media print{.case-sidebar,.case-diagram,.case-breadcrumb{display:none!important}.case-reading-grid,.case-reading-content{display:block!important}.case-metadata{display:block}}
+
+/* Interaction polish: existing palette and type tokens, no change to artwork. */
+@media screen{
+ :is(a[href],button:not(:disabled),summary,input,select){transition:color 160ms ease,background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease}
+ :is(a[href],button:not(:disabled),summary,input,select):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+ :is(.button,button:not(:disabled),summary):active{box-shadow:inset 0 0 0 1px currentColor}
+ @media(hover:hover){
+  :is(.textlink,.case-breadcrumb,.route-profile-links a,.bar nav a,footer a):hover{text-decoration:underline;text-underline-offset:4px}
+  :is(button:not(:disabled),.button):not(.primary):hover{border-color:var(--control-border)}
+  .button.primary:hover{box-shadow:inset 0 0 0 1px currentColor}
+ }
+ .copy-email-control{display:inline-flex;align-items:center;position:relative;min-width:0;max-width:100%}
+ .copy-email-button,.editorial-hero .hero-copy-email{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;white-space:nowrap;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+ .copy-email-label{display:grid;place-items:center}
+ .copy-email-label>span{grid-area:1/1}
+ .copy-email-reserve{visibility:hidden}
+ .copy-email-button[data-copied=true]{background:var(--soft);border-color:var(--control-border);color:var(--ink)}
+ .copy-email-feedback.copy-email-error{position:absolute;top:100%;left:0;z-index:5;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:5px 8px;min-width:160px;border-radius:6px}
+ .header-controls .language-switch a,.header-controls .theme-switch,.header-controls .quick-trigger{min-width:44px;min-height:44px}
+ header.bar nav a{min-width:44px;min-height:44px;justify-content:center}
+ .header-controls :is(a,button):focus-visible{outline-color:var(--ink)}
+ .header-controls .language-switch a:not([aria-current]):hover{background:var(--soft);color:var(--ink)}
+ .header-controls .language-switch a[aria-current]:hover{text-decoration:underline;text-underline-offset:3px}
+ .route-projects .route-stop,.rota-catalog .project,.rota-catalog .catalog-card,.route-bevans.career-flagship{transition:border-color 160ms ease,box-shadow 160ms ease}
+ .route-projects .route-stop:focus-within,.rota-catalog .project:focus-within,.rota-catalog .catalog-card:focus-within,.route-bevans.career-flagship:focus-within{box-shadow:0 0 0 1px var(--control-border)}
+ @media(hover:hover){
+  .route-projects .route-stop:hover,.rota-catalog .project:hover,.rota-catalog .catalog-card:hover,.route-bevans.career-flagship:hover{box-shadow:0 0 0 1px var(--control-border),0 5px 16px color-mix(in srgb,var(--ink) 7%,transparent)}
+  .project:has(a:hover) h3 a,.catalog-card:has(a:hover) h3 a{text-decoration:underline;text-underline-offset:4px}
+ }
+ .project-content .project-status-line{display:flex;align-items:center;min-height:28px;margin-block:.15rem}
+ :is(.project-tags,.route-tech){display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+ :is(.project-tags,.route-tech) li{display:inline-flex;align-items:center;min-height:28px;max-width:100%;border:1px solid var(--line);border-radius:6px;padding:3px 8px;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+ .project-tags li+li::before{content:none}
+ .rota-catalog .project-content .project-tags{margin-top:auto}
+ .project-links{align-items:center}
+ .project-links a{display:inline-flex;align-items:center;min-height:44px}
+ .editorial-case .case-navigation a{display:flex;align-items:center;min-height:44px;border-inline-start:2px solid transparent}
+ .editorial-case .case-navigation a[aria-current=location]{background:var(--soft);color:var(--ink);border-inline-start-color:var(--amber);font-weight:700}
+ .editorial-case .case-reading-content [id]{scroll-margin-top:24px}
+ .editorial-case .case-return{display:inline-flex;align-items:center;min-height:44px;margin-top:12px}
+ @media(max-width:760px){
+  header.bar nav{gap:4px 12px}
+  header.bar .header-controls{gap:4px}
+  .editorial-hero.rota-home.career-hero{padding-top:10px}
+  .editorial-hero .hero-contact{column-gap:8px}
+  .editorial-hero .hero-copy-email{padding-inline:8px}
+  .rota-catalog .project-links{gap:4px 12px}
+ }
+ @media(prefers-reduced-motion:reduce){:is(a,button,summary,input,select,.project,.catalog-card,.route-bevans){transition:none!important}}
+}
+@media print{.case-return{display:none!important}}

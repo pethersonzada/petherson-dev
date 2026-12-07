@@ -3,8 +3,7 @@ on:
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -16,13 +15,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base=https://petherson-dev.vercel.app
-          for path in / /en /projetos /sitemap.xml /robots.txt; do
-            curl --fail --silent --show-error --location --max-time 20 --retry 2 "$base$path" -o /dev/null
+          base=https://petherson.dev
+          for path in / /en/ /projetos/ /en/projetos/ /curriculo/ /en/curriculo/ /sitemap.xml /robots.txt; do
+            code=$(curl --fail --silent --show-error --max-time 20 --retry 3 --retry-delay 5 --retry-all-errors "$base$path" -o /dev/null -w "%{http_code}")
+            test "$code" = 200
             echo "OK $path"
           done
           for file in Miguel-Petherson-Curriculo.pdf Miguel-Petherson-Resume.pdf; do
-            curl --fail --silent --show-error --location --max-time 20 --retry 2 "$base/$file" -o "$RUNNER_TEMP/$file"
+            code=$(curl --fail --silent --show-error --max-time 20 --retry 3 --retry-delay 5 --retry-all-errors "$base/$file" -o "$RUNNER_TEMP/$file" -w "%{http_code}")
+            test "$code" = 200
             head -c 5 "$RUNNER_TEMP/$file" | grep -F '%PDF-'
             echo "OK $file"
           done
