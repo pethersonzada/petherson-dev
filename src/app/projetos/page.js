@@ -5,7 +5,7 @@ import { pageMeta } from "../data/site";
 import Catalogo from "../components/Catalogo";
 import CaseFilter from "../components/CaseFilter";
 export const metadata = pageMeta(
-  "Projetos",
+  "Projetos | Miguel Petherson",
   "Cases de desenvolvimento fullstack e catálogo de projetos de dados, interfaces e automação.",
   "/projetos",
 );
