@@ -24,11 +24,15 @@ try {
           await page.addInitScript(lang => localStorage.setItem("portfolio:language", lang), locale === "en" ? "en" : "pt-BR");
           await page.goto(base + (locale === "en" ? "/en" : "") + suffix, { waitUntil: "load" });
           await page.evaluate(() => document.fonts.ready);
+          if(name==="home")await page.locator(".route-progress[data-ready=true]").waitFor({state:"attached"});
           const result = await page.evaluate(() => ({
             url: location.pathname, width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth,
             title: document.querySelector("h1")?.textContent,
             flagshipTop: document.querySelector("#flagship-title")?.getBoundingClientRect().top ?? null,
             hero: document.querySelector(".career-hero")?.getBoundingClientRect().toJSON() ?? null,
+            contactGap: document.querySelector(".hero-contact") ? document.querySelector(".route-index").getBoundingClientRect().top-document.querySelector(".hero-contact").getBoundingClientRect().bottom : null,
+            artworkGap: document.querySelector(".road-landscape") ? document.querySelector(".route-index").getBoundingClientRect().top-document.querySelector(".road-landscape").getBoundingClientRect().bottom : null,
+            primaryRadius: document.querySelector(".career-hero .button.primary,.case header .button.primary") ? getComputedStyle(document.querySelector(".career-hero .button.primary,.case header .button.primary")).borderRadius : null,
             links: [...document.querySelectorAll("a")].filter(a => /mailto:|linkedin.com|github.com|\.pdf$/.test(a.href)).map(a => ({text:a.textContent,href:a.href,top:a.getBoundingClientRect().top})).filter(a => a.top >= 0 && a.top < innerHeight),
             fonts: [...document.fonts].filter(f => f.status === "loaded").map(f => ({family:f.family,weight:f.weight})),
           }));
