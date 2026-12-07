@@ -7,6 +7,7 @@
   --type-body: 1rem;
   --type-caption: .875rem;
 }
+html:has(.rota-home){--font-body:var(--home-inter,system-ui)}
 body {
   font-family: var(--type-ui);
   font-size: var(--type-body);
