@@ -8,6 +8,10 @@ for(const en of [false,true])test("Hero contact, proof, portrait and flagship bu
  await expect(hero.locator(".route-portrait")).toHaveCount(portraitExists?1:0);
  if(portraitExists)await expect(hero.locator(".route-portrait img")).toBeVisible();
  await expect(hero.locator(".portrait-monogram")).toHaveCount(0);
+ await expect(hero.locator(".road-landscape #rota-sky-cuts")).toHaveCount(1);
+ await expect(hero.locator(".road-landscape #rota-earth-cuts")).toHaveCount(1);
+ await expect(hero.locator(".road-landscape #rota-engraving-edge")).toHaveCount(1);
+ for(const selector of ["[data-road-edge]","[data-road-fill]","[data-road-marking]"])await expect(hero.locator(".route-continuation "+selector)).toHaveCSS("stroke","none");
  await expect(contact.locator('a[href="mailto:pethersonzada@gmail.com"]')).toBeVisible();
  await expect(hero.locator('a[href="https://github.com/pethersonzada"]')).toBeVisible();
  await expect(hero.locator('a[href*="linkedin.com"]')).toBeVisible();
