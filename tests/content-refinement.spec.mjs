@@ -3,7 +3,7 @@ for(const en of [false,true]){
  const prefix=en?"/en":"";
  test("Career home is concise and flagship begins above desktop fold "+prefix,async({page})=>{
   await page.setViewportSize({width:1366,height:768});await page.goto(prefix||"/");
-  await expect(page.locator("h1")).toContainText(en?"Junior full-stack dev: from Android app to Java API":"Dev full stack júnior: do app Android à API Java");
+  await expect(page.locator("h1")).toHaveText("Miguel Petherson");
   await expect(page.locator(".career-hero .actions .button")).toHaveCount(2);
   await expect(page.locator("#projetos .project")).toHaveCount(2);
   await expect(page.locator("#projetos .project h3")).toHaveText(["DevProof",en?"Service Marketplace":"Marketplace de Serviços"]);
