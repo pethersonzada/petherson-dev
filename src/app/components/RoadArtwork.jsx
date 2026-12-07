@@ -1,5 +1,5 @@
-export function VanDrawing({className}){
- return <svg className={className} aria-hidden="true" focusable="false" viewBox="0 0 110 54" fill="none"><path d="M6 39V13Q6 6 15 6H70Q82 6 88 16L101 31V40H6Z" fill="currentColor"/><path d="M15 13H36V28H15ZM41 13H63V28H41ZM69 13H79L91 28H69Z" fill="var(--route-paper)"/><path d="M7 35H101" stroke="var(--route-paper)" strokeWidth="2"/>{[24,84].map(x=><g key={x}><circle cx={x} cy="40" r="10" fill="currentColor" stroke="var(--route-paper)" strokeWidth="2"/><circle cx={x} cy="40" r="3" fill="var(--route-paper)"/></g>)}</svg>;
+export function VanDrawing({className,mirrored=false}){
+ return <svg className={className} aria-hidden="true" focusable="false" viewBox="0 0 110 54" fill="none"><g data-van-body="" transform={mirrored?"translate(110 0) scale(-1 1)":undefined}><path d="M6 39V13Q6 6 15 6H70Q82 6 88 16L101 31V40H6Z" fill="currentColor"/><path d="M15 13H36V28H15ZM41 13H63V28H41ZM69 13H79L91 28H69Z" fill="var(--route-paper)"/><path d="M7 35H101" stroke="var(--route-paper)" strokeWidth="2"/>{[24,84].map(x=><g key={x}><circle cx={x} cy="40" r="10" fill="currentColor" stroke="var(--route-paper)" strokeWidth="2"/><circle cx={x} cy="40" r="3" fill="var(--route-paper)"/></g>)}</g></svg>;
 }
 // Original vector engraving: sky, serra and road. The moving van is rendered
 // only by RoadProgress, on the same road centreline as this illustration.
@@ -43,9 +43,11 @@ export function RoadEngraving(){
    <path d="m2 224 17-5m13 23 25-6m20 49 28-3m64 11 30-5m77 5 36-4m52 4 27-3m84 6 34-4" stroke="var(--route-ochre)" strokeWidth="2"/>
   </g>
   {/* A tapered ribbon, narrow at the horizon and broad in the foreground. */}
-  <path d="M468 149C419 150 377 168 407 184C467 211 371 241 279 254C179 270 71 264 0 263L0 297C83 295 185 284 288 270C385 257 485 220 415 187C377 170 422 156 468 154Z" fill="var(--engrave-earth)"/>
-  <path d="M468 150C419 151 381 169 409 184C465 211 369 243 280 256C178 270 72 269 0 268L0 292C81 290 185 281 287 268C382 255 478 219 413 186C382 170 423 155 468 153Z" fill="var(--route-road)"/>
+  <g data-landscape-ribbon="">
+  <path data-landscape-edge="" d="M468 149C419 150 377 168 407 184C467 211 371 241 279 254C179 270 71 264 0 263L0 297C83 295 185 284 288 270C385 257 485 220 415 187C377 170 422 156 468 154Z" fill="var(--engrave-earth)"/>
+  <path data-landscape-fill="" d="M468 150C419 151 381 169 409 184C465 211 369 243 280 256C178 270 72 269 0 268L0 292C81 290 185 281 287 268C382 255 478 219 413 186C382 170 423 155 468 153Z" fill="var(--route-road)"/>
   <path data-landscape-road="" d="M468 151.5C420 153 381 170 411 185C471 215 377 249 284 262C184 276 75 280 0 280" fill="none" stroke="var(--route-road-mark)" strokeWidth="2.2" strokeDasharray="12 10" strokeLinecap="round"/>
+  </g>
  </svg>;
 }
 export function RouteTicket({en=false}){

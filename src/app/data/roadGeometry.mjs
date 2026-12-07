@@ -18,17 +18,45 @@ export function connectRoad(art,rail,baseline,finish,channelWidth){
   " L "+turn+" "+baseline+" C "+(turn-k*radius)+" "+baseline+" "+rail+" "+(baseline+radius*(1-k))+" "+rail+" "+(baseline+radius)+" L "+rail+" "+finish;
 }
 
-// Clip only the short widening transition; the shared centreline remains exact.
-export function wideningClip(track,start,length,from,to,height){
- const upper=[],lower=[],overlap=Math.min(2,start),begin=start-overlap;
- for(let i=0;i<=24;i++){
-  const d=begin+(length+overlap)*i/24,p=track.getPointAtLength(d),a=track.getPointAtLength(Math.max(0,d-.5)),b=track.getPointAtLength(d+.5);
-  const norm=Math.hypot(b.x-a.x,b.y-a.y)||1,t=Math.max(0,Math.min(1,(d-start)/length));
-  const half=(from+(to-from)*t*t*(3-2*t))/2,nx=-(b.y-a.y)/norm,ny=(b.x-a.x)/norm;
-  upper.push([p.x+nx*half,p.y+ny*half]);lower.push([p.x-nx*half,p.y-ny*half]);
+// Sample the shared centreline once. The final straight needs only its endpoint.
+export function ribbonSamples(track,artStart,artLength,length,verticalLength){
+ const approach=Math.max(artLength,length-verticalLength);
+ const steps=Math.max(1,Math.ceil((approach-artLength)/2));
+ const samples=[{d:0,x:artStart.x,y:artStart.y,nx:0,ny:-1}];
+ for(let i=1;i<=steps;i++){
+  const d=artLength+(approach-artLength)*i/steps,p=track.getPointAtLength(d);
+  const a=track.getPointAtLength(Math.max(0,d-.25)),b=track.getPointAtLength(Math.min(length,d+.25));
+  const norm=Math.hypot(b.x-a.x,b.y-a.y)||1;
+  samples.push({d:d-artLength,x:p.x,y:p.y,nx:-(b.y-a.y)/norm,ny:(b.x-a.x)/norm});
  }
- const u=upper.at(-1),l=lower.at(-1);
- return "M "+[...upper,[u[0],-to],[-to,-to],[-to,height+to],[l[0],height+to],...lower.reverse()].map(a=>a.join(" ")).join(" L ")+" Z";
+ if(length>approach){const p=track.getPointAtLength(length);samples.push({d:length-artLength,x:p.x,y:p.y,nx:-1,ny:0});}
+ return samples;
+}
+
+// Join the actual filled contour, not an approximation of its edge. The original
+// upper and lower cubics are kept verbatim in page space. Each colour is painted
+// once, so there is no vertical antialias boundary or overlapping stroke cap.
+export function joinRibbon(projected,center,samples,targetWidth,transition){
+ const [originalUpper,originalLower]=projected.split("L");
+ const lowerCurve=originalLower.indexOf("C");
+ const numbers=s=>(s.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi)||[]).map(Number);
+ const u=numbers(originalUpper),l=numbers(originalLower);
+ const ux=u.at(-2),uy=u.at(-1),lx=l[0],ly=l[1];
+ const upperSlope=(u.at(-3)-uy)/(u.at(-4)-ux);
+ const lowerSlope=(ly-l[3])/(l[2]-lx);
+ const radius=targetWidth/2;
+ const width=(initial,slope,d)=>{
+  const t=Math.min(1,Math.max(0,d/transition)),t2=t*t,t3=t2*t;
+  return initial*(2*t3-3*t2+1)+radius*(-2*t3+3*t2)+slope*transition*(t3-2*t2+t);
+ };
+ const top=samples.map(p=>{const w=width(center.y-uy,upperSlope,p.d);return [p.x+p.nx*w,p.y+p.ny*w];});
+ const bottom=samples.map(p=>{const w=width(ly-center.y,lowerSlope,p.d);return [p.x-p.nx*w,p.y-p.ny*w];});
+ // Force the seam endpoints to the original contours; the Hermite slopes are
+ // their measured end tangents. The terminal is a single semicircle per band.
+ top[0]=[ux,uy];bottom[0]=[lx,ly];
+ const coord=p=>p.join(" ");
+ return originalUpper+" L "+top.slice(1).map(coord).join(" L ")+" A "+radius+" "+radius+" 0 0 0 "+coord(bottom.at(-1))+
+  " L "+bottom.slice(0,-1).reverse().map(coord).join(" L ")+" "+originalLower.slice(lowerCurve);
 }
 
 // Two continuous arc-length segments. The first consumes the visible scroll

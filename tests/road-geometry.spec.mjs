@@ -9,14 +9,14 @@ for(const width of [375,768,1366,1440,320,760,761,999,1000])for(const en of [fal
  await page.setViewportSize({width,height:768});await page.emulateMedia({colorScheme:theme,reducedMotion:"no-preference"});await page.goto(en?"/en":"/");
  await page.evaluate(()=>document.fonts.ready);await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
  const result=await page.evaluate(()=>{
-  const path=document.querySelector("[data-road-track]"),edge=document.querySelector("[data-road-edge]"),van=document.querySelector(".route-van"),channel=document.querySelector(".route-channel").getBoundingClientRect(),m=path.getScreenCTM(),length=path.getTotalLength(),half=parseFloat(getComputedStyle(edge).strokeWidth)/2;
+  const path=document.querySelector("[data-road-track]"),edge=document.querySelector("[data-road-edge]"),van=document.querySelector(".route-van"),channel=document.querySelector(".route-channel").getBoundingClientRect(),m=path.getScreenCTM(),length=path.getTotalLength(),half=Number(edge.dataset.roadWidth)/2;
   const elements=[...document.querySelectorAll("main h1,main h2,main h3,main p,main a,main button,main .project,main #bevans,main img,main .case-status,footer a,footer p,footer span")].filter(n=>!n.closest(".route-progress")&&n.getBoundingClientRect().width>0&&n.getBoundingClientRect().height>0).map(n=>({name:n.tagName+" "+n.textContent.slice(0,60),rect:n.getBoundingClientRect()}));
   const collisions=new Set(),radius=Math.max(half,Math.hypot(van.getBoundingClientRect().width,van.getBoundingClientRect().height)/2);
   for(let d=0;d<=length;d+=2){const p=path.getPointAtLength(d),q=new DOMPoint(p.x,p.y).matrixTransform(m);for(const {name,rect:b} of elements){const dx=Math.max(b.left-q.x,0,q.x-b.right),dy=Math.max(b.top-q.y,0,q.y-b.bottom);if(Math.hypot(dx,dy)<radius)collisions.add(name);}}
-  return {length,channel:channel.width,collisions:[...collisions],same:[...document.querySelectorAll("[data-road-edge],[data-road-fill],[data-road-marking]")].every(n=>n.getAttribute("d")===path.getAttribute("d")),title:document.querySelector("#flagship-title").getBoundingClientRect().bottom,overflow:document.documentElement.scrollWidth>innerWidth};
+  return {length,channel:channel.width,collisions:[...collisions],same:document.querySelector("[data-road-marking]").getAttribute("d")===path.getAttribute("d"),seam:(()=>{const art=document.querySelector("[data-landscape-road]"),p=new DOMPoint(0,280).matrixTransform(art.getScreenCTM()).matrixTransform(m.inverse()),scale=Math.hypot(art.getScreenCTM().a,art.getScreenCTM().b);return [[edge,17],[document.querySelector("[data-road-fill]"),12]].every(([r,h])=>[-.25,.25].every(dx=>[-1,1].every(sign=>r.isPointInFill(new DOMPoint(p.x+dx,p.y+sign*h*scale*.85))&&!r.isPointInFill(new DOMPoint(p.x+dx,p.y+sign*(h*scale+.6))))));})(),title:document.querySelector("#flagship-title").getBoundingClientRect().bottom,overflow:document.documentElement.scrollWidth>innerWidth};
  });
  await testInfo.attach("geometry",{body:JSON.stringify(result,null,2),contentType:"application/json"});await page.screenshot({path:testInfo.outputPath("hero.png")});
- expect.soft(result.same).toBe(true);expect.soft(result.collisions).toEqual([]);if([375,768,1366,1440].includes(width))expect.soft(result.title).toBeLessThanOrEqual(744);expect.soft(result.overflow).toBe(false);
+ expect.soft(result.same).toBe(true);expect.soft(result.seam).toBe(true);expect.soft(result.collisions).toEqual([]);if([375,768,1366,1440].includes(width))expect.soft(result.title).toBeLessThanOrEqual(744);expect.soft(result.overflow).toBe(false);
  const van=page.locator(".route-van");
  const measurements=[];
  const fractions=[0,.025,.05,.075,.1,.15,.2,.25,.3,.4,.5,.6,.7,.75,.8,.9,.95,1];
@@ -24,10 +24,12 @@ for(const width of [375,768,1366,1440,320,760,761,999,1000])for(const en of [fal
   await page.evaluate(f=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f),progress);
   await expect.poll(()=>van.evaluate(n=>Math.abs(Number(n.dataset.scroll)-scrollY)<1&&n.dataset.settled==="true")).toBe(true);
   const geometry=await van.evaluate(n=>{const path=document.querySelector("[data-road-track]"),length=path.getTotalLength(),distance=Number(n.dataset.distance),max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=path.getPointAtLength(distance),q=new DOMPoint(p.x,p.y).matrixTransform(path.getScreenCTM()),b=n.getBoundingClientRect();const before=path.getPointAtLength(Math.max(0,distance-1)),after=path.getPointAtLength(Math.min(length,distance+1)),angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI,actual=parseFloat(n.style.getPropertyValue("--van-angle"));
-  return {progress:scrollY/max,distance,length,positionError:Math.hypot(q.x-b.x-b.width/2,q.y-b.y-b.height/2),angleError:Math.abs(((actual-angle+540)%360)-180),screenCenterY:b.y+b.height/2,viewportHeight:innerHeight,top:b.top,bottom:b.bottom,left:b.left,right:b.right,viewportWidth:innerWidth};});
+  const body=n.querySelector("[data-van-body]").getScreenCTM(),dx=after.x-before.x,dy=after.y-before.y,norm=Math.hypot(dx,dy)||1;
+  const forwardDot=(body.a*dx+body.b*dy)/(Math.hypot(body.a,body.b)*norm),wheelsDot=(body.c*dy-body.d*dx)/(Math.hypot(body.c,body.d)*norm);
+  return {forwardDot,wheelsDot,progress:scrollY/max,distance,length,positionError:Math.hypot(q.x-b.x-b.width/2,q.y-b.y-b.height/2),angleError:Math.abs(((actual-angle+540)%360)-180),screenCenterY:b.y+b.height/2,viewportHeight:innerHeight,top:b.top,bottom:b.bottom,left:b.left,right:b.right,viewportWidth:innerWidth};});
   measurements.push(geometry);
   expect.soft(geometry.distance).toBeGreaterThanOrEqual(0);expect.soft(geometry.distance).toBeLessThanOrEqual(geometry.length);
-  expect.soft(geometry.positionError).toBeLessThanOrEqual(2);expect.soft(geometry.angleError).toBeLessThanOrEqual(1);
+  expect.soft(geometry.positionError).toBeLessThanOrEqual(2);expect.soft(geometry.angleError).toBeLessThanOrEqual(1);expect.soft(geometry.forwardDot).toBeGreaterThan(.999);expect.soft(geometry.wheelsDot).toBeGreaterThan(.999);
   expect.soft(geometry.screenCenterY).toBeGreaterThanOrEqual(0);expect.soft(geometry.screenCenterY).toBeLessThanOrEqual(geometry.viewportHeight);
   expect.soft(geometry.top).toBeGreaterThanOrEqual(-1);expect.soft(geometry.bottom).toBeLessThanOrEqual(geometry.viewportHeight+1);
   expect.soft(geometry.left).toBeGreaterThanOrEqual(-1);expect.soft(geometry.right).toBeLessThanOrEqual(geometry.viewportWidth+1);
