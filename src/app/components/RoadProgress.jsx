@@ -18,7 +18,7 @@ export default function RoadProgress(){
   const track=svg.querySelector("[data-road-track]");
   const van=el.querySelector(".route-van");
   const media=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let frame=0,geometry,active=true,current=null,lastTime=0,previousRange=null;
+  let frame=0,geometry,active=true,current=null,lastTime=0,previousRange=null,landscapePoints=null,initialFrame=0,started=false;
   function measure(){
    const h=hero.getBoundingClientRect(),end=footer.getBoundingClientRect();
    const mobile=window.matchMedia("(max-width:760px)").matches;
@@ -30,9 +30,11 @@ export default function RoadProgress(){
    const m=landscape.getScreenCTM();if(!m)return;
    const scale=Math.hypot(m.a,m.b);
    edge.style.strokeWidth=(34*scale)+"px";road.style.strokeWidth=(24*scale)+"px";marking.style.strokeWidth=(2.2*scale)+"px";
-   const len=landscape.getTotalLength();
-   const points=Array.from({length:97},(_,i)=>{
-    const p=landscape.getPointAtLength(len*i/96);
+   if(!landscapePoints){
+    const len=landscape.getTotalLength();
+    landscapePoints=Array.from({length:97},(_,i)=>landscape.getPointAtLength(len*i/96));
+   }
+   const points=landscapePoints.map(p=>{
     const q=new DOMPoint(p.x,p.y).matrixTransform(m);
     return [q.x-x0,q.y-y0];
    });
@@ -135,7 +137,7 @@ export default function RoadProgress(){
    van.dataset.scroll=String(window.scrollY);
    if(!settled&&!reduced)schedule();
   }
-  function schedule(){if(active&&!frame)frame=requestAnimationFrame(update);}
+  function schedule(){if(active&&started&&!frame)frame=requestAnimationFrame(update); }
   function resize(){geometry=undefined;schedule();}
   const observer=new ResizeObserver(resize);
   [hero,main,footer,...stops].forEach(node=>observer.observe(node));
@@ -143,8 +145,9 @@ export default function RoadProgress(){
   window.addEventListener("resize",resize);
   media.addEventListener("change",schedule);
   document.fonts.ready.then(()=>{if(active)resize();});
-  resize();
-  return ()=>{active=false;observer.disconnect();window.removeEventListener("scroll",schedule);window.removeEventListener("resize",resize);media.removeEventListener("change",schedule);if(frame)cancelAnimationFrame(frame);};
+  // The decorative route never needs to run before the first content paint.
+  initialFrame=requestAnimationFrame(()=>{initialFrame=requestAnimationFrame(()=>{started=true;resize();});});
+  return ()=>{active=false;cancelAnimationFrame(initialFrame);observer.disconnect();window.removeEventListener("scroll",schedule);window.removeEventListener("resize",resize);media.removeEventListener("change",schedule);if(frame)cancelAnimationFrame(frame);};
  },[]);
  return <div className="route-progress" ref={ref} aria-hidden="true">
   <svg className="route-continuation" focusable="false" width="100%" height="100%" fill="none"><path data-road-edge="" /><path data-road-fill="" /><path data-road-marking="" /><path data-road-track="" stroke="none"/></svg>
