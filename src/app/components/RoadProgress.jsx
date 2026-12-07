@@ -1,8 +1,7 @@
 "use client";
 import {useEffect,useRef} from "react";
 import {VanDrawing} from "./RoadArtwork";
-import {projectEngravingPath,connectRoad} from "../data/roadGeometry.mjs";
-const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+import {projectEngravingPath,connectRoad,createScrollMapping,distanceAtScroll} from "../data/roadGeometry.mjs";
 export default function RoadProgress(){
  const ref=useRef(null);
  useEffect(()=>{
@@ -22,7 +21,7 @@ export default function RoadProgress(){
    const baseline=(copy.bottom+line.top)/2-y0;
    const finish=foot.top-y0+foot.height/2;
    const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-   const next=[width,height,center,stroke,baseline,finish,maxScroll,art.path].join("|");
+   const next=[width,height,center,stroke,baseline,finish,maxScroll,window.innerHeight,art.path].join("|");
    dirty=false;
    if(next===signature&&geometry)return;
    signature=next;
@@ -34,7 +33,13 @@ export default function RoadProgress(){
    // Preserve the tapered original road; paint the shared path outside it.
    clip.setAttribute("width",String(Math.max(0,art.end.x+scale)));clip.setAttribute("height",String(height));
    terminal.setAttribute("cx",String(center));terminal.setAttribute("cy",String(finish));terminal.setAttribute("r",String(stroke/2));
-   geometry={length:track.getTotalLength(),maxScroll};
+   const length=track.getTotalLength();
+   const radius=Math.min(rail.width/2,Math.max(0,(art.end.x-center)/3));
+   const verticalLength=Math.max(0,finish-baseline-radius);
+   const vehicleWidth=parseFloat(getComputedStyle(van).width);
+   const vehicleRadius=Math.hypot(vehicleWidth,vehicleWidth*54/110)/2+2;
+   geometry=createScrollMapping({length,verticalLength,maxScroll,viewportHeight:window.innerHeight,originY:y0+window.scrollY,vehicleRadius,pointAt:d=>track.getPointAtLength(d)});
+   el.dataset.viewport=window.innerWidth+"x"+window.innerHeight;
    el.dataset.ready="true";el.dataset.mobile=String(window.matchMedia("(max-width:760px)").matches);el.dataset.clearance=String(line.top-y0-baseline-stroke/2);
   }
   function update(){
@@ -43,11 +48,10 @@ export default function RoadProgress(){
    // Firefox may expose a fractional last scroll offset against an integer scrollHeight.
    const remaining=maxScroll-scroll;
    const atEnd=remaining>=-.5&&remaining<=.5;
-   const progress=reduced.matches||!maxScroll?0:atEnd?1:clamp(scroll/maxScroll,0,1);
-   const distance=progress*length,p=track.getPointAtLength(distance),before=track.getPointAtLength(Math.max(0,distance-1)),after=track.getPointAtLength(Math.min(length,distance+1));
+   const distance=reduced.matches?0:distanceAtScroll(geometry,atEnd?maxScroll:scroll),p=track.getPointAtLength(distance),before=track.getPointAtLength(Math.max(0,distance-1)),after=track.getPointAtLength(Math.min(length,distance+1));
    const angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI;
    van.style.setProperty("--van-x",p.x+"px");van.style.setProperty("--van-y",p.y+"px");van.style.setProperty("--van-angle",angle+"deg");van.style.setProperty("--van-flip","1");
-   van.dataset.position=progress===0?"hero":progress===1?"end":"travel";van.dataset.distance=String(distance);van.dataset.settled="true";van.dataset.scroll=String(scroll);
+   van.dataset.position=distance===0?"hero":distance===length?"end":"travel";van.dataset.distance=String(distance);van.dataset.settled="true";van.dataset.scroll=String(scroll);
   }
   function schedule(){if(active&&started&&!frame)frame=requestAnimationFrame(update);}
   function resize(){dirty=true;schedule();}
