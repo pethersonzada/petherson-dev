@@ -6,10 +6,12 @@ import { dirname, join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { chromium } from "@playwright/test";
-import { resumes } from "../src/app/data/resume.mjs";
 import ResumePaper from "../src/app/components/ResumePaper.mjs";
 
 const require=createRequire(import.meta.url);
+// Match Next production environment loading for PDF metadata and contact.
+require("@next/env").loadEnvConfig(process.cwd(),false);
+const {resumes}=await import("../src/app/data/resume.mjs");
 const css=await readFile(new URL("../src/app/resume-print.css",import.meta.url),"utf8");
 const output=new URL("../public/",import.meta.url);
 await mkdir(output,{recursive:true});

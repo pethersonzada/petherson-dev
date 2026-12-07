@@ -4,5 +4,18 @@
     "deploymentEnabled": {
       "revisao-portfolio": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "petherson-dev.vercel.app"
+        }
+      ],
+      "destination": "https://petherson.dev/:path*",
+      "statusCode": 301
+    }
+  ]
 }

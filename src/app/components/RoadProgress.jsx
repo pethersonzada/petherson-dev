@@ -18,32 +18,37 @@ export default function RoadProgress(){
   const track=svg.querySelector("[data-road-track]");
   const van=el.querySelector(".route-van");
   const media=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let frame=0,geometry,active=true,current=null,lastTime=0,previousRange=null;
+  let frame=0,geometry,active=true,current=null,lastTime=0,previousRange=null,landscapePoints=null,initialFrame=0,idle=0,timer=0,started=false,previousGeometry=null,previousSignature="";
   function measure(){
    const h=hero.getBoundingClientRect(),end=footer.getBoundingClientRect();
    const mobile=window.matchMedia("(max-width:760px)").matches;
    const width=document.documentElement.clientWidth;
    const height=Math.max(1,end.bottom-h.top);
-   el.style.width=width+"px";el.style.height=height+"px";
-   svg.setAttribute("viewBox","0 0 "+width+" "+height);
    const origin=svg.getBoundingClientRect(),x0=origin.left,y0=origin.top;
    const m=landscape.getScreenCTM();if(!m)return;
+   const rail=h.left-x0-(mobile?25:38);
+   const stopY=stops.map(stop=>stop.getBoundingClientRect().top-y0+66);
+   const copyBottom=hero.querySelector(".route-hero-copy").getBoundingClientRect().bottom-y0;
+   const endY=Math.max(stopY[2]+1,end.bottom-y0-(mobile?46:70));
+   const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+   const signature=[width,height,mobile,m.a,m.b,m.c,m.d,m.e-x0,m.f-y0,rail,...stopY,endY,copyBottom,maxScroll,window.innerHeight].map(v=>typeof v==="number"?v.toFixed(3):v).join("|");
+   if(previousGeometry&&signature===previousSignature){geometry=previousGeometry;return;}
+   el.style.width=width+"px";el.style.height=height+"px";
+   svg.setAttribute("viewBox","0 0 "+width+" "+height);
    const scale=Math.hypot(m.a,m.b);
    edge.style.strokeWidth=(34*scale)+"px";road.style.strokeWidth=(24*scale)+"px";marking.style.strokeWidth=(2.2*scale)+"px";
-   const len=landscape.getTotalLength();
-   const points=Array.from({length:97},(_,i)=>{
-    const p=landscape.getPointAtLength(len*i/96);
+   if(!landscapePoints){
+    const len=landscape.getTotalLength();
+    landscapePoints=Array.from({length:97},(_,i)=>landscape.getPointAtLength(len*i/96));
+   }
+   const points=landscapePoints.map(p=>{
     const q=new DOMPoint(p.x,p.y).matrixTransform(m);
     return [q.x-x0,q.y-y0];
    });
    const [x,y]=points[96],prefix="M "+points.map(p=>p.join(" ")).join(" L ");
-   track.setAttribute("d",prefix);
-   const artLength=track.getTotalLength();
-   const rail=h.left-x0-(mobile?25:38);
-   const stopY=stops.map(stop=>stop.getBoundingClientRect().top-y0+66);
-   const endY=Math.max(stopY[2]+1,end.bottom-y0-(mobile?46:70));
+   const artLength=points.reduce((sum,p,i)=>i?sum+Math.hypot(p[0]-points[i-1][0],p[1]-points[i-1][1]):sum,0);
    const dx=x-rail;
-   const baseline=Math.max(y+8,hero.querySelector(".route-hero-copy").getBoundingClientRect().bottom-y0+18);
+   const baseline=Math.max(y+8,copyBottom+18);
    const turn=Math.min(stopY[0]-18,baseline+(mobile?30:65));
    const middle=rail+Math.max(8,dx*.24);
    const bend=" C "+(x-dx*.35)+" "+(y+1)+" "+(middle+dx*.2)+" "+baseline+" "+middle+" "+baseline+
@@ -55,29 +60,30 @@ export default function RoadProgress(){
    track.setAttribute("d",prefix+bend);
    const firstLength=track.getTotalLength();
    track.setAttribute("d",prefix+bend+tail);
-   const limit=track.getTotalLength();
-   const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+   const limit=firstLength+Math.abs(endY-stopY[0]);
    const start=artLength*.58;
    const range=limit-start;
    const marks=stopY.map(y=>firstLength+y-stopY[0]);
    const pageTop=y0+window.scrollY;
-   const entryY=track.getPointAtLength(firstLength).y;
-   const finalY=track.getPointAtLength(limit).y;
+   const entryY=stopY[0];
+   const finalY=endY;
+   const startY=track.getPointAtLength(start).y;
    const entryScroll=clamp(pageTop+entryY-window.innerHeight*.48,1,Math.max(1,maxScroll-1));
    // Reflow preserves the van's relative progress rather than snapping it.
    if(current!==null&&previousRange&&previousRange.range>0){
     current=start+clamp((current-previousRange.start)/previousRange.range,0,1)*range;
    }
    previousRange={start,range};
-   geometry={start,range,limit,maxScroll,marks,firstLength,entryY,finalY,entryScroll};
+   geometry={start,range,limit,maxScroll,marks,firstLength,entryY,finalY,entryScroll,startY};
+   previousGeometry=geometry;previousSignature=signature;
    el.dataset.ready="true";el.dataset.mobile=String(mobile);
   }
   // Invert the centreline's vertical coordinate. On the straight margin
   // this is exact; only the engraving and connecting bend need a search.
   function distanceAtY(y){
-   const {start,limit,firstLength,entryY}=geometry;
+   const {start,limit,firstLength,entryY,startY}=geometry;
    if(y>=entryY)return clamp(firstLength+y-entryY,start,limit);
-   if(y<=track.getPointAtLength(start).y)return start;
+   if(y<=startY)return start;
    let lo=start,hi=firstLength;
    for(let i=0;i<18;i++){
     const mid=(lo+hi)/2;
@@ -112,8 +118,12 @@ export default function RoadProgress(){
    if(!reduced){
     const top=svg.getBoundingClientRect().top;
     const padding=Math.min(42,window.innerHeight*.12);
-    const lo=distanceAtY(padding-top);
-    const hi=distanceAtY(window.innerHeight-padding-top);
+    // Avoid expensive curve searches for points already inside the viewport.
+    const minY=padding-top,maxY=window.innerHeight-padding-top;
+    const currentY=track.getPointAtLength(clamp(current,0,limit)).y;
+    const targetY=current===target?currentY:track.getPointAtLength(clamp(target,0,limit)).y;
+    const lo=currentY<minY||targetY<minY?distanceAtY(minY):start;
+    const hi=currentY>maxY||targetY>maxY?distanceAtY(maxY):limit;
     // Keep both the target and the eased position in the visible window.
     // A fast wheel gesture must never leave the van several screens behind.
     target=clamp(target,lo,Math.max(lo,hi));
@@ -135,16 +145,20 @@ export default function RoadProgress(){
    van.dataset.scroll=String(window.scrollY);
    if(!settled&&!reduced)schedule();
   }
-  function schedule(){if(active&&!frame)frame=requestAnimationFrame(update);}
+  function schedule(){if(active&&started&&!frame)frame=requestAnimationFrame(update); }
   function resize(){geometry=undefined;schedule();}
   const observer=new ResizeObserver(resize);
   [hero,main,footer,...stops].forEach(node=>observer.observe(node));
-  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("scroll",onScroll,{passive:true});
   window.addEventListener("resize",resize);
   media.addEventListener("change",schedule);
   document.fonts.ready.then(()=>{if(active)resize();});
-  resize();
-  return ()=>{active=false;observer.disconnect();window.removeEventListener("scroll",schedule);window.removeEventListener("resize",resize);media.removeEventListener("change",schedule);if(frame)cancelAnimationFrame(frame);};
+  // Decorative geometry runs when the browser has capacity, or immediately on user scroll.
+  function start(){if(!active||started)return;started=true;clearTimeout(timer);if(idle&&window.cancelIdleCallback)window.cancelIdleCallback(idle);resize();}
+  function onScroll(){if(!started)start();else schedule();}
+  function afterLoad(){if(!active||started)return;initialFrame=requestAnimationFrame(()=>{if(!active||started)return;if(window.requestIdleCallback)idle=window.requestIdleCallback(start,{timeout:1500});else timer=window.setTimeout(start,1500);});}
+  if(document.readyState==="complete")afterLoad();else window.addEventListener("load",afterLoad,{once:true});
+  return ()=>{active=false;cancelAnimationFrame(initialFrame);clearTimeout(timer);if(idle&&window.cancelIdleCallback)window.cancelIdleCallback(idle);window.removeEventListener("load",afterLoad);observer.disconnect();window.removeEventListener("scroll",onScroll);window.removeEventListener("resize",resize);media.removeEventListener("change",schedule);if(frame)cancelAnimationFrame(frame);};
  },[]);
  return <div className="route-progress" ref={ref} aria-hidden="true">
   <svg className="route-continuation" focusable="false" width="100%" height="100%" fill="none"><path data-road-edge="" /><path data-road-fill="" /><path data-road-marking="" /><path data-road-track="" stroke="none"/></svg>

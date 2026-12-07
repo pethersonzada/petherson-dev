@@ -11,7 +11,7 @@ test("Language switch preserves the corresponding route and preference",async({p
  await expect(page.getByRole("heading",{name:"Interactive architecture"})).toBeVisible();
  // Next streams metadata during client navigation; verify the final unique tag.
  const alternate=page.locator('link[hreflang="pt-BR"]');
- await expect.poll(()=>alternate.evaluateAll(nodes=>nodes.map(node=>node.getAttribute("href")))).toEqual(["https://petherson-dev.vercel.app/projetos/bevans"]);
+ await expect.poll(()=>alternate.evaluateAll(nodes=>nodes.map(node=>node.getAttribute("href")))).toEqual(["https://petherson.dev/projetos/bevans"]);
  expect(await page.evaluate(()=>localStorage.getItem("portfolio:language"))).toBe("en");
  await page.reload();
  await expect(page.locator("html")).toHaveAttribute("lang","en");
@@ -62,9 +62,9 @@ test("English metadata, sitemap and Resume",async({page,request})=>{
  await page.goto("/en/curriculo");
  await expect(page.locator("html")).toHaveAttribute("lang","en");
  await expect(page.getByRole("button",{name:"Print or save as PDF"})).toBeVisible();
- await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href","https://petherson-dev.vercel.app/en/curriculo");
+ await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href","https://petherson.dev/en/curriculo");
  const xml=await (await request.get("/sitemap.xml")).text();
- expect(xml).toContain("https://petherson-dev.vercel.app/en/projetos/bevans");
+ expect(xml).toContain("https://petherson.dev/en/projetos/bevans");
 });
 
 test("English pages consistently use Resume and translated labels",async({page})=>{

@@ -2,7 +2,6 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { assetPath } from "../data/assetPath";
 import ThemeSwitch from "./ThemeSwitch";
 import Contato from "./Contato";
 import QuickNav from "./QuickNav";
@@ -15,15 +14,12 @@ export function useLanguage() {
 }
 export function Header({projects,englishProjects}){
  const {en,pt,english,home}=useLanguage();
- useEffect(()=>{
-  document.documentElement.lang=en?"en":"pt-BR";
- },[en]);
  function save(language){try{localStorage.setItem("portfolio:language",language);}catch{}}
+ // The requested URL is authoritative, including the Portuguese home. Do not
+ // force a second navigation during hydration based on a previous visit.
  useEffect(()=>{
-  if(en){save("en");return;}
-  // A direct deep link is authoritative; restore the preference only on the home page.
-  if(pt==="/"){try{if(localStorage.getItem("portfolio:language")==="en")location.replace(assetPath("/en")+location.hash);}catch{}}
- },[en,pt]);
+  const language=en?"en":"pt-BR";document.documentElement.lang=language;save(language);
+ },[en]);
  return <>
  <a className="skip" href="#conteudo">{en?"Skip to content":"Pular para o conteúdo"}</a>
  <header className="bar wrap">

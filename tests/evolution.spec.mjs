@@ -27,10 +27,10 @@ test("Canonical sharing supports clipboard and fallback",async({page})=>{
  await page.goto("/en/projetos/bevans?ignored=1");
  await page.getByRole("button",{name:"Copy project link"}).click();
  await expect(page.locator(".project-share")).toContainText("Link copied.");
- expect(await page.evaluate(()=>window.copiedLink)).toBe("https://petherson-dev.vercel.app/en/projetos/bevans");
+ expect(await page.evaluate(()=>window.copiedLink)).toBe("https://petherson.dev/en/projetos/bevans");
  await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>{throw Error("denied");}}}));
  await page.getByRole("button",{name:"Copy project link"}).click();
- await expect(page.getByRole("textbox",{name:"Project link"})).toHaveValue("https://petherson-dev.vercel.app/en/projetos/bevans");
+ await expect(page.getByRole("textbox",{name:"Project link"})).toHaveValue("https://petherson.dev/en/projetos/bevans");
 });
 test("Source-backed infrastructure and API documentation",async({page})=>{
  await page.goto("/projetos/bevans");await page.locator("#detalhes > summary").click();await page.locator("#infraestrutura").getByRole("button",{name:/Oracle Cloud/}).click();
