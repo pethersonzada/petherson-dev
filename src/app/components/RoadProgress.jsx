@@ -18,7 +18,7 @@ export default function RoadProgress(){
   const track=svg.querySelector("[data-road-track]");
   const van=el.querySelector(".route-van");
   const media=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let frame=0,geometry,active=true,current=null,lastTime=0,previousRange=null,landscapePoints=null,initialFrame=0,started=false,previousGeometry=null,previousSignature="";
+  let frame=0,geometry,active=true,current=null,lastTime=0,previousRange=null,landscapePoints=null,initialFrame=0,idle=0,timer=0,started=false,previousGeometry=null,previousSignature="";
   function measure(){
    const h=hero.getBoundingClientRect(),end=footer.getBoundingClientRect();
    const mobile=window.matchMedia("(max-width:760px)").matches;
@@ -149,13 +149,16 @@ export default function RoadProgress(){
   function resize(){geometry=undefined;schedule();}
   const observer=new ResizeObserver(resize);
   [hero,main,footer,...stops].forEach(node=>observer.observe(node));
-  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("scroll",onScroll,{passive:true});
   window.addEventListener("resize",resize);
   media.addEventListener("change",schedule);
   document.fonts.ready.then(()=>{if(active)resize();});
-  // The decorative route never needs to run before the first content paint.
-  initialFrame=requestAnimationFrame(()=>{initialFrame=requestAnimationFrame(()=>{started=true;resize();});});
-  return ()=>{active=false;cancelAnimationFrame(initialFrame);observer.disconnect();window.removeEventListener("scroll",schedule);window.removeEventListener("resize",resize);media.removeEventListener("change",schedule);if(frame)cancelAnimationFrame(frame);};
+  // Decorative geometry runs when the browser has capacity, or immediately on user scroll.
+  function start(){if(!active||started)return;started=true;clearTimeout(timer);if(idle&&window.cancelIdleCallback)window.cancelIdleCallback(idle);resize();}
+  function onScroll(){if(!started)start();else schedule();}
+  function afterLoad(){if(!active||started)return;initialFrame=requestAnimationFrame(()=>{if(!active||started)return;if(window.requestIdleCallback)idle=window.requestIdleCallback(start,{timeout:1500});else timer=window.setTimeout(start,1500);});}
+  if(document.readyState==="complete")afterLoad();else window.addEventListener("load",afterLoad,{once:true});
+  return ()=>{active=false;cancelAnimationFrame(initialFrame);clearTimeout(timer);if(idle&&window.cancelIdleCallback)window.cancelIdleCallback(idle);window.removeEventListener("load",afterLoad);observer.disconnect();window.removeEventListener("scroll",onScroll);window.removeEventListener("resize",resize);media.removeEventListener("change",schedule);if(frame)cancelAnimationFrame(frame);};
  },[]);
  return <div className="route-progress" ref={ref} aria-hidden="true">
   <svg className="route-continuation" focusable="false" width="100%" height="100%" fill="none"><path data-road-edge="" /><path data-road-fill="" /><path data-road-marking="" /><path data-road-track="" stroke="none"/></svg>
