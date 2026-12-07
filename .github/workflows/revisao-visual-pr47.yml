@@ -1,0 +1,103 @@
+name: Revisão visual comparativa da estrada
+on:
+  push:
+    branches: [acabamento-visual-pr47]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: corrigido
+            ref: ${{ github.sha }}
+          - label: main
+            ref: 72f513b610f8ae04429b1ec2f497cee0caaee75d
+          - label: head
+            ref: aeeca1eb2bdebc8cf5566cd263dba2daf0e39b04
+          - label: candidato
+            ref: bb37922882213bf7df49e55b45bc3febb9eaca03
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      REQUIRE_CHROMIUM: 1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          path: harness
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+          path: site
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+        working-directory: site
+      - run: npx playwright install --with-deps chromium
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+      - name: Capturar as quatro larguras, idiomas e temas
+        working-directory: site
+        shell: bash
+        run: |
+          set -euo pipefail
+          export VISUAL_DIR="$RUNNER_TEMP/visual"
+          mkdir -p "$VISUAL_DIR"
+          cp ../harness/scripts/capture-road-review.mjs ./capture-road-review.mjs
+          npm run start -- --hostname 127.0.0.1 --port 3193 > "$VISUAL_DIR/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..60}; do
+            if grep -q 'Ready' "$VISUAL_DIR/server.log"; then break; fi
+            kill -0 "$server"
+            sleep 1
+          done
+          grep -q 'Ready' "$VISUAL_DIR/server.log"
+          node capture-road-review.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: visual-${{ matrix.label }}
+          path: ${{ runner.temp }}/visual/
+          if-no-files-found: error
+          retention-days: 14
+  geometria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      REQUIRE_CHROMIUM: 1
+      PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx playwright install --with-deps chromium ${{ matrix.browser }}
+      - run: npm run build
+      - run: npm test -- tests/hero-contact.spec.mjs tests/road-geometry.spec.mjs tests/interaction-polish.spec.mjs tests/rota.spec.mjs tests/revisao-visual.spec.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: geometria-${{ matrix.browser }}
+          path: test-results/
+          if-no-files-found: error
+          retention-days: 14

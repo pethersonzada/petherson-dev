@@ -31,9 +31,9 @@
  .editorial-hero.rota-home .road-engraving{grid-row:1;grid-column:-2/-1;width:100%;margin:0;max-width:none}
  .editorial-hero.rota-home .road-landscape{display:block;width:100%;height:clamp(180px,19vw,260px);max-height:260px}
  .editorial-hero.rota-home .route-progress{z-index:1}
- /* Restore the original border, road surface and dashed centerline; only the hero segment is painted. */
- .editorial-hero .route-continuation [data-road-edge]{stroke:var(--engrave-earth)}
- .editorial-hero .route-continuation [data-road-fill]{stroke:var(--route-road)}
+ /* The original contours and the continuation are one filled ribbon per colour. */
+ .editorial-hero .route-continuation [data-road-edge]{fill:var(--engrave-earth);stroke:none}
+ .editorial-hero .route-continuation [data-road-fill]{fill:var(--route-road);stroke:none}
  .editorial-hero .route-continuation [data-road-marking]{stroke:var(--route-road-mark)}
  .route-bevans .flagship-copy .button.primary{background:var(--editorial-cta);border-color:var(--editorial-cta);color:var(--editorial-cta-text)}
  .editorial-hero.rota-home .route-progress .route-van{width:40px}
