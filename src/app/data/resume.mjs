@@ -61,7 +61,7 @@ export const resumes = {
         "items": [
           {
             "title": null,
-            "body": "JavaScript, TypeScript, React, Next.js, React Native, Expo, Java, Spring Boot, Python, FastAPI, SQL, PostgreSQL, SQLite, Git e Docker Compose."
+            "body": "Uso frequente: TypeScript, JavaScript, React, Next.js, React Native (Expo), Java, Spring Boot, PostgreSQL, Git, GitHub Actions, Docker. Aplicado em projetos: Python (OpenCV, MediaPipe, Pandas), Firebase, Supabase, Mapbox, Oracle Cloud."
           }
         ]
       },
@@ -83,7 +83,7 @@ export const resumes = {
         "items": [
           {
             "title": "Jovem Aprendiz, setor RM | Novo Atacarejo",
-            "body": "Desde 2026. Conferência de notas fiscais, acompanhamento de chamados e organização de documentos de recebimento de mercadorias."
+            "body": "Desde 2026: conferência de notas fiscais, chamados e documentos de recebimento. Cobertura em TI por 30 dias (09/09/2026 a 09/10/2026), Bezerros: suporte presencial na frente de loja, manutenção de equipamentos, leitores de código de barras e rede local."
           }
         ]
       }
@@ -149,7 +149,7 @@ export const resumes = {
         "items": [
           {
             "title": null,
-            "body": "JavaScript, TypeScript, React, Next.js, React Native, Expo, Java, Spring Boot, Python, FastAPI, SQL, PostgreSQL, SQLite, Git and Docker Compose."
+            "body": "Frequent use: TypeScript, JavaScript, React, Next.js, React Native (Expo), Java, Spring Boot, PostgreSQL, Git, GitHub Actions, Docker. Applied in projects: Python (OpenCV, MediaPipe, Pandas), Firebase, Supabase, Mapbox, Oracle Cloud."
           }
         ]
       },
@@ -171,7 +171,7 @@ export const resumes = {
         "items": [
           {
             "title": "Apprentice, receiving department | Novo Atacarejo",
-            "body": "Since 2026. Invoice verification, ticket follow-up and receiving documentation."
+            "body": "Since 2026: invoice verification, tickets and receiving documentation. 30-day IT coverage (Sep 9 to Oct 9, 2026), Bezerros: on-site checkout support, equipment maintenance, barcode readers and local network."
           }
         ]
       }
