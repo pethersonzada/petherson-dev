@@ -2,6 +2,7 @@ import {caseImage} from "../data/caseImages";
 import Image from "./StaticImage";
 import Link from "next/link";
 import {MotifDrawing} from "./ProjectMotif";
+import {caseStatus} from "../data/caseStatus";
 export function ProjectCard({ project, en=false, route=false }) {
   return (
     <article className={"project project-identity identity-"+project.slug+(route?" route-stop route-"+project.slug:"")} data-route-stop={route?(project.slug==="devproof"?"02":"03"):undefined}>
@@ -14,7 +15,7 @@ export function ProjectCard({ project, en=false, route=false }) {
       <h3>
         <Link prefetch={false} href={`${en?"/en":""}/projetos/${project.slug}`}>{project.name}</Link>
       </h3>
-      <p>{project.summary}</p>
+      <p>{project.summary}</p><p className="project-status-line"><span className="case-status">{caseStatus(project.slug,en).label}</span></p>{route&&project.slug==="devproof"&&<p>{en?"Deterministic rules link evidence to the analyzed commit.":"Regras determinísticas vinculam evidências ao commit analisado."}</p>}{route&&project.slug==="marketplace-de-servicos"&&<p>{en?"PostgreSQL exclusion constraint blocks overlapping active bookings.":"Restrição de exclusão no PostgreSQL bloqueia reservas ativas sobrepostas."}</p>}
       <ul className="project-tags" aria-label={en?"Technologies":"Tecnologias"}>{project.stack.slice(0, 5).map(tech => <li key={tech}>{tech}</li>)}</ul>
       <div className="project-links"><Link prefetch={false} className="textlink" href={`${en?"/en":""}/projetos/${project.slug}`}>
         {en?"View case":"Ver case"} {project.name} →

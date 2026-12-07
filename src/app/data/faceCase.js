@@ -42,7 +42,7 @@ export const faceCase={
     ],
     [
       "Decisões técnicas: isolamento e privacidade",
-      "A API valida origem, consentimentos separados e aviso versionado; limita solicitações a 3 por e-mail e 100 globais por hora. O desktop armazena descritores sem copiar fotos, permite revogação e exclusão e oferece registro manual. SQLite não tem criptografia própria; responsabilidades, retenção e direitos exigem validação operacional e jurídica. Não há certificação LGPD."
+      "A API valida origem, consentimentos separados e aviso versionado; limita solicitações a 3 por e-mail e 100 globais por hora. O desktop armazena descritores sem copiar fotos, permite revogação e exclusão e oferece registro manual. Descritores faciais são dados biométricos sensíveis. A operação real exige base legal adequada, consentimento específico e explícito quando aplicável, transparência e alternativa manual. SQLite não tem criptografia própria; responsabilidades, retenção e direitos exigem validação operacional e jurídica. Não há certificação LGPD."
     ],
     [
       "Decisões técnicas: distribuição e limites",
@@ -144,7 +144,7 @@ export const englishFaceCase={
     ],
     [
       "Technical decisions: isolation and privacy",
-      "The API validates origin, separate consent flags and a versioned notice; it limits requests to three per email and 100 globally per hour. The desktop stores descriptors without copying photos, supports revocation and deletion and offers manual attendance. SQLite has no application-level encryption; controller duties, retention and rights handling require operational and legal review. No LGPD certification is claimed."
+      "The API validates origin, separate consent flags and a versioned notice; it limits requests to three per email and 100 globally per hour. The desktop stores descriptors without copying photos, supports revocation and deletion and offers manual attendance. Facial descriptors are sensitive biometric data. Real-world operation requires an appropriate legal basis, specific and explicit consent when applicable, transparency and a manual alternative. SQLite has no application-level encryption; controller duties, retention and rights handling require operational and legal review. No LGPD certification is claimed."
     ],
     [
       "Technical decisions: distribution and limits",
