@@ -1,3 +1,4 @@
+const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://petherson.dev").origin;
 // Shared source for web and generated PDF. Preserve the published career facts.
 export const resumes = {
   "pt": {
@@ -11,8 +12,8 @@ export const resumes = {
         "label": "pethersonzada@gmail.com"
       },
       {
-        "href": "https://petherson-dev.vercel.app",
-        "label": "petherson-dev.vercel.app"
+        "href": siteUrl,
+        "label": new URL(siteUrl).hostname
       },
       {
         "href": "https://github.com/pethersonzada",
@@ -99,8 +100,8 @@ export const resumes = {
         "label": "pethersonzada@gmail.com"
       },
       {
-        "href": "https://petherson-dev.vercel.app/en",
-        "label": "petherson-dev.vercel.app/en"
+        "href": siteUrl + "/en",
+        "label": new URL(siteUrl).hostname + "/en"
       },
       {
         "href": "https://github.com/pethersonzada",
