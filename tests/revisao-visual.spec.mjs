@@ -5,7 +5,7 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await page.emulateMedia({colorScheme:"light",reducedMotion:"reduce"});
   const prefix=en?"/en":"";
   await page.goto(prefix||"/");
-  await expect(page.locator("h1")).toHaveText(en?"Junior full-stack dev: from Android app to Java API":"Dev full stack júnior: do app Android à API Java");
+  await expect(page.locator("h1")).toHaveText("Miguel Petherson");
   await expect(page.locator("#projetos .project h3")).toHaveText(["DevProof",en?"Service Marketplace":"Marketplace de Serviços"]);
   await expect(page.locator(".career-hero .actions a")).toHaveCount(2);
   await expect(page.locator(".road-landscape")).toBeVisible();
@@ -13,8 +13,8 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await expect(page.locator(".route-van")).toHaveCount(1);
   await expect(page.locator(".route-stamp")).toHaveCount(0);
   await expect(page.locator(".route-van")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
-  if(width>=1000){const lines=await page.locator("h1 > span").evaluateAll(nodes=>nodes.map(n=>({height:n.getBoundingClientRect().height,line:parseFloat(getComputedStyle(n).lineHeight)})));expect(lines.every(v=>Math.abs(v.height-v.line)<2)).toBe(true);}
-  await expect(page.locator(".hero-nowrap")).toHaveCSS("white-space","nowrap");
+  if(width>=1000){const title=await page.locator("h1").evaluate(n=>({height:n.getBoundingClientRect().height,line:parseFloat(getComputedStyle(n).lineHeight)}));expect(Math.abs(title.height-title.line)).toBeLessThan(2);}
+  await expect(page.locator(".career-hero .lead")).toHaveText(en?"I build web, mobile, and API applications with Java, Spring Boot, and TypeScript focused on real business rules and automated testing.":"Construo aplicações web, mobile e APIs em Java, Spring Boot e TypeScript com foco em regras de negócio reais e testes automatizados.");
   const name=await page.locator(".hero-eyebrow").boundingBox(),title=await page.locator("h1").boundingBox();expect(name.y+name.height).toBeLessThanOrEqual(title.y+1);
   await expect(page.locator(".hero-location")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
   await expect(page.getByRole("heading",{name:en?"Featured projects":"Projetos em destaque",exact:true})).toBeVisible();
@@ -53,8 +53,8 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
 
   await page.emulateMedia({colorScheme:"light"});
   await page.goto(prefix+"/projetos/bevans");
-  await expect(page.locator(".route-ticket")).toBeVisible();
-  await expect(page.locator(".case-navigation a")).toHaveCount(5);
+  await expect(page.locator(".case-diagram")).toBeVisible();
+  await expect(page.locator(".case-navigation a")).toHaveCount(6);
   await expect(page.locator("#detalhes")).not.toHaveAttribute("open","");
   await expect(page.locator(".case-actions .project-share")).toBeVisible();
   await expect(page.locator(".case-actions .case-print-button")).toBeVisible();
@@ -75,7 +75,7 @@ for(const slug of ["devproof","marketplace-de-servicos","rm-control","face-recog
  await page.setViewportSize({width,height});
  await page.emulateMedia({colorScheme:"light",reducedMotion:"reduce"});
  await page.goto(slug==="catalogo"?"/projetos":"/projetos/"+slug);
- await expect(page.locator(slug==="catalogo"?".rota-catalog":".rota-study .project-motif")).toBeVisible();
+ await expect(page.locator(slug==="catalogo"?".rota-catalog":".rota-study .case-diagram")).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  await page.evaluate(()=>document.fonts.ready);
  await page.screenshot({path:testInfo.outputPath("case.png"),animations:"disabled"});

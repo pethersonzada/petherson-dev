@@ -35,24 +35,23 @@ export default function RoadProgress(){
    if(previousGeometry&&signature===previousSignature){geometry=previousGeometry;return;}
    el.style.width=width+"px";el.style.height=height+"px";
    svg.setAttribute("viewBox","0 0 "+width+" "+height);
-   const scale=Math.hypot(m.a,m.b);
-   edge.style.strokeWidth=(34*scale)+"px";road.style.strokeWidth=(24*scale)+"px";marking.style.strokeWidth=(2.2*scale)+"px";
+   edge.style.strokeWidth=(mobile?5:8)+"px";road.style.strokeWidth=(mobile?3:5)+"px";marking.style.strokeWidth="1px";
    if(!landscapePoints){
     const len=landscape.getTotalLength();
-    landscapePoints=Array.from({length:97},(_,i)=>landscape.getPointAtLength(len*i/96));
+    landscapePoints=Array.from({length:49},(_,i)=>landscape.getPointAtLength(len*i/48));
    }
    const points=landscapePoints.map(p=>{
     const q=new DOMPoint(p.x,p.y).matrixTransform(m);
     return [q.x-x0,q.y-y0];
    });
-   const [x,y]=points[96],prefix="M "+points.map(p=>p.join(" ")).join(" L ");
+   const [x,y]=points.at(-1),prefix="M "+points.map(p=>p.join(" ")).join(" L ");
    const artLength=points.reduce((sum,p,i)=>i?sum+Math.hypot(p[0]-points[i-1][0],p[1]-points[i-1][1]):sum,0);
-   const dx=x-rail;
-   const baseline=Math.max(y+8,copyBottom+18);
-   const turn=Math.min(stopY[0]-18,baseline+(mobile?30:65));
-   const middle=rail+Math.max(8,dx*.24);
-   const bend=" C "+(x-dx*.35)+" "+(y+1)+" "+(middle+dx*.2)+" "+baseline+" "+middle+" "+baseline+
-    " C "+(rail+dx*.07)+" "+baseline+" "+rail+" "+(turn-12)+" "+rail+" "+turn+
+   const baseline=Math.max(y+8,copyBottom+16);
+   const turn=Math.min(stopY[0]-18,baseline+20);
+   const middle=rail+12;
+   // Cross the page only inside the reserved empty band below the contact block.
+   const bend=" C "+x+" "+(y+5)+" "+x+" "+baseline+" "+x+" "+baseline+" L "+middle+" "+baseline+
+    " Q "+rail+" "+baseline+" "+rail+" "+turn+
     " C "+rail+" "+(turn+12)+" "+rail+" "+(stopY[0]-18)+" "+rail+" "+stopY[0];
    const tail=" L "+rail+" "+endY;
    const continuation="M "+(x+1)+" "+y+bend+tail;

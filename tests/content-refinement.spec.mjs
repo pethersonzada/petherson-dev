@@ -3,7 +3,7 @@ for(const en of [false,true]){
  const prefix=en?"/en":"";
  test("Career home is concise and flagship begins above desktop fold "+prefix,async({page})=>{
   await page.setViewportSize({width:1366,height:768});await page.goto(prefix||"/");
-  await expect(page.locator("h1")).toContainText(en?"Junior full-stack dev: from Android app to Java API":"Dev full stack júnior: do app Android à API Java");
+  await expect(page.locator("h1")).toHaveText("Miguel Petherson");
   await expect(page.locator(".career-hero .actions .button")).toHaveCount(2);
   await expect(page.locator("#projetos .project")).toHaveCount(2);
   await expect(page.locator("#projetos .project h3")).toHaveText(["DevProof",en?"Service Marketplace":"Marketplace de Serviços"]);
@@ -22,7 +22,7 @@ for(const en of [false,true]){
    const ids=await page.locator("#decisoes > section").evaluateAll(nodes=>nodes.map(n=>n.id));
    expect(ids).toEqual(["problema","contribuicao","evidencias"]);
    await expect(page.locator("#detalhes .casebody > section")).toHaveCount(2);
-   await expect(page.locator(".case-navigation a")).toHaveText(prefix?["Problem","Contribution","Evidence","Screenshots","Source"]:["Problema","Minha parte","Evidências","Telas","Código"]);
+   await expect(page.locator(".case-navigation a")).toHaveText(prefix?["Problem","Architecture and decisions","Verification","Current state","Screenshots","Source"]:["Problema","Arquitetura e decisões","Verificação","Estado atual","Telas","Código"]);
    await expect(page.locator(".case header .project-share, .case header .case-print-button")).toHaveCount(0);
    await expect(page.locator(".case-actions .project-share")).toBeVisible();
    await expect(page.locator(".case-actions .case-print-button")).toBeVisible();

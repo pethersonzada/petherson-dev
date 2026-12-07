@@ -13,7 +13,7 @@
  html:has(.rota-home) .brand,html:has(.rota-case) .brand{font-family:var(--type-ui);font-size:1.35rem;letter-spacing:-.055em}
  html:has(.rota-home) .brand-mark,html:has(.rota-case) .brand-mark{width:34px;height:34px}
  html:has(.rota-home) .brand-mark rect,html:has(.rota-case) .brand-mark rect{rx:3}
- html:has(.rota-home) .button,html:has(.rota-case) .button{border-radius:0;font-weight:700}
+ html:has(.rota-home) .button,html:has(.rota-case) .button{border-radius:8px;font-weight:650}
  html:has(.rota-home) :focus-visible,html:has(.rota-case) :focus-visible{outline:3px solid var(--route-brick);outline-offset:4px}
  /* The continuous rail must not be clipped by the old deferred-paint containment. */
  html[data-defer-paint=true] .hero~section.route-bevans,html[data-defer-paint=true] .hero~section.route-projects{content-visibility:visible;contain-intrinsic-size:none}
@@ -87,9 +87,9 @@
  .route-ticket-foot{border-top:1px dashed var(--control-border);padding-top:.7rem}
  .rota-case .case-navigation{border-top:4px double var(--ink);border-bottom:1px solid var(--line)}
  .rota-case #decisoes>section{position:relative;border-bottom:1px solid var(--line)}
- .rota-case #decisoes>section h2{font-family:var(--type-title);font-size:clamp(1.55rem,2.6vw,2rem);font-weight:700}
+ .rota-case:not(.editorial-case) #decisoes>section h2{font-family:var(--type-title);font-size:clamp(1.55rem,2.6vw,2rem);font-weight:700}
  .rota-case #telas>h2,.rota-case #codigo>h2{font-family:var(--type-title);font-weight:800}
- .rota-case .gallery figure{border:1px solid var(--line);background:var(--panel);border-radius:0}
+ .rota-case .gallery figure{border:1px solid var(--line);background:var(--panel);border-radius:8px}
  .rota-case .gallery-trigger img{border:3px solid var(--ink);border-radius:14px;transition:transform .18s ease}
  .rota-case .advanced-details{border-block:4px double var(--ink)}
  .rota-case .case-actions{border-top:1px solid var(--line);padding-top:1rem}
@@ -190,7 +190,7 @@
  .route-about{padding-top:2rem}
  .case-identity>header{border-top:4px solid var(--project-accent);padding-top:1.25rem}
  .case-identity .case-navigation{border-top:1px solid var(--line)}
- .case-identity #decisoes>section h2{border-left:3px solid var(--project-accent);padding-left:.7rem}
+ .case-identity:not(.editorial-case) #decisoes>section h2{border-left:3px solid var(--project-accent);padding-left:.7rem}
  .case-identity #telas .gallery figure{border-top:3px solid var(--project-accent)}
  .rota-case .route-ticket{background:var(--project-surface);color:var(--project-strong);border:1px solid var(--project-accent)}
  .rota-case .route-case-index{background:var(--project-surface);color:var(--project-strong)}
@@ -230,7 +230,7 @@
  .project-motif figcaption span{display:block;font-size:.77rem;font-weight:500;margin-top:.35rem}
  .rota-study .advanced-details{border-block:3px double var(--line)}
  .rota-study .case-navigation{border-top:3px double var(--line);border-bottom:1px solid var(--line)}
- .rota-study #decisoes>section h2,.rota-study #telas>h2,.rota-study #codigo>h2{font-family:var(--type-title)}
+ .rota-study:not(.editorial-case) #decisoes>section h2,.rota-study:not(.editorial-case) #telas>h2,.rota-study:not(.editorial-case) #codigo>h2{font-family:var(--type-title)}
  .rota-catalog>h1{font-family:var(--type-title);font-size:clamp(2.6rem,5vw,4rem);margin-top:1rem}
  .rota-catalog>section{border-top:3px double var(--line);padding-top:1.2rem;margin-top:1.8rem}
  .rota-catalog .project-identity{border-radius:4px}
@@ -435,31 +435,6 @@
  .rota-home.career-hero .actions .button{width:auto;min-width:0;min-height:44px;justify-content:center;white-space:normal;text-align:center;padding:.55rem .45rem}
 }
 
-/* Compact recruiter-first contact and portrait; reserve image dimensions. */
-@media screen{
- .rota-home .hero-proof-line{font-size:.8rem;font-weight:700;line-height:1.35;margin:.45rem 0 .1rem;color:var(--ink)}
- .rota-home .hero-contact{display:flex;align-items:center;flex-wrap:wrap;gap:.15rem .6rem;font-size:.8rem;margin:.1rem 0 0}
- .hero-contact>a{color:var(--ink);overflow-wrap:anywhere;line-height:1.4;padding:.4rem 0}
- .hero-contact .hero-copy-email{font-size:.75rem;min-height:32px;padding:.25rem .5rem;white-space:nowrap}
- .hero-copy-status{flex-basis:100%;font-size:.75rem;color:var(--ink)}
- .hero-copy-status:empty{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- .rota-home .route-engraving-panel.career-profile{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:.4rem}
- .rota-home .road-engraving{grid-column:2;grid-row:1}
- .rota-home .route-portrait{grid-column:1;grid-row:1;width:76px;height:76px;margin:0;display:grid;place-items:center;align-self:center}
- .portrait-monogram{display:grid;place-items:center;width:100%;height:100%;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:1.35rem}
- .rota-home .route-portrait img{width:100%;height:100%;object-fit:cover}
- @media(max-width:760px){
-  .rota-home.career-hero{padding-block:.6rem .4rem;gap:.2rem}
-  .rota-home .hero-proof-line{text-align:center;font-size:.72rem;margin:.3rem 0 .1rem}
-  .rota-home .hero-contact{justify-content:center;gap:.1rem .5rem}
-  .rota-home .route-profile-links{margin-top:.05rem;gap:.05rem .55rem}
-  .rota-home .route-profile-links a{font-size:.78rem;min-height:28px;padding:.15rem 0}
-  .rota-home .route-engraving-panel.career-profile{grid-template-columns:48px minmax(0,1fr);gap:.35rem}
-  .rota-home .route-portrait{width:48px;height:48px}
-  .rota-home .road-landscape{height:64px;max-height:64px}
-  .portrait-monogram{font-size:.95rem}
- }
-}
 
 @media screen{
  .case-status{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:.12rem .45rem;font:700 .75rem/1.35 var(--type-ui);color:var(--ink);background:var(--soft);letter-spacing:0;text-transform:none}
