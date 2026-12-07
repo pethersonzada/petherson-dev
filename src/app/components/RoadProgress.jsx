@@ -17,7 +17,9 @@ export default function RoadProgress(){
    if(!matrix||!bounds.width||!rail.width)return;
    const x0=bounds.left,y0=bounds.top,width=bounds.width,height=foot.bottom-y0,scale=Math.hypot(matrix.a,matrix.b);
    const art=projectEngravingPath(landscape.getAttribute("d"),matrix,{x:x0,y:y0});
-   const center=rail.left+rail.width/2-x0,stroke=34*scale,baseline=Math.max(art.end.y,copy.bottom-y0+36+stroke/2);
+   const center=rail.left+rail.width/2-x0,stroke=34*scale;
+   // The horizontal centreline is the midpoint of the actual clear band.
+   const baseline=(copy.bottom+line.top)/2-y0;
    const finish=foot.top-y0+foot.height/2;
    const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
    const next=[width,height,center,stroke,baseline,finish,maxScroll,art.path].join("|");
@@ -37,7 +39,11 @@ export default function RoadProgress(){
   }
   function update(){
    frame=0;if(!active)return;if(dirty||!geometry)measure();if(!geometry)return;
-   const {length,maxScroll}=geometry,scroll=window.scrollY,progress=reduced.matches||!maxScroll?0:clamp(scroll/maxScroll,0,1);
+   const {length,maxScroll}=geometry,scroll=window.scrollY;
+   // Firefox may expose a fractional last scroll offset against an integer scrollHeight.
+   const remaining=maxScroll-scroll;
+   const atEnd=remaining>=-.5&&remaining<=.5;
+   const progress=reduced.matches||!maxScroll?0:atEnd?1:clamp(scroll/maxScroll,0,1);
    const distance=progress*length,p=track.getPointAtLength(distance),before=track.getPointAtLength(Math.max(0,distance-1)),after=track.getPointAtLength(Math.min(length,distance+1));
    const angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI;
    van.style.setProperty("--van-x",p.x+"px");van.style.setProperty("--van-y",p.y+"px");van.style.setProperty("--van-angle",angle+"deg");van.style.setProperty("--van-flip","1");
@@ -48,7 +54,7 @@ export default function RoadProgress(){
   function start(){if(!active||started)return;started=true;clearTimeout(timer);if(idle&&window.cancelIdleCallback)window.cancelIdleCallback(idle);resize();}
   function onScroll(){if(!started)start();else schedule();}
   function afterLoad(){if(!active||started)return;if(window.requestIdleCallback)idle=window.requestIdleCallback(start,{timeout:1500});else timer=window.setTimeout(start,1500);}
-  const observer=new ResizeObserver(resize);[hero,main,footer,channel,contact].forEach(n=>observer.observe(n));
+  const observer=new ResizeObserver(resize);[hero,main,footer].forEach(n=>observer.observe(n));
   window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",resize);reduced.addEventListener("change",schedule);
   document.fonts.ready.then(()=>{if(active)resize();});
   if(document.readyState==="complete")afterLoad();else window.addEventListener("load",afterLoad,{once:true});
