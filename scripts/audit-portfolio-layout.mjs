@@ -38,6 +38,13 @@ try {
           }));
           metrics.push({name, locale, ...result});
           await page.screenshot({ path: output + "/" + locale + "-" + name + "-" + width + ".png", animations: "disabled" });
+          if(name==="home"){
+            await page.emulateMedia({colorScheme:"dark",reducedMotion:"reduce"});
+            await page.locator("html[data-theme=dark]").waitFor({state:"attached"});
+            await page.screenshot({path:output+"/"+locale+"-home-"+width+"-dark.png",animations:"disabled"});
+            await page.emulateMedia({colorScheme:"light",reducedMotion:"reduce"});
+            await page.locator("html[data-theme=light]").waitFor({state:"attached"});
+          }
           if (width !== 1366) await page.screenshot({ path: output + "/" + locale + "-" + name + "-" + width + "-full.png", fullPage: true, animations: "disabled" });
           await page.close();
         }
