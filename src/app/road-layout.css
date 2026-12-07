@@ -51,7 +51,7 @@
  .copy-email-button,.editorial-hero .hero-copy-email,.case-status,.language-switch{border-radius:8px}
  header.bar nav a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
  @media(max-width:999px){
-  html:has(.rota-home){--route-art-height:clamp(76px,13vw,98px);--route-channel-width:40px;--route-channel-gap:8px;--route-van-width:22px}
+  html:has(.rota-home){--route-art-height:clamp(64px,13vw,98px);--route-channel-width:40px;--route-channel-gap:8px;--route-van-width:22px}
   .editorial-hero.rota-home.career-hero{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:12px 0 36px}
   .editorial-hero.rota-home.career-hero .route-hero-copy{width:min(calc(100% - 2 * var(--route-inset)),640px);max-width:none;margin-inline:auto;padding:0;text-align:center}
   .editorial-hero.rota-home .route-hero-copy :is(h1,.lead){margin-inline:auto;text-align:center}
