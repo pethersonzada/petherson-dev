@@ -55,8 +55,18 @@ export function joinRibbon(projected,center,samples,targetWidth,transition){
  // their measured end tangents. The terminal is a single semicircle per band.
  top[0]=[ux,uy];bottom[0]=[lx,ly];
  const coord=p=>p.join(" ");
- return originalUpper+" L "+top.slice(1).map(coord).join(" L ")+" A "+radius+" "+radius+" 0 0 0 "+coord(bottom.at(-1))+
-  " L "+bottom.slice(0,-1).reverse().map(coord).join(" L ")+" "+originalLower.slice(lowerCurve);
+ // The first extension segment has the original contour's exact tangent.
+ // Match its other handle to the next sampled segment, rather than relying
+ // on a chord (which would introduce a small corner at the seam).
+ const controls=(points,slope)=>{
+  const [p,q,r=q]=points,dx=q[0]-p[0],dy=q[1]-p[1],h=Math.hypot(dx,dy)/3;
+  const startNorm=Math.hypot(1,slope),ex=r===q?dx:r[0]-q[0],ey=r===q?dy:r[1]-q[1],endNorm=Math.hypot(ex,ey)||1;
+  return [[p[0]-h/startNorm,p[1]+h*slope/startNorm],[q[0]-h*ex/endNorm,q[1]-h*ey/endNorm]];
+ };
+ const [u0,u1]=controls(top,-upperSlope),[l0,l1]=controls(bottom,lowerSlope);
+ const lines=points=>points.length?" L "+points.map(coord).join(" L "):"";
+ return originalUpper+" C "+[u0,u1,top[1]].map(coord).join(" ")+lines(top.slice(2))+" A "+radius+" "+radius+" 0 0 0 "+coord(bottom.at(-1))+
+  lines(bottom.slice(1,-1).reverse())+" C "+[l1,l0,bottom[0]].map(coord).join(" ")+" "+originalLower.slice(lowerCurve);
 }
 
 // Two continuous arc-length segments. The first consumes the visible scroll

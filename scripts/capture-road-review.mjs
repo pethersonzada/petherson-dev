@@ -40,11 +40,25 @@ try{
    await crop("03-horizontal",top.horizontal.x,top.horizontal.y,220,128);
    await crop("04-curva",top.curve.x,top.curve.y,160,160);
    await crop("05-van-inicio",top.van.x,top.van.y,140,100);
+   // Capture the vehicle itself on the straight and at the bend; the older
+   // static crops show the road but cannot prove the vehicle's orientation.
+   const travel={};
+   if(await van.evaluate(n=>Number.isFinite(Number(n.dataset.distance)))){
+    const captureAt=async(name,target)=>{
+     let lo=0,hi=1;
+     for(let i=0;i<13;i++){const f=(lo+hi)/2;await settle(f);const d=await van.evaluate(n=>Number(n.dataset.distance));if(d<target)lo=f;else hi=f;}
+     const box=await van.boundingBox();
+     if(box)await crop(name,box.x+box.width/2,box.y+box.height/2,160,140);
+     return van.evaluate(n=>{const track=document.querySelector("[data-road-track]"),d=Number(n.dataset.distance),a=track.getPointAtLength(Math.max(0,d-1)),b=track.getPointAtLength(Math.min(track.getTotalLength(),d+1)),m=(n.querySelector("[data-van-body]")||n).getScreenCTM(),dx=b.x-a.x,dy=b.y-a.y,h=Math.hypot(dx,dy)||1;return {distance:d,scroll:scrollY,forwardDot:(m.a*dx+m.b*dy)/(Math.hypot(m.a,m.b)*h),wheelsDot:(m.c*dy-m.d*dx)/(Math.hypot(m.c,m.d)*h)};});
+    };
+    travel.horizontal=await captureAt("10-van-horizontal",top.horizontal.d);
+    travel.curve=await captureAt("11-van-curva",top.curve.d);
+   }
    await settle(.5);
    const middle=await van.boundingBox();await snapshot("06-canal");if(middle)await crop("07-van-canal",middle.x+middle.width/2,middle.y+middle.height/2,140,180);
    await settle(1);
    const end=await van.boundingBox();await snapshot("08-footer");if(end)await crop("09-chegada",end.x+end.width/2,end.y+end.height/2,160,180);
-   results.push({width,lang,theme,...top});
+   results.push({width,lang,theme,...top,travel});
   }catch(error){results.push({width,lang,theme,error:String(error)});}
   finally{await ctx.close();}
  }
