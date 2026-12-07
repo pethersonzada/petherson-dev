@@ -29,11 +29,10 @@
  .editorial-hero .route-portrait{grid-row:1;grid-column:1;display:block;width:96px;height:96px;margin:0;align-self:center}
  .editorial-hero .route-portrait img{width:100%;height:100%;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
  .editorial-hero.rota-home .road-engraving{grid-row:1;grid-column:-2/-1;width:100%;margin:0;max-width:none}
- .editorial-hero.rota-home .road-landscape{display:block;width:100%;height:clamp(100px,14vw,180px);max-height:180px}
+ .editorial-hero.rota-home .road-landscape{display:block;width:100%;height:clamp(180px,19vw,260px);max-height:260px}
  .editorial-hero.rota-home .route-progress{z-index:1}
- .editorial-hero .route-continuation [data-road-edge]{stroke:var(--line)}
- .editorial-hero .route-continuation [data-road-fill]{stroke:var(--home-wine);opacity:.52}
- .editorial-hero .route-continuation [data-road-marking]{stroke:var(--route-paper);stroke-dasharray:7 8}
+ /* Keep the original engraving's road intact. The continuation is only a motion path, never a painted line over the page. */
+ .editorial-hero .route-continuation :is([data-road-edge],[data-road-fill],[data-road-marking]){stroke:none}
  .route-bevans .flagship-copy .button.primary{background:var(--editorial-cta);border-color:var(--editorial-cta);color:var(--editorial-cta-text)}
  .editorial-hero.rota-home .route-progress .route-van{width:40px}
  .editorial-project-index.route-index{position:relative;inset:auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 34px 3.25rem;padding:12px 0 0;border:0;border-top:1px solid var(--line);text-transform:none}
@@ -41,13 +40,13 @@
  .editorial-project-index a{white-space:nowrap;font-size:.86rem}
  .route-bevans.career-flagship{border-radius:12px;padding:clamp(20px,3vw,32px);align-items:start}
  @media(max-width:999px){
-  .editorial-hero.rota-home.career-hero{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0 40px}
-  .editorial-hero.rota-home .road-landscape{height:56px;max-height:56px}
+  .editorial-hero.rota-home.career-hero{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0 34px}
+  .editorial-hero.rota-home .road-landscape{height:76px;max-height:76px}
   .editorial-hero .route-engraving-panel:has(.route-portrait){grid-template-columns:64px minmax(0,1fr)}
   .editorial-hero .route-portrait{width:64px;height:64px}
  }
  @media(max-width:760px){
-  .editorial-hero.rota-home.career-hero{padding:20px 0 40px;gap:14px}
+  .editorial-hero.rota-home.career-hero{padding:20px 0 34px;gap:14px}
   .editorial-hero.rota-home.career-hero .route-hero-copy{width:calc(100% + 32px);margin-left:-32px;text-align:center}
   .editorial-hero.rota-home.career-hero h1{font-size:clamp(2.25rem,9vw,3.25rem);margin:8px 0 12px;line-height:1.08;text-align:center}
   .editorial-hero.rota-home .hero-eyebrow{font-size:.78rem;line-height:1.5}
@@ -58,7 +57,7 @@
   .editorial-hero.rota-home .route-profile-links{justify-content:center;gap:2px 14px;margin-bottom:4px}
   .editorial-hero.rota-home .route-profile-links a{font-size:.8rem}
   .editorial-hero .hero-contact{justify-content:center;font-size:.78rem}
-  .editorial-hero.rota-home .road-landscape{height:52px;max-height:52px}
+  .editorial-hero.rota-home .road-landscape{height:88px;max-height:88px}
   .editorial-hero.rota-home .route-progress .route-van{width:30px}
   .editorial-project-index.route-index{margin:0 0 22px;flex-direction:column;align-items:flex-start;gap:6px;padding-top:10px}
   .editorial-project-index h2{font-size:1.15rem}
