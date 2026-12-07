@@ -1,0 +1,33 @@
+name: Evidências de revisão do portfólio
+on:
+  push:
+    branches: [revisao-portfolio]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      REQUIRE_CHROMIUM: 1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: node scripts/audit-portfolio-layout.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: layout-evidence
+          path: audit-layout/
+          if-no-files-found: error
+          retention-days: 14
