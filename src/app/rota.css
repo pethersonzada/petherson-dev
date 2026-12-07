@@ -335,7 +335,7 @@
  .route-continuation [data-road-edge]{stroke-width:32px;stroke-linejoin:round;stroke-linecap:butt}
  .route-continuation [data-road-fill]{stroke-width:25px;stroke-linejoin:round;stroke-linecap:butt}
  .route-continuation [data-road-marking]{stroke-width:2.5px;stroke-dasharray:13 10}
- .route-progress .route-van{width:129px;height:auto;transform:translate(-50%,-50%) rotate(var(--van-angle,0deg)) scaleX(var(--van-flip,1));color:var(--home-wine)}
+ .route-progress .route-van{width:129px;height:auto;transform:translate(-50%,-50%) rotate(var(--van-visual-angle,0deg));color:var(--home-wine)}
  @media(max-width:760px){
   .rota-home.career-hero{padding-bottom:1.5rem}
   .rota-home .route-engraving-panel.career-profile{margin-right:-16px}

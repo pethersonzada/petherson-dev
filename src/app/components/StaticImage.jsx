@@ -1,8 +1,10 @@
 import { getImageProps } from "next/image";
-// Static images keep Next's optimized srcset and intrinsic dimensions without
-// a client image component or hydration work on server-rendered pages.
+import { responsiveCaseImage } from "./homeImageVariants.mjs";
+// Keep the existing intrinsic dimensions and lazy loading. The Home's four
+// screenshots use prebuilt responsive assets in both production build modes.
 export default function StaticImage(options){
- const {props}=getImageProps({...options,fetchPriority:options.fetchPriority??"low"});
+ const srcSet=process.env.NODE_ENV==="production"?responsiveCaseImage(options.src):null;
+ const {props}=getImageProps({...options,fetchPriority:options.fetchPriority??"low",...(srcSet?{unoptimized:true}:{})});
  // eslint-disable-next-line @next/next/no-img-element
- return <img {...props} style={{...props.style,aspectRatio:options.width&&options.height?String(options.width)+" / "+String(options.height):undefined}}/>;
+ return <img {...props} {...(srcSet?{srcSet,sizes:options.sizes??"100vw"}:{})} style={{...props.style,aspectRatio:options.width&&options.height?String(options.width)+" / "+String(options.height):undefined}}/>;
 }

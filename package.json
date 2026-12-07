@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "playwright test",
     "generate:resume": "node scripts/generate-resume-pdf.mjs",
-    "prebuild": "npm run generate:resume"
+    "generate:images": "node scripts/generate-home-images.mjs",
+    "prebuild": "npm run generate:images && npm run generate:resume"
   },
   "dependencies": {
     "next": "16.4.6",

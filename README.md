@@ -30,7 +30,7 @@ Destaques da home / Home highlights: BeVans, DevProof, Marketplace. A branch `re
 Catálogo secundário / Other projects: OCI Instance Hunter e outros experimentos existentes.
 
 ## Qualidade e publicação
-GitHub Actions: lint, geração de PDFs, build, Playwright Chromium/Firefox/WebKit, Lighthouse (mínimo 95 de performance em todas as medições), CodeQL, monitor HTTP. Dependabot semanal. GitHub Pages publica a main com exportação estática (GITHUB_PAGES=true npm run build). O monitor HTTP verifica o domínio oficial e os PDFs após o deploy, além da rotina periódica. Consulte Actions para resultados reais; auditoria automatizada não substitui teste físico com leitor de tela.
+GitHub Actions: lint, geração de PDFs, build, Playwright Chromium/Firefox/WebKit, Lighthouse (18 rotas, três medições por rota, mediana de Performance ≥ 95 e mínimo individual ≥ 85; Accessibility, Best Practices e SEO ≥ 95 e CLS zero em cada medição; throttling e cache frio preservados; todos os resultados individuais registrados no artifact), CodeQL, monitor HTTP. Dependabot semanal. GitHub Pages publica a main com exportação estática (GITHUB_PAGES=true npm run build). O monitor HTTP verifica o domínio oficial e os PDFs após o deploy, além da rotina periódica. Consulte Actions para resultados reais; auditoria automatizada não substitui teste físico com leitor de tela.
 
 ## Integrações opcionais
 - NEXT_PUBLIC_UMAMI_WEBSITE_ID: UUID Umami; transporte externo exige configuração e consentimento.

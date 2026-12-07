@@ -4,22 +4,31 @@ on:
     - cron: '17 */6 * * *'
   workflow_dispatch:
   workflow_call:
+    inputs:
+      expected_commit:
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - name: Validar produção e downloads públicos
         shell: bash
         run: |
           set -euo pipefail
           base=https://petherson.dev
-          for path in / /en/ /projetos/ /en/projetos/ /curriculo/ /en/curriculo/ /sitemap.xml /robots.txt; do
+          routes=(/ /en/ /projetos/ /en/projetos/ /curriculo/ /en/curriculo/)
+          for slug in bevans helpdesk-ti marketplace-de-servicos devproof rm-control face-recognition; do
+            routes+=("/projetos/$slug/" "/en/projetos/$slug/")
+          done
+          for path in "${routes[@]}" /sitemap.xml /robots.txt; do
             code=$(curl --fail --silent --show-error --max-time 20 --retry 3 --retry-delay 5 --retry-all-errors "$base$path" -o /dev/null -w "%{http_code}")
             test "$code" = 200
-            echo "OK $path"
+            echo "HTTP $code $path"
           done
           for file in Miguel-Petherson-Curriculo.pdf Miguel-Petherson-Resume.pdf; do
             code=$(curl --fail --silent --show-error --max-time 20 --retry 3 --retry-delay 5 --retry-all-errors "$base/$file" -o "$RUNNER_TEMP/$file" -w "%{http_code}")
@@ -27,3 +36,47 @@ jobs:
             head -c 5 "$RUNNER_TEMP/$file" | grep -F '%PDF-'
             echo "OK $file"
           done
+
+      - name: Confirmar o commit publicado
+        if: inputs.expected_commit != ''
+        env:
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in {1..12}; do
+            if curl -fsS --max-time 20 "https://petherson.dev/version.json?commit=$EXPECTED_COMMIT" -o "$RUNNER_TEMP/version.json" &&
+               python3 -c 'import json,os,sys; sys.exit(json.load(open(sys.argv[1]))["commit"] != os.environ["EXPECTED_COMMIT"])' "$RUNNER_TEMP/version.json"; then
+              echo "Commit publicado: $EXPECTED_COMMIT"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "O commit publicado não corresponde ao deploy esperado." >&2
+          exit 1
+      - uses: actions/checkout@v5
+        if: inputs.expected_commit != ''
+        with:
+          ref: ${{ inputs.expected_commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        if: inputs.expected_commit != ''
+        with:
+          node-version: 24
+          cache: npm
+      - if: inputs.expected_commit != ''
+        run: npm ci
+      - if: inputs.expected_commit != ''
+        run: npx playwright install --with-deps chromium
+      - name: Validar a geometria e capturar a produção
+        if: inputs.expected_commit != ''
+        env:
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+        run: node scripts/verify-production.mjs
+      - uses: actions/upload-artifact@v6
+        if: always() && inputs.expected_commit != ''
+        with:
+          name: production-visual
+          path: production-visual/
+          if-no-files-found: error
+          retention-days: 14
