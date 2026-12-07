@@ -40,6 +40,8 @@ try{
    await crop("03-horizontal",top.horizontal.x,top.horizontal.y,220,128);
    await crop("04-curva",top.curve.x,top.curve.y,160,160);
    await crop("05-van-inicio",top.van.x,top.van.y,140,100);
+   const engraving=await page.locator(".road-landscape").boundingBox();
+   if(engraving)await crop("12-borda-direita",width-65,engraving.y+engraving.height/2,150,Math.ceil(engraving.height+12));
    // Capture the vehicle itself on the straight and at the bend; the older
    // static crops show the road but cannot prove the vehicle's orientation.
    const travel={};
@@ -56,6 +58,8 @@ try{
    }
    await settle(.5);
    const middle=await van.boundingBox();await snapshot("06-canal");if(middle)await crop("07-van-canal",middle.x+middle.width/2,middle.y+middle.height/2,140,180);
+   await settle(.75);
+   const descent=await van.boundingBox();if(descent)await crop("13-van-descida",descent.x+descent.width/2,descent.y+descent.height/2,140,180);
    await settle(1);
    const end=await van.boundingBox();await snapshot("08-footer");if(end)await crop("09-chegada",end.x+end.width/2,end.y+end.height/2,160,180);
    results.push({width,lang,theme,...top,travel});

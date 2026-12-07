@@ -19,8 +19,13 @@ export default function RoadProgress(){
    const originalEdge=projectEngravingPath(hero.querySelector("[data-landscape-edge]").getAttribute("d"),matrix,origin).path;
    const originalFill=projectEngravingPath(hero.querySelector("[data-landscape-fill]").getAttribute("d"),matrix,origin).path;
    const center=rail.left+rail.width/2-x0,stroke=Math.max(14,34*scale),inside=Math.max(10,24*scale),markWidth=Math.max(.85,2.2*scale);
-   // The horizontal centreline is the midpoint of the actual clear band.
-   const baseline=(copy.bottom+line.top)/2-y0;
+   const vehicleWidth=parseFloat(getComputedStyle(van).width);
+   const vehicleRadius=Math.hypot(vehicleWidth,vehicleWidth*54/110)/2+2;
+   // Keep the existing desktop approach. On the stacked layout, align the
+   // horizontal segment with the engraving exit whenever the clear band allows it.
+   const middle=(copy.bottom+line.top)/2-y0,guard=Math.max(stroke/2,vehicleRadius)+4;
+   const minY=copy.bottom-y0+guard,maxY=line.top-y0-guard;
+   const baseline=window.matchMedia("(max-width:999px)").matches&&minY<=maxY?Math.max(minY,Math.min(maxY,art.end.y)):middle;
    const finish=foot.top-y0+foot.height/2;
    const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
    const next=[width,height,center,stroke,baseline,finish,maxScroll,window.innerHeight,art.path].join("|");
@@ -34,6 +39,10 @@ export default function RoadProgress(){
    const artLength=artTrack.getTotalLength(),length=track.getTotalLength(),radius=turnRadius(art,center,rail.width);
    const verticalLength=Math.max(0,finish-baseline-radius);
    const samples=ribbonSamples(track,art.end,artLength,length,verticalLength);
+   // Paint a short parking end beyond the anchor, using the same final normal.
+   // The centreline, dash phase, scroll mapping and arrival position are unchanged.
+   const tail=Math.max(0,Math.min(vehicleWidth/2+3-inside/2,height-finish-stroke/2-2));
+   if(tail>0&&verticalLength>0){const last=samples.at(-1);samples.push({...last,d:last.d+tail,y:last.y+tail});}
    // The transition is sized by the actual projected end widths and the desired
    // width, with room to settle before the lateral turn. No fixed underlap.
    const transition=Math.max(1,Math.min(length-verticalLength-artLength,Math.max(2*stroke,5*Math.max(stroke-34*scale,inside-24*scale))));
@@ -42,8 +51,6 @@ export default function RoadProgress(){
    edge.dataset.roadWidth=String(stroke);fill.dataset.roadWidth=String(inside);
    // One uninterrupted dash sequence beginning at the original horizon.
    mark.style.strokeWidth=markWidth+"px";mark.style.strokeDasharray=(12*scale)+" "+(10*scale);
-   const vehicleWidth=parseFloat(getComputedStyle(van).width);
-   const vehicleRadius=Math.hypot(vehicleWidth,vehicleWidth*54/110)/2+2;
    geometry=createScrollMapping({length,verticalLength,maxScroll,viewportHeight:window.innerHeight,originY:y0+window.scrollY,vehicleRadius,pointAt:d=>track.getPointAtLength(d)});
    el.dataset.viewport=window.innerWidth+"x"+window.innerHeight;
    el.dataset.ready="true";el.dataset.mobile=String(window.matchMedia("(max-width:760px)").matches);el.dataset.clearance=String(line.top-y0-baseline-stroke/2);
