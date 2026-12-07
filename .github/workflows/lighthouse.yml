@@ -25,6 +25,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npx --yes --package=@lhci/cli@0.15.1 lhci autorun
+      - name: Validar mediana por rota e todas as medições individuais
+        if: always()
+        run: node scripts/verify-lighthouse.mjs
       - uses: actions/upload-artifact@v6
         if: always()
         with:
