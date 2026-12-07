@@ -10,6 +10,7 @@ const nextConfig = {
     basePath,
     trailingSlash: true,
   } : {
+  images: { imageSizes: [16,32,48,64,96,128,160,192,224,256,320,384,480,560] },
   async redirects(){return [{source:"/projetos/face-capture",destination:"/projetos/face-recognition",permanent:true},{source:"/en/projetos/face-capture",destination:"/en/projetos/face-recognition",permanent:true},{source:"/en/projects",destination:"/en/projetos",permanent:true},{source:"/en/projects/:slug",destination:"/en/projetos/:slug",permanent:true}];},
   async headers() {
     return [{

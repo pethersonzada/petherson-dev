@@ -15,7 +15,7 @@ import "./rota.css";
 import { origin } from "./data/site";
 const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "optional" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-display", display: "optional", preload: false });
-const fraunces = Fraunces({subsets:["latin"],weight:["700","800"],variable:"--font-rota",display:"swap",preload:false});
+const fraunces = Fraunces({subsets:["latin"],weight:["700","800"],variable:"--font-rota",display:"optional",preload:false});
 
 export const metadata = {
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined },

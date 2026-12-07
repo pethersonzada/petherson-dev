@@ -4,5 +4,5 @@ import { getImageProps } from "next/image";
 export default function StaticImage(options){
  const {props}=getImageProps(options);
  // eslint-disable-next-line @next/next/no-img-element
- return <img {...props}/>;
+ return <img {...props} style={{...props.style,aspectRatio:options.width&&options.height?String(options.width)+" / "+String(options.height):undefined}}/>;
 }
