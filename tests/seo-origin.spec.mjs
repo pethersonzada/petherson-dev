@@ -19,6 +19,6 @@ test("All localized routes share the canonical production origin and unique meta
   }
  }
  expect(sitemap).not.toContain("petherson-dev.vercel.app");
- await page.goto("/");await expect(page).toHaveTitle("Miguel Petherson | Desenvolvedor Full Stack Júnior");
+ await page.goto("/");await expect(page).toHaveURL(/\/$/);await expect(page).toHaveTitle("Miguel Petherson | Desenvolvedor Full Stack Júnior");
  await page.goto("/en");await expect(page).toHaveTitle("Miguel Petherson | Junior Full-Stack Developer");
 });
