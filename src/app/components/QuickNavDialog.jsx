@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {useRouter} from "next/navigation";
+import { assetPath } from "../data/assetPath";
 const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 export default function QuickNavDialog({en=false,home,pt,english,projects,onClose}){
  const router=useRouter(),dialog=useRef(null),input=useRef(null);
@@ -22,7 +23,7 @@ export default function QuickNavDialog({en=false,home,pt,english,projects,onClos
   if(!item)return;
   if(item.language){try{localStorage.setItem("portfolio:language",item.language);}catch{}}
   close();
-  if(item.download){const a=document.createElement("a");a.href=item.href;a.download="";a.dataset.evento="resume_download";document.body.append(a);a.click();a.remove();return;}
+  if(item.download){const a=document.createElement("a");a.href=assetPath(item.href);a.download="";a.dataset.evento="resume_download";document.body.append(a);a.click();a.remove();return;}
   router.push(item.href);
  }
  useEffect(()=>{const d=dialog.current;if(!d.open)d.showModal();input.current.focus();},[]);

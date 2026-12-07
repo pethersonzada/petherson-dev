@@ -1,6 +1,15 @@
+const pagesExport = process.env.GITHUB_PAGES === "true";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  ...(pagesExport ? {
+    output: "export",
+    images: { unoptimized: true },
+    basePath,
+    trailingSlash: true,
+  } : {
   async redirects(){return [{source:"/projetos/face-capture",destination:"/projetos/face-recognition",permanent:true},{source:"/en/projetos/face-capture",destination:"/en/projetos/face-recognition",permanent:true},{source:"/en/projects",destination:"/en/projetos",permanent:true},{source:"/en/projects/:slug",destination:"/en/projetos/:slug",permanent:true}];},
   async headers() {
     return [{
@@ -13,5 +22,6 @@ const nextConfig = {
       ],
     }];
   },
+  }),
 };
 export default nextConfig;

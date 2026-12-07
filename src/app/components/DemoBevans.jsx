@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { assetPath } from "../data/assetPath";
 import { useState } from "react";
 
 const steps = [
@@ -14,7 +15,7 @@ export default function DemoBevans({en=false}) {
   return <section className="demo-section" aria-labelledby="demo-title" id="demonstracao">
     <div className="demo-intro"><p className="kicker">{en?"Guided demonstration":"Demonstração guiada"}</p><h2 id="demo-title">{en?"Inside BeVans":"BeVans por dentro"}</h2><p>{en?"Explore three actual Android screens from testing. This is not a live session.":"Explore três telas reais do aplicativo Android. Esta sequência usa capturas da homologação; não é uma execução ao vivo."}</p></div>
     <div className="demo-stage">
-      <div className="demo-device"><Image key={step.image} src={"/cases/"+step.image+".webp"} width={355} height={770} sizes="220px" alt={step.title}/></div>
+      <div className="demo-device"><Image key={step.image} src={assetPath("/cases/"+step.image+".webp")} width={355} height={770} sizes="220px" alt={step.title}/></div>
       <div className="demo-copy">
         <p className="kicker">{en?"Step":"Etapa"} {index+1} {en?"of":"de"} {list.length}</p>
         <div aria-live="polite" aria-atomic="true"><h3>{step.title}</h3><p>{step.detail}</p></div>
