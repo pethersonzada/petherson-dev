@@ -71,10 +71,10 @@ test("Contato por e-mail e feedback da cópia", async ({ page, context, browserN
   await prepareClipboard(page,context,browserName);
   await page.goto("/");
   await page.getByRole("navigation",{name:"Principal"}).getByRole("link",{name:"Contato",exact:true}).click();
-  const email = page.getByRole("link", { name: "pethersonzada@gmail.com" });
+  const email = page.locator("#contato").getByRole("link", { name: "pethersonzada@gmail.com" });
   await expect(email).toHaveAttribute("href", "mailto:pethersonzada@gmail.com");
-  await page.getByRole("button", { name: "Copiar e-mail" }).click();
-  await expect(page.getByRole("status")).toHaveText("E-mail copiado.");
+  await page.locator("#contato").getByRole("button", { name: "Copiar e-mail" }).click();
+  await expect(page.locator("#contato").getByRole("status")).toHaveText("E-mail copiado.");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     "pethersonzada@gmail.com",
   );
@@ -121,9 +121,9 @@ test("Falha ao copiar mantém o endereço disponível e anuncia a alternativa", 
     value: { writeText: async () => { throw new Error("Permissão negada"); } },
   }));
   await page.goto("/");
-  await page.getByRole("button", { name: "Copiar e-mail" }).click();
-  await expect(page.getByRole("status")).toContainText("copiar manualmente");
-  await expect(page.getByRole("link", { name: "pethersonzada@gmail.com" })).toBeVisible();
+  await page.locator("#contato").getByRole("button", { name: "Copiar e-mail" }).click();
+  await expect(page.locator("#contato").getByRole("status")).toContainText("copiar manualmente");
+  await expect(page.locator("#contato").getByRole("link", { name: "pethersonzada@gmail.com" })).toBeVisible();
 });
 
 test("Cabeçalhos de defesa e 404 preservam a navegação", async ({page}) => {
@@ -149,8 +149,8 @@ test("Ativações de canais emitem um sinal por ação", async ({ page, context,
   for (const nome of ["contact_click", "email_click", "linkedin_click", "github_click"]) {
     await page.locator(`a[data-evento="${nome}"]`).first().click();
   }
-  await page.getByRole("button", {name:"Copiar e-mail"}).click();
-  await expect(page.getByRole("status")).toHaveText("E-mail copiado.");
+  await page.locator("#contato").getByRole("button", {name:"Copiar e-mail"}).click();
+  await expect(page.locator("#contato").getByRole("status")).toHaveText("E-mail copiado.");
   expect(await page.evaluate(() => window.sinais)).toEqual([
     "contact_click", "email_click", "linkedin_click", "github_click", "email_copy",
   ]);
