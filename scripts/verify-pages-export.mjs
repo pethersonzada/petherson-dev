@@ -23,7 +23,7 @@ await access("out/_next/static");
 if (!(await readdir("out/_next/static")).length) throw new Error("Missing Next assets");
 
 // GitHub Pages has no HTTP redirect configuration. Publish HTML aliases for the
-// legacy URLs supported by the Vercel redirects, without requiring JavaScript.
+// legacy URLs supported by the development server redirects, without requiring JavaScript.
 const aliases = [
   ["projetos/face-capture", "projetos/face-recognition"],
   ["en/projetos/face-capture", "en/projetos/face-recognition"],
