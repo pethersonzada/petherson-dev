@@ -31,8 +31,10 @@
  .editorial-hero.rota-home .road-engraving{grid-row:1;grid-column:-2/-1;width:100%;margin:0;max-width:none}
  .editorial-hero.rota-home .road-landscape{display:block;width:100%;height:clamp(180px,19vw,260px);max-height:260px}
  .editorial-hero.rota-home .route-progress{z-index:1}
- /* Keep the original engraving's road intact. The continuation is only a motion path, never a painted line over the page. */
- .editorial-hero .route-continuation :is([data-road-edge],[data-road-fill],[data-road-marking]){stroke:none}
+ /* Restore the original border, road surface and dashed centerline; only the hero segment is painted. */
+ .editorial-hero .route-continuation [data-road-edge]{stroke:var(--engrave-earth)}
+ .editorial-hero .route-continuation [data-road-fill]{stroke:var(--route-road)}
+ .editorial-hero .route-continuation [data-road-marking]{stroke:var(--route-road-mark)}
  .route-bevans .flagship-copy .button.primary{background:var(--editorial-cta);border-color:var(--editorial-cta);color:var(--editorial-cta-text)}
  .editorial-hero.rota-home .route-progress .route-van{width:40px}
  .editorial-project-index.route-index{position:relative;inset:auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 34px 3.25rem;padding:12px 0 0;border:0;border-top:1px solid var(--line);text-transform:none}
@@ -181,6 +183,7 @@
  @media(max-width:760px){
   header.bar nav{gap:4px 12px}
   header.bar .header-controls{gap:4px}
+  html:has(.rota-home) header.bar{padding-block:12px}
   .editorial-hero.rota-home.career-hero{padding-top:10px}
   .editorial-hero .hero-contact{column-gap:8px}
   .editorial-hero .hero-copy-email{padding-inline:8px}
