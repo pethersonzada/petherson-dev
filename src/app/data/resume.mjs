@@ -1,4 +1,5 @@
 import { SITE_URL as siteUrl } from "./siteOrigin.mjs";
+import { CONTACT_EMAIL } from "./contact.mjs";
 // Shared source for web and generated PDF. Preserve the published career facts.
 export const resumes = {
   "pt": {
@@ -8,8 +9,8 @@ export const resumes = {
     "location": "Bezerros, PE",
     "contact": [
       {
-        "href": "mailto:pethersonzada@gmail.com",
-        "label": "pethersonzada@gmail.com"
+        "href": "mailto:" + CONTACT_EMAIL,
+        "label": CONTACT_EMAIL
       },
       {
         "href": siteUrl,
@@ -96,8 +97,8 @@ export const resumes = {
     "location": "Bezerros, PE, Brazil",
     "contact": [
       {
-        "href": "mailto:pethersonzada@gmail.com",
-        "label": "pethersonzada@gmail.com"
+        "href": "mailto:" + CONTACT_EMAIL,
+        "label": CONTACT_EMAIL
       },
       {
         "href": siteUrl + "/en",
