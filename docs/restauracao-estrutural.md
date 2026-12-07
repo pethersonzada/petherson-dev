@@ -23,3 +23,6 @@ Auditoria 9148780: Home PT 89/95/95, TBT 417/35/30ms, LCP 2009/2906/2899ms. Toda
 
 ## Imagens responsivas em build
 Os relatórios individuais de 9148780 mostram quatro requisições ao otimizador dinâmico de imagens na Home. Na medição inicial reprovada, as durações de rede foram 91,1 a 98,6ms; nas visitas seguintes PT e EN, 6 a 16ms. O custo de transformação a frio coincide com o pico de atividade da thread principal, mas não prova sua contribuição exata para o TBT. Os quatro originais foram conferidos (640x1339 para os dois BeVans; 1280x850 para DevProof e Marketplace). Agora o prebuild produz variantes WebP com dimensões e descritores coerentes; o componente usa srcset estático, inclusive no GitHub Pages. Os arquivos originais, textos, dimensões de layout e auditoria permanecem intactos. O teste adicional verifica carregamento real de cada imagem nas duas Homes.
+
+## Verificação pós-deploy
+O deploy passa a publicar um marcador version.json com o SHA do build. O workflow de disponibilidade verifica HTTP 200 nas 18 rotas, sitemap, robots e ambos os PDFs. Nas execuções chamadas pelo deploy, também confirma o SHA publicado e inspeciona as Homes PT/EN em Chromium desktop e mobile, com capturas do início, meio e final da pista e dados geométricos. A rotina agendada continua restrita às verificações HTTP e de downloads.
