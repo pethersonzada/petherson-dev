@@ -12,6 +12,7 @@ export function connectRoad(art,rail,baseline,finish,channelWidth){
  const {x,y}=art.end;
  const radius=Math.min(channelWidth/2,Math.max(0,(x-rail)/3));
  const turn=rail+radius,span=Math.max(0,x-turn);
- return art.path+" C "+(x-span/3)+" "+y+" "+(turn+span/3)+" "+baseline+" "+turn+" "+baseline+
-  " Q "+rail+" "+baseline+" "+rail+" "+(baseline+radius)+" L "+rail+" "+finish;
+ const transition=span/3,join=x-transition;
+ return art.path+" C "+(x-transition/3)+" "+y+" "+(join+transition/3)+" "+baseline+" "+join+" "+baseline+
+  " L "+turn+" "+baseline+" Q "+rail+" "+baseline+" "+rail+" "+(baseline+radius)+" L "+rail+" "+finish;
 }
