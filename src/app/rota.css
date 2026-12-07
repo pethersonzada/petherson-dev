@@ -414,3 +414,18 @@
   .bevans-device-label{font-size:.72rem}
  }
 }
+
+/* Keep the first project heading in the first viewport without hiding content. */
+@media screen {
+ .route-bevans.career-flagship{align-items:start}
+ .route-bevans .flagship-copy{padding-top:0}
+ .rota-home.career-hero{padding-block:1.5rem 2.5rem}
+ @media(max-width:760px){
+  .rota-home.career-hero{padding-block:.7rem .65rem;gap:.35rem}
+  .rota-home.career-hero h1{margin-block:.35rem .55rem}
+  .rota-home.career-hero .lead{margin-block:.45rem;line-height:1.5}
+  .rota-home .route-profile-links{margin-top:.3rem;gap:.15rem .65rem}
+  .rota-home .road-landscape{height:90px;max-height:90px}
+  .rota-home .route-van{width:56px}
+ }
+}
