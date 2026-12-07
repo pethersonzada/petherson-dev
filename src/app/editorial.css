@@ -31,6 +31,10 @@
  .editorial-hero.rota-home .road-engraving{grid-row:1;grid-column:-2/-1;width:100%;margin:0;max-width:none}
  .editorial-hero.rota-home .road-landscape{display:block;width:100%;height:clamp(100px,14vw,180px);max-height:180px}
  .editorial-hero.rota-home .route-progress{z-index:1}
+ .editorial-hero .route-continuation [data-road-edge]{stroke:var(--line)}
+ .editorial-hero .route-continuation [data-road-fill]{stroke:var(--home-wine);opacity:.52}
+ .editorial-hero .route-continuation [data-road-marking]{stroke:var(--route-paper);stroke-dasharray:7 8}
+ .route-bevans .flagship-copy .button.primary{background:var(--editorial-cta);border-color:var(--editorial-cta);color:var(--editorial-cta-text)}
  .editorial-hero.rota-home .route-progress .route-van{width:40px}
  .editorial-project-index.route-index{position:relative;inset:auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 34px 3.25rem;padding:12px 0 0;border:0;border-top:1px solid var(--line);text-transform:none}
  .editorial-project-index h2{font-size:clamp(1.25rem,2.3vw,1.65rem);line-height:1.25;max-width:none;margin:0;color:var(--ink)}
@@ -38,7 +42,7 @@
  .route-bevans.career-flagship{border-radius:12px;padding:clamp(20px,3vw,32px);align-items:start}
  @media(max-width:999px){
   .editorial-hero.rota-home.career-hero{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0 40px}
-  .editorial-hero.rota-home .road-landscape{height:72px;max-height:72px}
+  .editorial-hero.rota-home .road-landscape{height:56px;max-height:56px}
   .editorial-hero .route-engraving-panel:has(.route-portrait){grid-template-columns:64px minmax(0,1fr)}
   .editorial-hero .route-portrait{width:64px;height:64px}
  }
@@ -49,7 +53,7 @@
   .editorial-hero.rota-home .hero-eyebrow{font-size:.78rem;line-height:1.5}
   .editorial-hero.rota-home.career-hero .lead{font-size:.94rem;line-height:1.6;margin:0 auto;max-width:44ch}
   .editorial-hero.rota-home.career-hero .actions{display:flex;justify-content:center;gap:8px;margin:16px 0 10px}
-  .editorial-hero.rota-home.career-hero .actions .button{flex:1 1 0;min-width:0;max-width:200px;padding:10px 8px;min-height:44px}
+  .editorial-hero.rota-home.career-hero .actions .button{flex:1 1 0;min-width:0;max-width:200px;padding:10px 12px;min-height:44px}
   .editorial-hero .hero-proof-line{font-size:.75rem;margin-bottom:6px}
   .editorial-hero.rota-home .route-profile-links{justify-content:center;gap:2px 14px;margin-bottom:4px}
   .editorial-hero.rota-home .route-profile-links a{font-size:.8rem}
