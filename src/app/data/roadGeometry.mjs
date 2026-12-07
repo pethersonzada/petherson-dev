@@ -8,13 +8,27 @@ export function projectEngravingPath(path,matrix,origin){
  });
  return {path:projected,end};
 }
+export function turnRadius(art,rail,channelWidth){return Math.min(channelWidth*.7,Math.max(0,(art.end.x-rail)/3));}
 export function connectRoad(art,rail,baseline,finish,channelWidth){
  const {x,y}=art.end;
- const radius=Math.min(channelWidth/2,Math.max(0,(x-rail)/3));
+ const radius=turnRadius(art,rail,channelWidth),k=.5522847498307936;
  const turn=rail+radius,span=Math.max(0,x-turn);
  const transition=span/3,join=x-transition;
  return art.path+" C "+(x-transition/3)+" "+y+" "+(join+transition/3)+" "+baseline+" "+join+" "+baseline+
-  " L "+turn+" "+baseline+" Q "+rail+" "+baseline+" "+rail+" "+(baseline+radius)+" L "+rail+" "+finish;
+  " L "+turn+" "+baseline+" C "+(turn-k*radius)+" "+baseline+" "+rail+" "+(baseline+radius*(1-k))+" "+rail+" "+(baseline+radius)+" L "+rail+" "+finish;
+}
+
+// Clip only the short widening transition; the shared centreline remains exact.
+export function wideningClip(track,start,length,from,to,height){
+ const upper=[],lower=[],overlap=Math.min(2,start),begin=start-overlap;
+ for(let i=0;i<=24;i++){
+  const d=begin+(length+overlap)*i/24,p=track.getPointAtLength(d),a=track.getPointAtLength(Math.max(0,d-.5)),b=track.getPointAtLength(d+.5);
+  const norm=Math.hypot(b.x-a.x,b.y-a.y)||1,t=Math.max(0,Math.min(1,(d-start)/length));
+  const half=(from+(to-from)*t*t*(3-2*t))/2,nx=-(b.y-a.y)/norm,ny=(b.x-a.x)/norm;
+  upper.push([p.x+nx*half,p.y+ny*half]);lower.push([p.x-nx*half,p.y-ny*half]);
+ }
+ const u=upper.at(-1),l=lower.at(-1);
+ return "M "+[...upper,[u[0],-to],[-to,-to],[-to,height+to],[l[0],height+to],...lower.reverse()].map(a=>a.join(" ")).join(" L ")+" Z";
 }
 
 // Two continuous arc-length segments. The first consumes the visible scroll

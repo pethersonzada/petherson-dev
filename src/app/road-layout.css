@@ -5,7 +5,7 @@
   --route-inset:max(16px,calc((100vw - 1168px)/2));
   --route-channel-width:clamp(36px,5vw,64px);
   --route-channel-gap:12px;
-  --route-van-width:clamp(28px,3.2vw,40px);
+  --route-van-width:clamp(28px,2.8vw,36px);
   --route-art-height:clamp(180px,17vw,224px);
   --route-clearance:44px;
   --route-stroke-budget:calc(var(--route-art-height)*34/300);
@@ -37,7 +37,10 @@
  html:has(.rota-home) header.bar{padding-block:12px}
  .editorial-hero.rota-home .route-engraving-panel.career-profile{margin:0;min-width:0;align-self:end}
  .editorial-hero.rota-home .road-landscape{height:var(--route-art-height);max-height:var(--route-art-height)}
- .editorial-hero.rota-home .route-progress{left:0;top:0;max-width:100%;max-height:none;overflow:visible}
+ .editorial-hero.rota-home .route-progress{left:0;top:0;max-width:100%;max-height:none;overflow:visible;z-index:auto}
+ .editorial-hero.rota-home .route-engraving-panel.career-profile{position:relative;z-index:1}
+ .editorial-hero.rota-home .route-continuation{z-index:0}
+ .editorial-hero.rota-home .route-progress .route-van{z-index:2}
  .editorial-hero.rota-home .route-progress .route-van{width:var(--route-van-width)}
  .route-continuation [data-road-terminal]{fill:var(--route-road);stroke:var(--engrave-earth);stroke-width:2px}
  .route-continuation [data-road-edge],.route-continuation [data-road-fill]{stroke-linejoin:round;stroke-linecap:round}
@@ -49,7 +52,7 @@
  .copy-email-button,.editorial-hero .hero-copy-email,.case-status,.language-switch{border-radius:8px}
  header.bar nav a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
  @media(max-width:999px){
-  html:has(.rota-home){--route-art-height:56px;--route-channel-width:40px;--route-channel-gap:8px;--route-van-width:26px}
+  html:has(.rota-home){--route-art-height:56px;--route-channel-width:40px;--route-channel-gap:8px;--route-van-width:22px}
   .editorial-hero.rota-home.career-hero{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:12px 0 36px}
   .editorial-hero.rota-home.career-hero .route-hero-copy{width:min(calc(100% - 2 * var(--route-inset)),640px);max-width:none;margin-inline:auto;padding:0;text-align:center}
   .editorial-hero.rota-home .route-hero-copy :is(h1,.lead){margin-inline:auto;text-align:center}
