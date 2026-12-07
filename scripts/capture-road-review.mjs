@@ -32,7 +32,7 @@ try{
     const approach=samples.filter(p=>p.d>=join.d&&p.y<innerHeight&&p.x>=rail);
     const closest=x=>approach.length?approach.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a):join;
     const horizontal=closest((seam.x+rail)/2),curve=closest(rail+Math.min(14,(seam.x-rail)/5));
-    const contact=document.querySelector(".hero-contact")?.getBoundingClientRect(),divider=document.querySelector(".route-index")?.getBoundingClientRect(),title=document.querySelector("#flagship-title")?.getBoundingClientRect(),vb=document.querySelector(".route-van").getBoundingClientRect(),stroke=parseFloat(getComputedStyle(edge).strokeWidth);
+    const contact=document.querySelector(".hero-contact")?.getBoundingClientRect(),divider=document.querySelector(".route-index")?.getBoundingClientRect(),title=document.querySelector("#flagship-title")?.getBoundingClientRect(),vb=document.querySelector(".route-van").getBoundingClientRect(),stroke=Number(edge.dataset.roadWidth)||parseFloat(getComputedStyle(edge).strokeWidth);
     return {seam,horizontal,curve,rail,length:len,stroke,vanWidth:vb.width,vanHeight:vb.height,van:{x:vb.x+vb.width/2,y:vb.y+vb.height/2},clearanceContact:contact?horizontal.y-stroke/2-contact.bottom:null,clearanceDivider:divider?divider.top-horizontal.y-stroke/2:null,titleBottom:title?.bottom,overflow:document.documentElement.scrollWidth>innerWidth,theme:document.documentElement.dataset.theme??null};
    });
    await snapshot("01-hero");

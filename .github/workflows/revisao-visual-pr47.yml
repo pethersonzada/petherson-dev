@@ -12,8 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: historico
-            ref: f9475cc
+          - label: corrigido
+            ref: ${{ github.sha }}
           - label: main
             ref: 72f513b610f8ae04429b1ec2f497cee0caaee75d
           - label: head
@@ -83,7 +83,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: bb37922882213bf7df49e55b45bc3febb9eaca03
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v5
         with:
