@@ -86,7 +86,7 @@ test("Sitemap, canonical, imagem social e robots", async ({
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const route of routes.slice(0, -1)) {
     await page.goto(route);
-    const url = "https://petherson-dev.vercel.app" + route;
+    const url = "https://petherson.dev" + route;
     expect(sitemap).toContain(url);
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     expect(new URL(canonical).href).toBe(new URL(url).href);
