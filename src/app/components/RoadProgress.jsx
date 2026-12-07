@@ -29,13 +29,17 @@ export default function RoadProgress(){
    const rail=h.left-x0-(mobile?25:38);
    const stopY=stops.map(stop=>stop.getBoundingClientRect().top-y0+66);
    const copyBottom=hero.querySelector(".route-hero-copy").getBoundingClientRect().bottom-y0;
+   const bandBottom=hero.getBoundingClientRect().bottom-y0;
    const endY=Math.max(stopY[2]+1,end.bottom-y0-(mobile?46:70));
    const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-   const signature=[width,height,mobile,m.a,m.b,m.c,m.d,m.e-x0,m.f-y0,rail,...stopY,endY,copyBottom,maxScroll,window.innerHeight].map(v=>typeof v==="number"?v.toFixed(3):v).join("|");
+   const signature=[width,height,mobile,m.a,m.b,m.c,m.d,m.e-x0,m.f-y0,rail,...stopY,endY,copyBottom,bandBottom,maxScroll,window.innerHeight].map(v=>typeof v==="number"?v.toFixed(3):v).join("|");
    if(previousGeometry&&signature===previousSignature){geometry=previousGeometry;return;}
    el.style.width=width+"px";el.style.height=height+"px";
    svg.setAttribute("viewBox","0 0 "+width+" "+height);
-   edge.style.strokeWidth=(mobile?5:8)+"px";road.style.strokeWidth=(mobile?3:5)+"px";marking.style.strokeWidth="1px";
+   // Match the original tapered road at the engraving endpoint (0, 280).
+   const scale=Math.hypot(m.a,m.b),halfWidth=17*scale;
+   edge.style.strokeWidth=(34*scale)+"px";road.style.strokeWidth=(24*scale)+"px";marking.style.strokeWidth=(2.2*scale)+"px";
+   marking.style.strokeDasharray=(12*scale)+" "+(10*scale);
    if(!landscapePoints){
     const len=landscape.getTotalLength();
     landscapePoints=Array.from({length:49},(_,i)=>landscape.getPointAtLength(len*i/48));
@@ -46,15 +50,19 @@ export default function RoadProgress(){
    });
    const [x,y]=points.at(-1),prefix="M "+points.map(p=>p.join(" ")).join(" L ");
    const artLength=points.reduce((sum,p,i)=>i?sum+Math.hypot(p[0]-points[i-1][0],p[1]-points[i-1][1]):sum,0);
-   const baseline=Math.max(y+8,copyBottom+16);
+   const dx=Math.max(0,x-rail);
+   // The original three-layer road joins the engraving at its real endpoint.
+   // First reach a safe baseline beside the artwork, then cross beneath the copy.
+   const baseline=Math.min(bandBottom-halfWidth-5,Math.max(y,copyBottom+halfWidth+5));
+   const middle=rail+Math.min(dx*.24,Math.max(12,dx*.12));
+   const visible=" C "+x+" "+baseline+" "+(middle+dx*.2)+" "+baseline+" "+middle+" "+baseline+
+    " L "+rail+" "+baseline;
    const turn=Math.min(stopY[0]-18,baseline+20);
-   const middle=rail+12;
-   // Cross the page only inside the reserved empty band below the contact block.
-   const bend=" C "+x+" "+(y+5)+" "+x+" "+baseline+" "+x+" "+baseline+" L "+middle+" "+baseline+
-    " Q "+rail+" "+baseline+" "+rail+" "+turn+
+   const bend=visible+" C "+rail+" "+(baseline+6)+" "+rail+" "+(turn-6)+" "+rail+" "+turn+
     " C "+rail+" "+(turn+12)+" "+rail+" "+(stopY[0]-18)+" "+rail+" "+stopY[0];
    const tail=" L "+rail+" "+endY;
-   const continuation="M "+(x+1)+" "+y+bend+tail;
+   // Keep the remaining scroll motion path unpainted; no road crosses the heading.
+   const continuation="M "+x+" "+y+visible;
    for(const path of [edge,road,marking])path.setAttribute("d",continuation);
    track.setAttribute("d",prefix+bend);
    const firstLength=track.getTotalLength();
