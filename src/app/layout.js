@@ -13,8 +13,8 @@ import "./content-refinement.css";
 import "./rota.css";
 
 import { origin } from "./data/site";
-const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "optional" });
-const fraunces = Fraunces({subsets:["latin"],weight:"800",variable:"--font-rota",display:"optional",preload:false});
+const inter = Inter({ subsets: ["latin"], weight: ["400","700"], variable: "--font-body", display: "optional" });
+const fraunces = Fraunces({subsets:["latin"],weight:"800",variable:"--font-rota",display:"optional",preload:true});
 
 export const metadata = {
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined },
