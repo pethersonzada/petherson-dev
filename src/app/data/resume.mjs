@@ -1,4 +1,4 @@
-const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://petherson.dev").origin;
+import { SITE_URL as siteUrl } from "./siteOrigin.mjs";
 // Shared source for web and generated PDF. Preserve the published career facts.
 export const resumes = {
   "pt": {

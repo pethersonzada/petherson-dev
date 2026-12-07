@@ -1,4 +1,5 @@
-export const SITE_URL = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://petherson.dev").origin;
+import { SITE_URL } from "./siteOrigin.mjs";
+export { SITE_URL };
 export const origin = SITE_URL;
 export function pageMeta(title, description, path) {
   const en = path === "/en" || path.startsWith("/en/");
