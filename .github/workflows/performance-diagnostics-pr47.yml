@@ -1,0 +1,75 @@
+name: Diagnóstico controlado de performance PR 47
+on:
+  push:
+    branches: [diagnostico-performance-pr47]
+permissions:
+  contents: read
+jobs:
+  cold-start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        order: [pt-first, en-first]
+        replica: [1, 2]
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      REQUIRE_CHROMIUM: 1
+      ORDER: ${{ matrix.order }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: aeeca1eb2bdebc8cf5566cd263dba2daf0e39b04
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Medir as duas ordens sem navegação prévia
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/performance"
+          dest="$RUNNER_TEMP/performance"
+          npx --yes --package=lighthouse@12.6.1 lighthouse --version
+          google-chrome --version > "$dest/chrome.txt"
+          lscpu > "$dest/cpu.txt"
+          grep -E 'data-road-track|route-progress|hydrateRoot|IntersectionObserver' .next/static/chunks/*.js -l > "$dest/chunk-markers.txt" || true
+          for f in .next/static/chunks/*.js; do
+            printf '%s ' "$(basename "$f")"
+            wc -c < "$f"
+          done > "$dest/chunk-sizes.txt"
+          vmstat 1 > "$dest/vmstat.txt" &
+          monitor=$!
+          npm run start -- --hostname 127.0.0.1 --port 3191 > "$dest/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$monitor" "$server" 2>/dev/null || true' EXIT
+          for i in {1..60}; do
+            if grep -q 'Ready' "$dest/server.log"; then break; fi
+            kill -0 "$server"
+            sleep 1
+          done
+          grep -q 'Ready' "$dest/server.log"
+          if [[ "$ORDER" == pt-first ]]; then routes=(/ / / /en /en /en); else routes=(/en /en /en / / /); fi
+          i=0
+          for route in "${routes[@]}"; do
+            i=$((i+1))
+            label=pt
+            if [[ "$route" == /en ]]; then label=en; fi
+            prefix="$dest/$i-$label"
+            printf '%s %s %s\n' "$(date -u +%FT%TZ)" "$i" "$route" >> "$dest/sequence.txt"
+            cat /proc/pressure/cpu >> "$dest/cpu-pressure.txt" || true
+            npx --yes --package=lighthouse@12.6.1 lighthouse "http://127.0.0.1:3191$route" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$prefix.json" --save-assets
+            node -e 'const r=require(process.argv[1]); console.log(JSON.stringify({url:r.requestedUrl,performance:r.categories.performance.score,tbt:r.audits["total-blocking-time"].numericValue,benchmark:r.environment.benchmarkIndex,settings:r.configSettings.throttling}))' "$prefix.json"
+          done
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: performance-${{ matrix.order }}-${{ matrix.replica }}
+          path: ${{ runner.temp }}/performance/
+          if-no-files-found: error
+          retention-days: 14
