@@ -44,3 +44,6 @@ next-env.d.ts
 /public/Miguel-Petherson-*.pdf.tmp
 
 /.lighthouseci/
+
+# Responsive derivatives generated during the production build.
+/public/cases/optimized/
