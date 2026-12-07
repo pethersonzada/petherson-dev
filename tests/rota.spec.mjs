@@ -26,7 +26,7 @@ test("Route moves on scroll without changing navigation and respects reduced mot
  await expect.poll(()=>van.evaluate(el=>getComputedStyle(el).top)).toBe(frozen);
  await page.goto("/projetos/devproof");
  await expect(page.locator(".rota-home")).toHaveCount(0);
- await expect(page.locator(".rota-study.identity-devproof .project-motif")).toBeVisible();
+ await expect(page.locator(".rota-study.identity-devproof .case-diagram")).toBeVisible();
 });
 
 test("Six cases have distinct visual accents and retain their own screenshots",async({page})=>{
