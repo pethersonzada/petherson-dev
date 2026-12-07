@@ -4,8 +4,6 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  // Remove the measured render-blocking stylesheet request. Verify both output modes in CI.
-  experimental: { inlineCss: true },
   ...(pagesExport ? {
     output: "export",
     images: { unoptimized: true },
