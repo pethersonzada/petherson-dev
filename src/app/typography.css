@@ -1,10 +1,13 @@
-/* Tipografia editorial: Manrope para títulos, Inter para leitura e interface. */
+/* Native interface typography outside the home; editorial Fraunces for case titles. */
 :root {
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
   --type-ui: var(--font-body), Arial, sans-serif;
   --type-title: var(--font-display), var(--font-body), Arial, sans-serif;
   --type-body: 1rem;
   --type-caption: .875rem;
 }
+html:has(.rota-home){--font-body:var(--home-inter,system-ui)}
 body {
   font-family: var(--type-ui);
   font-size: var(--type-body);

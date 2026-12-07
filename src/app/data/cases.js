@@ -29,7 +29,7 @@ const originalCases = [
   ],
   [
     "Evidências e testes",
-    "563 testes automatizados aprovados no backend, incluindo integração com PostgreSQL (412 execuções na suíte principal e 151 na suíte de integração, sem falhas ou testes ignorados). Testei a criação de turma e a mesma viagem em dois emuladores Android. Cadastro público fechado; GPS em campo pendente."
+    "563 testes automatizados aprovados no backend, incluindo integração com PostgreSQL (412 execuções na suíte principal e 151 na suíte de integração, sem falhas ou testes ignorados). Testei a criação de turma e a mesma viagem em dois emuladores Android."
   ],
   [
     "Decisões técnicas: presença e execução",

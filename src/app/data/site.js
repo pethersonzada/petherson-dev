@@ -1,4 +1,6 @@
-export const origin = "https://petherson-dev.vercel.app";
+import { SITE_URL } from "./siteOrigin.mjs";
+export { SITE_URL };
+export const origin = SITE_URL;
 export function pageMeta(title, description, path) {
   const en = path === "/en" || path.startsWith("/en/");
   const pt = en ? (path.slice(3) || "/") : path;
@@ -6,7 +8,7 @@ export function pageMeta(title, description, path) {
   const url = new URL(path, origin).href;
   const image = origin + "/social.png";
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url, languages: {"pt-BR":origin+pt,"en":origin+english,"x-default":origin+pt} },
     openGraph: {
