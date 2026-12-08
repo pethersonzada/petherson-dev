@@ -1,76 +1,103 @@
-/* One explicit grid for both languages. The full-width hero is independent
-   from the reserved circulation column used by the rest of the page. */
+/* Cordel hero preview: preserve the engraving; the page no longer has a road lane. */
 @media screen{
- html:has(.rota-home){
-  --route-inset:max(16px,calc((100vw - 1168px)/2));
-  --route-channel-width:clamp(36px,5vw,64px);
-  --route-channel-gap:12px;
-  --route-van-width:clamp(28px,2.8vw,36px);
-  --route-art-height:clamp(200px,20vw,280px);
-  --route-clearance:44px;
-  --route-stroke-budget:calc(var(--route-art-height)*34/300);
+ html:has(.rota-home) main.wrap,html:has(.rota-home) footer.wrap{
+  box-sizing:border-box;width:min(1168px,calc(100% - 32px));max-width:none;margin-inline:auto;
  }
- html:has(.rota-home) main.wrap{
-  box-sizing:border-box;display:grid;grid-template-columns:var(--route-inset) var(--route-channel-width) var(--route-channel-gap) minmax(0,1fr) var(--route-inset);
-  width:100%;max-width:none;margin:0;padding:0;column-gap:0;
- }
- /* The language wrapper preserves its semantics but must not create a second
-    layout container: otherwise the EN channel spans the entire content. */
- main.wrap>div[lang=en]:has(.rota-home){display:contents}
- html:has(.rota-home) main.wrap>:not(.rota-home,.route-channel,script,div[lang=en]),html:has(.rota-home) main.wrap>div[lang=en]:has(.rota-home)>:not(.rota-home,.route-channel,script){
-  grid-column:4;min-width:0;margin-inline:0;
- }
- .route-channel{grid-column:2;grid-row:2/7;width:100%;min-width:0;pointer-events:none}
- html:has(.rota-home) footer.wrap{
-  box-sizing:border-box;width:calc(100% - 2 * var(--route-inset) - var(--route-channel-width) - var(--route-channel-gap));max-width:none;
-  margin-inline:calc(var(--route-inset) + var(--route-channel-width) + var(--route-channel-gap)) var(--route-inset);
- }
+ html[data-defer-paint=true] .hero.rota-home~section{content-visibility:visible;contain-intrinsic-size:none}
+ html:has(.rota-home) header.bar{padding-block:16px}
  .editorial-hero.rota-home.career-hero{
-  grid-column:1/-1;grid-row:1;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
-  gap:clamp(16px,3vw,40px);align-items:end;min-width:0;padding:12px 0 var(--route-clearance) var(--route-inset);margin:0;
+  display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);grid-template-areas:"copy art";
+  position:relative;isolation:auto;overflow:visible;min-height:0;min-width:0;gap:32px;align-items:center;
+  border:0;padding:32px 0 48px;margin:0;animation:none!important;
  }
- .editorial-hero.rota-home.career-hero .route-hero-copy{
-  width:auto;margin:0;padding:0 0 calc(var(--route-clearance) + var(--route-stroke-budget)/2);min-width:0;
+ .editorial-hero.rota-home.career-hero .route-hero-copy{grid-area:copy;position:relative;z-index:1;width:auto;margin:0;padding:0;min-width:0;text-align:left}
+ .editorial-hero.rota-home.career-hero h1{font-family:var(--type-title);font-size:clamp(3.5rem,5.8vw,5.5rem);font-weight:800;line-height:.98;letter-spacing:-.055em;margin:12px 0 20px;max-width:100%;color:var(--ink)}
+ .editorial-hero.rota-home .hero-eyebrow{font-size:.875rem;line-height:1.4;font-weight:650;letter-spacing:0;text-transform:none;color:var(--ink);margin:0;display:block}
+ .editorial-hero.rota-home .hero-location{font-weight:500;color:var(--dim);display:inline;width:auto;height:auto;background:none;box-shadow:none;white-space:normal}
+ .editorial-hero.rota-home.career-hero .lead{font-size:1.0625rem;line-height:1.5;max-width:47ch;margin:0;color:var(--dim)}
+ .editorial-hero.rota-home .actions{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 4px;justify-content:flex-start}
+ .editorial-hero.rota-home .actions .button{min-height:44px;padding:8px 16px;flex:0 1 auto;border-radius:3px}
+ .editorial-hero.rota-home .route-profile-links{display:flex;align-items:center;justify-content:flex-start;gap:16px;margin:0;padding:0}
+ .editorial-hero.rota-home .route-profile-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+ .editorial-hero.rota-home .route-engraving-panel.career-profile{grid-area:art;display:block;position:relative;z-index:0;margin:0;min-width:0;align-self:center;padding:0;background:none;border:0;box-shadow:none;overflow:hidden;margin-right:calc(-1 * max(16px,(100vw - 1168px)/2))}
+ .editorial-hero.rota-home .road-engraving{width:100%;max-width:none;margin:0}
+ .editorial-hero.rota-home .road-landscape{display:block;width:100%;height:auto;aspect-ratio:9/5;max-height:none;overflow:hidden;border:0}
+ html[data-theme=dark] .road-landscape{--engrave-cut:#c7b89f}
+ @media(prefers-reduced-motion:no-preference){
+  .engraving-sky{transform:translateY(var(--engraving-sky-y,0px))}
+  .engraving-ridge{transform:translateY(var(--engraving-ridge-y,0px))}
+  .engraving-ground{transform:translateY(var(--engraving-ground-y,0px))}
+  .engraving-sun{animation:engraving-sunrise 1.2s cubic-bezier(.2,.7,.25,1) both}
+  .engraving-clouds{animation:engraving-cloud-drift 18s ease-in-out infinite alternate}
+  @keyframes engraving-sunrise{from{transform:translateY(92px);opacity:.65}to{transform:translateY(0);opacity:1}}
+  @keyframes engraving-cloud-drift{from{transform:translateX(0)}to{transform:translateX(12px)}}
  }
- .editorial-hero.rota-home.career-hero h1{margin-block:8px 12px}
- .editorial-hero.rota-home.career-hero .actions{margin-block:16px 12px}
- html:has(.rota-home) header.bar{padding-block:12px}
- .editorial-hero.rota-home .route-engraving-panel.career-profile{margin:0;min-width:0;align-self:end}
- .editorial-hero.rota-home .road-landscape{height:var(--route-art-height);max-height:var(--route-art-height)}
- .editorial-hero.rota-home .route-progress{left:0;top:0;max-width:100%;max-height:none;overflow:visible;z-index:auto}
- .editorial-hero.rota-home .route-engraving-panel.career-profile{position:relative;z-index:0}
- .editorial-hero.rota-home .route-continuation{z-index:1}
- .editorial-hero.rota-home .route-progress .route-van{z-index:2}
- .editorial-hero.rota-home .route-progress .route-van{width:var(--route-van-width)}
- .rota-home:has(.route-progress[data-ready="true"]) [data-landscape-ribbon]{visibility:hidden}
- .editorial-project-index.route-index{margin-block:0 34px;padding-top:12px}
- .route-bevans.career-flagship{margin-block-start:0;padding:clamp(18px,2vw,26px)}
- .route-projects .project-content,.rota-catalog .project-content{display:flex;flex-direction:column;min-width:0}
- .route-projects .project-tags,.rota-catalog .project-tags{margin-top:auto}
- .route-projects .project-links,.rota-catalog .project-links{margin-top:12px}
- .copy-email-button,.editorial-hero .hero-copy-email,.case-status,.language-switch{border-radius:8px}
+ .gouge-divider{display:block;width:100%;height:12px;margin:0 0 24px;overflow:hidden}
+ .route-projects{padding:0;margin:0;border:0}
+ .route-projects .route-index,.route-about h2,html:has(.rota-home) .contact h2{font-family:var(--type-title);font-size:clamp(2rem,3.4vw,3.25rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:0 0 24px;color:var(--ink)}
+ .route-projects .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin:0}
+ .route-projects .project.route-stop{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;min-width:0;margin:0;padding:12px;border:1px solid var(--editorial-outline);background:transparent;box-shadow:none;border-radius:2px;overflow:visible}
+ .route-projects .project.route-bevans{grid-column:1/-1;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:28px;padding:16px}
+ .route-projects .project-visual{display:flex;align-items:center;justify-content:center;order:0;min-width:0;aspect-ratio:16/9;height:auto;overflow:hidden;margin:0;padding:0;border:0;border-radius:2px;background:var(--project-surface);box-shadow:none;transform:none}
+ .route-projects .project-visual img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 20%;transform:scale(1.25)!important;transition:none!important;border:0;border-radius:0}
+ .route-projects .route-marketplace-de-servicos .project-visual img{object-position:center 37%}
+  .route-projects .bevans-showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);justify-items:center;align-items:center;aspect-ratio:auto;height:clamp(340px,42vw,510px);gap:12px;padding:12px;background:var(--home-bevans-panel)}
+ .route-projects .bevans-showcase img{width:100%;height:100%;min-width:0;min-height:0;max-width:none;object-fit:contain;transform:none!important}
+ .route-projects .project-content{display:flex;flex-direction:column;gap:8px;min-width:0;padding:4px;margin:0;order:1}
+ .route-projects .project-content h3{font-family:var(--type-title);font-size:clamp(1.55rem,2.7vw,2.35rem);font-weight:800;line-height:1.12;margin:0;color:var(--ink);letter-spacing:-.025em}
+ .route-projects .route-bevans .project-content h3{color:var(--home-wine);font-size:clamp(2rem,4vw,3.25rem)}
+ .route-projects .project-content p{font-size:1rem;line-height:1.5;margin:0;color:var(--dim)}
+ .route-projects .project-content .project-status-line{font-size:.875rem;line-height:1.5;font-weight:650;min-height:0;display:block;margin:0;color:var(--ink)}
+ .route-projects .project-tags{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;list-style:none;padding:0;margin:0}
+ .route-projects .project-tags li{display:inline;font-size:.875rem;line-height:1.5;border:0;padding:0;background:none;color:var(--dim);min-height:0}
+ .route-projects .project-tags li+li::before{content:none}
+ .route-projects .project-links{margin:0;display:flex}
+ .route-projects .project-links a,.route-catalog-end a,html:has(.rota-home) .contact .textlink,footer.bar a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:.875rem;text-decoration:underline;text-underline-offset:4px}
+ .route-catalog-end{margin:24px 0 0;padding:0;border:0}
+ .route-about{padding:48px 0 0;margin:0;border:0}
+ .route-about>p,html:has(.rota-home) .contact>p{font-size:1rem;line-height:1.5;color:var(--dim);margin:0 0 16px;max-width:70ch}
+ .route-about .home-skills{font-size:.875rem;line-height:1.6;display:block}
+ .route-about .trajectory{margin:24px 0 0;padding:0}
+ .route-about .timeline{display:grid;gap:20px;list-style:none;padding:0 0 0 24px;margin:0;border-left:2px solid var(--home-wine)}
+ .route-about .timeline li{position:relative;display:grid;gap:4px;padding:0;border:0;line-height:1.5;font-size:1rem}
+ .route-about .timeline li::before{content:"";position:absolute;left:-32px;top:5px;width:14px;height:14px;background:var(--home-wine);clip-path:polygon(0 40%,30% 0,100% 30%,72% 100%,20% 80%)}
+ .route-about .timeline-date{font-size:.875rem;color:var(--dim);font-weight:500}
+ html:has(.rota-home) .contact{border:0;background:none;box-shadow:none;margin:0;padding:48px 0}
+ html:has(.rota-home) .contact h2{margin-bottom:16px}
+ html:has(.rota-home) .contact .actions{display:flex;flex-wrap:wrap;gap:8px;margin:0;align-items:center}
+ html:has(.rota-home) .contact .button{min-height:44px;padding:8px 16px;overflow-wrap:anywhere;border-radius:3px}
+ @media(prefers-reduced-motion:no-preference){
+  .route-projects .project.route-stop{transition:transform 160ms ease}
+  .route-projects .project.route-stop[data-stamped=true]{animation:cordel-stamp .42s cubic-bezier(.2,.7,.35,1) both!important}
+  @keyframes cordel-stamp{from{opacity:.72;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @media(hover:hover){.route-projects .project.route-stop:hover{transform:translate(-2px,-2px)!important;box-shadow:4px 4px 0 var(--home-wine)}}
+  .route-projects .project.route-stop:active{transform:translate(-1px,-1px)!important;box-shadow:3px 3px 0 var(--home-wine)}
+ }
+ footer.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:16px;border:0}
  header.bar nav a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
- @media(max-width:999px){
-  html:has(.rota-home){--route-art-height:clamp(64px,13vw,98px);--route-channel-width:40px;--route-channel-gap:8px;--route-van-width:22px}
-  .editorial-hero.rota-home.career-hero{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:12px 0 36px}
-  .editorial-hero.rota-home.career-hero .route-hero-copy{width:min(calc(100% - 2 * var(--route-inset)),640px);max-width:none;margin-inline:auto;padding:0;text-align:center}
-  .editorial-hero.rota-home .route-hero-copy :is(h1,.lead){margin-inline:auto;text-align:center}
-  .editorial-hero.rota-home .route-hero-copy :is(.actions,.route-profile-links,.hero-contact){justify-content:center}
-  .editorial-project-index.route-index{margin-block:0 34px}
- }
- @media(min-width:761px) and (max-width:1049px){
-  header.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
-  header.bar nav{order:0;width:auto;margin:0;justify-content:center;gap:4px 8px;flex-wrap:wrap}
-  header.bar .header-controls{margin:0}
-  header.bar .theme-switch span{display:none}
-  header.bar .theme-switch{padding-inline:10px}
- }
- @media(max-width:760px){
-  .editorial-hero.rota-home.career-hero{padding-top:8px}
-  .editorial-hero.rota-home.career-hero .actions{margin-block:12px 8px}
-  .editorial-project-index.route-index{padding-top:8px;gap:4px;margin-block-end:22px}
-  .route-bevans.career-flagship{padding:18px}
+ @media(max-width:899px){
   html:has(.rota-home) header.bar{padding-block:8px}
-  header.bar nav{gap:0 8px}
+  .editorial-hero.rota-home.career-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "copy";gap:8px;padding:0 0 32px}
+  .editorial-hero.rota-home.career-hero .route-hero-copy{width:100%;margin:0;padding:0;text-align:left}
+  .editorial-hero.rota-home .route-hero-copy :is(h1,.lead){margin-inline:0;text-align:left}
+  .editorial-hero.rota-home.career-hero h1{font-size:clamp(2.25rem,9.8vw,3.5rem);line-height:1.04;margin:8px 0 12px}
+  .editorial-hero.rota-home .hero-eyebrow{font-size:.8125rem;line-height:1.4}
+  .editorial-hero.rota-home.career-hero .lead{font-size:1rem;line-height:1.45}
+  .editorial-hero.rota-home .actions{margin:16px 0 0;gap:8px}
+  .editorial-hero.rota-home .actions .button{padding:8px 12px}
+  .editorial-hero.rota-home .route-engraving-panel.career-profile{margin-inline:-16px}
+  .editorial-hero.rota-home .road-landscape{height:40vh;height:40svh;aspect-ratio:auto}
+  .road-landscape .engraving-sky-window{clip-path:url(#rota-sky-mobile)}
+ }
+ @media(max-width:759px){
+  html:has(.rota-home) footer.wrap{display:flex;flex-wrap:nowrap;position:relative;visibility:visible}
+  .route-projects .route-index,.route-about h2{margin-bottom:16px}
+  .route-projects .grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .route-projects .project.route-bevans{grid-template-columns:minmax(0,1fr);gap:16px}
+  .route-projects .project-visual{aspect-ratio:16/8}
+  .route-projects .bevans-showcase{height:clamp(300px,89vw,440px);aspect-ratio:auto;padding:8px;gap:8px}
+  .route-projects .project.route-stop{padding:10px}
+  .route-about{padding-top:48px}
+  html:has(.rota-home) .contact{padding:48px 0 24px}
  }
 }

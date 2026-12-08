@@ -47,7 +47,7 @@ test("Navegação por teclado e retorno ao catálogo", async ({ page }) => {
   await expect(page.getByText("Pular para o conteúdo")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  await page.getByRole("link", { name: "Ver BeVans", exact: true }).click();
+  await page.locator("#bevans").getByRole("link",{name:"Ver projeto BeVans",exact:true}).click();
   await expect(page).toHaveURL(/\/projetos\/bevans$/);
   await page.getByRole("link",{name:"Todos os projetos"}).click();
   await expect(page).toHaveURL(/\/projetos$/);
@@ -57,7 +57,7 @@ test("Navegação por teclado e retorno ao catálogo", async ({ page }) => {
 test("Catálogo, filtro e retorno ao case", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".route-index")).toBeVisible();
-  await page.getByRole("link", { name: "Catálogo completo" }).click();
+  await page.getByRole("link", { name: "Ver os 6 projetos" }).click();
   await expect(page).toHaveURL(/\/projetos$/);
   await expect(page.locator("h1")).toHaveText("Projetos");
   await page.getByRole("button", { name: "Automação" }).click();
@@ -154,7 +154,7 @@ test("Ativações de canais emitem um sinal por ação", async ({ page, context,
   expect(await page.evaluate(() => window.sinais)).toEqual([
     "contact_click", "email_click", "linkedin_click", "github_click", "email_copy",
   ]);
-  await page.getByRole("link", {name:"Ver BeVans",exact:true}).click();
+  await page.locator("#bevans").getByRole("link",{name:"Ver projeto BeVans",exact:true}).click();
   await expect.poll(()=>page.evaluate(()=>window.sinais.at(-1))).toBe("case_study_view");
   await page.locator('a[data-evento="demo_click"]').first().click();
   expect(await page.evaluate(() => window.sinais.slice(-2))).toEqual(["case_study_view","demo_click"]);
@@ -162,11 +162,12 @@ test("Ativações de canais emitem um sinal por ação", async ({ page, context,
 
 test("Home apresenta perfil e projeto principal com links funcionais", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".profile-card")).toContainText("Miguel Petherson");
-  await expect(page.locator(".profile-card a").first()).toHaveAttribute("href", "https://github.com/pethersonzada");
+  await expect(page.locator(".career-hero h1")).toHaveText("Miguel Petherson");
+  await expect(page.locator(".route-profile-links a")).toHaveCount(2);
+  await expect(page.locator(".route-profile-links a").first()).toHaveAttribute("href", "https://github.com/pethersonzada");
   await expect(page.locator(".flagship")).toContainText("BeVans");
-  await expect(page.getByRole("link", { name: "Explorar o projeto" })).toHaveAttribute("href", "/projetos/bevans");
-  await expect(page.locator(".skill-grid article")).toHaveCount(3);
+  await expect(page.getByRole("link", { name: "Ver projeto BeVans" })).toHaveAttribute("href", "/projetos/bevans");
+  await expect(page.locator("p.home-skills")).toHaveCount(1);expect((await page.locator(".home-skills").innerText()).split(" · ")).toHaveLength(10);
 });
 
 test("Tipografia editorial usa famílias distintas com fontes carregadas", async ({page}) => {
@@ -243,16 +244,16 @@ test("Destaque BeVans mostra capturas reais do painel e GPS", async ({page}) => 
       const sources=await img.evaluateAll(nodes=>nodes.map(n=>decodeURIComponent(n.getAttribute("src")||"")));
       expect(sources.some(src=>src.includes(name))).toBeTruthy();
     }
-    await expect(showcase).toHaveAttribute("href",route==="/" ? "/projetos/bevans" : "/en/projetos/bevans");
+    await expect(page.locator("#bevans .project-links a")).toHaveAttribute("href",route==="/" ? "/projetos/bevans" : "/en/projetos/bevans");
     await expect(showcase).toHaveCSS("background-image","none");
     await expect(showcase).toHaveCSS("box-shadow","none");
-    await expect(showcase.locator("figcaption")).toHaveCount(2);
+    await expect(showcase.locator("figcaption")).toHaveCount(0);
     for(const width of [1366,390]){
       await page.setViewportSize({width,height:width===1366?768:844});
-      const figures=showcase.locator(".bevans-device");
+      const figures=showcase.locator("img");
       for(const figure of await figures.all())await expect(figure).toHaveCSS("transform","none");
-      const [a,b]=await figures.locator("img").evaluateAll(nodes=>nodes.map(n=>({width:n.getBoundingClientRect().width,top:n.getBoundingClientRect().top})));
-      expect(Math.abs(a.width-b.width)).toBeLessThan(1);
+      const [a,b]=await figures.evaluateAll(nodes=>nodes.map(n=>({height:n.getBoundingClientRect().height,top:n.getBoundingClientRect().top})));
+      expect(Math.abs(a.height-b.height)).toBeLessThan(1);
       expect(Math.abs(a.top-b.top)).toBeLessThan(1);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }

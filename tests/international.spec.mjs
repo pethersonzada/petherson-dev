@@ -49,7 +49,8 @@ for(const prefix of ["","/en"]) {
   await page.goto(prefix||"/");
   await expect(page.locator("h1")).toHaveCount(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
-  await page.getByRole("navigation",{name:prefix?"Main navigation":"Principal"}).getByRole("link",{name:prefix?"Projects":"Projetos",exact:true}).click();
+  await page.locator(".quick-trigger").click();
+  await page.getByRole("navigation",{name:prefix?"Main menu":"Menu principal"}).getByRole("link",{name:prefix?"Projects":"Projetos",exact:true}).click();
   await expect(page).toHaveURL(new RegExp(prefix+"/projetos$"));
   // Audit in a fresh document after the functional navigation. Firefox has
   // crashed when changing documents immediately after Axe instrumentation.

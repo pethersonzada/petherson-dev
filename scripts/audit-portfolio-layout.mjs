@@ -15,7 +15,7 @@ try {
   }
   browser = await chromium.launch({args:["--no-sandbox"]});
   const metrics = [];
-  for (const width of [375, 768, 1440, 1366]) {
+  for (const width of [360, 393, 768, 1440, 1366]) {
     for (const locale of ["pt", "en"]) {
       const context = await browser.newContext({ viewport: { width, height: width === 1366 ? 768 : 900 }, colorScheme: "light", reducedMotion: "reduce" });
       try {
@@ -24,13 +24,13 @@ try {
           await page.addInitScript(lang => localStorage.setItem("portfolio:language", lang), locale === "en" ? "en" : "pt-BR");
           await page.goto(base + (locale === "en" ? "/en" : "") + suffix, { waitUntil: "load" });
           await page.evaluate(() => document.fonts.ready);
-          if(name==="home")await page.locator(".route-progress[data-ready=true]").waitFor({state:"attached"});
+          if(name==="home"){await page.locator(".road-landscape").waitFor({state:"visible"});if(await page.locator(".route-progress,.route-channel,.route-van").count())throw Error("Obsolete road present");}
           const result = await page.evaluate(() => ({
-            url: location.pathname, width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth,
+            url: location.pathname, width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth, documentHeight: document.documentElement.scrollHeight,
             title: document.querySelector("h1")?.textContent,
             flagshipTop: document.querySelector("#flagship-title")?.getBoundingClientRect().top ?? null,
             hero: document.querySelector(".career-hero")?.getBoundingClientRect().toJSON() ?? null,
-            contactGap: document.querySelector(".hero-contact") ? document.querySelector(".route-index").getBoundingClientRect().top-document.querySelector(".hero-contact").getBoundingClientRect().bottom : null,
+            socialGap: document.querySelector(".route-profile-links") ? document.querySelector(".route-index").getBoundingClientRect().top-document.querySelector(".route-profile-links").getBoundingClientRect().bottom : null,
             artworkGap: document.querySelector(".road-landscape") ? document.querySelector(".route-index").getBoundingClientRect().top-document.querySelector(".road-landscape").getBoundingClientRect().bottom : null,
             primaryRadius: document.querySelector(".career-hero .button.primary,.case header .button.primary") ? getComputedStyle(document.querySelector(".career-hero .button.primary,.case header .button.primary")).borderRadius : null,
             links: [...document.querySelectorAll("a")].filter(a => /mailto:|linkedin.com|github.com|\.pdf$/.test(a.href)).map(a => ({text:a.textContent,href:a.href,top:a.getBoundingClientRect().top})).filter(a => a.top >= 0 && a.top < innerHeight),

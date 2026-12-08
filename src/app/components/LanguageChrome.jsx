@@ -29,4 +29,4 @@ export function Header({projects,englishProjects}){
  </header></>;
 }
 export function Contact(){const {en}=useLanguage();return <Contato key={String(en)} en={en}/>;}
-export function Footer(){const {en}=useLanguage();return <footer className="wrap bar"><div><span>© {new Date().getFullYear()} Miguel Petherson</span><p className="footer-caption">{en?"Software development portfolio · Pernambuco, Brazil":"Portfólio de desenvolvimento de software · Pernambuco, Brasil"}</p></div><Link prefetch={false} href={en?"/en/curriculo":"/curriculo"}>{en?"Resume":"Currículo"}</Link><a data-evento="linkedin_click" href="https://www.linkedin.com/in/pethersonzada/">LinkedIn ↗</a><a data-evento="github_click" href="https://github.com/pethersonzada">GitHub ↗</a></footer>;}
+export function Footer(){return <footer className="wrap bar"><span>© {new Date().getFullYear()} Miguel Petherson</span><a data-evento="github_click" href="https://github.com/pethersonzada">GitHub</a></footer>;}
