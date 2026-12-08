@@ -44,6 +44,7 @@ test("Fluxo técnico demonstra a falha documentada do inventário", async ({page
 });
 test("Catálogo combina busca textual e categorias", async ({page}) => {
   await page.goto("/projetos");
+  await page.locator(".secondary-projects summary").click();
   const catalog=page.locator(".catalog-browser");
   await catalog.getByRole("button",{name:"Automação",exact:true}).click();
   await catalog.getByLabel("Pesquisar outros projetos").fill("OCI Instance Hunter");
