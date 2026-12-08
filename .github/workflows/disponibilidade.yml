@@ -25,7 +25,7 @@ jobs:
           for slug in bevans helpdesk-ti marketplace-de-servicos devproof rm-control face-recognition; do
             routes+=("/projetos/$slug/" "/en/projetos/$slug/")
           done
-          for path in "${routes[@]}" /sitemap.xml /robots.txt; do
+          for path in "${routes[@]}" /sitemap.xml /robots.txt /google888734b070c7b564.html; do
             code=$(curl --fail --silent --show-error --max-time 20 --retry 3 --retry-delay 5 --retry-all-errors "$base$path" -o /dev/null -w "%{http_code}")
             test "$code" = 200
             echo "HTTP $code $path"
@@ -68,7 +68,7 @@ jobs:
         run: npm ci
       - if: inputs.expected_commit != ''
         run: npx playwright install --with-deps chromium
-      - name: Validar a geometria e capturar a produção
+      - name: Validar a home e capturar a produção
         if: inputs.expected_commit != ''
         env:
           EXPECTED_COMMIT: ${{ inputs.expected_commit }}

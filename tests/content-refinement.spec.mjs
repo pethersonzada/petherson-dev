@@ -5,12 +5,12 @@ for(const en of [false,true]){
   await page.setViewportSize({width:1366,height:768});await page.goto(prefix||"/");
   await expect(page.locator("h1")).toHaveText("Miguel Petherson");
   await expect(page.locator(".career-hero .actions .button")).toHaveCount(2);
-  await expect(page.locator("#projetos .project")).toHaveCount(2);
-  await expect(page.locator("#projetos .project h3")).toHaveText(["DevProof",en?"Service Marketplace":"Marketplace de Serviços"]);
-  await expect(page.locator("#projetos a[href$='/bevans']")).toHaveCount(0);
+  await expect(page.locator("#projetos .project")).toHaveCount(3);
+  await expect(page.locator("#projetos .project h3")).toHaveText(["BeVans","DevProof",en?"Service Marketplace":"Marketplace de Serviços"]);
+  await expect(page.locator("#projetos a[href$='/bevans']")).toHaveCount(1);
   await expect(page.locator("#servicos,.github-card")).toHaveCount(0);
   const order=await page.locator("main > section, main > div[lang=en] > section").evaluateAll(nodes=>nodes.map(n=>n.id||"hero"));
-  expect(order).toEqual(["hero","bevans","projetos","sobre","contato"]);
+  expect(order).toEqual(["hero","projetos","sobre","contato"]);
   expect(await page.locator("#flagship-title").evaluate(n=>n.getBoundingClientRect().top)).toBeLessThan(768);
   await page.setViewportSize({width:360,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
  });

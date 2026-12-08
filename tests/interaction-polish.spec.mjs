@@ -4,18 +4,20 @@ for(const en of [false,true]){
   await page.setViewportSize({width:375,height:768});
   await page.addInitScript(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async v=>{window.copiedEmail=v;}}}));
   await page.goto(en?"/en":"/");
-  const button=page.locator(".hero-contact .copy-email-button");
+  const button=page.locator("#contato .copy-email-button");
   await expect(button).toBeEnabled();
   const before=await button.boundingBox();
   await button.click();
-  await expect(button).toHaveText(en?"Copy emailCopied!":"Copiar e-mailCopiado!");
+  await expect(button.locator("span").last()).toHaveText(en?"Copied!":"Copiado!");
   await expect(button).toHaveAttribute("data-copied","true");
   await expect(button.locator("svg path")).toHaveAttribute("d","m5 12 4 4L19 6");
   expect(await page.evaluate(()=>window.copiedEmail)).toBe("pethersonzada@gmail.com");
   const after=await button.boundingBox();
   expect(Math.abs(after.width-before.width)).toBeLessThan(1);expect(Math.abs(after.height-before.height)).toBeLessThan(1);
   await expect(button).toHaveAttribute("data-copied","false",{timeout:3500});
-  for(const selector of [".language-switch a",".theme-switch",".quick-trigger","header.bar nav a"]){
+  await expect(page.locator("header.bar nav")).toBeHidden();
+  await page.locator(".quick-trigger").click();
+  for(const selector of [".quick-menu .language-switch a",".quick-menu .theme-switch",".quick-trigger",".quick-menu-links a"]){
    for(const control of await page.locator(selector).all()){const box=await control.boundingBox();expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);}
   }
  });

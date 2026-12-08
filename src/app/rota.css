@@ -8,73 +8,73 @@
  html[data-theme=dark]:has(.rota-home),html[data-theme=dark]:has(.rota-case){
   --route-paper:#222620;--route-ink:#f6efdf;--route-brick:#f2c27a;--route-ochre:#e99371;--route-muted:#d2cbb9;--route-rule:#72796a;--panel:#30362e;--soft:#373a31;--control-border:#929783;--accent-ink:#25251e;
  }
- html:has(.rota-home) .wrap,html:has(.rota-case) .wrap{width:min(1168px,calc(100% - 2rem))}
- html:has(.rota-home) header.bar,html:has(.rota-case) header.bar{padding-block:1rem}
- html:has(.rota-home) .brand,html:has(.rota-case) .brand{font-family:var(--type-ui);font-size:1.35rem;letter-spacing:-.055em}
- html:has(.rota-home) .brand-mark,html:has(.rota-case) .brand-mark{width:34px;height:34px}
- html:has(.rota-home) .brand-mark rect,html:has(.rota-case) .brand-mark rect{rx:3}
- html:has(.rota-home) .button,html:has(.rota-case) .button{border-radius:8px;font-weight:650}
- html:has(.rota-home) :focus-visible,html:has(.rota-case) :focus-visible{outline:3px solid var(--route-brick);outline-offset:4px}
+ html:has(.rota-case) .wrap{width:min(1168px,calc(100% - 2rem))}
+ html:has(.rota-case) header.bar{padding-block:1rem}
+ html:has(.rota-case) .brand{font-family:var(--type-ui);font-size:1.35rem;letter-spacing:-.055em}
+ html:has(.rota-case) .brand-mark{width:34px;height:34px}
+ html:has(.rota-case) .brand-mark rect{rx:3}
+ html:has(.rota-case) .button{border-radius:8px;font-weight:650}
+ html:has(.rota-case) :focus-visible{outline:3px solid var(--route-brick);outline-offset:4px}
  /* The continuous rail must not be clipped by the old deferred-paint containment. */
- html[data-defer-paint=true] .hero~section.route-bevans,html[data-defer-paint=true] .hero~section.route-projects{content-visibility:visible;contain-intrinsic-size:none}
- .rota-home .sr-only,.route-projects>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
- .route-bevans .route-index a:focus-visible{outline-color:var(--route-brick)!important}
- .rota-home.career-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,4.5rem);padding:2.25rem 0 2.1rem;border:0}
- .rota-home.career-hero h1{font-family:var(--type-title);font-size:clamp(2.8rem,5vw,4.35rem);font-weight:800;line-height:1.01;letter-spacing:-.048em;max-width:19ch;margin:.55rem 0 1.4rem}
- .rota-home .hero-eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.095em;font-weight:750}
- .rota-home.career-hero .lead{max-width:64ch;font-size:1rem;line-height:1.65}
- .rota-home .actions{margin-top:1.45rem}
- .rota-home .actions .button{min-height:48px;padding:.75rem 1.3rem}
- .rota-home .route-profile-links{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1rem;padding:0;margin:.55rem 0 0;background:transparent;border:0;box-shadow:none;border-radius:0}
- .route-profile-links a{font-size:.84rem;color:var(--dim);text-decoration:none;padding:.25rem 0;margin:0}
- .route-profile-links a:hover{text-decoration:underline}
- .route-engraving-panel.career-profile{display:block;padding:0 0 0 clamp(1rem,2vw,1.6rem);border:0;border-left:1px solid var(--line);background:transparent}
- .road-engraving{margin:0;color:var(--ink)}
- .road-landscape{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
- .road-engraving figcaption{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;color:var(--ink);font-size:.69rem;letter-spacing:.055em;font-weight:750;text-transform:uppercase;margin:.6rem 0 0}
- .route-portrait{display:flex;align-items:center;gap:.7rem;font-size:.8rem;margin-top:.85rem}
- .route-portrait img{width:76px;height:76px;object-fit:cover;border:1px solid var(--ink);border-radius:0}
- .route-bevans.career-flagship{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8rem 2.4rem;align-items:center;background:#843429;color:#fff7e9;margin:4.4rem 0 0 2.5rem;padding:2rem;border:0;border-radius:0;min-width:0}
- .route-index{position:absolute;left:-2.5rem;right:0;top:-4.4rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.65rem 0;border-top:4px double var(--ink);border-bottom:1px solid var(--line);color:var(--ink);font-size:.74rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
- .route-index a{color:var(--ink);text-transform:none;letter-spacing:0;font-size:.84rem}
- .route-bevans .flagship-copy h2{font-family:var(--type-title);font-size:clamp(3rem,5vw,5rem);font-weight:800;line-height:1;color:#fff7e9;margin:.2rem 0 1rem}
- .route-bevans .flagship-copy .lead{font-weight:750;color:#fff7e9;font-size:1.2rem}
- .route-bevans .flagship-copy p,.route-bevans .flagship-copy .kicker{color:#fff7e9}
- .route-bevans .flagship-copy .kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
- .route-bevans .flagship-copy p{font-size:.94rem;line-height:1.65}
- .route-bevans .flagship-copy .button.primary{background:#fff7e9;color:#69281f;border-color:#fff7e9}
- .route-bevans .flagship-copy .textlink{color:#fff7e9}
- .route-bevans :focus-visible{outline-color:#fff7e9!important}
- .route-tech{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem .8rem;padding:0;margin:1rem 0}
- .route-tech li{font-size:.71rem;font-weight:650;text-transform:uppercase;border-bottom:1px solid currentColor;letter-spacing:.035em}
- .route-bevans .feature,.route-bevans .feature:hover{display:block;background:transparent;border:0;box-shadow:none;border-radius:0;color:#fff7e9;min-width:0}
- .route-bevans .devices{height:auto;min-height:0;padding:0;background:none;display:flex;align-items:flex-start;justify-content:center;gap:1rem;overflow:visible}
- .route-bevans .devices img{display:block;width:37%;max-width:180px;height:auto;object-fit:contain;border:5px solid #24241e;border-radius:18px;box-shadow:4px 5px 0 #24241e;transition:transform .18s ease}
- .route-bevans .devices img:nth-child(2){margin-top:2rem}
- .route-bevans .featureCaption{background:none;display:flex;flex-wrap:wrap;gap:.6rem;padding:1rem 0 0;color:#fff7e9}
- .route-bevans .featureCaption strong,.route-bevans .featureCaption span{font:600 .75rem/1.4 var(--type-ui);color:#fff7e9}
- .route-projects{margin-left:2.5rem;padding:1.5rem 0 0}
- .route-projects .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem}
- .route-projects .route-stop{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.3rem,3vw,3rem);align-items:center;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:1.5rem 0 2rem;min-width:0}
- .route-projects .route-stop:hover{border-color:var(--line)}
- .route-stop .project-content{padding:0;min-width:0}
- .route-stop .project-content h3{font-family:var(--type-title);font-weight:800;font-size:clamp(2.2rem,4vw,4rem);line-height:1.04;letter-spacing:-.045em}
- .route-stop .project-content .kicker{font-weight:750;text-transform:uppercase;letter-spacing:.065em;color:var(--route-brick)}
- .route-stop .project-visual{position:relative;display:block;min-width:0;min-height:0;height:auto;aspect-ratio:auto;overflow:visible;border-radius:0;background:transparent;border:0;transform:none!important}
- .route-stop .project-visual img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;transition:transform .18s ease;transform:none!important;border-radius:0}
- .route-devproof .project-visual{padding:12px;border:3px double var(--ink);background:var(--panel);transform:rotate(-1deg)!important}
- .route-devproof .project-visual img{border:1px solid var(--line)}
- .route-stamp{position:absolute;right:-.4rem;bottom:-.6rem;color:var(--route-brick);background:var(--bg);border:4px double currentColor;font-size:.7rem;font-weight:800;line-height:1.2;letter-spacing:.055em;padding:.45rem .65rem;transform:rotate(-7deg);text-align:center}
- .route-projects .route-marketplace-de-servicos{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr)}
- .route-marketplace-de-servicos .project-visual{order:2;padding:12px;background:var(--route-ochre);border:1px solid var(--ink)}
- .route-marketplace-de-servicos .project-visual img{border:1px solid #24241e}
- .route-marketplace-de-servicos .project-content .kicker{background:var(--route-ochre);color:#24241e;padding:.25rem .45rem;align-self:start}
- .route-about{padding-top:2.5rem}
- .route-progress{position:absolute;left:-1.95rem;top:0;width:2px;height:var(--route-height,1200px);background:var(--line);pointer-events:none;z-index:1}
- .route-progress-fill{position:absolute;left:0;right:0;top:0;height:var(--route-progress,0%);background:var(--route-brick)}
- .route-van{position:absolute;top:var(--route-van,30px);left:-14px;width:30px;color:var(--route-brick);transform:translateY(-50%);z-index:2}
- [data-route-stop]::before{content:attr(data-route-stop);position:absolute;left:-2.4rem;top:1rem;display:grid;place-items:center;width:1.25rem;height:1.25rem;background:var(--route-ink);color:var(--route-paper);font:750 .63rem/1 var(--type-ui);z-index:1}
- .route-bevans[data-route-stop]::before{top:3.85rem}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  .rota-case>header{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);align-items:center;gap:2rem;padding:2rem 0 2.5rem}
  .rota-case>header h1{font-family:var(--type-title);font-weight:800;font-size:clamp(3.4rem,7vw,6rem);line-height:1;letter-spacing:-.05em}
  .route-case-index{display:inline-block;background:var(--route-ochre);color:#24241e;padding:.25rem .6rem;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.075em;margin:0 0 1rem}
@@ -94,34 +94,34 @@
  .rota-case .advanced-details{border-block:4px double var(--ink)}
  .rota-case .case-actions{border-top:1px solid var(--line);padding-top:1rem}
  @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .route-bevans .feature:hover .devices img:first-child,.route-bevans .feature:focus-visible .devices img:first-child{transform:translateY(-5px) rotate(-1deg)!important}
-  .route-bevans .feature:hover .devices img:nth-child(2),.route-bevans .feature:focus-visible .devices img:nth-child(2){transform:translateY(-5px) rotate(1deg)!important}
-  .route-stop .project-visual:hover img,.route-stop .project-visual:focus-visible img,.rota-case .gallery-trigger:hover img{transform:scale(1.015)!important}
+  
+  
+  .rota-case .gallery-trigger:hover img{transform:scale(1.015)!important}
  }
- @media(prefers-reduced-motion:no-preference){.rota-home,.rota-case>header{animation:route-arrival .18s ease-out both!important}@keyframes route-arrival{from{opacity:.82;translate:0 5px}to{opacity:1;translate:0 0}}.route-bevans .feature:active img,.route-stop .project-visual:active img{transform:scale(.985)!important}}
- @media(prefers-reduced-motion:reduce){.route-progress-fill{height:100%!important}.route-van{top:3.85rem!important}}
+ @media(prefers-reduced-motion:no-preference){.rota-case>header{animation:route-arrival .18s ease-out both!important}@keyframes route-arrival{from{opacity:.82;translate:0 5px}to{opacity:1;translate:0 0}}}
+ 
  @media(max-width:760px){
-  .rota-home.career-hero{grid-template-columns:minmax(0,1fr);gap:1.4rem;padding:1.5rem 0 1.5rem}
-  .rota-home.career-hero h1{font-size:clamp(2.15rem,8.9vw,3.6rem);max-width:100%;margin:.5rem 0 .8rem;line-height:1.04}
-  .rota-home.career-hero .lead{font-size:.96rem}
-  .rota-home .actions{margin-top:1rem}
-  .rota-home .actions .button{padding:.7rem .8rem;min-height:44px}
-  .route-engraving-panel.career-profile{padding:.6rem 0 0;border-left:0;border-top:1px solid var(--line)}
-  .road-engraving{max-width:330px;margin:auto}
-  .road-landscape{max-height:180px}
-  .road-engraving figcaption{font-size:.6rem}
-  .route-bevans.career-flagship{grid-template-columns:minmax(0,1fr);gap:1.2rem;margin-left:1.6rem;padding:1.15rem;margin-top:4rem}
-  .route-index{left:-1.6rem;top:-4rem;font-size:.65rem}
-  .route-index a{font-size:.75rem}
-  .route-projects{margin-left:1.6rem}
-  .route-projects .route-stop,.route-projects .route-marketplace-de-servicos{grid-template-columns:minmax(0,1fr);gap:1.25rem}
-  .route-projects .route-stop .project-visual{order:0}
-  .route-projects .route-stop .project-content{order:-1}
-  .route-stop .project-content h3{font-size:clamp(2rem,8vw,3rem)}
-  .route-devproof .project-visual{transform:none!important;padding:8px}
-  .route-progress{left:-1.2rem}
-  .route-van{left:-10px;width:22px}
-  [data-route-stop]::before{left:-1.55rem;width:1rem;height:1rem;font-size:.55rem}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   .rota-case>header{grid-template-columns:minmax(0,1fr);gap:1.1rem;padding:1.4rem 0}
   .rota-case>header h1{font-size:clamp(3rem,13vw,4.6rem)}
   .route-ticket{max-width:360px;padding:.75rem 1rem}
@@ -147,78 +147,66 @@
  html[data-theme=dark] .identity-helpdesk-ti{--project-accent:#e5c484;--project-surface:#443923;--project-strong:#f5dbab}
  html:has(.rota-home),html:has(.rota-case){--route-paper:#faf7f0;--route-ink:#292827;--route-brick:#843429;--route-ochre:#d5a13c;--route-muted:#575451;--route-rule:#cec5b7;--panel:#fffdf8;--soft:#f0ebe2;--control-border:#82786a}
  html[data-theme=dark]:has(.rota-home),html[data-theme=dark]:has(.rota-case){--route-paper:#1f2024;--route-ink:#f5f1e8;--route-muted:#c9c4bb;--route-rule:#68676a;--route-brick:#f0be82;--route-ochre:#e99371;--panel:#292a30;--soft:#313239;--control-border:#a09b94}
- .rota-home.career-hero{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);padding:2rem 0 1.8rem}
- .rota-home.career-hero h1{font-size:clamp(2.4rem,4.5vw,3.85rem);line-height:1.07;max-width:23ch;margin:.6rem 0 1rem;letter-spacing:-.035em}
- .rota-home .hero-eyebrow{font-size:.88rem;letter-spacing:.025em;text-transform:none;color:var(--ink)}
- .hero-location{font-weight:500;color:var(--dim)}
- .rota-home .route-profile-links{margin-top:.8rem}
- .rota-home .route-profile-links a{font-size:.88rem;min-height:36px}
- .road-engraving figcaption{font-size:.72rem;text-transform:none;letter-spacing:0}
- .route-index{top:-3.5rem;align-items:center;border-top:1px solid var(--line);border-bottom:0;text-transform:none;letter-spacing:0;padding-top:.65rem}
- .route-index h2{font-family:var(--type-ui);font-size:clamp(1.1rem,2vw,1.4rem);font-weight:750;margin:0}
- .route-index a{font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
- .route-bevans.career-flagship{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:5px solid #24558a;border-radius:4px;margin-top:3.5rem;padding:clamp(1.1rem,3vw,2.1rem);gap:1.5rem}
- .route-bevans .flagship-copy h2{font-family:var(--type-ui);font-size:clamp(2.65rem,4.2vw,3.7rem);letter-spacing:-.06em;color:var(--ink)}
- .route-bevans .flagship-copy .lead{color:var(--ink);font-size:1.15rem}
- .route-bevans .flagship-copy p,.route-bevans .flagship-copy .kicker{color:var(--dim)}
- .route-bevans .flagship-copy .kicker{color:#24558a;font-size:.8rem}
- html[data-theme=dark] .route-bevans .flagship-copy .kicker{color:#a9c9f0}
- .route-bevans .flagship-copy .button.primary{background:#24558a;color:white;border-color:#24558a}
- .route-bevans .flagship-copy .textlink{color:var(--ink)}
- .route-bevans :focus-visible{outline-color:var(--route-brick)!important}
- .route-bevans .feature,.route-bevans .feature:hover{background:#e8eff8;padding:1rem;border-radius:3px;color:#17385d}
- html[data-theme=dark] .route-bevans .feature,html[data-theme=dark] .route-bevans .feature:hover{background:#253a53;color:#c3d9f2}
- .route-bevans .featureCaption,.route-bevans .featureCaption strong,.route-bevans .featureCaption span{color:inherit}
- .route-bevans .devices img{max-width:150px;border-width:4px;box-shadow:2px 3px 0 #24241e}
- .route-bevans .devices img:nth-child(2){margin-top:1rem}
- .route-tech{margin:.75rem 0;gap:.35rem}
- .route-tech li{border:1px solid var(--line);padding:.2rem .45rem;text-transform:none;font-size:.77rem;letter-spacing:0}
- .flagship-evidence{border-left:3px solid #24558a;padding-left:.75rem;font-size:.86rem!important}
- .route-section-title{font-family:var(--type-ui);font-size:1.25rem;margin:1rem 0 .5rem;font-weight:750}
- .route-projects .route-stop{padding:1.25rem 0 1.6rem;gap:clamp(1rem,3vw,2.5rem)}
- .route-stop .project-content h3{font-family:var(--type-ui);font-size:clamp(1.7rem,3vw,2.65rem);letter-spacing:-.045em}
- .route-stop .project-content p{font-size:1rem;line-height:1.6}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  .project-identity .project-content .kicker,.case-identity>header .kicker{color:var(--project-accent)}
  .project-identity .project-visual{background:var(--project-surface)}
- .project-identity:not(.route-stop){border-top:4px solid var(--project-accent)}
- .route-devproof .project-visual{padding:12px;background:var(--project-surface);border:1px solid var(--project-accent);transform:none!important}
- .route-stamp{color:var(--project-strong);background:var(--project-surface);border-width:3px;right:.35rem;bottom:.35rem;transform:rotate(-4deg)}
- .route-marketplace-de-servicos .project-visual{padding:12px;background:var(--project-surface);border:1px solid var(--project-accent)}
- .route-marketplace-de-servicos .project-content .kicker{background:none;color:var(--project-accent);padding:0}
- .route-catalog-end{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.25rem 0;border-bottom:1px solid var(--line)}
- .route-catalog-end p{font-size:.94rem;color:var(--dim);max-width:60ch;margin:0}
- .route-about{padding-top:2rem}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  .case-identity>header{border-top:4px solid var(--project-accent);padding-top:1.25rem}
  .case-identity .case-navigation{border-top:1px solid var(--line)}
  .case-identity:not(.editorial-case) #decisoes>section h2{border-left:3px solid var(--project-accent);padding-left:.7rem}
  .case-identity #telas .gallery figure{border-top:3px solid var(--project-accent)}
  .rota-case .route-ticket{background:var(--project-surface);color:var(--project-strong);border:1px solid var(--project-accent)}
  .rota-case .route-case-index{background:var(--project-surface);color:var(--project-strong)}
- @media(max-width:760px){
-  .rota-home.career-hero{grid-template-columns:minmax(0,1fr);gap:1.15rem;padding:1.25rem 0}
-  .rota-home.career-hero h1{font-size:clamp(2rem,8.4vw,2.85rem);line-height:1.08;max-width:100%}
-  .rota-home .hero-eyebrow{font-size:.83rem}
-  .road-landscape{max-height:148px}
-  .route-index{top:-3.25rem}
-  .route-index h2{font-size:1.05rem}
-  .route-index a{font-size:.75rem}
-  .route-bevans.career-flagship{grid-template-columns:minmax(0,1fr);margin-top:3.25rem;padding:1rem}
-  .route-bevans .feature{padding:.75rem}
-  .route-projects .route-stop{padding:1rem 0 1.3rem}
-  .route-catalog-end .button{width:100%}
- }
+ 
 }
 
 /* Finishing pass: keep the existing route typography, colors and layout. */
 @media screen{
- .rota-home.career-hero h1{letter-spacing:-.018em;font-size:clamp(2rem,3.65vw,3.3rem);max-width:none}
- .rota-home.career-hero h1>span{display:block}
- .hero-nowrap{white-space:nowrap}
- .rota-home .route-profile-links{align-items:baseline}
- .rota-home .route-profile-links .resume-secondary{margin:0;line-height:inherit}
- .route-progress .route-van{background:transparent!important;border:0!important;box-shadow:none!important;filter:none!important;outline:none!important}
- [data-route-stop]::before{background:transparent;color:var(--ink);border:0}
- .route-progress{z-index:2}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  html:has(.rota-study),html:has(.rota-catalog){--route-paper:#faf7f0;--route-ink:#292827;--route-brick:#843429;--route-ochre:#d5a13c;--route-muted:#575451;--route-rule:#cec5b7;--bg:var(--route-paper);--ink:var(--route-ink);--dim:var(--route-muted);--line:var(--route-rule);--panel:#fffdf8;--soft:#f0ebe2;--control-border:#82786a;--amber:var(--route-brick);--accent-ink:#fff7e9;--type-title:var(--font-rota),Georgia,serif}
  html[data-theme=dark]:has(.rota-study),html[data-theme=dark]:has(.rota-catalog){--route-paper:#1f2024;--route-ink:#f5f1e8;--route-muted:#c9c4bb;--route-rule:#68676a;--route-brick:#f0be82;--route-ochre:#e99371;--panel:#292a30;--soft:#313239;--control-border:#a09b94;--accent-ink:#25251e}
  .rota-study>header{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);align-items:center;gap:2rem;padding:1.5rem 0 2rem}
@@ -237,203 +225,93 @@
  .catalog-motif{align-self:flex-end;margin-bottom:-1.8rem;width:48px;height:42px;color:var(--project-accent)}
  .catalog-motif svg{width:100%;height:100%}
  .rota-catalog .project-content .kicker{max-width:calc(100% - 52px)}
- @media(min-width:1000px){.rota-home.career-hero h1>span{white-space:nowrap}.rota-home.career-hero h1{font-size:clamp(2.35rem,3.45vw,3.15rem)}}
- @media(max-width:760px){.rota-home.career-hero h1{font-size:clamp(1.95rem,7.6vw,2.7rem);line-height:1.1}.road-landscape{max-height:110px}.road-engraving figcaption{font-size:.65rem}.rota-study>header{grid-template-columns:minmax(0,1fr);gap:1rem;padding:1.2rem 0}.project-motif{max-width:360px;padding:.8rem}.project-motif svg{max-height:90px}.rota-study>header h1{font-size:clamp(2.4rem,9.5vw,3.4rem)}}
+ 
+ @media(max-width:760px){.rota-study>header{grid-template-columns:minmax(0,1fr);gap:1rem;padding:1.2rem 0}.project-motif{max-width:360px;padding:.8rem}.project-motif svg{max-height:90px}.rota-study>header h1{font-size:clamp(2.4rem,9.5vw,3.4rem)}}
 }
 
-@media screen{
- .rota-home .hero-eyebrow{display:block;line-height:1.5}
- .rota-home .hero-eyebrow>span.hero-location{display:inline;width:auto;height:auto;border-radius:0;background:transparent;box-shadow:none;white-space:normal}
- [data-route-stop]::before{content:none}
- @media(max-width:760px){.road-landscape{max-height:95px}.route-engraving-panel.career-profile{padding-top:.5rem}.rota-home.career-hero{gap:.85rem}}
-}
+
 
 /* Xilogravura contínua: illustration is in its own column, never under copy. */
 @media screen{
  html:has(.rota-home){--engrave-wine:#843429;--engrave-earth:#47312b;--route-road:#d5a13c;--route-road-mark:#faf7f0;--home-wine:#843429;--home-ochre:#d5a13c;--home-bevans-panel:#f2e7d2;--home-bevans-text:#653123}
  html[data-theme=dark]:has(.rota-home){--engrave-wine:#a34d42;--engrave-earth:#786052;--route-road:#d5a13c;--route-road-mark:#29231e;--home-wine:#efa99a;--home-ochre:#e4b85e;--home-bevans-panel:#3b2c2a;--home-bevans-text:#f3d3aa}
- .rota-home.career-hero{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(1rem,2.3vw,2rem);align-items:end;padding:1.9rem 0 2.75rem;animation:none!important;overflow:visible}
- .route-hero-copy{min-width:0}
- .rota-home.career-hero h1{font-size:clamp(2.15rem,3.35vw,3.05rem);letter-spacing:-.018em}
- .rota-home.career-hero h1>span:last-child{color:var(--home-wine)}
- .rota-home .route-engraving-panel.career-profile{border:0;padding:0;align-self:end;min-width:0;background:transparent}
- .rota-home .road-engraving{max-width:none;width:100%;margin:0}
- .rota-home .road-landscape{border:0;width:100%;height:auto;max-height:none;overflow:visible}
- .route-bevans.career-flagship{margin-left:3.25rem;margin-top:3.65rem;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);border-top-color:var(--home-wine);gap:clamp(1rem,2.5vw,2rem);padding:clamp(1.1rem,2.7vw,2.1rem);overflow:visible}
- .route-index{left:0;top:-3.2rem;border:0}
- .route-index h2,.route-section-title{font-family:var(--type-title);font-size:clamp(1.3rem,2.3vw,1.85rem);letter-spacing:-.025em}
- .route-bevans .flagship-copy .kicker,html[data-theme=dark] .route-bevans .flagship-copy .kicker{color:var(--home-wine)}
- .route-bevans .flagship-copy h2{color:var(--home-wine)}
- .route-bevans .flagship-copy .button.primary{background:#843429;border-color:#843429;color:#fff7e9}
- .route-bevans .flagship-evidence{border-color:var(--home-ochre)}
- .route-bevans .feature,.route-bevans .feature:hover,html[data-theme=dark] .route-bevans .feature,html[data-theme=dark] .route-bevans .feature:hover{background:var(--home-bevans-panel);color:var(--home-bevans-text);padding:clamp(.65rem,1.5vw,1.25rem)}
- .route-bevans .devices{background:transparent;gap:clamp(.6rem,1.4vw,1.2rem)}
- .route-bevans .devices img{width:44%;max-width:220px}
- .route-bevans .featureCaption{padding-top:.75rem}
- .route-projects{margin-left:3.25rem;padding-top:2.4rem}
- .route-projects .grid{gap:2.2rem}
- .route-projects .route-stop{padding:1.6rem 0 2.8rem;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
- .route-projects .route-marketplace-de-servicos{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
- .route-about{padding-top:3rem}
- .route-progress{position:absolute;left:-52px;top:0;width:0;height:0;background:none;pointer-events:none;z-index:2;overflow:visible;visibility:hidden}
- .route-progress[data-ready=true]{visibility:visible}
- .route-continuation{display:block;position:absolute;inset:0;overflow:visible}
- .route-continuation [data-road-edge]{stroke:var(--engrave-earth);stroke-width:19px}
- .route-continuation [data-road-fill]{stroke:var(--route-road);stroke-width:14px}
- .route-continuation [data-road-marking]{stroke:var(--route-road-mark);stroke-width:2px;stroke-dasharray:9 8;stroke-linecap:round}
- .route-progress .route-van{width:43px;height:auto;transform:translate(-50%,-50%);color:var(--home-wine);top:var(--van-y,0px)!important;left:var(--van-x,0px)!important}
- .rota-home .route-profile-links{gap:.25rem .95rem}
- .route-bevans .feature .devices img,.route-stop .project-visual img{transition:none!important;transform:none!important}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  .rota-study .advanced-details,.rota-study .case-navigation,.rota-catalog>section{border-top:1px solid var(--line)}
  .rota-study .advanced-details{border-bottom:1px solid var(--line)}
  .rota-study .casebody section{padding-block:2rem}
  .rota-study>header{animation:none!important}
  .rota-study #telas .gallery{gap:1.5rem}
- @media(max-width:1000px) and (min-width:761px){.rota-home.career-hero h1>span{white-space:normal}}
- @media(max-width:760px){
-  .rota-home.career-hero{grid-template-columns:minmax(0,1fr);gap:.8rem;padding:1.25rem 0 1.75rem}
-  .rota-home.career-hero h1{font-size:clamp(1.95rem,7.6vw,2.7rem)}
-  .rota-home .road-landscape{height:142px;width:100%;max-height:142px}
-  .route-bevans.career-flagship{margin-left:2rem;margin-top:3.2rem;grid-template-columns:minmax(0,1fr);padding:1rem;gap:1.2rem}
-  .route-index{top:-2.8rem}
-  .route-index h2{font-size:1.1rem}
-  .route-projects{margin-left:2rem;padding-top:1.8rem}
-  .route-projects .route-stop,.route-projects .route-marketplace-de-servicos{grid-template-columns:minmax(0,1fr);gap:1.15rem;padding:1.1rem 0 1.8rem}
-  .route-projects .grid{gap:1.35rem}
-  .route-continuation [data-road-edge]{stroke-width:13px}
-  .route-continuation [data-road-fill]{stroke-width:9px}
-  .route-continuation [data-road-marking]{stroke-width:1.4px;stroke-dasharray:6 6}
-  .route-progress .route-van{width:28px}
- }
+ 
+ 
 }
 
-@media screen{
- .route-bevans.career-flagship{align-items:start}
- .route-bevans .flagship-copy{padding-top:.75rem}
- @media(max-width:760px){
-  .route-bevans.career-flagship{margin-top:4.4rem}
-  .route-index{top:-3.65rem;gap:.5rem;align-items:center;padding:0}
-  .route-index h2{font-size:1.05rem;line-height:1.13;max-width:55%}
-  .route-index a{font-size:.73rem;white-space:nowrap}
-  .route-bevans .flagship-copy{padding-top:0}
- }
-}
+
 
 /* Final geometry: heading in normal flow, landscape bleeds to the viewport edge. */
 @media screen{
  html:has(.rota-home){--engrave-ridge:#843429}
  html[data-theme=dark]:has(.rota-home){--engrave-wine:#53242f;--engrave-ridge:#70404a;--engrave-earth:#30272b;--route-ochre:#d5a13c;--route-road:#c89b48;--route-road-mark:#29231e}
- .rota-home.career-hero{position:relative;padding-bottom:4.5rem;isolation:auto}
- .rota-home .route-engraving-panel.career-profile{margin-right:calc(-1 * max(16px,(100vw - 1168px)/2))}
- .rota-home .road-landscape{overflow:hidden}
- .route-index{position:relative;inset:auto;margin:0 0 34px 3.25rem;padding:0;gap:1rem;align-items:baseline;z-index:3}
- .route-index h2{margin:0;line-height:1.18}
- .route-index a{white-space:nowrap;flex:none}
- .route-bevans.career-flagship{margin-top:0}
- .route-progress{position:absolute;pointer-events:none;max-width:100vw;overflow:hidden;z-index:2}
- .route-continuation{overflow:hidden}
- .route-continuation [data-road-edge]{stroke-width:32px;stroke-linejoin:round;stroke-linecap:butt}
- .route-continuation [data-road-fill]{stroke-width:25px;stroke-linejoin:round;stroke-linecap:butt}
- .route-continuation [data-road-marking]{stroke-width:2.5px;stroke-dasharray:13 10}
- .route-progress .route-van{width:129px;height:auto;transform:translate(-50%,-50%) rotate(var(--van-visual-angle,0deg));color:var(--home-wine)}
- @media(max-width:760px){
-  .rota-home.career-hero{padding-bottom:1.5rem}
-  .rota-home .route-engraving-panel.career-profile{margin-right:-16px}
-  .rota-home .road-landscape{width:100%;height:auto;max-height:156px}
-  .route-index{margin:0 0 22px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-  .route-index h2{max-width:none;font-size:1.2rem}
-  .route-index a{font-size:.82rem}
-  .route-bevans.career-flagship,.route-projects{margin-left:0}
-  .route-progress{max-height:100%}
-  .route-progress .route-van{width:84px}
- }
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 }
 
 /* The home route reaches the footer; reserve a narrow, clear lane at every width. */
-@media screen{
- /* The route depends on the actual full-page geometry, including offscreen sections. Match the specificity of the generic deferred-paint rules. */
- html[data-defer-paint=true] .hero.rota-home~section{content-visibility:visible;contain-intrinsic-size:none}
- .rota-home .route-progress{left:calc((1168px - 100vw)/2);top:0;max-height:none}
- @media(max-width:1320px){
-  html:has(.rota-home) main.wrap,html:has(.rota-home) footer.wrap{width:calc(100% - 92px);margin-left:76px;margin-right:16px}
-  .rota-home .route-progress{left:-76px}
-  .rota-home .route-engraving-panel.career-profile{margin-right:-16px}
- }
- @media(max-width:760px){
-  html:has(.rota-home) main.wrap,html:has(.rota-home) footer.wrap{width:calc(100% - 64px);margin-left:48px;margin-right:16px}
-  .rota-home .route-progress{left:-48px;max-height:none}
-  .rota-home .route-van{width:84px}
-  .rota-home.career-hero{padding-bottom:2.25rem}
- }
-}
+
 
 /* Keep the mobile introduction centred on the viewport, not on the route lane. */
-@media screen and (max-width:760px){
- .rota-home.career-hero .route-hero-copy{
-  width:calc(100% + 32px);
-  margin-left:-32px;
-  text-align:center;
- }
- .rota-home.career-hero h1{margin-inline:auto;text-align:center}
- .rota-home.career-hero .lead{margin-inline:auto}
- .rota-home .actions,.rota-home .route-profile-links{justify-content:center}
-}
+
 
 
 /* BeVans: aligned, compact product screenshots with neutral device frames. */
-@media screen{
- .route-bevans.career-flagship{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center}
- .route-bevans .feature.bevans-showcase,
- .route-bevans .feature.bevans-showcase:hover,
- html[data-theme=dark] .route-bevans .feature.bevans-showcase,
- html[data-theme=dark] .route-bevans .feature.bevans-showcase:hover{
-  display:block;min-width:0;background:var(--home-bevans-panel);color:var(--home-bevans-text);
-  padding:clamp(.8rem,2vw,1.35rem);border:0;border-radius:10px;
-  box-shadow:none;transform:none;text-decoration:none;transition:none
- }
- .bevans-showcase-header{font-size:.78rem;font-weight:650;margin:0 0 1rem;color:inherit}
- .route-bevans .devices.bevans-stage{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
-  gap:clamp(.65rem,1.5vw,1.1rem);height:auto;min-height:0;padding:0;background:none;
-  overflow:visible;max-width:480px;margin:0 auto
- }
- .bevans-device{min-width:0;margin:0;display:grid;gap:.6rem;align-items:start}
- .route-bevans .feature.bevans-showcase .devices .bevans-device img{
-  display:block;width:100%;max-width:none;height:auto;object-fit:contain;margin:0;
-  border:clamp(3px,.35vw,5px) solid #171717;border-radius:clamp(12px,1.5vw,20px);
-  box-shadow:0 4px 10px #0002;transition:none!important;transform:none!important
- }
- .bevans-device-label{color:inherit;font-size:.8rem;font-weight:600;line-height:1.35;text-align:center}
- .bevans-showcase-note{margin:.9rem 0 0;color:inherit;font-size:.73rem;line-height:1.5;text-align:center}
- .route-bevans .feature.bevans-showcase:hover .bevans-device-label{text-decoration:underline;text-underline-offset:3px}
- @media(max-width:760px){
-  .route-bevans.career-flagship{grid-template-columns:minmax(0,1fr);align-items:start}
-  .route-bevans .feature.bevans-showcase,html[data-theme=dark] .route-bevans .feature.bevans-showcase{padding:.7rem}
-  .route-bevans .devices.bevans-stage{gap:.55rem}
-  .bevans-showcase-header{margin-bottom:.7rem}
-  .bevans-device-label{font-size:.72rem}
- }
-}
+
 
 /* Keep the first project heading in the first viewport without hiding content. */
-@media screen {
- .route-bevans.career-flagship{align-items:start}
- .route-bevans .flagship-copy{padding-top:0}
- .rota-home.career-hero{padding-block:1.5rem 2.5rem}
- @media(max-width:760px){
-  .rota-home.career-hero{padding-block:.7rem .65rem;gap:.35rem}
-  .rota-home.career-hero h1{margin-block:.35rem .55rem}
-  .rota-home.career-hero .lead{margin-block:.45rem;line-height:1.5}
-  .rota-home .route-profile-links{margin-top:.3rem;gap:.15rem .65rem}
-  .rota-home .road-landscape{height:90px;max-height:90px}
-  .rota-home .route-van{width:56px}
- }
-}
 
-@media screen and (max-width:760px){
- .rota-home.career-hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
- .rota-home.career-hero .actions .button{width:auto;min-width:0;min-height:44px;justify-content:center;white-space:normal;text-align:center;padding:.55rem .45rem}
-}
+
+
 
 
 @media screen{
