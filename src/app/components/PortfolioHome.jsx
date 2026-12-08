@@ -4,7 +4,7 @@ import {ProjectCard} from "./Projects";
 import Trajectory from "./Trajectory";
 import {origin} from "../data/site";
 import {RoadEngraving} from "./RoadArtwork";
-import RoadProgress from "./RoadProgress";
+import EngravingMotion from "./EngravingMotion";
 
 const featured=["bevans","devproof","marketplace-de-servicos"];
 const skills=["Java","Spring Boot","TypeScript","React","React Native","Next.js","PostgreSQL","Git","Docker","Playwright"];
@@ -23,9 +23,8 @@ export default function PortfolioHome({projects,en=false}){
     <div className="route-profile-links"><a data-evento="github_click" href="https://github.com/pethersonzada">GitHub</a><a data-evento="linkedin_click" href="https://www.linkedin.com/in/pethersonzada/">LinkedIn</a></div>
    </div>
    <div className="career-profile route-engraving-panel" aria-hidden="true"><figure className="road-engraving"><RoadEngraving/></figure></div>
-   <RoadProgress/>
+   <EngravingMotion/>
   </section>
-  <div className="route-channel" aria-hidden="true"/>
   <section id="projetos" className="route-projects" aria-labelledby="projects-title">
    <h2 id="projects-title" className="route-index">{en?"Projects":"Projetos"}</h2>
    <div className="grid">{featured.map(slug=>projects.find(p=>p.slug===slug)).filter(Boolean).map(p=><ProjectCard key={p.slug} project={p} en={en} route/>)}</div>
