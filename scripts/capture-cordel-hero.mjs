@@ -31,11 +31,13 @@ try{
  let video;
  try{
   await context.addInitScript(clsInit);const page=await context.newPage();video=page.video();await page.goto(base,{waitUntil:"domcontentloaded"});await page.evaluate(()=>document.fonts.ready);await delay(1800);
-  const before=await page.locator(".engraving-sky").evaluate(n=>getComputedStyle(n).transform);
-  await page.evaluate(async()=>{const start=performance.now();await new Promise(resolve=>{function tick(t){const p=Math.min(1,(t-start)/2600);scrollTo(0,360*p);if(p<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});});
+  const offsets=()=>page.evaluate(()=>{const svg=document.querySelector(".road-landscape"),scale=svg.getScreenCTM().d;const y=s=>{const t=getComputedStyle(document.querySelector(s)).transform;return t==="none"?0:new DOMMatrixReadOnly(t).m42*scale;};return {sky:y(".engraving-sky"),ground:y("[data-engraving-layer=ground]")};});
+  const before=await offsets();
+  await page.evaluate(async()=>{const start=performance.now();await new Promise(resolve=>{function tick(t){const p=Math.min(1,(t-start)/2600);scrollTo(0,180*p);if(p<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});});
   await delay(600);
-  const after=await page.locator(".engraving-sky").evaluate(n=>getComputedStyle(n).transform);
-  const motionCLS=await page.evaluate(()=>window.__cls);metrics.push({motion:true,before,after,cls:motionCLS});assert.notEqual(before,after);assert.equal(motionCLS,0);
-  await page.evaluate(async()=>{const start=performance.now();await new Promise(resolve=>{function tick(t){const p=Math.min(1,(t-start)/1600);scrollTo(0,360*(1-p));if(p<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});});await delay(400);
+  const after=await offsets();const separation=Math.abs(after.sky-after.ground);
+  const motionCLS=await page.evaluate(()=>window.__cls);metrics.push({motion:true,before,after,separation,cls:motionCLS});assert.ok(separation>=16&&separation<=24,JSON.stringify(after));assert.equal(motionCLS,0);
+  await page.evaluate(async()=>{const start=performance.now();await new Promise(resolve=>{function tick(t){const p=Math.min(1,(t-start)/1600);scrollTo(0,180*(1-p));if(p<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});});await delay(400);
+  await page.emulateMedia({reducedMotion:"reduce"});await page.evaluate(()=>scrollTo(0,180));await delay(200);const reduced=await offsets();assert.equal(reduced.sky,0);assert.equal(reduced.ground,0);metrics.push({reducedMotion:true,...reduced});
  }finally{await context.close();if(video)await video.saveAs(out+"/rolagem-mobile.webm");}
 }finally{await browser.close();await writeFile(out+"/metrics.json",JSON.stringify(metrics,null,2));console.log("HERO_METRICS "+JSON.stringify(metrics));}
