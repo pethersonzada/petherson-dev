@@ -1,4 +1,4 @@
-name: Medir home simplificada
+name: Prévia do hero em cordel
 on:
   push:
     branches: [simplificar-home-recrutamento]
@@ -6,9 +6,9 @@ on:
 permissions:
   contents: read
 jobs:
-  after:
+  preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     env:
       NEXT_TELEMETRY_DISABLED: 1
       REQUIRE_CHROMIUM: 1
@@ -24,48 +24,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run lint
       - run: npm run build
-      - name: Capturar versão revisada
+      - name: Capturar apenas o hero e validar o movimento
         run: |
           npm run start -- --hostname 127.0.0.1 --port 3192 > /tmp/portfolio-server.log 2>&1 &
-          node --input-type=module <<'JS'
-          import {chromium} from 'playwright';
-          import {mkdir,writeFile} from 'node:fs/promises';
-          import {setTimeout as delay} from 'node:timers/promises';
-          const base='http://127.0.0.1:3192';
-          for(let i=0;;i++){try{if((await fetch(base)).ok)break;}catch{}if(i===60)throw Error('Server not ready');await delay(1000);}
-          const out='home-after';
-          await mkdir(out,{recursive:true});
-          const browser=await chromium.launch();
-          const metrics=[];
-          try{
-            for(const width of [360,393,768,1440])for(const lang of ['pt','en'])for(const theme of ['light','dark']){
-              const context=await browser.newContext({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce'});
-              try{
-                const page=await context.newPage();
-                await page.goto(base+(lang==='en'?'/en':'/'),{waitUntil:'load'});
-                await page.evaluate(()=>document.fonts.ready);
-                await page.locator('html[data-theme="'+theme+'"]').waitFor({state:'attached'});
-                await page.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,40));}scrollTo(0,0);});
-                await page.evaluate(async()=>{await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
-                await page.evaluate(()=>document.fonts.ready);
-                await page.locator("footer").scrollIntoViewIfNeeded();
-                await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-                await page.evaluate(()=>scrollTo(0,0));
-                await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-                const m=await page.evaluate(()=>({height:document.documentElement.scrollHeight,scrollWidth:document.documentElement.scrollWidth,footerBottom:Math.round(document.querySelector("footer").getBoundingClientRect().bottom+scrollY),footerHeight:Math.round(document.querySelector("footer").getBoundingClientRect().height)}));
-                metrics.push({width,lang,theme,...m});
-                await page.screenshot({path:out+'/'+lang+'-'+width+'-'+theme+'.png',fullPage:true,animations:'disabled'});
-              }finally{await context.close();}
-            }
-          }finally{await browser.close();await writeFile(out+'/metrics.json',JSON.stringify(metrics,null,2));console.log(JSON.stringify(metrics,null,2));}
-          const comparison=metrics.filter(m=>m.width===393).map(m=>({...m,before:m.lang==="pt"?6162:5851,reduction:100*(1-m.height/(m.lang==="pt"?6162:5851))}));
-          console.log("COMPARISON "+JSON.stringify(comparison));
-          if(comparison.length!==4||comparison.some(m=>m.reduction<35)||metrics.some(m=>m.scrollWidth>m.width||m.footerHeight<44||m.footerBottom>m.height+1))process.exitCode=1;
-          JS
+          node scripts/capture-cordel-hero.mjs
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: home-after
-          path: home-after/
+          name: cordel-hero-preview
+          path: cordel-hero-preview/
           if-no-files-found: error
           retention-days: 14
