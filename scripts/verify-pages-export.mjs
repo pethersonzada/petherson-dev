@@ -12,7 +12,7 @@ for (const route of routes) {
     throw new Error("Invalid static HTML: " + file);
   }
 }
-for (const file of ["404.html", "robots.txt", "sitemap.xml", "social.png",
+for (const file of ["404.html", "robots.txt", "sitemap.xml", "social.png", "google888734b070c7b564.html",
   "Miguel-Petherson-Curriculo.pdf", "Miguel-Petherson-Resume.pdf"]) {
   await access(join("out", file));
   if (file.endsWith(".pdf") && !(await readFile(join("out", file))).subarray(0, 5).equals(Buffer.from("%PDF-"))) {
