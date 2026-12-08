@@ -10,5 +10,5 @@ export default function Trajectory({en=false}){
   ["2026–atual","Jovem Aprendiz · Recebimento de Mercadorias","Novo Atacarejo"],
   ["09/09–09/10/2026","Cobertura em TI · 30 dias","Novo Atacarejo, Bezerros"]
  ];
- return <div id="trajetoria" className="trajectory" aria-labelledby="trajectory-title"><h3 id="trajectory-title">{en?"Timeline":"Trajetória"}</h3><ol className="timeline">{entries.map(([date,title,place])=><li key={title}><span className="timeline-date">{date}</span><span><strong>{title}</strong> · {place}</span></li>)}</ol></div>;
+ return <div id="trajetoria" className="trajectory"><ol className="timeline" aria-label={en?"Education and work timeline":"Trajetória acadêmica e profissional"}>{entries.map(([date,title,place])=><li key={title}><span className="timeline-date">{date}</span><span><strong>{title}</strong> · {place}</span></li>)}</ol></div>;
 }

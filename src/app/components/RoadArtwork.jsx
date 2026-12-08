@@ -1,6 +1,3 @@
-export function VanDrawing({className,mirrored=false}){
- return <svg className={className} aria-hidden="true" focusable="false" viewBox="0 0 110 54" fill="none"><g data-van-body="" transform={mirrored?"translate(110 0) scale(-1 1)":undefined}><path d="M6 39V13Q6 6 15 6H70Q82 6 88 16L101 31V40H6Z" fill="currentColor"/><path d="M15 13H36V28H15ZM41 13H63V28H41ZM69 13H79L91 28H69Z" fill="var(--route-paper)"/><path d="M7 35H101" stroke="var(--route-paper)" strokeWidth="2"/>{[24,84].map(x=><g key={x}><circle cx={x} cy="40" r="10" fill="currentColor" stroke="var(--route-paper)" strokeWidth="2"/><circle cx={x} cy="40" r="3" fill="var(--route-paper)"/></g>)}</g></svg>;
-}
 // Original vector engraving: all paths, cuts, patterns and the internal road are preserved.
 // The groups provide independent movement without changing the drawing.
 export function RoadEngraving(){
