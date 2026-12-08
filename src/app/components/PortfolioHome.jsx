@@ -5,8 +5,10 @@ import Trajectory from "./Trajectory";
 import {origin} from "../data/site";
 import {RoadEngraving} from "./RoadArtwork";
 import EngravingMotion from "./EngravingMotion";
+import ProjectStampMotion from "./ProjectStampMotion";
 
 const featured=["bevans","devproof","marketplace-de-servicos"];
+function GougeDivider(){return <svg className="gouge-divider" aria-hidden="true" focusable="false" viewBox="0 0 540 12" preserveAspectRatio="none"><path d="M0 4 35 2 61 4 93 1 118 4 161 2 188 5 220 1 252 4 281 2 318 4 350 1 381 4 417 2 452 5 480 1 512 4 540 2V9L508 7 480 11 452 8 418 11 381 8 350 10 318 7 281 10 252 8 220 11 188 8 161 10 118 7 93 11 61 8 35 10 0 8Z" fill="var(--home-wine)"/><rect width="540" height="12" fill="url(#rota-earth-cuts)"/></svg>}
 const skills=["Java","Spring Boot","TypeScript","React","React Native","Next.js","PostgreSQL","Git","Docker","Playwright"];
 
 export default function PortfolioHome({projects,en=false}){
@@ -26,14 +28,17 @@ export default function PortfolioHome({projects,en=false}){
    <EngravingMotion/>
   </section>
   <section id="projetos" className="route-projects" aria-labelledby="projects-title">
+   <GougeDivider/>
    <h2 id="projects-title" className="route-index">{en?"Projects":"Projetos"}</h2>
    <div className="grid">{featured.map(slug=>projects.find(p=>p.slug===slug)).filter(Boolean).map(p=><ProjectCard key={p.slug} project={p} en={en} route/>)}</div>
+   <ProjectStampMotion/>
    <div className="route-catalog-end"><Link className="textlink" prefetch={false} href={prefix+"/projetos"}>{en?"View all 6 projects":"Ver os 6 projetos"}</Link></div>
   </section>
   <section id="sobre" className="route-about">
-   <h2>{en?"About me":"Sobre mim"}</h2>
-   <p>{en?"I study Systems Analysis and Development at UNINASSAU Caruaru. I work as an apprentice at Novo Atacarejo. I covered IT support for 30 days in Bezerros.":"Estudo Análise e Desenvolvimento de Sistemas na UNINASSAU Caruaru. Trabalho como Jovem Aprendiz no Novo Atacarejo. Fiz 30 dias de cobertura em TI em Bezerros."}</p>
-   <ul className="home-skills" aria-label={en?"Technologies":"Tecnologias"}>{skills.map(t=><li key={t}>{t}</li>)}</ul>
+   <GougeDivider/>
+   <h2>{en?"About me and timeline":"Sobre mim e trajetória"}</h2>
+   <p>{en?"I study Systems Analysis and Development and work as an apprentice, with 30 days of IT support coverage.":"Estudo Análise e Desenvolvimento de Sistemas e trabalho como jovem aprendiz, com 30 dias de cobertura em TI."}</p>
+   <p className="home-skills"><strong>{en?"Technologies:":"Tecnologias:"}</strong> {skills.join(" · ")}</p>
    <Trajectory en={en}/>
   </section>
  </>;

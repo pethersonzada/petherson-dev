@@ -14,7 +14,7 @@ function HomeProjectCard({project,en}){
  const href=(en?"/en":"")+"/projetos/"+project.slug;
  return <article id={flagship?"bevans":undefined} className={"project project-identity route-stop route-"+project.slug+" identity-"+project.slug+(flagship?" flagship career-flagship":"")} data-route-stop={stop}>
   <div className={"project-visual"+(flagship?" bevans-showcase":"")}>
-   {data.images.map((image,index)=><Image key={image} {...caseImage(image,flagship)} alt={data.alt[index][i]} sizes={flagship?"(max-width:759px) 100px, 160px":"(max-width:759px) calc(100vw - 32px), 480px"}/>)}
+   {data.images.map((image,index)=><Image key={image} {...caseImage(image,flagship)} alt={data.alt[index][i]} sizes={flagship?"(max-width:759px) calc((100vw - 64px) / 2), (max-width:1100px) 23vw, 240px":"(max-width:759px) calc(100vw - 32px), 560px"}/>)}
   </div>
   <div className="project-content">
    <h3 id={flagship?"flagship-title":undefined}>{project.name}</h3>
