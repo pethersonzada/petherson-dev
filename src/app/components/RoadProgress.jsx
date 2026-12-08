@@ -6,12 +6,13 @@ export default function RoadProgress(){
  const ref=useRef(null);
  useEffect(()=>{
   const el=ref.current,hero=el?.closest(".rota-home"),main=hero?.closest("main");
-  const landscape=hero?.querySelector("[data-landscape-road]"),channel=main?.querySelector(".route-channel"),footer=document.querySelector("body > footer"),contact=hero?.querySelector(".hero-contact"),divider=main?.querySelector(".route-index");
+  const landscape=hero?.querySelector("[data-landscape-road]"),channel=main?.querySelector(".route-channel"),footer=document.querySelector("body > footer"),contact=hero?.querySelector(".route-profile-links"),divider=main?.querySelector(".route-index");
   if(!el||!hero||!main||!landscape||!channel||!footer||!contact||!divider)return;
   const svg=el.querySelector("svg"),track=svg.querySelector("[data-road-track]"),edge=svg.querySelector("[data-road-edge]"),fill=svg.querySelector("[data-road-fill]"),mark=svg.querySelector("[data-road-marking]"),artTrack=svg.querySelector("[data-road-engraving-track]"),van=el.querySelector(".route-van");
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
   let frame=0,idle=0,timer=0,started=false,dirty=true,active=true,geometry=null,signature="";
   function measure(){
+   if(window.matchMedia("(max-width:759px)").matches){geometry=null;signature="";dirty=false;delete el.dataset.ready;el.dataset.mobile="true";return;}
    const bounds=hero.getBoundingClientRect(),rail=channel.getBoundingClientRect(),foot=footer.getBoundingClientRect(),copy=contact.getBoundingClientRect(),line=divider.getBoundingClientRect(),matrix=landscape.getScreenCTM();
    if(!matrix||!bounds.width||!rail.width)return;
    const x0=bounds.left,y0=bounds.top,width=bounds.width,height=foot.bottom-y0,scale=Math.hypot(matrix.a,matrix.b);
@@ -53,7 +54,7 @@ export default function RoadProgress(){
    mark.style.strokeWidth=markWidth+"px";mark.style.strokeDasharray=(12*scale)+" "+(10*scale);
    geometry=createScrollMapping({length,verticalLength,maxScroll,viewportHeight:window.innerHeight,originY:y0+window.scrollY,vehicleRadius,pointAt:d=>track.getPointAtLength(d)});
    el.dataset.viewport=window.innerWidth+"x"+window.innerHeight;
-   el.dataset.ready="true";el.dataset.mobile=String(window.matchMedia("(max-width:760px)").matches);el.dataset.clearance=String(line.top-y0-baseline-stroke/2);
+   el.dataset.ready="true";el.dataset.mobile="false";el.dataset.clearance=String(line.top-y0-baseline-stroke/2);
   }
   function update(){
    frame=0;if(!active)return;if(dirty||!geometry)measure();if(!geometry)return;
