@@ -37,12 +37,12 @@
  .route-projects .route-index,.route-about h2,html:has(.rota-home) .contact h2{font-family:var(--type-title);font-size:clamp(2rem,3.4vw,3.25rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:0 0 24px;color:var(--ink)}
  .route-projects .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin:0}
  .route-projects .project.route-stop{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;min-width:0;margin:0;padding:12px;border:1px solid var(--editorial-outline);background:transparent;box-shadow:none;border-radius:2px;overflow:visible}
- .route-projects .project.route-bevans{grid-column:1/-1;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:28px;padding:16px}
+ .route-projects .project.route-bevans{grid-column:1/-1;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:28px;padding:16px}
  .route-projects .project-visual{display:flex;align-items:center;justify-content:center;order:0;min-width:0;aspect-ratio:16/9;height:auto;overflow:hidden;margin:0;padding:0;border:0;border-radius:2px;background:var(--project-surface);box-shadow:none;transform:none}
  .route-projects .project-visual img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 20%;transform:scale(1.25)!important;transition:none!important;border:0;border-radius:0}
  .route-projects .route-marketplace-de-servicos .project-visual img{object-position:center 37%}
- .route-projects .bevans-showcase{aspect-ratio:auto;height:clamp(340px,42vw,510px);gap:12px;padding:12px;background:var(--home-bevans-panel)}
- .route-projects .bevans-showcase img{width:auto;height:100%;max-width:calc(50% - 6px);object-fit:contain;transform:none!important}
+  .route-projects .bevans-showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);justify-items:center;align-items:center;aspect-ratio:auto;height:clamp(340px,42vw,510px);gap:12px;padding:12px;background:var(--home-bevans-panel)}
+ .route-projects .bevans-showcase img{width:100%;height:100%;min-width:0;min-height:0;max-width:none;object-fit:contain;transform:none!important}
  .route-projects .project-content{display:flex;flex-direction:column;gap:8px;min-width:0;padding:4px;margin:0;order:1}
  .route-projects .project-content h3{font-family:var(--type-title);font-size:clamp(1.55rem,2.7vw,2.35rem);font-weight:800;line-height:1.12;margin:0;color:var(--ink);letter-spacing:-.025em}
  .route-projects .route-bevans .project-content h3{color:var(--home-wine);font-size:clamp(2rem,4vw,3.25rem)}
@@ -97,7 +97,6 @@
   .route-projects .project-visual{aspect-ratio:16/8}
   .route-projects .bevans-showcase{height:clamp(300px,89vw,440px);aspect-ratio:auto;padding:8px;gap:8px}
   .route-projects .project.route-stop{padding:10px}
-  .route-projects .bevans-showcase img{max-width:calc(50% - 4px)}
   .route-about{padding-top:48px}
   html:has(.rota-home) .contact{padding:48px 0 24px}
  }
