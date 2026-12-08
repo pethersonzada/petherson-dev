@@ -2,7 +2,7 @@ import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("Command palette mounts only on demand and restores focus",async({page})=>{
  await page.goto("/");await expect(page.locator(".quick-dialog")).toHaveCount(0);
- const trigger=page.getByRole("button",{name:"Navegação rápida (Ctrl K)"});await trigger.focus();await page.keyboard.press("Control+k");await expect(page.getByRole("dialog",{name:"Navegação rápida"})).toBeVisible();await page.keyboard.press("Escape");await expect(page.locator(".quick-dialog")).toHaveCount(0);await expect(trigger).toBeFocused();
+ const trigger=page.getByRole("button",{name:"Menu e busca (Ctrl K)"});await trigger.focus();await page.keyboard.press("Control+k");await expect(page.getByRole("dialog",{name:"Navegação rápida"})).toBeVisible();await page.keyboard.press("Escape");await expect(page.locator(".quick-dialog")).toHaveCount(0);await expect(trigger).toBeFocused();
 });
 test("Playground validates inputs and simulates only local contract examples",async({page})=>{
  await page.setViewportSize({width:360,height:800});await page.goto("/projetos/bevans");await page.locator("#detalhes > summary").click();

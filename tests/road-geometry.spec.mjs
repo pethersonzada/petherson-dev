@@ -7,7 +7,9 @@ test("Original cubic geometry survives affine conversion",()=>{
 });
 for(const width of [375,768,1366,1440,320,760,761,999,1000])for(const en of [false,true])for(const theme of ["light","dark"])test("Continuous road "+width+" "+(en?"EN":"PT")+" "+theme,async({page},testInfo)=>{
  await page.setViewportSize({width,height:768});await page.emulateMedia({colorScheme:theme,reducedMotion:"no-preference"});await page.goto(en?"/en":"/");
- await page.evaluate(()=>document.fonts.ready);await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
+ await page.evaluate(()=>document.fonts.ready);
+ if(width<760){await expect(page.locator(".route-progress")).toBeHidden();await expect(page.locator(".route-channel")).toBeHidden();await expect(page.locator(".road-landscape")).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);await page.screenshot({path:testInfo.outputPath("hero.png")});return;}
+ await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
  const result=await page.evaluate(()=>{
   const path=document.querySelector("[data-road-track]"),edge=document.querySelector("[data-road-edge]"),van=document.querySelector(".route-van"),channel=document.querySelector(".route-channel").getBoundingClientRect(),m=path.getScreenCTM(),length=path.getTotalLength(),half=Number(edge.dataset.roadWidth)/2;
   const elements=[...document.querySelectorAll("main h1,main h2,main h3,main p,main a,main button,main .project,main #bevans,main img,main .case-status,footer a,footer p,footer span")].filter(n=>!n.closest(".route-progress")&&n.getBoundingClientRect().width>0&&n.getBoundingClientRect().height>0).map(n=>({name:n.tagName+" "+n.textContent.slice(0,60),rect:n.getBoundingClientRect()}));
@@ -61,9 +63,10 @@ test("Arc-length mapping is continuous, monotonic and reversible at the turn",()
 for(const en of [false,true])test("Road recalibrates on portrait and landscape resize "+(en?"EN":"PT"),async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:"no-preference"});await page.goto(en?"/en":"/");
  const road=page.locator(".route-progress"),van=page.locator(".route-van");
- await expect(road).toHaveAttribute("data-ready","true");
+ await expect(road).toBeHidden();
  for(const [width,height] of [[390,640],[844,600],[768,1024],[1440,900],[390,844]]){
-  await page.setViewportSize({width,height});await expect(road).toHaveAttribute("data-viewport",width+"x"+height);
+  await page.setViewportSize({width,height});if(width<760){await expect(road).toBeHidden();await expect(page.locator(".route-channel")).toBeHidden();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);continue;}
+  await expect(road).toHaveAttribute("data-ready","true");await expect(road).toHaveAttribute("data-viewport",width+"x"+height);
   for(const fraction of [0,.05,.15,.35,.6,.85,1,.5,0]){
    await page.evaluate(f=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f),fraction);
    await expect.poll(()=>van.evaluate(n=>Math.abs(Number(n.dataset.scroll)-scrollY)<1&&n.dataset.settled==="true")).toBe(true);
