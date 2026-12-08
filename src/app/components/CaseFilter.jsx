@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { ProjectCard } from "./Projects";
+import CatalogProjectCard from "./CatalogProjectCard";
+import "../project-editorial.css";
 
 export default function CaseFilter({ cases, en=false }) {
   const all=en?"All":"Todos";
@@ -17,6 +18,6 @@ export default function CaseFilter({ cases, en=false }) {
       <button type="button" onClick={() => {setQuery("");setSelected(all);}} disabled={!query && selected === all}>{en?"Clear filters":"Limpar filtros"}</button>
     </div>
     <p className="filter-count" role="status">{visible.length} {en?(visible.length===1?"case study found":"case studies found"):(visible.length === 1 ? "estudo de caso encontrado" : "estudos de caso encontrados")}</p>
-    {visible.length ? <div className="grid">{visible.map(p => <ProjectCard key={p.slug} project={p} en={en}/>)}</div> : <p className="empty-state">{en?"No matching case studies. Try another technology or clear the filters.":"Nenhum estudo de caso corresponde à busca. Experimente outra tecnologia ou limpe os filtros."}</p>}
+    {visible.length ? <div className="grid editorial-catalog-grid" key={selected+"|"+term}>{visible.map(p => <CatalogProjectCard key={p.slug} project={p} en={en}/>)}</div> : <p className="empty-state">{en?"No matching case studies. Try another technology or clear the filters.":"Nenhum estudo de caso corresponde à busca. Experimente outra tecnologia ou limpe os filtros."}</p>}
   </div>;
 }
