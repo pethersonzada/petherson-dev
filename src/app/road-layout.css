@@ -69,7 +69,7 @@
  @media(prefers-reduced-motion:no-preference){
   .route-projects .project.route-stop{transition:transform 160ms ease}
   .route-projects .project.route-stop[data-stamped=true]{animation:cordel-stamp .42s cubic-bezier(.2,.7,.35,1) both!important}
-  @keyframes cordel-stamp{from{opacity:.72;transform:translateY(8px) rotate(-.4deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+  @keyframes cordel-stamp{from{opacity:.72;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
   @media(hover:hover){.route-projects .project.route-stop:hover{transform:translate(-2px,-2px)!important;box-shadow:4px 4px 0 var(--home-wine)}}
   .route-projects .project.route-stop:active{transform:translate(-1px,-1px)!important;box-shadow:3px 3px 0 var(--home-wine)}
  }
