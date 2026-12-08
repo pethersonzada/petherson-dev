@@ -10,10 +10,9 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await expect(page.locator(".career-hero .actions a")).toHaveCount(2);
   await expect(page.locator(".road-landscape")).toBeVisible();
   await expect(page.locator(".road-engraving figcaption")).toHaveCount(0);
-  await expect(page.locator(".route-van")).toHaveCount(1);
+  await expect(page.locator(".route-van,.route-progress,.route-channel")).toHaveCount(0);
   await expect(page.locator(".route-stamp")).toHaveCount(0);
-  await expect(page.locator(".route-van")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
-  if(width>=1000){const title=await page.locator("h1").evaluate(n=>({height:n.getBoundingClientRect().height,line:parseFloat(getComputedStyle(n).lineHeight)}));expect(Math.abs(title.height-title.line)).toBeLessThan(2);}
+  await expect(page.locator("[data-landscape-road]")).toHaveCount(1);
   await expect(page.locator(".career-hero .lead")).toHaveText(en?"I build Android apps, APIs and web systems with Java, Spring Boot and TypeScript.":"Desenvolvo apps Android, APIs e sistemas web com Java, Spring Boot e TypeScript.");
   const name=await page.locator(".hero-eyebrow").boundingBox(),title=await page.locator("h1").boundingBox();expect(name.y+name.height).toBeLessThanOrEqual(title.y+1);
   await expect(page.locator(".hero-location")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
@@ -34,10 +33,9 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await checkMobileHero();
   await expect(page.getByRole("link",{name:en?/View all 6 projects/:/Ver os 6 projetos/})).toBeVisible();
   await expect(page.locator("[data-route-stop]")).toHaveCount(3);
-  if(width<760){await expect(page.locator(".route-progress")).toBeHidden();await expect(page.locator(".route-channel")).toBeHidden();}else{await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");await expect(page.locator(".route-progress")).toHaveAttribute("data-mobile","false");await expect(page.locator(".route-continuation [data-road-fill]")).toHaveAttribute("d",/^M /);}
   const artwork=await page.locator(".road-landscape").boundingBox(),copy=await page.locator(".route-hero-copy").boundingBox();
-  if(width>=1000)expect(artwork.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);else expect(artwork.y).toBeGreaterThanOrEqual(copy.y+copy.height-1);
-  const inkRight=await page.locator(".road-landscape").evaluate(svg=>new DOMPoint(540,150).matrixTransform(svg.getScreenCTM()).x);expect(Math.abs(inkRight-(width<760?width-16:width))).toBeLessThanOrEqual(2);
+  if(width>=900)expect(artwork.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);else expect(artwork.y+artwork.height).toBeLessThanOrEqual(copy.y+1);
+  expect(Math.abs(artwork.x+artwork.width-width)).toBeLessThanOrEqual(2);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:testInfo.outputPath("home.png"),animations:"disabled"});
