@@ -1,0 +1,64 @@
+name: Baseline visual da home
+on:
+  push:
+    branches: [simplificar-home-recrutamento]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      REQUIRE_CHROMIUM: 1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 829a0ea65ae08b72a5fbf01fbe8e8118591d7954
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Capturar baseline
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3192 > /tmp/portfolio-server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import {mkdir,writeFile} from 'node:fs/promises';
+          import {setTimeout as delay} from 'node:timers/promises';
+          const base='http://127.0.0.1:3192';
+          for(let i=0;;i++){try{if((await fetch(base)).ok)break;}catch{}if(i===60)throw Error('Server not ready');await delay(1000);}
+          const out='home-baseline';
+          await mkdir(out,{recursive:true});
+          const browser=await chromium.launch();
+          const metrics=[];
+          try{
+            for(const width of [360,393,768,1440])for(const lang of ['pt','en'])for(const theme of ['light','dark']){
+              const context=await browser.newContext({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce'});
+              try{
+                const page=await context.newPage();
+                await page.goto(base+(lang==='en'?'/en':'/'),{waitUntil:'load'});
+                await page.evaluate(()=>document.fonts.ready);
+                await page.locator('html[data-theme="'+theme+'"]').waitFor({state:'attached'});
+                await page.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,40));}scrollTo(0,0);});
+                await page.evaluate(async()=>{await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
+                await page.evaluate(()=>document.fonts.ready);
+                const m=await page.evaluate(()=>({height:document.documentElement.scrollHeight,scrollWidth:document.documentElement.scrollWidth}));
+                metrics.push({width,lang,theme,...m});
+                await page.screenshot({path:out+'/'+lang+'-'+width+'-'+theme+'.png',fullPage:true,animations:'disabled'});
+              }finally{await context.close();}
+            }
+          }finally{await browser.close();await writeFile(out+'/metrics.json',JSON.stringify(metrics,null,2));console.log(JSON.stringify(metrics,null,2));}
+          JS
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: home-baseline
+          path: home-baseline/
+          if-no-files-found: error
+          retention-days: 14
