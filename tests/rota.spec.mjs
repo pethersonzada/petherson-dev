@@ -46,6 +46,7 @@ for(const [width,height] of [[1366,768],[390,844]])test("The van remains visible
  await page.emulateMedia({reducedMotion:"no-preference"});
  await page.goto("/");await page.evaluate(()=>document.fonts.ready);
  const van=page.locator(".route-van");await expect(van).toHaveCount(1);
+ if(width<760){await expect(van).toBeHidden();await expect(page.locator(".route-channel")).toBeHidden();await expect(page.locator(".road-landscape")).toBeVisible();await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await expect(page.locator("footer")).toBeInViewport();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);return;}
  await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
  const positions=[];
  for(const fraction of [0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1,.8,.6,.4,.2,0]){
@@ -85,8 +86,9 @@ for(const width of [360,390,430,1366])for(const lang of ["/","/en"])for(const co
  await expect(page.locator("#bevans")).toBeVisible();
  await page.evaluate(()=>document.fonts.ready);
  const head=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();
- expect(card.y-head.y-head.height).toBeGreaterThanOrEqual(width<760?20:32);
- if(width<760){const title=await page.locator(".route-index h2").boundingBox(),link=await page.locator(".route-index a").boundingBox();expect(link.y-title.y-title.height).toBeGreaterThanOrEqual(0);await expect(page.locator(".route-index a")).toHaveCSS("white-space","nowrap");}
+ expect(card.y-head.y-head.height).toBeGreaterThanOrEqual(width<760?16:24);
+ await expect(page.locator(".route-index a")).toHaveCount(0);
+ await expect(page.locator(".route-catalog-end a")).toHaveCount(1);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
 
@@ -95,6 +97,7 @@ for(const [width,height] of [[1366,768],[390,844],[360,800]])test("The route con
  await page.emulateMedia({reducedMotion:"no-preference"});
  await page.goto("/");await page.evaluate(()=>document.fonts.ready);
  const van=page.locator(".route-van");await expect(van).toHaveCount(1);
+ if(width<760){await expect(van).toBeHidden();await expect(page.locator(".route-channel")).toBeHidden();await expect(page.locator(".road-landscape")).toBeVisible();await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await expect(page.locator("footer")).toBeInViewport();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);return;}
  await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
  const coords=()=>van.evaluate(el=>({y:parseFloat(getComputedStyle(el).top),x:parseFloat(getComputedStyle(el).left)}));
  await page.evaluate(()=>{const r=document.querySelector('[data-route-stop="03"]').getBoundingClientRect();scrollTo(0,scrollY+r.top+80-innerHeight*.43);});
@@ -121,7 +124,7 @@ for(const [width,height] of [[1366,768],[390,844],[360,800]])test("The route con
 test("Home sections retain their full layout before scrolling",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/",{waitUntil:"domcontentloaded"});
- await expect(page.locator(".route-progress")).toHaveAttribute("data-ready","true");
+ await expect(page.locator(".route-progress")).toBeHidden();
  await page.evaluate(()=>document.fonts.ready);
  const sections=await page.locator(".hero.rota-home~section").evaluateAll(nodes=>nodes.map(node=>({id:node.id,visibility:getComputedStyle(node).contentVisibility||"visible"})));
  expect(sections.some(section=>section.id==="contato")).toBe(true);

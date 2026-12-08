@@ -1,7 +1,7 @@
 name: Validar portfólio
 on:
   push:
-    branches: [main, revisao-portfolio, simplificar-destaque-bevans]
+    branches: [main, revisao-portfolio, simplificar-destaque-bevans, simplificar-home-recrutamento]
   pull_request:
   workflow_dispatch:
 permissions:
