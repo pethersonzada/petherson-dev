@@ -32,7 +32,7 @@
  .editorial-hero.rota-home.career-hero .route-hero-copy{position:relative;z-index:3;width:auto;margin:0;padding:0 0 calc(var(--route-clearance) + var(--route-stroke-budget)/2);min-width:0}
  .editorial-hero.rota-home.career-hero h1{font-family:var(--type-title);font-size:clamp(2.25rem,4vw,4rem);font-weight:800;line-height:1.08;letter-spacing:-.045em;margin:8px 0 16px;max-width:100%;color:var(--ink)}
  .editorial-hero.rota-home .hero-eyebrow{font-size:.875rem;line-height:1.5;font-weight:650;letter-spacing:0;text-transform:none;color:var(--ink);margin:0;display:block}
- .editorial-hero.rota-home .hero-location{font-weight:500;color:var(--dim);display:inline;background:none}
+ .editorial-hero.rota-home .hero-location{font-weight:500;color:var(--dim);display:inline;width:auto;height:auto;background:none;box-shadow:none;white-space:normal}
  .editorial-hero.rota-home.career-hero .lead{font-size:1rem;line-height:1.5;max-width:60ch;margin:0;color:var(--dim)}
  .editorial-hero.rota-home .actions{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
  .editorial-hero.rota-home .actions .button{min-height:44px;padding:8px 16px}
@@ -80,7 +80,7 @@
  html:has(.rota-home) .contact h2{margin-bottom:16px}
  html:has(.rota-home) .contact .actions{display:flex;flex-wrap:wrap;gap:8px;margin:0;align-items:center}
  html:has(.rota-home) .contact .button{min-height:44px;padding:8px 16px;overflow-wrap:anywhere}
- footer.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:16px;border-top:0}
+ footer.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:16px;border:0}
  header.bar nav a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
  @media(max-width:999px){
   html:has(.rota-home){--route-art-height:clamp(64px,13vw,98px);--route-channel-width:40px;--route-channel-gap:8px;--route-van-width:22px}
@@ -91,7 +91,7 @@
  }
  @media(max-width:759px){
   html:has(.rota-home) main.wrap{display:block;width:calc(100% - 32px);max-width:none;margin-inline:auto;padding:0}
-  html:has(.rota-home) footer.wrap{width:calc(100% - 32px);margin-inline:auto}
+  html:has(.rota-home) footer.wrap{width:calc(100% - 32px);margin-inline:auto;display:flex;flex-wrap:nowrap;position:relative;visibility:visible}
   .route-channel,.editorial-hero.rota-home .route-progress{display:none}
   html:has(.rota-home) header.bar{padding-block:8px}
   .editorial-hero.rota-home.career-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 0 24px}
@@ -100,7 +100,7 @@
   .editorial-hero.rota-home.career-hero h1{font-size:clamp(2rem,8vw,2.75rem)}
   .editorial-hero.rota-home .actions{margin:16px 0 0;justify-content:flex-start;gap:8px}
   .editorial-hero.rota-home .actions .button{flex:0 1 auto;min-width:0;padding:8px 12px}
-  .editorial-hero.rota-home .route-profile-links{justify-content:flex-start}
+  .editorial-hero.rota-home .route-hero-copy :is(.actions,.route-profile-links){justify-content:flex-start}
   .editorial-hero.rota-home .road-landscape{height:64px;max-height:64px}
   .route-projects .route-index,.route-about h2{margin-bottom:16px}
   .route-projects .grid{grid-template-columns:minmax(0,1fr);gap:24px}

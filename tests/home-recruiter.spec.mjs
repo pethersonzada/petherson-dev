@@ -5,13 +5,14 @@ for(const en of [false,true])for(const width of [360,393])test("Compact mobile r
  const hero=page.locator(".career-hero"),header=page.locator("header.bar"),projects=page.locator("#projetos"),menu=header.locator(".quick-trigger");
  await expect(header.locator("nav")).toBeHidden();await expect(header.locator(".language-switch")).toBeHidden();await expect(header.locator(".theme-switch")).toBeHidden();
  const brand=await header.locator(".brand").boundingBox(),trigger=await menu.boundingBox();expect(Math.abs(brand.y+brand.height/2-trigger.y-trigger.height/2)).toBeLessThanOrEqual(2);expect(trigger.height).toBeGreaterThanOrEqual(44);
+ await expect(hero.locator(".actions")).toHaveCSS("justify-content","flex-start");await expect(hero.locator(".route-profile-links")).toHaveCSS("justify-content","flex-start");
  await expect(hero.locator(".actions a")).toHaveCount(2);await expect(hero.locator("a[download]")).toHaveCount(1);
  await expect(hero.locator(".route-profile-links a")).toHaveText(["GitHub","LinkedIn"]);await expect(hero.locator("a[href^='mailto:'],.copy-email-button,.hero-proof-line")).toHaveCount(0);
  await expect(projects.locator("h2")).toHaveText(en?"Projects":"Projetos");await expect(projects.locator("article")).toHaveCount(3);
  await expect(projects.locator("#bevans .project-status-line")).toHaveText(en?"Pilot in validation":"Piloto em validação");
  for(const card of await projects.locator("article").all()){await expect(card.locator("a")).toHaveCount(1);await expect(card.locator(".project-links a")).toHaveText(en?"View project":"Ver projeto");expect(await card.locator(".project-tags li").count()).toBeLessThanOrEqual(3);await expect(card.locator("figcaption")).toHaveCount(0);}
  await expect(projects.locator(".route-catalog-end a")).toHaveCount(1);
- await expect(page.locator("main a[href^='mailto:']")).toHaveCount(1);await expect(page.locator(".copy-email-button")).toHaveCount(1);await expect(page.locator(".home-skills li")).toHaveCount(10);await expect(page.locator("#trajetoria li")).toHaveCount(4);await expect(page.locator("footer a")).toHaveText("GitHub");
+ await expect(page.locator("main a[href^='mailto:']")).toHaveCount(1);await expect(page.locator(".copy-email-button")).toHaveCount(1);await expect(page.locator(".home-skills li")).toHaveCount(10);await expect(page.locator("#trajetoria li")).toHaveCount(4);await expect(page.locator("footer a")).toHaveText("GitHub");await expect(page.locator("footer")).toBeVisible();await page.locator("footer").scrollIntoViewIfNeeded();await expect(page.locator("footer")).toBeInViewport();
  await expect(page.locator(".route-progress")).toBeHidden();
  await menu.click();const dialog=page.locator(".quick-dialog");await expect(dialog).toBeVisible();
  await expect(dialog.locator(".quick-menu-links a")).toHaveCount(4);await expect(dialog.locator(".language-switch a")).toHaveCount(2);await expect(dialog.locator(".theme-switch")).toBeVisible();
