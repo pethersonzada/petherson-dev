@@ -2,7 +2,7 @@ import {chromium} from "playwright";
 import {mkdir,writeFile,readFile} from "node:fs/promises";
 import {setTimeout as delay} from "node:timers/promises";
 import assert from "node:assert/strict";
-const mode=process.argv[2],baseline=mode==="baseline",base="http://127.0.0.1:"+(baseline?3192:3193),out="project-editorial-preview";
+const mode=process.argv[2],baseline=mode==="baseline",homeOnly=process.argv.includes("--home-only"),base="http://127.0.0.1:"+(baseline?3192:3193),out="project-editorial-preview";
 const cases=["bevans","devproof","rm-control","marketplace-de-servicos","helpdesk-ti","face-recognition"];
 const routes=["catalog",...cases],metrics=[],differences=[];
 for(let i=0;;i++){try{if((await fetch(base)).ok)break;}catch{}if(i===90)throw Error("Server not ready");await delay(1000);}
@@ -23,6 +23,13 @@ async function shot(page,path){
  }finally{await style.evaluate(n=>n.remove());}
 }
 async function homeShot(page,path){
+ // The approved fonts use display:optional. Cold-load timing can select a
+ // fallback for one render even after fonts.ready. Warm both builds equally
+ // and reload before measuring, without changing any page stylesheet.
+ await page.evaluate(async()=>{await Promise.all([...document.fonts].map(f=>f.load().catch(()=>{})));});
+ await page.reload({waitUntil:"load"});await page.evaluate(()=>document.fonts.ready);
+ await page.evaluate(async()=>{for(const i of document.images)i.loading="eager";await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
+ await page.locator("footer").scrollIntoViewIfNeeded();await delay(100);await page.evaluate(()=>scrollTo({top:0,behavior:"instant"}));await delay(120);
  const {width,height,total}=await page.evaluate(()=>({width:innerWidth,height:innerHeight,total:document.documentElement.scrollHeight}));
  const frames=[];
  for(let y=0;y<total;y+=height){
@@ -59,6 +66,7 @@ try{
    metrics.push({mode,route:"home",lang,theme,...home});
    if(baseline)continue;
    differences.push({name,...await compare(page,out+"/baseline/home-"+name+".png",out+"/candidate/home-"+name+".png")});
+   if(homeOnly)continue;
    for(const route of routes){
     await open(page,prefix+"/projetos"+(route==="catalog"?"":"/"+route),theme);
     const m=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,cls:window.__cls,title:document.querySelector("h1")?.textContent,images:[...document.images].filter(n=>n.getBoundingClientRect().width>0).map(n=>({ok:n.complete&&n.naturalWidth>0,src:n.getAttribute("src")}))}));
@@ -68,7 +76,7 @@ try{
    }
   }finally{await context.close();}
  }
- if(!baseline){
+ if(!baseline&&!homeOnly){
   await record("catalog-mobile",393,700,"light",async page=>{
    await open(page,"/projetos","light");await delay(600);
    const select=page.locator(".case-filter select");await select.selectOption("Spring Boot");await delay(650);await page.locator(".case-filter button").click();await delay(500);
