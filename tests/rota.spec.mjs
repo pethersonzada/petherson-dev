@@ -20,6 +20,8 @@ test("Engraving motion respects reduced motion and does not change navigation",a
  await page.emulateMedia({reducedMotion:"reduce"});
  await expect.poll(()=>offset(sky)).toBe(0);await expect.poll(()=>offset(ground)).toBe(0);
  await page.goto("/projetos/devproof");await expect(page.locator(".rota-home")).toHaveCount(0);
+ await expect(page.locator(".rota-study.identity-devproof .case-product-preview")).toBeVisible();
+ await page.locator("#detalhes > summary").click();
  await expect(page.locator(".rota-study.identity-devproof .case-diagram")).toBeVisible();
 });
 

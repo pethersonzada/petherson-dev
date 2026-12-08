@@ -15,7 +15,28 @@ async function open(page,path,theme){
  await page.evaluate(async()=>{const images=[...document.images].filter(i=>i.getBoundingClientRect().width>0);for(const i of images)i.loading="eager";await Promise.all(images.map(i=>i.decode().catch(()=>{})));});
  await delay(180);
 }
-async function shot(page,path){await page.screenshot({path,fullPage:true,animations:"disabled"});}
+async function shot(page,path){
+ const style=await page.addStyleTag({content:"html[data-defer-paint] .project-editorial-case :is(#telas,.casebody){content-visibility:visible!important;contain-intrinsic-size:none!important}"});
+ try{
+  await page.evaluate(async()=>{for(const i of document.images){if(i.getBoundingClientRect().width>0)i.loading="eager";}await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().width>0).map(i=>i.decode().catch(()=>{})));});
+  await page.evaluate(()=>scrollTo(0,0));await delay(100);await page.screenshot({path,fullPage:true,animations:"disabled"});
+ }finally{await style.evaluate(n=>n.remove());}
+}
+async function homeShot(page,path){
+ const {width,height,total}=await page.evaluate(()=>({width:innerWidth,height:innerHeight,total:document.documentElement.scrollHeight}));
+ const frames=[];
+ for(let y=0;y<total;y+=height){
+  await page.evaluate(y=>scrollTo({top:y,behavior:"instant"}),y);await delay(90);
+  const top=await page.evaluate(()=>scrollY),buffer=await page.screenshot({animations:"disabled"});
+  frames.push({y,top,data:buffer.toString("base64")});
+ }
+ const result=await page.evaluate(async({width,height,total,frames})=>{
+  const canvas=document.createElement("canvas");canvas.width=width;canvas.height=total;const ctx=canvas.getContext("2d");
+  for(const f of frames){const img=new Image();img.src="data:image/png;base64,"+f.data;await img.decode();const offset=f.y-f.top,count=Math.min(height-offset,total-f.y);ctx.drawImage(img,0,offset,width,count,0,f.y,width,count);}
+  return canvas.toDataURL("image/png").split(",")[1];
+ },{width,height,total,frames});
+ await writeFile(path,Buffer.from(result,"base64"));await page.evaluate(()=>scrollTo({top:0,behavior:"instant"}));
+}
 async function compare(page,a,b){
  const [before,after]=await Promise.all([readFile(a),readFile(b)]);
  if(before.equals(after))return {pixels:0,ratio:0};
@@ -33,7 +54,7 @@ try{
   try{
    await context.addInitScript(()=>{window.__cls=0;new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__cls+=e.value;}).observe({type:"layout-shift",buffered:true});});
    const page=await context.newPage(),prefix=lang==="en"?"/en":"",name=lang+"-"+width+"-"+theme;
-   await open(page,prefix||"/",theme);await shot(page,out+"/"+mode+"/home-"+name+".png");
+   await open(page,prefix||"/",theme);await homeShot(page,out+"/"+mode+"/home-"+name+".png");
    const home=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,cls:window.__cls}));
    metrics.push({mode,route:"home",lang,theme,...home});
    if(baseline)continue;
@@ -68,7 +89,7 @@ try{
    await scrollTo(page,"#detalhes");await page.locator("#detalhes summary").first().click();await page.locator(".architecture-controls button").last().waitFor();await scrollTo(page,"#arquitetura");await page.locator(".architecture-controls button").last().click();await delay(650);await scrollTo(page,".editorial-next-project");
   });
   // Client-side navigation must not leak internal styles onto the home.
-  const context=await browser.newContext({viewport:{width:393,height:700},colorScheme:"light",reducedMotion:"reduce"});try{const page=await context.newPage();await open(page,"/projetos","light");await page.locator(".editorial-catalog-card a").first().click();await page.locator(".case-product-preview").waitFor();await page.locator(".case-breadcrumb").click();await page.locator(".editorial-catalog-grid").waitFor();await page.locator(".project-editorial-catalog>a").first().click();await page.locator(".rota-home").waitFor();await page.evaluate(()=>document.fonts.ready);await page.evaluate(async()=>{for(const i of document.images)i.loading="eager";await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});await delay(200);await shot(page,out+"/candidate/home-return-393-light.png");differences.push({name:"home-return-393-light",...await compare(page,out+"/baseline/home-pt-393-light.png",out+"/candidate/home-return-393-light.png")});}finally{await context.close();}
+  const context=await browser.newContext({viewport:{width:393,height:700},colorScheme:"light",reducedMotion:"reduce"});try{const page=await context.newPage();await open(page,"/projetos","light");await page.locator(".editorial-catalog-card a").first().click();await page.locator(".case-product-preview").waitFor();await page.locator(".case-breadcrumb").click();await page.locator(".editorial-catalog-grid").waitFor();await page.locator(".project-editorial-catalog>a").first().click();await page.locator(".rota-home").waitFor();await page.evaluate(()=>document.fonts.ready);await page.evaluate(async()=>{for(const i of document.images)i.loading="eager";await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});await delay(200);await homeShot(page,out+"/candidate/home-return-393-light.png");differences.push({name:"home-return-393-light",...await compare(page,out+"/baseline/home-pt-393-light.png",out+"/candidate/home-return-393-light.png")});}finally{await context.close();}
  }
 }finally{await browser.close();await writeFile(out+"/"+mode+"/metrics.json",JSON.stringify(metrics,null,2));if(!baseline){await writeFile(out+"/home-comparison.json",JSON.stringify(differences,null,2));console.log("HOME_COMPARISON "+JSON.stringify(differences));console.log("VISUAL_SUMMARY "+JSON.stringify({pages:metrics.length,overflow:metrics.filter(m=>m.width<m.scrollWidth).map(({route,lang,theme,width})=>({route,lang,theme,width})),missingImages:metrics.flatMap(m=>(m.images??[]).filter(i=>!i.ok).map(i=>({route:m.route,src:i.src}))),cls:metrics.filter(m=>m.cls>0).map(({route,lang,theme,width,cls})=>({route,lang,theme,width,cls}))}));}}
 assert.ok(metrics.every(m=>m.scrollWidth<=m.width),"Horizontal overflow");
