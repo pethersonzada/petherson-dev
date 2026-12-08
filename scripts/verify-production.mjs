@@ -16,6 +16,21 @@ try{
    for(const [lang,path] of [["pt","/"],["en","/en/"]]){
     const page=await context.newPage(),response=await page.goto(origin+path,{waitUntil:"load"});
     assert.equal(response.status(),200);
+    if(viewport.width<760){
+     await page.locator(".route-progress").waitFor({state:"hidden"});
+     await page.locator(".route-channel").waitFor({state:"hidden"});
+     await page.locator(".road-landscape").waitFor({state:"visible"});
+     await page.evaluate(()=>document.fonts.ready);
+     const prefix=lang+"-"+viewport.width;
+     for(const [progress,name] of [[0,"hero"],[.5,"midpoint"],[1,"footer"]]){
+      await page.evaluate(f=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f),progress);
+      const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,roadHidden:getComputedStyle(document.querySelector(".route-progress")).display==="none",mainWidth:document.querySelector("main").getBoundingClientRect().width}));
+      assert.equal(geometry.overflow,false);assert.equal(geometry.roadHidden,true);assert.ok(geometry.mainWidth>=viewport.width-32);
+      results.push({lang,viewport,progress,...geometry});await page.screenshot({path:dir+"/"+prefix+"-"+name+".png",animations:"disabled"});
+     }
+     console.log("HTTP 200, SHA "+expected+", layout móvel aprovado: "+path+" "+viewport.width);
+     await page.close();continue;
+    }
     await page.locator(".route-progress[data-ready='true']").waitFor({timeout:30000});
     await page.evaluate(()=>document.fonts.ready);
     const prefix=lang+"-"+viewport.width;

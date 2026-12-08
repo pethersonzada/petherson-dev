@@ -4,13 +4,22 @@ const dir=process.env.VISUAL_DIR,base="http://127.0.0.1:3193";
 const browser=await chromium.launch({headless:true});
 const results=[];
 try{
- for(const width of [375,768,1366,1440])for(const lang of ["pt","en"])for(const theme of ["light","dark"]){
+ for(const width of [360,393,768,1366,1440])for(const lang of ["pt","en"])for(const theme of ["light","dark"]){
   const viewport={width,height:768},folder=dir+"/"+width+"-"+lang+"-"+theme;
   await mkdir(folder,{recursive:true});
   const ctx=await browser.newContext({viewport,deviceScaleFactor:2,colorScheme:theme,reducedMotion:"no-preference"});
   try{
    const page=await ctx.newPage();await page.goto(base+(lang==="en"?"/en":"/"));await page.evaluate(()=>document.fonts.ready);
    const road=page.locator(".route-progress"),van=page.locator(".route-van");
+   if(width<760){
+    await road.waitFor({state:"hidden"});await page.locator(".route-channel").waitFor({state:"hidden"});await page.locator(".road-landscape").waitFor({state:"visible"});
+    await page.screenshot({path:folder+"/01-hero.png",animations:"disabled"});
+    await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
+    await page.screenshot({path:folder+"/08-footer.png",animations:"disabled"});
+    const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,roadHidden:getComputedStyle(document.querySelector(".route-progress")).display==="none",mainWidth:document.querySelector("main").getBoundingClientRect().width}));
+    if(layout.overflow||!layout.roadHidden||layout.mainWidth<width-32)throw Error("Mobile layout invalid");
+    results.push({width,lang,theme,...layout});continue;
+   }
    await road.waitFor({state:"attached"});await page.waitForFunction(()=>document.querySelector(".route-progress")?.dataset.ready==="true",{timeout:30000});
    const snapshot=async name=>page.screenshot({path:folder+"/"+name+".png",animations:"disabled"});
    const crop=async(name,x,y,w,h)=>{
@@ -32,7 +41,7 @@ try{
     const approach=samples.filter(p=>p.d>=join.d&&p.y<innerHeight&&p.x>=rail);
     const closest=x=>approach.length?approach.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a):join;
     const horizontal=closest((seam.x+rail)/2),curve=closest(rail+Math.min(14,(seam.x-rail)/5));
-    const contact=document.querySelector(".hero-contact")?.getBoundingClientRect(),divider=document.querySelector(".route-index")?.getBoundingClientRect(),title=document.querySelector("#flagship-title")?.getBoundingClientRect(),vb=document.querySelector(".route-van").getBoundingClientRect(),stroke=Number(edge.dataset.roadWidth)||parseFloat(getComputedStyle(edge).strokeWidth);
+    const contact=document.querySelector(".route-profile-links")?.getBoundingClientRect(),divider=document.querySelector(".route-index")?.getBoundingClientRect(),title=document.querySelector("#flagship-title")?.getBoundingClientRect(),vb=document.querySelector(".route-van").getBoundingClientRect(),stroke=Number(edge.dataset.roadWidth)||parseFloat(getComputedStyle(edge).strokeWidth);
     return {seam,horizontal,curve,rail,length:len,stroke,vanWidth:vb.width,vanHeight:vb.height,van:{x:vb.x+vb.width/2,y:vb.y+vb.height/2},clearanceContact:contact?horizontal.y-stroke/2-contact.bottom:null,clearanceDivider:divider?divider.top-horizontal.y-stroke/2:null,titleBottom:title?.bottom,overflow:document.documentElement.scrollWidth>innerWidth,theme:document.documentElement.dataset.theme??null};
    });
    await snapshot("01-hero");
