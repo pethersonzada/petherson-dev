@@ -24,7 +24,7 @@ try {
           await page.addInitScript(lang => localStorage.setItem("portfolio:language", lang), locale === "en" ? "en" : "pt-BR");
           await page.goto(base + (locale === "en" ? "/en" : "") + suffix, { waitUntil: "load" });
           await page.evaluate(() => document.fonts.ready);
-          if(name==="home"){if(width<760)await page.locator(".route-progress").waitFor({state:"hidden"});else await page.locator(".route-progress[data-ready=true]").waitFor({state:"attached"});}
+          if(name==="home"){await page.locator(".road-landscape").waitFor({state:"visible"});if(await page.locator(".route-progress,.route-channel,.route-van").count())throw Error("Obsolete road present");}
           const result = await page.evaluate(() => ({
             url: location.pathname, width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth, documentHeight: document.documentElement.scrollHeight,
             title: document.querySelector("h1")?.textContent,

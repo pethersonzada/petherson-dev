@@ -167,7 +167,7 @@ test("Home apresenta perfil e projeto principal com links funcionais", async ({ 
   await expect(page.locator(".route-profile-links a").first()).toHaveAttribute("href", "https://github.com/pethersonzada");
   await expect(page.locator(".flagship")).toContainText("BeVans");
   await expect(page.getByRole("link", { name: "Ver projeto BeVans" })).toHaveAttribute("href", "/projetos/bevans");
-  await expect(page.locator(".home-skills li")).toHaveCount(10);
+  await expect(page.locator("p.home-skills")).toHaveCount(1);expect((await page.locator(".home-skills").innerText()).split(" · ")).toHaveLength(10);
 });
 
 test("Tipografia editorial usa famílias distintas com fontes carregadas", async ({page}) => {
