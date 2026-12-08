@@ -1,7 +1,14 @@
-import Link from "next/link";
 export default function Trajectory({en=false}){
- const education=en?[["2022 to 2024","Computer Networks technician","ETE Maria José Vasconcelos","Technical high school education in networking and infrastructure."],["2025 to present","Systems Analysis and Development","UNINASSAU Caruaru","Degree in progress."]]:[["2022 a 2024","Técnico em Redes de Computadores","ETE Maria José Vasconcelos","Formação técnica integrada ao ensino médio, com base em redes e infraestrutura."],["2025 até o presente","Análise e Desenvolvimento de Sistemas","UNINASSAU Caruaru","Graduação em andamento."]];
- const experience=en?[["2026 to present","Apprentice · receiving department","Novo Atacarejo","Invoice verification, ticket follow-up and receiving documentation."],["Sep 9 to Oct 9, 2026","IT support coverage · 30 days","Novo Atacarejo, Bezerros","On-site technical support at the checkout area, equipment maintenance, barcode readers and local network."]]:[["2026 até o presente","Jovem Aprendiz · Recebimento de Mercadorias","Novo Atacarejo","Conferência de notas fiscais, acompanhamento de chamados e organização de documentos de recebimento."],["09/09/2026 a 09/10/2026","Cobertura em TI · 30 dias","Novo Atacarejo, unidade de Bezerros","Suporte técnico presencial na frente de loja, manutenção de equipamentos, leitores de código de barras e rede local."]];
- const groups=[[en?"Education":"Formação",education],[en?"Experience":"Experiência",experience]];
- return <div id="trajetoria" className="trajectory" aria-labelledby="trajectory-title"><h3 id="trajectory-title">{en?"Education, experience and projects":"Formação, experiência e projetos"}</h3>{groups.map(([heading,entries])=><div key={heading}><h4>{heading}</h4><ol className="timeline">{entries.map(([date,title,place,description])=><li key={title}><span className="timeline-date">{date}</span><div><h5>{title}</h5><p className="timeline-place">{place}</p><p>{description}</p></div></li>)}</ol></div>)}<div><h4>{en?"Projects":"Projetos"}</h4><p>{en?"Academic and personal software projects are documented separately, with source code and verification.":"Projetos acadêmicos e pessoais de software documentados separadamente, com código e verificação."}</p><Link prefetch={false} className="textlink" href={(en?"/en":"")+"/projetos"}>{en?"Explore case studies":"Conhecer estudos de caso"} →</Link></div></div>;
+ const entries=en?[
+  ["2022–2024","Computer Networks technician","ETE Maria José Vasconcelos"],
+  ["2025–present","Systems Analysis and Development","UNINASSAU Caruaru"],
+  ["2026–present","Apprentice · receiving department","Novo Atacarejo"],
+  ["Sep 9–Oct 9, 2026","IT support coverage · 30 days","Novo Atacarejo, Bezerros"]
+ ]:[
+  ["2022–2024","Técnico em Redes de Computadores","ETE Maria José Vasconcelos"],
+  ["2025–atual","Análise e Desenvolvimento de Sistemas","UNINASSAU Caruaru"],
+  ["2026–atual","Jovem Aprendiz · Recebimento de Mercadorias","Novo Atacarejo"],
+  ["09/09–09/10/2026","Cobertura em TI · 30 dias","Novo Atacarejo, Bezerros"]
+ ];
+ return <div id="trajetoria" className="trajectory" aria-labelledby="trajectory-title"><h3 id="trajectory-title">{en?"Timeline":"Trajetória"}</h3><ol className="timeline">{entries.map(([date,title,place])=><li key={title}><span className="timeline-date">{date}</span><span><strong>{title}</strong> · {place}</span></li>)}</ol></div>;
 }

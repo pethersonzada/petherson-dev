@@ -1,47 +1,41 @@
-import {existsSync} from "node:fs";
-import {join} from "node:path";
 import Link from "next/link";
-import Image from "./StaticImage";
-import PortraitImage from "next/image";
-import CopyEmail from "./CopyEmail";
-import { CONTACT_EMAIL } from "../data/contact.mjs";
-import { assetPath } from "../data/assetPath";
 import ResumeDownload from "./ResumeDownload";
 import {ProjectCard} from "./Projects";
 import Trajectory from "./Trajectory";
-import {caseImage} from "../data/caseImages";
 import {origin} from "../data/site";
 import {RoadEngraving} from "./RoadArtwork";
 import RoadProgress from "./RoadProgress";
+
+const featured=["bevans","devproof","marketplace-de-servicos"];
+const skills=["Java","Spring Boot","TypeScript","React","React Native","Next.js","PostgreSQL","Git","Docker","Playwright"];
+
 export default function PortfolioHome({projects,en=false}){
- const prefix=en?"/en":"",caseURL=prefix+"/projetos/bevans";
- const photo=existsSync(join(process.cwd(),"public","profile.jpg"));
+ const prefix=en?"/en":"";
  const schema={"@context":"https://schema.org","@type":"Person","@id":origin+"/#person",name:"Miguel Petherson Silva",jobTitle:en?"Junior full-stack developer":"Desenvolvedor Full Stack Júnior",url:origin,sameAs:["https://github.com/pethersonzada","https://www.linkedin.com/in/pethersonzada"]};
  return <>
- <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
- <section className="hero career-hero rota-home editorial-hero"><div className="route-hero-copy">
- <p className="kicker hero-eyebrow">{en?"Junior Full-Stack Developer":"Desenvolvedor Full Stack Júnior"} <span className="hero-location">• {en?"Pernambuco, Brazil":"Pernambuco, Brasil"}</span></p>
- <h1>Miguel Petherson</h1>
- <p className="lead">{en?"I build web, mobile, and API applications with Java, Spring Boot, and TypeScript focused on real business rules and automated testing.":"Construo aplicações web, mobile e APIs em Java, Spring Boot e TypeScript com foco em regras de negócio reais e testes automatizados."}</p>
- <div className="actions"><Link prefetch={false} className="button primary" href={caseURL}>{en?"View BeVans":"Ver BeVans"}</Link><ResumeDownload en={en} compact/></div>
- <p className="hero-proof-line">{projects.length} {en?"case studies · E2E in 3 browsers":"projetos · E2E em 3 navegadores"}</p>
- <div className="route-profile-links profile-card"><span className="sr-only">Miguel Petherson</span><a data-evento="github_click" href="https://github.com/pethersonzada">GitHub ↗</a><a data-evento="linkedin_click" href="https://www.linkedin.com/in/pethersonzada/">LinkedIn ↗</a><Link prefetch={false} className="textlink resume-secondary" href={prefix+"/curriculo"}>{en?"View Resume":"Ver currículo"}</Link></div>
- <div className="hero-contact"><a data-evento="email_click" href={"mailto:"+CONTACT_EMAIL}>{CONTACT_EMAIL}</a><CopyEmail en={en} compact/></div>
- </div><aside className="career-profile route-engraving-panel" aria-label={en?"Miguel Petherson profile":"Perfil de Miguel Petherson"}>
- <figure className="road-engraving" aria-hidden="true"><RoadEngraving/></figure>
- {photo&&<div className="route-portrait"><PortraitImage src={assetPath("/profile.jpg")} alt="Miguel Petherson" width={240} height={240} sizes="(max-width:760px) 64px, 96px" loading="lazy"/></div>}
- </aside><RoadProgress/></section>
- <div className="route-channel" aria-hidden="true"/>
- <div className="route-index editorial-project-index"><h2>{en?"Featured projects":"Projetos em destaque"}</h2><Link prefetch={false} href={prefix+"/projetos"}>{en?"Full catalog":"Catálogo completo"}&nbsp;→</Link></div>
- <section className="flagship career-flagship route-bevans identity-bevans" id="bevans" aria-labelledby="flagship-title" data-route-stop="01"><div className="flagship-copy"><p className="kicker">{en?"01 / Main project":"01 / Projeto principal"}</p><h2 id="flagship-title">BeVans</h2><p className="lead">{en?"University transportation by van":"Transporte universitário por vans"}</p><p>{en?"I created BeVans and built its Android app, Spring Boot API and web dashboard. Students confirm their trips, and drivers manage attendance and routes.":"Criei o BeVans e desenvolvi o app Android, a API em Spring Boot e o painel web. Os estudantes confirmam a ida e a volta, e o motorista organiza os embarques e as rotas."}</p><p className="flagship-evidence">{en?"How it was verified: API and PostgreSQL tests passed.":"Como foi verificado: testes de API e PostgreSQL aprovados."}</p><p className="project-current-state">{en?"Current stage: pilot in a validation environment. Next step: field GPS testing.":"Estágio atual: piloto em ambiente de validação. Próximo passo: testes de GPS em campo."}</p><ul className="route-tech" aria-label={en?"Technologies":"Tecnologias"}>{["React Native","Spring Boot","PostgreSQL","Next.js"].map(t=><li key={t}>{t}</li>)}</ul><div className="actions"><Link prefetch={false} className="button primary" href={caseURL}>{en?"Explore project":"Explorar o projeto"} →</Link><a className="textlink" data-evento="demo_click" href="https://bevans-webapp.vercel.app/">{en?"Visit platform":"Visitar plataforma"} ↗</a></div></div>
- <Link prefetch={false} className="feature bevans-showcase" href={caseURL}>
- <div className="bevans-showcase-header">{en?"Android app":"Aplicativo Android"}</div>
- <div className="devices bevans-stage">
-  <figure className="bevans-device bevans-device-home"><Image {...caseImage("bevans-painel-atual",true)} sizes="(max-width:760px) calc(50vw - 70px), (max-width:1100px) 22vw, 240px" alt={en?"Driver dashboard in the Android app":"Painel do motorista no app Android"}/><figcaption className="bevans-device-label">{en?"Driver dashboard":"Painel do motorista"}</figcaption></figure>
-  <figure className="bevans-device bevans-device-map"><Image {...caseImage("bevans-rota-clara",true)} sizes="(max-width:760px) calc(50vw - 70px), (max-width:1100px) 22vw, 240px" alt={en?"GPS navigation and route in the Android app":"Navegação GPS e percurso no app Android"}/><figcaption className="bevans-device-label">{en?"GPS navigation":"Navegação GPS"}</figcaption></figure>
- </div>
- <p className="bevans-showcase-note">{en?"Test screenshots · personal details replaced with sample data.":"Capturas do ambiente de teste · dados pessoais substituídos por exemplos."}</p></Link></section>
- <section id="projetos" className="route-projects"><h2 className="route-section-title">{en?"Other featured projects":"Mais projetos em destaque"}</h2><div className="grid">{projects.filter(p=>["devproof","marketplace-de-servicos"].includes(p.slug)).map(p=><ProjectCard key={p.slug} project={p} en={en} route/>)}</div><div className="route-catalog-end"><p>{en?"Explore all six case studies, including RM Control, Face Recognition and HelpDesk TI.":"Conheça os seis estudos de caso, incluindo RM Control, Face Recognition e HelpDesk TI."}</p><Link className="button" prefetch={false} href={prefix+"/projetos"}>{en?"Browse all six cases":"Ver os 6 estudos de caso"} →</Link></div></section>
- <section id="sobre" className="route-about"><p className="kicker">{en?"Education and experience":"Formação e experiência"}</p><h2>{en?"About me":"Sobre mim"}</h2><p className="lead">{en?"I study Systems Analysis and Development at UNINASSAU Caruaru and work as an apprentice in receiving at Novo Atacarejo, including a 30-day IT support assignment in Bezerros. Working with operational records and tickets reinforces attention to process, consistency and software reliability.":"Curso Análise e Desenvolvimento de Sistemas na UNINASSAU Caruaru e trabalho como Jovem Aprendiz no Recebimento de Mercadorias do Novo Atacarejo, com 30 dias de cobertura em TI na unidade de Bezerros. A rotina de documentos e chamados reforça minha atenção a processos, consistência e confiabilidade de sistemas."}</p><div className="skill-grid"><article><h3>{en?"Frequent use":"Uso frequente"}</h3><p>TypeScript · JavaScript · React · Next.js · React Native (Expo) · Java · Spring Boot · PostgreSQL · Git · GitHub Actions · Docker</p></article><article><h3>{en?"Applied in projects":"Aplicado em projetos"}</h3><p>Python (OpenCV, MediaPipe, Pandas) · Firebase · Supabase · Mapbox · Oracle Cloud</p></article><article><h3>{en?"Applied in projects: testing and delivery":"Aplicado em projetos: testes e entrega"}</h3><p>Playwright · JUnit · pytest · Vitest</p><small>{en?"Verified in dependencies and workflows.":"Verificados nas dependências e nos workflows."}</small></article></div><Trajectory en={en}/></section>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
+  <section className="hero career-hero rota-home editorial-hero">
+   <div className="route-hero-copy">
+    <p className="kicker hero-eyebrow">{en?"Junior Full-Stack Developer":"Desenvolvedor Full Stack Júnior"} <span className="hero-location">• {en?"Pernambuco, Brazil":"Pernambuco, Brasil"}</span></p>
+    <h1>Miguel Petherson</h1>
+    <p className="lead">{en?"I build Android apps, APIs and web systems with Java, Spring Boot and TypeScript.":"Desenvolvo apps Android, APIs e sistemas web com Java, Spring Boot e TypeScript."}</p>
+    <div className="actions"><Link prefetch={false} className="button primary" href="#projetos">{en?"View projects":"Ver projetos"}</Link><ResumeDownload en={en} compact/></div>
+    <div className="route-profile-links"><a data-evento="github_click" href="https://github.com/pethersonzada">GitHub</a><a data-evento="linkedin_click" href="https://www.linkedin.com/in/pethersonzada/">LinkedIn</a></div>
+   </div>
+   <div className="career-profile route-engraving-panel" aria-hidden="true"><figure className="road-engraving"><RoadEngraving/></figure></div>
+   <RoadProgress/>
+  </section>
+  <div className="route-channel" aria-hidden="true"/>
+  <section id="projetos" className="route-projects" aria-labelledby="projects-title">
+   <h2 id="projects-title" className="route-index">{en?"Projects":"Projetos"}</h2>
+   <div className="grid">{featured.map(slug=>projects.find(p=>p.slug===slug)).filter(Boolean).map(p=><ProjectCard key={p.slug} project={p} en={en} route/>)}</div>
+   <div className="route-catalog-end"><Link className="textlink" prefetch={false} href={prefix+"/projetos"}>{en?"View all 6 projects":"Ver os 6 projetos"}</Link></div>
+  </section>
+  <section id="sobre" className="route-about">
+   <h2>{en?"About me":"Sobre mim"}</h2>
+   <p>{en?"I study Systems Analysis and Development at UNINASSAU Caruaru. I work as an apprentice at Novo Atacarejo. I covered IT support for 30 days in Bezerros.":"Estudo Análise e Desenvolvimento de Sistemas na UNINASSAU Caruaru. Trabalho como Jovem Aprendiz no Novo Atacarejo. Fiz 30 dias de cobertura em TI em Bezerros."}</p>
+   <ul className="home-skills" aria-label={en?"Technologies":"Tecnologias"}>{skills.map(t=><li key={t}>{t}</li>)}</ul>
+   <Trajectory en={en}/>
+  </section>
  </>;
 }
