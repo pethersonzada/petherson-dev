@@ -38,7 +38,7 @@ test("Six cases have distinct visual accents and retain their own screenshots",a
 for(const [width,height] of [[1366,768],[390,844]])test("Projects stamp once without hiding content "+width,async({page})=>{
  await page.setViewportSize({width,height});await page.emulateMedia({reducedMotion:"no-preference"});await page.goto("/");
  const cards=page.locator(".route-projects article");await expect(cards).toHaveCount(3);
- for(const card of await cards.all()){await card.scrollIntoViewIfNeeded();await expect(card).toHaveAttribute("data-stamped","true");await expect(card.locator("a")).toBeVisible();}
+ for(const card of await cards.all()){await card.scrollIntoViewIfNeeded();await expect(card).toHaveAttribute("data-stamped","true");await expect(card).toHaveCSS("animation-name","cordel-stamp");await expect(card.locator("a")).toBeVisible();}
  await page.evaluate(()=>scrollTo(0,0));for(const card of await cards.all())await expect(card).toHaveAttribute("data-stamped","true");
  await page.emulateMedia({reducedMotion:"reduce"});for(const card of await cards.all())await expect(card).toHaveCSS("animation-name","none");
 });
