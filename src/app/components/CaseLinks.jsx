@@ -1,0 +1,30 @@
+import {caseTechnologies,technologyGroups} from "../data/caseTechnologies.mjs";
+const components={
+ "bevans-frontend":["Android","React Native · Expo · TypeScript"],
+ "bevans-backend":["Backend","Java 21 · Spring Boot 3.3.0"],
+ "bevans-webapp":["Web","Next.js · JavaScript"],
+ "bevans-agente":["Agente de suporte / Support agent","Python · FastAPI · Streamlit"],
+ devproof:["DevProof","Next.js · TypeScript"],
+ "rm-control-frontend":["Frontend","React · TypeScript"],
+ "rm-control-backend":["Backend","Python · FastAPI"],
+ "marketplace-services":["Marketplace","Next.js · TypeScript · Prisma"],
+ "helpdesk-ti":["HelpDesk TI","Python · FastAPI · Docker Compose"],
+ "face-recognition-desktop":["Desktop","Python · Tkinter · OpenCV"],
+ "face-recognition-frontend":["Web","Next.js · JavaScript"],
+ "face-recognition-backend":["Backend","Python · FastAPI"]
+};
+const labelFor=(repo,en)=>{const label=components[repo]?.[0]??repo;return label.includes(" / ")?label.split(" / ")[en?1:0]:label;};
+const classify=([label,url])=>{const u=new URL(url),parts=u.pathname.split("/").filter(Boolean),github=u.hostname==="github.com";return {label,url,repo:github?parts[1]:null,kind:!github?"app":parts.length===2?"source":parts[2]==="actions"?/build|apk/i.test(label)?"build":"evidence":"docs"};};
+const anchor=(item,extra={})=><a href={item.url} data-evento={item.kind==="app"?"demo_click":"github_click"} {...extra}>{item.label} <span aria-hidden="true">↗</span></a>;
+export default function CaseLinks({project,en=false}){
+ const links=project.links.map(classify),apps=links.filter(l=>l.kind==="app"),sources=links.filter(l=>l.kind==="source"),records=links.filter(l=>l.kind!=="app"&&l.kind!=="source"),repos=[...new Set(records.map(l=>l.repo))];
+ return <section id="codigo"><h2>{en?"Source and demonstration":"Código e demonstração"}</h2>
+  {apps.length>0&&<div className="case-application"><p className="kicker">{en?"Application":"Aplicação"}</p>{apps.map((item,i)=><div key={item.url}>{anchor(item,{className:i===0?"case-primary-action":"textlink"})}<small>{new URL(item.url).hostname}</small></div>)}</div>}
+  <div className="case-source-list"><h3>{en?"Source code":"Código-fonte"}</h3>{sources.map(item=><a className="case-source-row" key={item.url} href={item.url} data-evento="github_click" title={item.label}><div><strong>{labelFor(item.repo,en)}</strong><small>{components[item.repo]?.[1]??caseTechnologies[project.slug]?.summary.join(" · ")}</small></div><span className="source-destination"><span>{item.repo}</span><span aria-hidden="true">↗</span></span></a>)}</div>
+  {records.length>0&&<details className="case-evidence"><summary>{en?"Evidence, builds and documentation":"Evidências, builds e documentação"} <span>{records.length}</span></summary>{repos.map(repo=><div className="evidence-component" key={repo}><h4>{labelFor(repo,en)}</h4>{["evidence","build","docs"].map(kind=>{const items=records.filter(l=>l.repo===repo&&l.kind===kind);return items.length>0&&<div key={kind}><p className="kicker">{kind==="build"?"Builds":kind==="docs"?(en?"Documentation":"Documentação"):(en?"Tests and verification":"Testes e verificações")}</p>{items.map(item=><div key={item.url}>{anchor(item,{className:"textlink"})}</div>)}</div>;})}</div>)}</details>}
+ </section>;
+}
+export function FullTechnologyStack({slug,en=false}){
+ const data=caseTechnologies[slug];if(!data)return null;
+ return <ul className="case-technology-inventory">{Object.keys(technologyGroups).filter(group=>data[group].length).map(group=><li key={group}><strong>{technologyGroups[group][en?1:0]}: </strong>{data[group].join(" · ")}</li>)}</ul>;
+}

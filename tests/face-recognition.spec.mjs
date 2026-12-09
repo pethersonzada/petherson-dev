@@ -23,7 +23,7 @@ for(const en of [false,true]){
   expect(screenshot.headers()["content-type"]).toContain("image/jpeg");
   expect((await screenshot.body()).length).toBeGreaterThan(12000);
   await expect(page.locator("#telas img").first()).toHaveAttribute("alt",en?/Face Recognition landing page in the visual review/:/landing page do Face Recognition na revisão visual/);
-  await expect(page.locator("#telas .gallery-trigger")).toHaveCount(3);
+  await expect(page.locator("#telas .case-thumb")).toHaveCount(3);
   for(const file of ["face-recognition-desktop","face-recognition-pessoas"]){const image=await request.get("/cases/"+file+".jpg");expect(image.status()).toBe(200);expect(image.headers()["content-type"]).toContain("image/jpeg");expect((await image.body()).length).toBeGreaterThan(12000);}
   for(const width of [1280,390,360]){
    await page.setViewportSize({width,height:850});
