@@ -60,6 +60,7 @@ test("Catálogo, filtro e retorno ao case", async ({ page }) => {
   await page.getByRole("link", { name: "Ver os 6 projetos" }).click();
   await expect(page).toHaveURL(/\/projetos$/);
   await expect(page.locator("h1")).toHaveText("Projetos");
+  await page.locator(".secondary-projects summary").click();
   await page.getByRole("button", { name: "Automação" }).click();
   await expect(page.locator(".catalog-browser").getByRole("status")).toHaveText("2 projetos");
   await page.getByRole("link", { name: "Ver case BeVans" }).click();

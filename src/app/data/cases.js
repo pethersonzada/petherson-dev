@@ -29,7 +29,7 @@ const originalCases = [
   ],
   [
     "Evidências e testes",
-    "563 testes automatizados aprovados no backend, incluindo integração com PostgreSQL (412 execuções na suíte principal e 151 na suíte de integração, sem falhas ou testes ignorados). Testei a criação de turma e a mesma viagem em dois emuladores Android."
+    "1615 execuções de testes aprovadas no backend em 08/12/2026: 1.154 na suíte principal e 461 na integração PostgreSQL, sem falhas, erros ou testes ignorados. O app Android aprovou 748 testes e gerou o APK de prévia. O contrato de navegação entre backend e frontend passou em CI. Na web, 151 testes e 43 cenários de navegador com mocks passaram em 30/11/2026; a verificação HTTP foi somente leitura. A criação de turma e a viagem compartilhada já foram verificadas em dois emuladores. Homologação física e testes de GPS em campo permanecem pendentes."
   ],
   [
     "Decisões técnicas: presença e execução",
@@ -58,13 +58,19 @@ const originalCases = [
       ["Abrir o BeVans na web", "https://bevans-webapp.vercel.app"],
       ["Código do app", github + "bevans-frontend"],
       ["Código da API", github + "bevans-backend"],
-      ["CI do backend", "https://github.com/pethersonzada/bevans-backend/actions/runs/46163405092"],
+      ["CI do backend", "https://github.com/pethersonzada/bevans-backend/actions/runs/48062353956"],
       ["Código do webapp", github + "bevans-webapp"],
       ["Agente de suporte", github + "bevans-agente"],
       [
-        "Registro da homologação",
+        "Registro da validação em emuladores",
         github + "bevans-frontend/blob/3fabc1a/docs/validacao-turma-guiada.md",
       ],
+      ["CI do app Android", github + "bevans-frontend/actions/runs/48108327727"],
+      ["Build do APK de prévia", github + "bevans-frontend/actions/runs/48108794996"],
+      ["Contrato de navegação backend/app", github + "bevans-backend/actions/runs/48108361796"],
+      ["CI de qualidade web", github + "bevans-webapp/actions/runs/46485416148"],
+      ["Testes de navegador web com mocks", github + "bevans-webapp/actions/runs/46485415741"],
+      ["Verificação HTTP web (somente leitura)", github + "bevans-webapp/actions/runs/46485415881"],
     ],
   },
   {
