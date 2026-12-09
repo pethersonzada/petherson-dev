@@ -14,8 +14,8 @@ export default function LazyEngineering({slug,en,children,architectureOnly=false
   function load(){
    if(!details.open||loading)return;
    loading=true;
-   const module=architectureOnly?import("./ArchitectureMap"):import("./CaseEngineering");
-   module.then(mod=>{
+   const pendingImport=architectureOnly?import("./ArchitectureMap"):import("./CaseEngineering");
+   pendingImport.then(mod=>{
     if(mounted)setEngineering(()=>mod.default);
    }).catch(()=>{if(mounted)setFailed(true);loading=false;});
   }
