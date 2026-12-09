@@ -19,11 +19,20 @@ for(const en of [false,true])test("Engineering case layout and content "+(en?"EN
    expect(content.y-nav.y-nav.height).toBeGreaterThanOrEqual(16);
    expect(content.width).toBeLessThanOrEqual(860);
   }
+  await expect(page.locator("#detalhes")).toHaveJSProperty("open",false);
+  await expect(page.locator("#arquitetura .architecture-controls button")).toHaveCount(0);
   await page.locator("#detalhes > summary").click();
   await expect(page.locator(".case-diagram svg")).toBeVisible();
   await expect(page.locator(".editorial-technical-meta dt")).toHaveText(en?["Architecture","Verification / tests","Full technology stack"]:["Arquitetura","Verificação / testes","Tecnologias completas"]);
   await expect(page.locator(".editorial-technical-meta dd").last()).not.toBeEmpty();
   await expect(page.locator("#arquitetura .architecture-controls button").first()).toBeVisible();
+  if(["devproof","rm-control"].includes(slug)){
+   const second=page.locator("#arquitetura .architecture-controls button").nth(1);
+   await second.focus();await page.keyboard.press("Enter");await expect(second).toHaveAttribute("aria-pressed","true");
+   await page.goto((en?"/en":"")+"/projetos/"+slug+"#arquitetura");await page.reload();
+   await expect(page.locator("#detalhes")).toHaveJSProperty("open",true);
+   await expect(page.locator("#arquitetura .architecture-controls button").first()).toBeVisible();
+  }
  }
 });
 for(const en of [false,true])test("Product selector, gallery and next case "+(en?"EN":"PT"),async({page})=>{
