@@ -13,7 +13,7 @@ export const caseTechnologies={
 export const normalizeSearch=value=>String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/\s+/g," ");
 const aliases={
  "java 21":"Java","jdk 21":"Java","spring boot 3.3.0":"Spring Boot","spring boot 3":"Spring Boot","spring":"Spring Boot",
- js:"JavaScript",ts:"TypeScript","node js":"Node.js","reactjs":"React","react.js":"React","react-native":"React Native","rn":"React Native","nextjs":"Next.js","next js":"Next.js","postgres":"PostgreSQL","postgresql 17":"PostgreSQL","fast api":"FastAPI","docker-compose":"Docker Compose","firebase auth":"Firebase Authentication","firebase":"Firebase Authentication","opencv-python":"OpenCV"
+ js:"JavaScript",ts:"TypeScript","reactjs":"React","react.js":"React","react-native":"React Native","rn":"React Native","nextjs":"Next.js","next js":"Next.js","postgres":"PostgreSQL","postgresql 17":"PostgreSQL","fast api":"FastAPI","docker-compose":"Docker Compose","firebase auth":"Firebase Authentication","firebase":"Firebase Authentication","opencv-python":"OpenCV"
 };
 export function technologiesFor(slug){const data=caseTechnologies[slug];return data?Object.keys(technologyGroups).flatMap(group=>data[group]):[];}
 export const allTechnologies=[...new Set(Object.keys(caseTechnologies).flatMap(technologiesFor))].sort((a,b)=>a.localeCompare(b));
@@ -27,6 +27,6 @@ export function matchesCase(project,query="",filters=[]){
  if(known)return stack.includes(known);
  const words=term.split(" "),text=normalizeSearch([project.name,project.type,project.summary,...stack].join(" "));
  // Token matching avoids Java matching JavaScript even inside combined queries.
- const tokens=text.split(/[^\p{L}\p{N}.+#-]+/u);
+ const tokens=text.split(/[^\p{L}\p{N}+#-]+/u);
  return words.every(word=>{const tech=resolveTechnology(word);return tech?stack.includes(tech):tokens.includes(word)||normalizeSearch(project.name).includes(word)||text.includes(word)&&word.length>3&&!/^[a-z]+$/.test(word);});
 }
