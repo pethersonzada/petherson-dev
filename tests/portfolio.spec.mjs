@@ -223,14 +223,22 @@ test("Trajetória e currículo exibem formação e experiência verificáveis",a
   await expect(page.locator(".resume-paper")).toBeVisible();
   await expect(page.locator(".resume-tools")).toBeHidden();
 });
-test("Demonstração BeVans permite percorrer as capturas reais",async({page})=>{
-  await page.goto("/projetos/bevans#demonstracao");
-  await expect(page.locator(".demo-copy h3")).toHaveText("Planejar a turma");
-  await page.locator("#demonstracao").getByRole("button",{name:"Próxima →"}).click();
-  await expect(page.locator(".demo-copy h3")).toHaveText("Confirmar a criação");
-  await page.locator("#demonstracao").getByRole("button",{name:"03 Consultar rotas públicas"}).click();
-  await expect(page.locator(".demo-copy h3")).toHaveText("Consultar rotas públicas");
-  await expect(page.locator("#demonstracao").getByRole("button",{name:"Próxima →"})).toBeDisabled();
+test("Demonstração BeVans representa identidade, presença, viagem e localização",async({page})=>{
+ await page.goto("/projetos/bevans#demonstracao");
+ const demo=page.locator("#demonstracao");
+ await expect(demo.getByRole("status")).toContainText("Aguardando identidade");
+ await demo.getByRole("button",{name:"Validar identidade"}).click();
+ await expect(demo.getByRole("status")).toContainText("Spring Boot valida");
+ await demo.getByRole("button",{name:"Confirmar presença"}).click();
+ await expect(demo.locator(".system-node").filter({hasText:"PostgreSQL"})).toContainText("Presença salva");
+ await demo.getByRole("button",{name:"Iniciar viagem"}).click();
+ await expect(demo.locator(".system-node").filter({hasText:"PostgreSQL"})).toContainText("Viagem ativa");
+ await demo.getByRole("button",{name:"Atualizar localização"}).click();
+ await expect(demo.locator(".system-node").filter({hasText:"Mapbox"})).toContainText("Mapa atualizado");
+ await expect(demo.getByRole("status")).toContainText("GPS em campo ainda pendente");
+ await demo.getByRole("button",{name:"Reiniciar"}).click();
+ await expect(demo.getByRole("status")).toContainText("Aguardando identidade");
+ await demo.getByRole("link",{name:/12 telas reais/}).click();await expect(page.locator("#telas .case-thumb")).toHaveCount(12);
 });
 
 
