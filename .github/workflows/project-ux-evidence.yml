@@ -1,7 +1,7 @@
 name: Evidências UX dos estudos de caso
 on:
   push:
-    branches: [projetos-ux-editorial]
+    branches: [editorial-project-ux]
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,12 +26,14 @@ jobs:
       - name: Build candidato
         id: candidate
         run: npm run build
+      - name: Testes direcionados da UX e regressões
+        run: npx playwright test --project=chromium tests/content-refinement.spec.mjs tests/international.spec.mjs tests/system-simulation.spec.mjs tests/project-technology-search.spec.mjs tests/case-gallery-ux.spec.mjs tests/case-links.spec.mjs tests/bevans-lcp.spec.mjs
       - name: Testes Chromium
         run: npx playwright test --project=chromium
       - uses: actions/checkout@v5
         if: always() && steps.candidate.outcome == 'success'
         with:
-          ref: f7b0e25cfd983747c71373bf23294e0eb2b754ca
+          ref: 173971d800e53e3e04631ef3d07bd5c29694a805
           path: baseline
           persist-credentials: false
       - run: npm ci

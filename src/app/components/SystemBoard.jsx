@@ -3,7 +3,10 @@ const point=([column,row])=>[50+column*100,44+row*88];
 function connection(from,to){
  const [x,y]=point(from),[xx,yy]=point(to),dx=xx-x,dy=yy-y;
  const scale=Math.max(Math.abs(dx)/42,Math.abs(dy)/26,1);
- return "M"+(x+dx/scale)+" "+(y+dy/scale)+" L"+(xx-dx/scale)+" "+(yy-dy/scale);
+ const start=[x+dx/scale,y+dy/scale],end=[xx-dx/scale,yy-dy/scale];
+ // Give aligned connections a gentle bend so their visible geometry has area.
+ const cx=(start[0]+end[0])/2+(dx===0?4:0),cy=(start[1]+end[1])/2+(dy===0?4:0);
+ return "M"+start.join(" ")+" Q"+cx+" "+cy+" "+end.join(" ");
 }
 export default function SystemBoard({nodes,positions,edges,active=[],blocked=[],onSelect,selected,label}){
  const id=useId().replace(/[^a-zA-Z0-9_-]/g,""),rows=1+Math.max(...positions.map(p=>p[1]));
