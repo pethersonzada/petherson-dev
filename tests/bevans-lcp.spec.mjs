@@ -11,8 +11,10 @@ for(const en of [false,true])test("BeVans preview and viewport-driven gallery "+
  // At the top the below-fold gallery has only intrinsic-size placeholders.
  await expect(page.locator("#telas .case-deferred-placeholder")).toHaveCount(12);
  for(const trigger of await gallery.all()){
-  await trigger.scrollIntoViewIfNeeded();
-  await expect.poll(()=>trigger.locator("img").first().evaluate(img=>img.complete&&img.naturalWidth>0&&!img.currentSrc.startsWith("data:"))).toBe(true);
+  const image=await trigger.locator("img").first().elementHandle();
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(()=>image.evaluate(img=>img.isConnected&&img.complete&&img.naturalWidth>0&&!img.currentSrc.startsWith("data:"))).toBe(true);
+  await image.dispose();
  }
  await gallery.first().click();
  await expect(page.locator(".gallery-dialog img")).toBeVisible();
