@@ -1,7 +1,7 @@
 name: Prévia editorial dos projetos
 on:
   push:
-    branches: [editorial-projetos-cordel]
+    branches: [lighthouse-bevans-visual-check]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v5
         with:
-          ref: 4b967b6ef9189306d78c3feb427298a8c4ba61e5
+          ref: f7b0e25cfd983747c71373bf23294e0eb2b754ca
           path: baseline
           persist-credentials: false
       - uses: actions/setup-node@v5
