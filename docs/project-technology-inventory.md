@@ -1,0 +1,12 @@
+# Inventário de tecnologias dos estudos de caso
+Dados usados apenas no catálogo e detalhes internos, sem modificar os arrays consumidos pela home. Consulta direta aos repositórios em 08/12/2026. Evidência: arquivos abaixo, identificados pelo blob Git.
+- bevans-backend/pom.xml 3580a9aaa1435a4e29775d2b98474a53595262f7 (Java 21, Spring Boot 3.3.0, PostgreSQL, Firebase Admin, OR-Tools, Maven/JUnit).
+- bevans-frontend/package.json d01c5194317ab29ce884798361301fe563c3fd26 (React Native, Expo, TypeScript, Firebase, Mapbox); árvore contém TS/TSX e módulo Android Kotlin.
+- bevans-webapp/package.json efab0071d95a2bc80c2536d8f4f418c0bd738df3 e README f39033b4ae8803b53898635ebc4dedaacf2bf6a0. Código atual JS/JSX (27 JS e 19 JSX na árvore filtrada), sem TypeScript no manifesto; portanto a linha Web não atribui TypeScript ao componente errado.
+- bevans-agente/requirements.txt 1682eb8d98c756cfd2ad994e2977871143b32545 (Python, FastAPI, Streamlit, ChromaDB).
+- devproof/package.json fb5a2b094206434b8c576a76a1d2875c2d7f7221 e README 4daa619137ed9bfd739c0796ebdb426febbe216e.
+- rm-control-frontend/package.json a4985097fb2c5bd5bc01a435ee30bbb66bfa7448; rm-control-backend/requirements.txt ccbb6ef92b48943bbdcb8b0289b364425d5a9b05, compose.yml 8c1ade85c1ee3d98ca17ae0095493009741c8508, README 08e50ee8951bd08c02eb8d7bc5967eb38e436c93.
+- marketplace-services/Code/marketplace_services_nextjs/package.json 208662d9cb4335e37031c2cea75334651174ea4f, prisma/schema.prisma e432d5aa0807a0e3f193b19ff89837f1f0e38a8b, README 8b1f3e231a3376f3a871385a819c93900a012fb7; Docker Compose presente.
+- helpdesk-ti/requirements.txt 11fc11f782547b7cb1adb7e4971d95307a5c325e, docker-compose.yml 707b77943f66fcf13e1663c092c032191cfdad17, README 5f613475c1868e0082b2223a2a62f39cd3058b0e; arquivos Python e JS confirmados.
+- face-recognition-desktop/requirements.txt c36eef81b9c701b602aae27eb6265b66bbc6ef6a, README cac73001e10fa4dc3df945e32fdce3a1f3818434; face-recognition-backend/requirements.txt 610eadbfc9d049768889e405103d3384be024457, schema.sql f12c1567ab4d2412fce02bb319647560f068d48d; face-recognition-frontend/package.json 2facfc48d22aea760f944f38195e4ac59dac12fa e JS/JSX confirmados.
+A lista é um inventário das tecnologias relevantes, não uma transcrição de todas as dependências transitivas. Java e JavaScript são resolvidos por aliases exatos. Filtros simultâneos aplicam interseção. Os sete projetos secundários mantêm a busca e as categorias na seção recolhível.
