@@ -1,0 +1,65 @@
+name: Evidências UX dos estudos de caso
+on:
+  push:
+    branches: [editorial-project-ux]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      REQUIRE_CHROMIUM: 1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lint
+      - name: Build candidato
+        id: candidate
+        run: npm run build
+      - name: Testes direcionados da UX e regressões
+        run: npx playwright test --project=chromium tests/content-refinement.spec.mjs tests/international.spec.mjs tests/system-simulation.spec.mjs tests/project-technology-search.spec.mjs tests/case-gallery-ux.spec.mjs tests/case-links.spec.mjs tests/bevans-lcp.spec.mjs
+      - name: Testes Chromium
+        run: npx playwright test --project=chromium
+      - uses: actions/checkout@v5
+        if: always() && steps.candidate.outcome == 'success'
+        with:
+          ref: 173971d800e53e3e04631ef3d07bd5c29694a805
+          path: baseline
+          persist-credentials: false
+      - run: npm ci
+        if: always() && steps.candidate.outcome == 'success'
+        working-directory: baseline
+      - run: npm run build
+        if: always() && steps.candidate.outcome == 'success'
+        working-directory: baseline
+      - name: Home baseline e candidato
+        if: always() && steps.candidate.outcome == 'success'
+        run: |
+          (cd baseline && npm run start -- --hostname 127.0.0.1 --port 3192) > /tmp/ux-baseline.log 2>&1 &
+          npm run start -- --hostname 127.0.0.1 --port 3193 > /tmp/ux-candidate.log 2>&1 &
+          node scripts/capture-project-editorial.mjs baseline --home-only
+          node scripts/capture-project-editorial.mjs candidate --home-only
+      - name: Estados reais e vídeos
+        if: always() && steps.candidate.outcome == 'success'
+        run: node scripts/capture-project-ux.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: project-ux-evidence
+          path: |
+            project-ux-evidence/
+            project-editorial-preview/
+            test-results/
+            playwright-report/
+          if-no-files-found: error
+          retention-days: 14
