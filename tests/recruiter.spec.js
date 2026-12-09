@@ -3,7 +3,7 @@ test("Estudos de caso podem ser filtrados por tecnologia e busca", async ({page}
   await page.goto("/projetos");
   const filter=page.locator(".case-filter");
   await expect(filter.getByRole("article")).toHaveCount(6);
-  await page.getByLabel("Filtrar por tecnologia").selectOption("Spring Boot");
+  await filter.getByRole("button",{name:"Spring Boot",exact:true}).click();
   await expect(filter.getByRole("article")).toHaveCount(1);
   await expect(filter.getByRole("heading",{name:"BeVans"})).toBeVisible();
   await page.getByLabel("Buscar estudos de caso").fill("projeto inexistente");

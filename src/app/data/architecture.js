@@ -2,11 +2,13 @@
 export const architecture = {
  bevans: {
   nodes:[
-   ["Android / Web","React Native · Expo · Next.js","Clientes separados consomem a mesma API.","Separate clients consume the same API.","Compartilhar o backend reduz duplicação de regras; interfaces continuam específicas por plataforma.","Sharing the backend reduces duplicated business rules; interfaces remain platform-specific."],
+   ["Android","React Native · Expo","Cliente móvel dos fluxos operacionais; obtém identidade e consulta a API.","Mobile client for operational flows; obtains identity and calls the API.","O aplicativo e a web compartilham o backend, mas não têm equivalência funcional completa.","Mobile and web share the backend but do not have complete feature parity."],
    ["Firebase","Authentication","O cliente obtém um token de identidade.","The client obtains an identity token.","Delegar autenticação não substitui autorização no backend.","Delegating authentication does not replace server-side authorization."],
    ["Spring Boot","Java · REST","Valida o token e aplica regras de acesso e viagem.","Validates tokens and enforces access and trip rules.","Separar turma, presença e execução permite novas viagens no mesmo dia.","Separating groups, attendance and trip execution allows multiple trips on one day."],
    ["PostgreSQL","SQL","Persiste turmas, presenças e execuções.","Persists groups, attendance and trip executions.","O modelo relacional mantém os vínculos explícitos; teste de campo de GPS continua pendente.","The relational model makes relationships explicit; GPS field testing is still pending."],
-  ], edges:[[0,1],[0,2],[1,2],[2,3]],
+   ["Mapbox","Mapas · localização","O cliente usa mapas e direções; a posição de viagem é consultada na API.","The client uses maps and directions; trip position is queried through the API.","GPS em campo permanece pendente de homologação.","GPS field acceptance remains pending."],
+   ["Web","Next.js · JavaScript","O cliente web usa Firebase e endpoints do backend; cadastro público fechado.","The web client uses Firebase and backend endpoints; public registration is closed.","A interface web não reproduz todos os fluxos Android.","The web interface does not reproduce all Android flows."]
+  ], edges:[[0,1],[0,2],[1,2],[2,3],[0,4],[5,1],[5,2]],
  },
  devproof:{
   nodes:[

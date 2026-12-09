@@ -11,7 +11,8 @@ for(const en of [false,true])test("Engineering case layout and content "+(en?"EN
   await expect(page.locator("#estado-atual .case-status")).toBeVisible();
   await expect(page.locator(".case-navigation a")).toHaveCount(6);
   const order=await page.locator(".case-reading-content").evaluate(n=>[...n.children].map(c=>c.id).filter(Boolean));
-  expect(order).toEqual(["decisoes","estado-atual","telas","codigo","detalhes"]);
+  expect(order).toEqual(["decisoes","estado-atual","codigo","detalhes"]);
+  await expect(page.locator("header #telas")).toHaveCount(1);
   for(const width of [375,768,1440]){
    await page.setViewportSize({width,height:900});
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -43,7 +44,7 @@ for(const en of [false,true])test("Product selector, gallery and next case "+(en
  await preview.getByRole("button",{name:"Desktop",exact:true}).click();
  await expect(preview.getByRole("button",{name:"Desktop",exact:true})).toHaveAttribute("aria-pressed","true");
  await expect(first).not.toHaveAttribute("src",src);
- await preview.locator("select").selectOption("0");await expect(first).toHaveAttribute("src",src);
+ await preview.getByRole("button",{name:"Web",exact:true}).click();await expect(first).toHaveAttribute("src",src);
  const trigger=page.locator("#telas .gallery-trigger").first();await trigger.click();
  const dialog=page.locator(".gallery-dialog");await expect(dialog).toBeVisible();
  await page.keyboard.press("ArrowRight");await expect(dialog.getByRole("status")).toContainText(en?"2 of 3":"2 de 3");
@@ -54,7 +55,7 @@ for(const en of [false,true])test("Product selector, gallery and next case "+(en
 });
 test("Static catalog and case retain essential content without JavaScript",async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:393,height:700}});
- try{const page=await context.newPage();await page.goto("/projetos");await expect(page.locator(".editorial-catalog-card")).toHaveCount(6);await page.locator(".secondary-projects summary").click();await expect(page.locator(".catalog-card")).toHaveCount(7);await page.locator(".editorial-catalog-card a").first().click();await expect(page.locator(".case-product-preview img").first()).toBeVisible();await expect(page.locator("#codigo a").first()).toBeVisible();await page.locator("#detalhes > summary").click();await expect(page.locator("#detalhes .case-diagram svg")).toBeVisible();await expect(page.locator("#telas noscript a").first()).toBeVisible();}finally{await context.close();}
+ try{const page=await context.newPage();await page.goto("/projetos");await expect(page.locator(".editorial-catalog-card")).toHaveCount(6);await page.locator(".secondary-projects summary").click();await expect(page.locator(".catalog-card")).toHaveCount(7);await page.locator(".editorial-catalog-card a").first().click();await expect(page.locator(".case-product-preview img").first()).toBeVisible();await expect(page.locator("#codigo a").first()).toBeVisible();await page.locator("#detalhes > summary").click();await expect(page.locator("#detalhes .case-diagram svg")).toBeVisible();await expect(page.locator("#telas noscript a").first()).toBeVisible();await expect(page.locator("#telas noscript a")).toHaveCount(12);}finally{await context.close();}
 });
 
 for(const en of [false,true])test("Current BeVans CI evidence and physical acceptance boundary "+(en?"EN":"PT"),async({page})=>{
