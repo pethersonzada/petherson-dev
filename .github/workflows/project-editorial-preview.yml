@@ -1,0 +1,57 @@
+name: Prévia editorial dos projetos
+on:
+  push:
+    branches: [editorial-projetos-cordel]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: project-editorial-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      REQUIRE_CHROMIUM: 1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: 4b967b6ef9189306d78c3feb427298a8c4ba61e5
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm ci
+        working-directory: baseline
+      - name: Build baseline
+        run: npm run build
+        working-directory: baseline
+      - name: Capturar a home aprovada
+        run: |
+          (cd baseline && npm run start -- --hostname 127.0.0.1 --port 3192) > /tmp/baseline.log 2>&1 &
+          node scripts/capture-project-editorial.mjs baseline
+          rm -rf baseline
+      - name: Lint
+        run: npm run lint
+      - name: Build candidato
+        run: npm run build
+      - name: Capturas, comparação e vídeos
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3193 > /tmp/candidate.log 2>&1 &
+          node scripts/capture-project-editorial.mjs candidate --home-only
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: project-editorial-preview
+          path: project-editorial-preview/
+          if-no-files-found: error
+          retention-days: 14

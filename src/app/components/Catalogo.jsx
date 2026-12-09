@@ -30,7 +30,7 @@ export default function Catalogo({ projetos, en=false }) {
         {filtrados.length} {en?(filtrados.length===1?"project":"projects"):(filtrados.length === 1 ? "projeto" : "projetos")}
       </p>
       {filtrados.length === 0 && <p className="empty-state">{en?"No matching projects. ":"Nenhum projeto corresponde à busca. "}<button type="button" onClick={()=>{setBusca("");selecionar(all);}}>{en?"Clear search":"Limpar busca"}</button></p>}
-      <div className="catalog-grid">
+      <div className="catalog-grid editorial-secondary-list">
         {filtrados.map((p) => (
           <article key={p.nome} className="catalog-card"><span className="kicker">{p.grupo}</span>
             <h3>

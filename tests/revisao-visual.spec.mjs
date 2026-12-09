@@ -49,7 +49,9 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
 
   await page.emulateMedia({colorScheme:"light"});
   await page.goto(prefix+"/projetos/bevans");
-  await expect(page.locator(".case-diagram")).toBeVisible();
+  await expect(page.locator(".case-product-preview img").first()).toBeVisible();
+  await expect(page.locator("#detalhes .case-diagram svg")).toHaveCount(1);
+  await expect(page.locator(".case-diagram")).toBeHidden();
   await expect(page.locator(".case-navigation a")).toHaveCount(6);
   await expect(page.locator("#detalhes")).not.toHaveAttribute("open","");
   await expect(page.locator(".case-actions .project-share")).toBeVisible();
@@ -71,7 +73,7 @@ for(const slug of ["devproof","marketplace-de-servicos","rm-control","face-recog
  await page.setViewportSize({width,height});
  await page.emulateMedia({colorScheme:"light",reducedMotion:"reduce"});
  await page.goto(slug==="catalogo"?"/projetos":"/projetos/"+slug);
- await expect(page.locator(slug==="catalogo"?".rota-catalog":".rota-study .case-diagram")).toBeVisible();
+ await expect(page.locator(slug==="catalogo"?".rota-catalog":".rota-study .case-product-preview")).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  await page.evaluate(()=>document.fonts.ready);
  await page.screenshot({path:testInfo.outputPath("case.png"),animations:"disabled"});
