@@ -7,9 +7,11 @@ import { pathToFileURL } from "node:url";
 import { performance } from "node:perf_hooks";
 import { Worker } from "node:worker_threads";
 import { chromium } from "@playwright/test";
+import { evaluateReadiness, evaluateSample } from "./lighthouse-runner-policy.mjs";
 
 const output = process.argv[2] || ".runner-diagnostics";
 const mode = process.argv[3] || "diagnostic";
+if(!["diagnostic","preflight"].includes(mode))throw new Error("Unknown probe mode");
 mkdirSync(output, { recursive: true });
 const read = path => { try { return readFileSync(path, "utf8").trim(); } catch { return null; } };
 const command = (file, args) => { try { return execFileSync(file,args,{encoding:"utf8",timeout:5000}).trim(); } catch { return null; } };
@@ -51,6 +53,7 @@ async function probe(label) {
     browser=await chromium.connectOverCDP("http://127.0.0.1:"+chrome.port);
     const context=browser.contexts()[0];
     const page=context.pages()[0] || await context.newPage();
+    row.chromeVersion=browser.version();
     await page.goto("about:blank");
     row.launchMs=Math.round(performance.now()-start);
     const t=performance.now();
@@ -84,9 +87,20 @@ async function withContention(action) {
 try {
   await probe("startup");
   for(let i=1;i<=3;i++) await probe("readiness-"+i);
+  report.readiness=evaluateReadiness(report.samples.filter(row=>row.label.startsWith("readiness-")));
+  console.log("RUNNER_READINESS "+JSON.stringify(report.readiness));
+  save();
   if(mode==="diagnostic"){
     await withContention(()=>probe("controlled-cpu-contention"));
     await probe("recovery");
+    report.controlledContention=evaluateSample(report.samples.find(row=>row.label==="controlled-cpu-contention"));
+    report.recovery=evaluateSample(report.samples.find(row=>row.label==="recovery"));
+    console.log("CONTROLLED_CONTENTION "+JSON.stringify(report.controlledContention));
+    console.log("RECOVERY "+JSON.stringify(report.recovery));
+    if(!report.readiness.passed||report.controlledContention.passed||!report.recovery.passed)throw new Error("Diagnostic experiment did not demonstrate readiness discrimination");
+  }else if(!report.readiness.passed){
+    console.error("Runner not ready; official collection must not start. "+report.readiness.errors.join("; "));
+    process.exitCode=1;
   }
 } catch(error){report.errors.push(String(error));process.exitCode=1;}
 finally{save();}

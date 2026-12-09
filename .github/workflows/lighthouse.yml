@@ -13,6 +13,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: 1
       REQUIRE_CHROMIUM: 1
+      CHROME_PATH: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v5
         with:
@@ -24,15 +25,29 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: npx --yes --package=@lhci/cli@0.15.1 lhci autorun
+      - name: Testar critérios do preflight
+        run: node --test scripts/lighthouse-runner-policy.test.mjs
+      - name: Verificar estabilidade do runner (sem acessar a aplicação)
+        id: preflight
+        run: npm exec --yes --package=@lhci/cli@0.15.1 -- node scripts/lighthouse-runner-probe.mjs .runner-diagnostics preflight
+      - name: Auditoria oficial (54 medições, sem descarte)
+        run: npx --yes --package=@lhci/cli@0.15.1 lhci autorun
       - name: Validar mediana por rota e todas as medições individuais
-        if: always()
+        if: always() && steps.preflight.outcome == 'success'
         run: node scripts/verify-lighthouse.mjs
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: always() && steps.preflight.outcome == 'success'
         with:
           name: lighthouse-reports
           path: .lighthouseci/
           include-hidden-files: true
           if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: lighthouse-runner-preflight
+          path: .runner-diagnostics/
+          include-hidden-files: true
+          if-no-files-found: warn
           retention-days: 14
