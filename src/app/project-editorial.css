@@ -130,3 +130,35 @@
  }
 }
 @media print{.project-editorial-case .case-product-preview,.project-editorial-case .case-reading-progress,.editorial-next-project{display:none!important}}
+
+/* Internal catalog: compact search and exact technology filters. */
+.project-editorial-catalog .editorial-search{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;margin:0 0 14px}
+.project-editorial-catalog .case-search-field{display:flex;align-items:center;gap:10px;min-width:0;flex:1;color:var(--dim)}
+.project-editorial-catalog .case-search-field svg{flex:none}
+.project-editorial-catalog .case-search-field input{width:100%;min-width:0;min-height:44px;border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 0}
+.project-editorial-catalog .search-clear{border:0;background:none;color:var(--ink);min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:.83rem;padding:4px 6px;white-space:nowrap}
+.project-editorial-catalog .search-clear:disabled{opacity:.5}
+.project-editorial-catalog .technology-filter,.project-editorial-catalog .technology-extra{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.project-editorial-catalog .technology-chip{min-height:44px;padding:5px 12px;border:1px solid var(--control-border);border-radius:24px;background:transparent;color:var(--ink);font-size:.84rem}
+.project-editorial-catalog .technology-chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.project-editorial-catalog .technology-more{border:0;padding:0;background:none;margin:0;flex:0 1 auto}
+.project-editorial-catalog .technology-more[open]{flex-basis:100%}
+.project-editorial-catalog .technology-more summary{min-height:44px;align-content:center;padding:4px 10px;cursor:pointer;color:var(--dim);font-size:.84rem}
+.project-editorial-catalog .technology-extra{padding:6px 0}
+.project-editorial-catalog .editorial-empty{border:0;padding:24px 0}
+.project-editorial-catalog .filter-count{font-size:.82rem;color:var(--dim);margin:12px 0 20px}
+.project-editorial-case #codigo .case-application{margin:20px 0 28px}
+.project-editorial-case #codigo .case-primary-action{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;background:var(--ink);color:var(--panel);border-radius:4px;text-decoration:none;font-weight:650}
+.project-editorial-case #codigo small{display:block;color:var(--dim);font-size:.78rem;overflow-wrap:anywhere}
+.project-editorial-case #codigo h3{font-size:1.12rem;margin:0 0 8px}
+.project-editorial-case .case-source-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.project-editorial-case .case-source-row a{font-size:.9rem;min-height:44px}
+.project-editorial-case .case-evidence{border:0;border-block:1px solid var(--line);margin:20px 0;padding:0;background:none}
+.project-editorial-case .case-evidence summary{min-height:52px;align-content:center;cursor:pointer;font-weight:650}
+.project-editorial-case .case-evidence summary span{font-weight:400;color:var(--dim);font-size:.8rem;margin-left:8px}
+.project-editorial-case .evidence-component{padding:14px 0;border-top:1px solid var(--line)}
+.project-editorial-case .evidence-component h4{margin:0 0 10px;font-size:1rem}
+.project-editorial-case .evidence-component .kicker{margin:8px 0 0;font-size:.72rem}
+.project-editorial-case .evidence-component a{min-height:44px;font-size:.9rem}
+.project-editorial-case .case-technology-inventory{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+@media(max-width:480px){.project-editorial-case .case-source-row{grid-template-columns:1fr;gap:4px}.project-editorial-catalog .editorial-search{gap:6px}.project-editorial-catalog .technology-chip{padding-inline:9px}}
