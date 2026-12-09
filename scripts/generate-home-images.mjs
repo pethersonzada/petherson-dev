@@ -2,6 +2,7 @@ import {createRequire} from "node:module";
 import {mkdir,stat} from "node:fs/promises";
 import {join} from "node:path";
 import {homeImageVariants} from "../src/app/components/homeImageVariants.mjs";
+import {bevansPreviewExtraWidths} from "../src/app/components/bevansPreviewImages.mjs";
 
 // Reuse the image processor already installed by Next. No additional runtime
 // service or dependency is required by either deployment mode.
@@ -10,7 +11,9 @@ const sharp=createRequire(require.resolve("next/package.json"))("sharp");
 const directory=join(process.cwd(),"public","cases");
 const target=join(directory,"optimized");
 await mkdir(target,{recursive:true});
-for(const [file,widths] of Object.entries(homeImageVariants)){
+// The extra case-only width does not change the Home srcsets or existing derivatives.
+const imageVariants=Object.fromEntries(Object.entries(homeImageVariants).map(([file,widths])=>[file,[...widths,...(bevansPreviewExtraWidths[file]??[])]]));
+for(const [file,widths] of Object.entries(imageVariants)){
  const source=join(directory,file),metadata=await sharp(source).metadata();
  for(const width of widths){
   if(width>metadata.width)throw Error("Invalid derivative width for "+file+": "+width);
