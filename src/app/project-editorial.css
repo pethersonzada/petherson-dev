@@ -220,3 +220,20 @@
 .project-editorial-catalog .secondary-projects .catalog-browser .catalog-search{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.84rem}
 .project-editorial-catalog .secondary-projects .catalog-browser .catalog-search input{min-width:0;flex:1 1 180px;min-height:44px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink)}
 .project-editorial-catalog .secondary-projects .catalog-browser .actions button{min-height:44px;border-radius:24px;font-size:.82rem;padding:6px 12px}
+
+/* Feedback from actual interaction captures: quieter selection and compact
+   source rows, with the single next action enabled by the simulation state. */
+html[data-defer-paint=true] .project-editorial-case header #telas.case-product-preview{content-visibility:visible;contain-intrinsic-size:none}
+.project-editorial-catalog .technology-chip{font-weight:500}
+.project-editorial-case .case-thumb{font-weight:500;background:transparent!important}
+.project-editorial-case .case-thumb[aria-pressed=true]{background:transparent!important;border-bottom:2px solid var(--editorial-wine);color:var(--ink);font-weight:650}
+.project-editorial-case .case-thumb[aria-pressed=true] .case-thumb-image{outline:1px solid var(--editorial-wine);outline-offset:1px}
+.project-editorial-case #codigo .case-source-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,auto);gap:14px;align-items:center;min-height:64px;padding:11px 0;text-decoration:none;color:var(--ink);font-weight:400}
+.project-editorial-case #codigo .case-source-row:hover strong{text-decoration:underline;text-underline-offset:3px}
+.project-editorial-case #codigo .case-source-row strong{font-size:.95rem}
+.project-editorial-case #codigo .source-destination{display:flex;align-items:center;gap:7px;font-size:.76rem;color:var(--dim);overflow-wrap:anywhere}
+.project-editorial-case #codigo .source-destination span:last-child{font-size:1rem;color:var(--ink)}
+.project-editorial-case .system-board[data-layout=linear] .system-node{width:min(56%,300px)}
+.project-editorial-case .system-board[data-layout=paired] .system-node{width:42%}
+.project-editorial-case .system-action{font-weight:600}
+@media(max-width:480px){.project-editorial-case #codigo .case-source-row{gap:6px;grid-template-columns:minmax(0,1fr) minmax(72px,auto)}.project-editorial-case #codigo .source-destination{font-size:.69rem;gap:4px;max-width:124px}.project-editorial-case #codigo .case-source-row small{font-size:.73rem}}

@@ -8,7 +8,7 @@ import {bevansPreviewSizes,bevansPreviewSrcSet} from "./bevansPreviewImages.mjs"
 const names={
  "bevans-painel-atual":["Painel","Dashboard"],"bevans-navegacao-escura":["Navegação · escuro","Navigation · dark"],"bevans-navegacao-clara":["Navegação · claro","Navigation · light"],"bevans-rota-escura":["Percurso · escuro","Route · dark"],"bevans-rota-clara":["Percurso · claro","Route · light"],"bevans-login-claro":["Login · claro","Login · light"],"bevans-login-escuro":["Login · escuro","Login · dark"],"bevans-perfil-atual":["Perfil","Profile"],"bevans-notificacoes":["Notificações","Notifications"],revisao:["Revisar turma","Review group"],turma:["Criar turma","Create group"],rotas:["Rotas públicas","Public routes"],
  "face-recognition-landing":["Web","Web"],"face-recognition-desktop":["Desktop","Desktop"],"face-recognition-pessoas":["Pessoas","People"],
- "devproof-home":["Análise","Analysis"],"devproof-resume":["Currículo","Résumé"],"rm-control-overview":["Visão geral","Overview"],"rm-control-import":["Importação","Import"],"rm-control-tickets":["Chamados","Tickets"],
+ "devproof-home":["Análise","Analysis"],"devproof-resume":["Currículo","Resume"],"rm-control-overview":["Visão geral","Overview"],"rm-control-import":["Importação","Import"],"rm-control-tickets":["Chamados","Tickets"],
  marketplace:["Início","Home"],"marketplace-categoria":["Categorias","Categories"],"marketplace-catalogo":["Catálogo","Catalog"],"marketplace-perfil":["Prestador","Provider"],"marketplace-dashboard":["Painel","Dashboard"],"marketplace-timeline":["Histórico","Timeline"],
  painel:["Painel","Dashboard"],resolvido:["Resolvido","Resolved"],"marketplace-home":["Início","Home"],"marketplace-categories":["Categorias","Categories"],"marketplace-request":["Solicitação","Request"]
 };
@@ -40,7 +40,7 @@ export default function CaseProductPreview({images,slug,en=false}){
  }
  return <GalleryInteraction images={images} originals={images.map(([n])=>caseImage(n,mobile).src)} mobile={mobile} en={en}>
   <figure id="telas" className={"case-product-preview"+(mobile?" case-product-mobile":"")} aria-label={en?"Product screenshots":"Telas do projeto"}>
-   <div className="case-preview-stage" onTouchStart={e=>{if(e.touches.length===1)touch.current=[e.touches[0].clientX,e.touches[0].clientY];}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)choose(index+(dx<0?1:-1));}}>
+   <div className="case-preview-stage" onTouchStart={e=>{touch.current=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null;}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)choose(index+(dx<0?1:-1));}}>
     <StaticImage {...image} alt={caption} loading="eager" fetchPriority="high" responsiveSrcSet={mobile?bevansPreviewSrcSet(image.src):undefined} sizes={mobile?bevansPreviewSizes(image):"(max-width:759px) calc(100vw - 32px), 1040px"}/>
     {companion&&<div className="case-preview-companion"><StaticImage {...companionImage} alt={companion[1]} loading="lazy" responsiveSrcSet={bevansPreviewSrcSet(companionImage.src)} sizes={bevansPreviewSizes(companionImage,true)}/></div>}
    </div>

@@ -16,3 +16,17 @@ test("All screenshot categories remain discoverable and desktop switches interfa
  await page.goto("/projetos/face-recognition");const gallery=page.locator("#telas");
  await gallery.getByRole("button",{name:"Desktop",exact:true}).click();await expect(gallery.getByRole("button",{name:"Desktop",exact:true})).toHaveAttribute("aria-pressed","true");await expect(gallery.locator(".case-preview-stage>img")).toHaveAttribute("src",/face-recognition-desktop/);
 });
+
+test("Horizontal touch gestures select another real screenshot without shifting vertical scroll",async({browser})=>{
+ const context=await browser.newContext({viewport:{width:393,height:800},hasTouch:true,reducedMotion:"reduce"});
+ try{
+  const page=await context.newPage();await page.goto("/projetos/bevans");const stage=page.locator(".case-preview-stage"),thumbs=page.locator(".case-thumb");
+  await stage.scrollIntoViewIfNeeded();const top=await page.evaluate(()=>scrollY);
+  await stage.evaluate(node=>{
+   const r=node.getBoundingClientRect(),a={identifier:1,target:node,clientX:r.left+150,clientY:r.top+80},b={...a,clientX:r.left+40};
+   for(const [type,touches,changedTouches] of [["touchstart",[a],[a]],["touchend",[],[b]]]){const event=new Event(type,{bubbles:true});Object.defineProperties(event,{touches:{value:touches},changedTouches:{value:changedTouches}});node.dispatchEvent(event);}
+  });
+  await expect(thumbs.nth(1)).toHaveAttribute("aria-pressed","true");
+  expect(Math.abs((await page.evaluate(()=>scrollY))-top)).toBeLessThanOrEqual(1);
+ }finally{await context.close();}
+});
