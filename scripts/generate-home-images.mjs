@@ -1,5 +1,5 @@
 import {createRequire} from "node:module";
-import {mkdir,stat} from "node:fs/promises";
+import {mkdir,stat,readdir} from "node:fs/promises";
 import {join} from "node:path";
 import {homeImageVariants} from "../src/app/components/homeImageVariants.mjs";
 import {bevansPreviewExtraWidths} from "../src/app/components/bevansPreviewImages.mjs";
@@ -23,4 +23,12 @@ for(const [file,widths] of Object.entries(imageVariants)){
   const {size}=await stat(destination);
   console.log(file+" "+result.width+"x"+result.height+" "+size+" bytes");
  }
+}
+
+// Small case-only thumbnail assets; do not change existing Home derivatives.
+for(const file of await readdir(directory)){
+ if(!/\.(jpg|webp)$/i.test(file))continue;
+ const source=join(directory,file),metadata=await sharp(source).metadata();
+ if(!metadata.width)continue;
+ await sharp(source).resize({width:Math.min(160,metadata.width),withoutEnlargement:true}).webp({quality:78}).toFile(join(target,"thumb-"+file+".webp"));
 }
