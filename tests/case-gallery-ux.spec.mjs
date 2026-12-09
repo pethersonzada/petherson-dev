@@ -16,3 +16,22 @@ test("All screenshot categories remain discoverable and desktop switches interfa
  await page.goto("/projetos/face-recognition");const gallery=page.locator("#telas");
  await gallery.getByRole("button",{name:"Desktop",exact:true}).click();await expect(gallery.getByRole("button",{name:"Desktop",exact:true})).toHaveAttribute("aria-pressed","true");await expect(gallery.locator(".case-preview-stage>img")).toHaveAttribute("src",/face-recognition-desktop/);
 });
+
+for(const en of [false,true])test("Header gallery uses its real height on cold navigation "+(en?"EN":"PT"),async({page,browserName})=>{
+ test.skip(browserName!=="chromium","The deferred paint policy is Chromium-specific");
+ await page.setViewportSize({width:412,height:823});
+ await page.addInitScript(()=>{window.__galleryLayoutShifts=[];new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput)window.__galleryLayoutShifts.push(entry.value);}).observe({type:"layout-shift",buffered:true});});
+ for(const slug of ["devproof","rm-control","helpdesk-ti"]){
+  await page.goto((en?"/en":"")+"/projetos/"+slug);
+  await expect(page.locator("html")).toHaveAttribute("data-defer-paint","true");
+  const gallery=page.locator("#telas");
+  await expect(gallery).toHaveCSS("content-visibility","visible");
+  await expect(gallery).toHaveCSS("contain-intrinsic-size","none");
+  await expect(page.locator("#decisoes")).toHaveCSS("content-visibility","auto");
+  await page.evaluate(()=>document.fonts.ready);
+  await gallery.locator(".case-preview-stage>img").evaluate(img=>img.decode());
+  await expect.poll(()=>gallery.locator(".case-thumb img").first().evaluate(img=>img.complete&&img.naturalWidth>0&&!img.currentSrc.startsWith("data:"))).toBe(true);
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(()=>window.__galleryLayoutShifts.reduce((sum,value)=>sum+value,0)),slug).toBe(0);
+ }
+});
