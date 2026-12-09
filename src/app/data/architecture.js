@@ -8,6 +8,20 @@ export const architecture = {
    ["PostgreSQL","SQL","Persiste turmas, presenças e execuções.","Persists groups, attendance and trip executions.","O modelo relacional mantém os vínculos explícitos; teste de campo de GPS continua pendente.","The relational model makes relationships explicit; GPS field testing is still pending."],
   ], edges:[[0,1],[0,2],[1,2],[2,3]],
  },
+ devproof:{
+  nodes:[
+   ["GitHub","REST API","Importa dados de repositórios públicos no servidor.","Imports public repository data on the server.","Cache curto e limites por instância reduzem chamadas; limites distribuídos ainda precisam ser validados.","Short caching and per-instance limits reduce calls; distributed limits still need validation."],
+   ["Motor / Engine","TypeScript","Identifica sinais técnicos com regras determinísticas e referências ao commit analisado.","Identifies technical signals using deterministic rules and references to the analyzed commit.","A análise não executa código externo nem atribui autoria exclusiva ou senioridade.","Analysis neither executes external code nor assigns exclusive authorship or seniority."],
+   ["Editor","Next.js · React","Permite revisar, editar, salvar localmente e imprimir o currículo.","Allows reviewing, editing, saving locally and printing the résumé.","O currículo permanece na aba por padrão; salvamento e backup são explícitos.","The résumé remains in the tab by default; saving and backup are explicit."]
+  ],edges:[[0,1],[1,2]]
+ },
+ "rm-control":{
+  nodes:[
+   ["Painel / UI","React","Apresenta ocorrências logísticas, chamados, planilhas e conferências.","Presents logistics incidents, tickets, spreadsheets and checks.","O painel depende da API para aplicar as regras de acesso.","The dashboard relies on the API to enforce access rules."],
+   ["API REST","FastAPI · Firebase","Valida identidade, vínculo e permissões por organização e loja.","Validates identity, membership and permissions by organization and store.","Autenticação não substitui a verificação de autorização no servidor.","Authentication does not replace server-side authorization checks."],
+   ["Banco / DB","PostgreSQL","Persiste os dados de gestão operacional.","Stores operational management data.","O CI verifica a integração com um banco descartável.","CI verifies integration using a disposable database."]
+  ],edges:[[0,1],[1,2]]
+ },
  "helpdesk-ti":{
   nodes:[
    ["Interface","HTTP","A interface preserva os caminhos existentes.","The interface preserves existing paths.","Migrar o backend sem trocar a interface reduz impacto no usuário.","Migrating the backend without replacing the UI reduces user disruption."],
