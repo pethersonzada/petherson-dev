@@ -215,3 +215,8 @@
 .project-editorial-case .system-scope summary{cursor:pointer;min-height:44px;align-content:center;font-size:.85rem}
 .project-editorial-case .demo-reference-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin:0 0 24px}
 @media(prefers-reduced-motion:no-preference){.project-editorial-case .system-wire,.project-editorial-case .system-node{transition:stroke 160ms,opacity 160ms,border-color 160ms,background-color 160ms}}
+
+.project-editorial-catalog .case-search-field .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.project-editorial-catalog .secondary-projects .catalog-browser .catalog-search{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.84rem}
+.project-editorial-catalog .secondary-projects .catalog-browser .catalog-search input{min-width:0;flex:1 1 180px;min-height:44px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink)}
+.project-editorial-catalog .secondary-projects .catalog-browser .actions button{min-height:44px;border-radius:24px;font-size:.82rem;padding:6px 12px}
