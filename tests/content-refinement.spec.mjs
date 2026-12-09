@@ -22,7 +22,8 @@ for(const en of [false,true]){
    const ids=await page.locator("#decisoes > section").evaluateAll(nodes=>nodes.map(n=>n.id));
    expect(ids).toEqual(["problema","contribuicao","evidencias"]);
    await expect(page.locator("#detalhes .casebody > section")).toHaveCount(2);
-   await expect(page.locator(".case-navigation a")).toHaveText(prefix?["Problem","My contribution","Verification","Current state","Screenshots","Source"]:["Problema","Minha contribuição","Verificação","Estado atual","Telas","Código"]);
+   await expect(page.locator(".case-navigation a")).toHaveText(prefix?["Screenshots","Problem","My contribution","Verification","Current state","Source"]:["Telas","Problema","Minha contribuição","Verificação","Estado atual","Código"]);
+   expect(await page.locator(".case-navigation a").evaluateAll(links=>links.map(a=>a.getAttribute("href")))).toEqual(["#telas","#problema","#contribuicao","#evidencias","#estado-atual","#codigo"]);
    await expect(page.locator(".case header .project-share, .case header .case-print-button")).toHaveCount(0);
    await expect(page.locator(".case-actions .project-share")).toBeVisible();
    await expect(page.locator(".case-actions .case-print-button")).toBeVisible();
