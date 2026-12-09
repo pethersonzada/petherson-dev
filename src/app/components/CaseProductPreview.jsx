@@ -30,7 +30,8 @@ export default function CaseProductPreview({images,slug,en=false}){
   setIndex(next);
   const button=rail.current?.querySelector('[data-screen="'+next+'"]');
   if(focus)button?.focus({preventScroll:true});
-  button?.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+  const strip=rail.current;
+  if(strip&&button){const a=strip.getBoundingClientRect(),b=button.getBoundingClientRect();if(b.left<a.left)strip.scrollLeft+=b.left-a.left-4;else if(b.right>a.right)strip.scrollLeft+=b.right-a.right+4;}
  }
  function keyboard(event,i){
   const keys={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:images.length-1};
@@ -50,7 +51,7 @@ export default function CaseProductPreview({images,slug,en=false}){
    <div className="case-thumb-rail" ref={rail} role="group" aria-label={en?"Choose screenshot":"Escolher captura"}>
     {images.map(([n,t],i)=><div key={n} className="case-thumb-item">
      <button className="case-thumb" type="button" data-screen={i} aria-pressed={i===index} tabIndex={i===index?0:-1} onKeyDown={e=>keyboard(e,i)} onClick={()=>choose(i)} aria-label={short(n,t)}>
-      <span className="case-thumb-image"><DeferredGalleryImage {...thumbnail(caseImage(n,mobile))} alt="" sizes="80px"/></span><span>{short(n,t)}</span>
+      <span className="case-thumb-image"><DeferredGalleryImage {...thumbnail(caseImage(n,mobile))} alt="" sizes="80px" rootMargin="0px"/></span><span>{short(n,t)}</span>
      </button>
      <noscript><a href={caseImage(n,mobile).src}>{t}</a></noscript>
     </div>)}

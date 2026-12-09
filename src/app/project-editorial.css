@@ -186,3 +186,32 @@
 .project-editorial-case .case-caption p,.project-editorial-case .case-capture-note{margin:0 0 6px;font-size:.8rem;line-height:1.45}
 .project-editorial-case .case-thumb-item noscript a{display:block;font-size:.75rem;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){.project-editorial-case .case-thumb{transition:color 140ms,border-color 140ms}.project-editorial-case .case-thumb-image img{transition:opacity 140ms}}
+
+/* System diagrams share a semantic control surface: no parallel list of nodes. */
+.project-editorial-case .editorial-system{border:0!important;border-top:1px solid var(--line)!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:24px 0!important;margin:24px 0}
+.project-editorial-case .editorial-system>p{color:var(--dim);font-size:.9rem}
+.project-editorial-case .system-board{position:relative;display:block!important;max-width:660px;min-width:0;width:100%;height:var(--diagram-height);margin:16px auto 20px;background:none!important;border:0!important;padding:0!important;overflow:visible}
+.project-editorial-case .system-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;color:var(--dim)}
+.project-editorial-case .system-wire{fill:none;stroke:currentColor;stroke-width:1.3;opacity:.45;vector-effect:non-scaling-stroke}
+.project-editorial-case .system-wire.active{stroke:var(--editorial-wine);stroke-width:2;opacity:1}
+.project-editorial-case .system-wire.blocked{stroke:var(--editorial-wine);stroke-dasharray:5 5;opacity:.75}
+.project-editorial-case .system-nodes{position:absolute;inset:0;display:block!important;margin:0!important;padding:0!important}
+.project-editorial-case .system-node{position:absolute;transform:translate(-50%,-50%);width:29%;max-width:none;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;border:1px solid var(--control-border);border-radius:4px;padding:7px 4px;background:var(--panel);color:var(--ink);overflow-wrap:anywhere;font-size:clamp(.72rem,2.6vw,.9rem);line-height:1.25;box-shadow:none}
+.project-editorial-case .system-node small{font-size:.68rem;color:var(--dim);font-weight:400}
+.project-editorial-case .system-node.active{border-color:var(--editorial-wine)}
+.project-editorial-case button.system-node[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.project-editorial-case .system-node.blocked{border-style:dashed;border-color:var(--editorial-wine)}
+.project-editorial-case .system-node.blocked small,.project-editorial-case .system-failure{color:var(--editorial-wine);font-weight:700}
+.project-editorial-case .system-detail{background:none!important;border:0!important;border-left:3px solid var(--editorial-wine)!important;border-radius:0!important;padding:4px 0 4px 14px!important;margin:12px 0 22px;box-shadow:none!important}
+.project-editorial-case .system-detail h3{font-size:1.15rem;margin:0 0 6px}
+.project-editorial-case .system-detail h4{font-size:.88rem;margin:10px 0 4px}
+.project-editorial-case .system-detail p{margin:0 0 8px;font-size:.9rem}
+.project-editorial-case .system-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.project-editorial-case .system-action{min-height:44px;padding:8px 13px;font-size:.82rem;border:1px solid var(--control-border);border-radius:4px;background:none;color:var(--ink)}
+.project-editorial-case .system-action:not(:disabled):is([aria-pressed=true],:not([aria-pressed])){background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.project-editorial-case .system-action:disabled{opacity:.48}
+.project-editorial-case .system-reset{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:.82rem}
+.project-editorial-case .system-scope{border:0;background:none;padding:0;margin:12px 0}
+.project-editorial-case .system-scope summary{cursor:pointer;min-height:44px;align-content:center;font-size:.85rem}
+.project-editorial-case .demo-reference-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin:0 0 24px}
+@media(prefers-reduced-motion:no-preference){.project-editorial-case .system-wire,.project-editorial-case .system-node{transition:stroke 160ms,opacity 160ms,border-color 160ms,background-color 160ms}}
