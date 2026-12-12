@@ -1,5 +1,6 @@
 import { Fraunces, Inter } from "next/font/google";
 import Medicao from "./components/Medicao";
+import MotionExperience from "./components/MotionExperience";
 import { cases } from "./data/cases";
 import { englishCases } from "./data/english";
 import { Header, Contact, Footer } from "./components/LanguageChrome";
@@ -14,6 +15,7 @@ import "./content-refinement.css";
 import "./rota.css";
 import "./editorial.css";
 import "./road-layout.css";
+import "./motion.css";
 
 import { origin } from "./data/site";
 const homeInter = Inter({subsets:["latin"],weight:["400","700"],variable:"--home-inter",display:"optional",preload:false});
@@ -38,6 +40,7 @@ export default function Layout({ children }) {
           <Contact/>
         </main>
         <Footer/>
+        <MotionExperience/>
         <Medicao slugs={cases.map(p => p.slug)} />
       </body>
     </html>

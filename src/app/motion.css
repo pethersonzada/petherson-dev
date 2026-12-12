@@ -1,0 +1,67 @@
+/* Movimento progressivo: sem esconder conteúdo, sem alterar o fluxo ou o foco. */
+.motion-reading-progress{display:none}
+@media screen{
+ .motion-reading-progress{display:block;position:fixed;inset:0 0 auto;height:2px;background:var(--home-wine);transform:scaleX(0);transform-origin:left;z-index:70;pointer-events:none}
+ @supports(animation-timeline:scroll(root block)){
+  .motion-reading-progress{animation:motion-progress linear both;animation-timeline:scroll(root block)}
+ }
+ @keyframes motion-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ /* Entradas breves: texto legível desde o primeiro quadro, sem deslocar a dobra. */
+ .route-hero-copy>:is(.hero-eyebrow,h1,.hero-stack-line,.actions,.hero-contact,.route-profile-links){
+  animation:motion-arrive 300ms cubic-bezier(.22,.8,.26,1) both;
+ }
+ .route-hero-copy>h1{animation-delay:30ms}
+ .route-hero-copy>.hero-stack-line{animation-delay:55ms}
+ .route-hero-copy>.actions{animation-delay:75ms}
+ .route-hero-copy>.hero-contact,.route-hero-copy>.route-profile-links{animation-delay:100ms}
+ @keyframes motion-arrive{from{opacity:.82}to{opacity:1}}
+ .road-landscape .engraving-sun{translate:0 var(--motion-sky,0px)}
+ .road-landscape .engraving-clouds{translate:0 var(--motion-cloud,0px)}
+ .gouge-divider{transform-origin:left center}
+ @supports(animation-timeline:view()){
+  .gouge-divider{animation:motion-gouge linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+ }
+ @keyframes motion-gouge{from{scale:.88 1;opacity:.75}to{scale:1;opacity:1}}
+ :is(.route-projects .project,.editorial-catalog-card){
+  transition:box-shadow 220ms ease,border-color 180ms ease;
+ }
+ :is(.route-projects .project,.editorial-catalog-card) .project-visual img{
+  transition:translate 240ms cubic-bezier(.22,.8,.26,1),scale 260ms cubic-bezier(.22,.8,.26,1);
+ }
+ :is(.route-projects .project,.editorial-catalog-card):focus-within{
+  border-color:var(--home-wine);
+ }
+ :is(.route-projects .project,.editorial-catalog-card)[data-motion-pointer] .project-visual img{
+  translate:var(--motion-x,0px) var(--motion-y,0px);
+  scale:1.025;
+ }
+ :is(.route-projects .project,.editorial-catalog-card):is(:focus-within,[data-motion-pointer]){
+  box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 9%,transparent);
+ }
+ :is(.button,.quick-trigger,.theme-switch,.copy-email-button,.case-thumb,.gallery-trigger,.quick-results button){
+  transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease,box-shadow 150ms ease,scale 120ms ease;
+ }
+ :is(.button,.quick-trigger,.theme-switch,.copy-email-button,.case-thumb,.gallery-trigger,.quick-results button):active{scale:.975}
+ :is(.textlink,header.bar nav a,.route-profile-links a,.case-navigation a,.quick-menu-links a){transition:color 150ms ease,text-decoration-color 150ms ease,text-underline-offset 150ms ease}
+ @media(hover:hover) and (pointer:fine){
+  :is(.textlink,header.bar nav a,.route-profile-links a,.case-navigation a,.quick-menu-links a):hover{text-underline-offset:5px}
+  .case-thumb:hover .case-thumb-image img{scale:1.035}
+  .case-thumb-image img{transition:scale 180ms ease,opacity 180ms ease}
+ }
+ :is(.quick-dialog,.gallery-dialog)[open]{animation:motion-dialog 190ms cubic-bezier(.22,.8,.26,1) both}
+ :is(.quick-dialog,.gallery-dialog)[open]::backdrop{animation:motion-backdrop 180ms ease both}
+ @keyframes motion-dialog{from{opacity:.88;translate:0 5px}to{opacity:1;translate:0 0}}
+ @keyframes motion-backdrop{from{opacity:.65}to{opacity:1}}
+ .case-preview-stage>img,.case-preview-companion>img,.gallery-full-image>img{animation:motion-image 190ms ease-out both}
+ @keyframes motion-image{from{opacity:.78}to{opacity:1}}
+ /* Navegação entre documentos; no App Router, a entrada é feita sem interceptar links. */
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:200ms;animation-timing-function:ease-out}
+}
+@media(prefers-reduced-motion:reduce){
+ @view-transition{navigation:none}
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+@media print{.motion-reading-progress{display:none}}
