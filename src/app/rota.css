@@ -2,7 +2,8 @@
 @media screen {
  body:has(.rota-home,.rota-study,.rota-catalog){--type-title:var(--font-rota),Georgia,serif}
  body:has(.rota-case) .wrap{width:min(1168px,calc(100% - 2rem))}
- /* O cabeçalho conhece a rota antes de o conteúdo do case entrar no DOM. */
+ /* O cabeçalho conhece a rota antes de o conteúdo editorial entrar no DOM. */
+ header.bar.editorial-chrome .brand{font-family:var(--font-rota),Georgia,serif}
  header.bar.case-chrome{width:min(1168px,calc(100% - 2rem));padding-block:var(--space-16)}
  header.bar.case-chrome .brand{font-family:var(--type-ui);font-size:1.35rem;letter-spacing:-.055em}
  header.bar.case-chrome .brand-mark{width:34px;height:34px}
