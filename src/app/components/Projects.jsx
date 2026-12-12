@@ -14,7 +14,12 @@ function HomeProjectCard({project,en}){
  const href=(en?"/en":"")+"/projetos/"+project.slug;
  return <article id={flagship?"bevans":undefined} className={"project project-identity route-stop route-"+project.slug+" identity-"+project.slug+(flagship?" flagship career-flagship":"")} data-route-stop={stop}>
   <div className={"project-visual"+(flagship?" bevans-showcase":"")}>
-   {data.images.map((image,index)=><Image key={image} {...caseImage(image,flagship)} alt={data.alt[index][i]} sizes={flagship?"(max-width:759px) calc((100vw - 64px) / 2), (max-width:1100px) 23vw, 240px":"(max-width:759px) calc(100vw - 32px), 560px"}/>)}
+   {data.images.map((image,index)=>{
+    const firstShowcaseImage=flagship&&index===0;
+    return <Image key={image} {...caseImage(image,flagship)} alt={data.alt[index][i]}
+     loading={firstShowcaseImage?"eager":"lazy"} fetchPriority={firstShowcaseImage?"high":"low"}
+     sizes={flagship?"(max-width:759px) calc((100vw - 64px) / 2), (max-width:1100px) 23vw, 240px":"(max-width:759px) calc(100vw - 32px), 560px"}/>;
+   })}
   </div>
   <div className="project-content">
    <h3 id={flagship?"flagship-title":undefined}>{project.name}</h3>
@@ -38,7 +43,7 @@ export function ProjectCard({project,en=false,route=false}){
    <h3><Link prefetch={false} href={href}>{project.name}</Link></h3>
    <p>{project.summary}</p><p className="project-status-line"><span className="case-status">{caseStatus(project.slug,en).label}</span></p>
    <ul className="project-tags" aria-label={en?"Technologies":"Tecnologias"}>{project.stack.slice(0,5).map(tech=><li key={tech}>{tech}</li>)}</ul>
-   <div className="project-links"><Link prefetch={false} className="textlink" href={href}>{en?"View case":"Ver case"} {project.name} →</Link><a className="textlink" data-evento="github_click" href={project.links.find(([,url])=>url.startsWith("https://github.com/"))?.[1]}>{en?"Source ↗":"Código ↗"}</a></div>
+   <div className="project-links"><Link prefetch={false} className="textlink" href={href}>{en?"View case":"Ver case"} {project.name}</Link><a className="textlink" data-evento="github_click" href={project.links.find(([,url])=>url.startsWith("https://github.com/"))?.[1]}>{en?"Source":"Código"}</a></div>
   </div>
  </article>;
 }

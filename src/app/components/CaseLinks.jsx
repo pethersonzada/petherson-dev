@@ -15,7 +15,7 @@ const components={
 };
 const labelFor=(repo,en)=>{const label=components[repo]?.[0]??repo;return label.includes(" / ")?label.split(" / ")[en?1:0]:label;};
 const classify=([label,url])=>{const u=new URL(url),parts=u.pathname.split("/").filter(Boolean),github=u.hostname==="github.com";return {label,url,repo:github?parts[1]:null,kind:!github?"app":parts.length===2?"source":parts[2]==="actions"?/build|apk/i.test(label)?"build":"evidence":"docs"};};
-const anchor=(item,extra={})=><a href={item.url} data-evento={item.kind==="app"?"demo_click":"github_click"} {...extra}>{item.label} <span aria-hidden="true">↗</span></a>;
+const anchor=(item,extra={})=><a href={item.url} data-evento={item.kind==="app"?"demo_click":"github_click"} {...extra}>{item.label}</a>;
 export default function CaseLinks({project,en=false}){
  const links=project.links.map(classify),apps=links.filter(l=>l.kind==="app"),sources=links.filter(l=>l.kind==="source"),records=links.filter(l=>l.kind!=="app"&&l.kind!=="source"),repos=[...new Set(records.map(l=>l.repo))];
  return <section id="codigo"><h2>{en?"Source and demonstration":"Código e demonstração"}</h2>

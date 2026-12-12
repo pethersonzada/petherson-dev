@@ -25,7 +25,7 @@ for(const [locale,data] of Object.entries(resumes)){
    await page.goto(route);
    await expect(page.locator(".resume-paper h1")).toHaveText(data.name);
    await expect(page.locator(".resume-paper")).toContainText("Face Recognition");
-   const link=page.getByRole("link",{name:en?"Download Resume PDF ↓":"Baixar currículo PDF ↓"});
+   const link=page.getByRole("link",{name:en?"Download Resume PDF":"Baixar currículo PDF"});
    await expect(link).toHaveAttribute("href",url);
    const downloaded=page.waitForEvent("download");
    await link.click();
@@ -40,3 +40,18 @@ for(const [locale,data] of Object.entries(resumes)){
   }
  });
 }
+
+for(const en of [false,true])for(const colorScheme of ["light","dark"])test("Printing uses white paper without site chrome "+(en?"EN":"PT")+" "+colorScheme,async({page})=>{
+ await page.emulateMedia({colorScheme});
+ for(const route of ["/curriculo","/projetos/bevans"]){
+  await page.emulateMedia({media:"screen"});
+  await page.goto((en?"/en":"")+route);
+  await expect(page.locator("html")).toHaveAttribute("data-theme",colorScheme);
+  await page.emulateMedia({media:"print"});
+  await expect(page.locator("html")).toHaveCSS("color-scheme","light");
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(255, 255, 255)");
+  await expect(page.locator("header.bar")).toBeHidden();
+  await expect(page.locator("footer.bar")).toBeHidden();
+  await expect(page.locator(route==="/curriculo"?".resume-paper":".case-dossier")).toBeVisible();
+ }
+});

@@ -10,39 +10,43 @@ for(const scheme of ["light","dark"])for(const url of ["/","/projetos","/projeto
    expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
  });
 }
-test("Engraving motion respects reduced motion and does not change navigation",async({page})=>{
- await page.setViewportSize({width:393,height:700});await page.emulateMedia({reducedMotion:"no-preference"});await page.goto("/");
- const sky=page.locator(".engraving-sky"),ground=page.locator("[data-engraving-layer=ground]");
- const offset=async n=>n.evaluate(el=>{const t=getComputedStyle(el).transform;return t==="none"?0:new DOMMatrixReadOnly(t).m42*el.ownerSVGElement.getScreenCTM().d;});
- await page.evaluate(()=>scrollTo(0,180));
- await expect.poll(async()=>Math.abs(await offset(sky)-await offset(ground))).toBeGreaterThanOrEqual(16);
- expect(Math.abs(await offset(sky)-await offset(ground))).toBeLessThanOrEqual(24);
- await page.emulateMedia({reducedMotion:"reduce"});
- await expect.poll(()=>offset(sky)).toBe(0);await expect.poll(()=>offset(ground)).toBe(0);
- await page.goto("/projetos/devproof");await expect(page.locator(".rota-home")).toHaveCount(0);
+test("The engraving and gouge dividers render without scroll effects",async({page})=>{
+ await page.setViewportSize({width:393,height:700});
+ await page.goto("/");
+ await expect(page.locator(".road-landscape [data-landscape-road]")).toBeVisible();
+ for(const divider of await page.locator(".gouge-divider").all())await expect(divider).toBeVisible();
+ await expect(page.locator(".gouge-divider")).toHaveCount(2);
+ for(const reducedMotion of ["no-preference","reduce"]){
+  await page.emulateMedia({reducedMotion});
+  await page.evaluate(()=>scrollTo(0,180));
+  for(const selector of [".engraving-sky",".engraving-clouds",".engraving-sun",".engraving-ridge",".engraving-ground",".route-stop"]){
+   for(const element of await page.locator(selector).all()){
+    await expect(element).toHaveCSS("animation-name","none");
+    await expect(element).toHaveCSS("transform","none");
+   }
+  }
+ }
+ await page.goto("/projetos/devproof");
+ await expect(page.locator(".rota-home")).toHaveCount(0);
  await expect(page.locator(".rota-study.identity-devproof .case-product-preview")).toBeVisible();
  await page.locator("#detalhes > summary").click();
  await expect(page.locator(".rota-study.identity-devproof .case-diagram")).toBeVisible();
 });
 
-test("Six cases have distinct visual accents and retain their own screenshots",async({page})=>{
- await page.goto("/projetos");
+test("Six cases share the editorial palette and retain their own screenshots",async({page})=>{
  const cards=page.locator(".case-filter .project-identity");
- await expect(cards).toHaveCount(6);
- const colors=await cards.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).getPropertyValue("--project-accent").trim()));
- expect(new Set(colors).size).toBe(6);
- await page.emulateMedia({colorScheme:"dark"});
- await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
- const dark=await cards.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).getPropertyValue("--project-accent").trim()));
- expect(new Set(dark).size).toBe(6);
-});
-
-for(const [width,height] of [[1366,768],[390,844]])test("Projects stamp once without hiding content "+width,async({page})=>{
- await page.setViewportSize({width,height});await page.emulateMedia({reducedMotion:"no-preference"});await page.goto("/");
- const cards=page.locator(".route-projects article");await expect(cards).toHaveCount(3);
- for(const card of await cards.all()){await card.scrollIntoViewIfNeeded();await expect(card).toHaveAttribute("data-stamped","true");await expect(card).toHaveCSS("animation-name","cordel-stamp");await expect(card.locator("a")).toBeVisible();}
- await page.evaluate(()=>scrollTo(0,0));for(const card of await cards.all())await expect(card).toHaveAttribute("data-stamped","true");
- await page.emulateMedia({reducedMotion:"reduce"});for(const card of await cards.all())await expect(card).toHaveCSS("animation-name","none");
+ for(const scheme of ["light","dark"]){
+  await page.emulateMedia({colorScheme:scheme});
+  await page.goto("/projetos");
+  await expect(cards).toHaveCount(6);
+  await expect(page.locator("html")).toHaveAttribute("data-theme",scheme);
+  expect(await cards.evaluateAll(nodes=>nodes.every(node=>{
+   const style=getComputedStyle(node);
+   return style.getPropertyValue("--project-accent").trim()===style.getPropertyValue("--wine").trim();
+  }))).toBe(true);
+ }
+ const coverURLs=await cards.locator(".editorial-cover img:first-child").evaluateAll(images=>images.map(image=>image.src));
+ expect(new Set(coverURLs).size).toBe(6);
 });
 
 // Cada combinação tem um contexto novo e seu próprio orçamento de tempo.
@@ -55,7 +59,10 @@ for(const width of [360,390,430,1366])for(const lang of ["/","/en"])for(const co
  await expect(page.locator("#bevans")).toBeVisible();
  await page.evaluate(()=>document.fonts.ready);
  const head=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();
- expect(card.y-head.y-head.height).toBeGreaterThanOrEqual(width<760?16:24);
+ const gap=width<760?16:24;
+ await expect(page.locator(".route-index")).toHaveCSS("margin-bottom",`${gap}px`);
+ // DOMRect no Firefox pode devolver 23.99994 para um intervalo CSS de 24 px.
+ expect(card.y-head.y-head.height).toBeGreaterThanOrEqual(gap-0.001);
  await expect(page.locator(".route-index a")).toHaveCount(0);
  await expect(page.locator(".route-catalog-end a")).toHaveCount(1);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -75,6 +82,23 @@ test("Home sections retain their full layout before scrolling",async({page})=>{
  await expect(page.locator(".route-progress,.route-channel,.route-van")).toHaveCount(0);
  await page.evaluate(()=>document.fonts.ready);
  const sections=await page.locator(".hero.rota-home~section").evaluateAll(nodes=>nodes.map(node=>({id:node.id,visibility:getComputedStyle(node).contentVisibility||"visible"})));
- expect(sections.some(section=>section.id==="contato")).toBe(true);
+ expect(sections.map(section=>section.id)).toEqual(["projetos","sobre"]);
+ await expect(page.locator(".career-hero #contato")).toBeInViewport({ratio:1});
  expect(sections.every(section=>section.visibility==="visible")).toBe(true);
+});
+
+// O shell do case não pode depender da chegada do artigo para definir a marca.
+for(const route of ["/projetos/rm-control","/en/projetos/rm-control","/projetos/bevans","/en/projetos/bevans"])test("Case brand is stable before the article arrives "+route,async({page})=>{
+ await page.setViewportSize({width:412,height:823});
+ await page.goto(route);
+ await page.evaluate(()=>document.fonts.ready);
+ await expect(page.locator("header.bar")).toHaveClass(/editorial-chrome/);
+ if(route.endsWith("/bevans"))await expect(page.locator("header.bar")).toHaveClass(/case-chrome/);
+ else await expect(page.locator("header.bar")).not.toHaveClass(/case-chrome/);
+ const before=await page.locator("header.bar .brand-name").evaluate(node=>({width:node.getBoundingClientRect().width,font:getComputedStyle(node).fontFamily}));
+ await page.locator("article.rota-study").evaluate(node=>node.classList.remove("rota-case","rota-study"));
+ const after=await page.locator("header.bar .brand-name").evaluate(node=>({width:node.getBoundingClientRect().width,font:getComputedStyle(node).fontFamily}));
+ expect(after).toEqual(before);
+ await page.goto(route.startsWith("/en/")?"/en/projetos":"/projetos");
+ await expect(page.locator("header.bar")).not.toHaveClass(/case-chrome/);
 });
