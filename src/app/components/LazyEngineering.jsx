@@ -3,7 +3,7 @@ import {useEffect,useRef,useState} from "react";
 
 // Keep the source-backed static summary in the initial HTML. Only fetch the
 // interactive modules after the native details element is opened.
-export default function LazyEngineering({slug,en,children,architectureOnly=false}){
+export default function LazyEngineering({slug,en,children,architectureOnly=false,productLab=false}){
  const ref=useRef(null);
  const [Engineering,setEngineering]=useState(null);
  const [failed,setFailed]=useState(false);
@@ -29,5 +29,5 @@ export default function LazyEngineering({slug,en,children,architectureOnly=false
   try{target=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{return;}
   if(target&&ref.current?.contains(target))target.scrollIntoView({block:"start"});
  },[Engineering]);
- return <div ref={ref}>{Engineering?<Engineering slug={slug} en={en}/>:children}{failed&&<p role="status">{en?"Interactive controls could not load. Reopen the technical details to retry.":"Os controles interativos não carregaram. Reabra os detalhes técnicos para tentar novamente."}</p>}</div>;
+ return <div ref={ref}>{Engineering?<Engineering slug={slug} en={en} productLab={productLab}/>:children}{failed&&<p role="status">{en?"Interactive controls could not load. Reopen the technical details to retry.":"Os controles interativos não carregaram. Reabra os detalhes técnicos para tentar novamente."}</p>}</div>;
 }

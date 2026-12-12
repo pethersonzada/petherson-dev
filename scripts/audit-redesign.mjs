@@ -2,7 +2,7 @@ import {chromium} from "@playwright/test";
 import {mkdir,writeFile} from "node:fs/promises";
 import {spawn} from "node:child_process";
 import {setTimeout as delay} from "node:timers/promises";
-const base=process.env.AUDIT_URL||"http://127.0.0.1:3192",dir="redesign-evidence";
+const base=process.env.AUDIT_URL||"http://127.0.0.1:3192",dir=process.env.AUDIT_OUTPUT||"redesign-evidence";
 const server=process.env.AUDIT_URL?null:spawn("npm",["run","start","--","--hostname","127.0.0.1","--port","3192"],{stdio:"inherit",detached:true});
 const routes=["","/projetos","/curriculo",...["bevans","devproof","rm-control","marketplace-de-servicos","helpdesk-ti","face-recognition"].map(s=>"/projetos/"+s)];
 await mkdir(dir,{recursive:true});let browser;const results=[];
@@ -21,7 +21,8 @@ try{
     const metrics=await page.evaluate(()=>({title:document.querySelector("h1")?.textContent,lang:document.documentElement.lang,overflow:document.documentElement.scrollWidth>innerWidth,images:[...document.querySelectorAll("main img")].map(i=>({alt:i.alt,src:i.getAttribute("src")}))}));
     if(route.startsWith("/projetos/")){
      try{const thumb=page.locator(".case-thumb");if(await thumb.count()>1){await thumb.nth(1).click();await page.locator(".case-zoom-trigger").click();await page.locator(".gallery-dialog[open]").waitFor();await page.locator(".gallery-dialog-header button").click();await page.locator(".gallery-dialog[open]").waitFor({state:"hidden"});}
-     const details=page.locator("#detalhes>summary");if(await details.count()){await details.click();await details.scrollIntoViewIfNeeded();}}catch(error){errors.push("Interação: "+error.message);}
+     const walkthrough=page.locator(".walkthrough-controls button");if(await walkthrough.count()>1){await walkthrough.nth(1).click();if(await walkthrough.nth(1).getAttribute("aria-pressed")!=="true")throw Error("Etapa não mudou");}
+     const details=page.locator("#detalhes>summary");if(await details.count()){await details.click();await details.scrollIntoViewIfNeeded();if(!(await page.locator("#detalhes").getAttribute("open")!==null))throw Error("Detalhes fechados");}}catch(error){errors.push("Interação: "+error.message);}
     }
     await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));results.push({path,width,status:response.status(),...metrics,errors});await page.close();
    }
@@ -32,7 +33,8 @@ try{
   const page=await context.newPage();await page.goto(base);await delay(800);
   const scroll=async()=>{await page.evaluate(()=>window.scrollBy({top:innerHeight*.8,behavior:"smooth"}));await delay(750);};
   await scroll();await scroll();await page.goto(base+"/projetos");await delay(700);
-  for(const route of routes.filter(r=>r.startsWith("/projetos/"))){await page.goto(base+route);await delay(450);const thumb=page.locator(".case-thumb");if(await thumb.count()>1){await thumb.nth(1).click();await delay(350);}await scroll();await scroll();}
+  for(const route of routes.filter(r=>r.startsWith("/projetos/"))){const link=page.locator(".showcase-link").filter({has:page.locator("[data-product=\""+route.split("/").at(-1)+"\"]")});if(await link.count()){await link.click();await page.waitForURL(url=>url.pathname.replace(/\/$/,"")===route);}else await page.goto(base+route);await delay(700);await scroll();await scroll();const walkthrough=page.locator(".walkthrough-controls button");if(await walkthrough.count()>1){await walkthrough.nth(1).click();await delay(700);}else await scroll();const thumb=page.locator(".case-thumb");if(await thumb.count()>1){await thumb.nth(1).click();await delay(350);}await page.locator(".case-breadcrumb").first().click();await page.waitForURL(url=>url.pathname.replace(/\/$/,"")==="/projetos");await delay(350); }
   await context.close();
  }
+ if(results.some(r=>r.status!==200||r.overflow||r.errors.length))throw Error("Falhas na auditoria: "+JSON.stringify(results.filter(r=>r.status!==200||r.overflow||r.errors.length)));
 }finally{await writeFile(dir+"/metrics.json",JSON.stringify(results,null,2));await browser?.close();if(server)try{process.kill(-server.pid,"SIGTERM")}catch{}}
