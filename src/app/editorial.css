@@ -7,7 +7,6 @@
  :is(.rota-home,.rota-study,.route-projects,.contact) .button:not(.primary):hover{background:var(--soft)}
  :is(.rota-home,.rota-study,.route-projects,.contact) :focus-visible{outline:2px solid var(--amber);outline-offset:4px}
 
-
 }
 
 @media screen {
@@ -80,7 +79,7 @@
   .decision-card{padding:var(--space-12);gap:var(--space-8)}
  }
 }
-@media print{.case-sidebar,.case-diagram,.case-breadcrumb{display:none!important}.case-reading-grid,.case-reading-content{display:block!important}.case-metadata{display:block}}
+@media print{.case-sidebar,.case-diagram,.case-breadcrumb{display:none}.case-reading-grid,.case-reading-content{display:block}.case-metadata{display:block}}
 
 /* Interaction polish: existing palette and type tokens, no change to artwork. */
 @media screen{
@@ -127,6 +126,5 @@
 
   .rota-catalog .project-links{gap:var(--space-4) var(--space-12)}
  }
- @media(prefers-reduced-motion:reduce){:is(a,button,summary,input,select,.project,.catalog-card,.route-bevans){transition:none!important}}
 }
-@media print{.case-return{display:none!important}}
+@media print{.case-return{display:none}}

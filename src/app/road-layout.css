@@ -1,14 +1,14 @@
 /* Cordel hero preview: preserve the engraving; the page no longer has a road lane. */
 @media screen{
- html:has(.rota-home) main.wrap,html:has(.rota-home) footer.wrap{
+ main.wrap:has(.rota-home),body:has(.rota-home) footer.wrap{
   box-sizing:border-box;width:min(1168px,calc(100% - 32px));max-width:none;margin-inline:auto;
  }
  html[data-defer-paint=true] .hero.rota-home~section{content-visibility:visible;contain-intrinsic-size:none}
- html:has(.rota-home) header.bar{padding-block:var(--space-16)}
+ body:has(.rota-home) header.bar{padding-block:var(--space-16)}
  .editorial-hero.rota-home.career-hero{
   display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);grid-template-areas:"copy art";
   position:relative;isolation:auto;overflow:visible;min-height:0;min-width:0;gap:var(--space-32);align-items:center;
-  border:0;padding:var(--space-32) 0 var(--space-48);margin:0;animation:none!important;
+  border:0;padding:var(--space-32) 0 var(--space-48);margin:0;
  }
  .editorial-hero.rota-home.career-hero .route-hero-copy{grid-area:copy;position:relative;z-index:1;width:auto;margin:0;padding:0;min-width:0;text-align:left}
  .editorial-hero.rota-home.career-hero h1{font-family:var(--type-title);font-size:clamp(3.5rem,5.8vw,5.5rem);font-weight:800;line-height:.98;letter-spacing:-.055em;margin:var(--space-12) 0 var(--space-20);max-width:100%;color:var(--ink)}
@@ -25,15 +25,15 @@
 
  .gouge-divider{display:block;width:100%;height:12px;margin:0 0 var(--space-24);overflow:hidden}
  .route-projects{padding:0;margin:0;border:0}
- .route-projects .route-index,.route-about h2,html:has(.rota-home) .contact h2{font-family:var(--type-title);font-size:clamp(2rem,3.4vw,3.25rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:0 0 var(--space-24);color:var(--ink)}
+ .route-projects .route-index,.route-about h2,main:has(.rota-home) .contact h2{font-family:var(--type-title);font-size:clamp(2rem,3.4vw,3.25rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:0 0 var(--space-24);color:var(--ink)}
  .route-projects .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-32) var(--space-24);margin:0}
  .route-projects .project.route-stop{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16);align-content:start;min-width:0;margin:0;padding:var(--space-12);border:1px solid var(--editorial-outline);background:transparent;box-shadow:none;border-radius:0;overflow:visible}
  .route-projects .project.route-bevans{grid-column:1/-1;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:var(--space-28);padding:var(--space-16)}
  .route-projects .project-visual{display:flex;align-items:center;justify-content:center;order:0;min-width:0;aspect-ratio:16/9;height:auto;overflow:hidden;margin:0;padding:0;border:0;border-radius:0;background:var(--project-surface);box-shadow:none;transform:none}
- .route-projects .project-visual img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 20%;transform:scale(1.25)!important;transition:none!important;border:0;border-radius:0}
+ .route-projects .project-visual img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 20%;transform:scale(1.25);transition:none;border:0;border-radius:0}
  .route-projects .route-marketplace-de-servicos .project-visual img{object-position:center 37%}
   .route-projects .bevans-showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);justify-items:center;align-items:center;aspect-ratio:auto;height:clamp(340px,42vw,510px);gap:var(--space-12);padding:var(--space-12);background:var(--home-bevans-panel)}
- .route-projects .bevans-showcase img{width:100%;height:100%;min-width:0;min-height:0;max-width:none;object-fit:contain;transform:none!important}
+ .route-projects .bevans-showcase img{width:100%;height:100%;min-width:0;min-height:0;max-width:none;object-fit:contain;transform:none}
  .route-projects .project-content{display:flex;flex-direction:column;gap:var(--space-8);min-width:0;padding:var(--space-4);margin:0;order:1}
  .route-projects .project-content h3{font-family:var(--type-title);font-size:clamp(1.55rem,2.7vw,2.35rem);font-weight:800;line-height:1.12;margin:0;color:var(--ink);letter-spacing:-.025em}
  .route-projects .route-bevans .project-content h3{color:var(--home-wine);font-size:clamp(2rem,4vw,3.25rem)}
@@ -43,25 +43,25 @@
  .route-projects .project-tags li{display:inline;font-size:.875rem;line-height:1.5;border:0;padding:0;background:none;color:var(--dim);min-height:0}
  .route-projects .project-tags li+li::before{content:none}
  .route-projects .project-links{margin:0;display:flex}
- .route-projects .project-links a,.route-catalog-end a,html:has(.rota-home) .contact .textlink,footer.bar a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:.875rem;text-decoration:underline;text-underline-offset:4px}
+ .route-projects .project-links a,.route-catalog-end a,main:has(.rota-home) .contact .textlink,footer.bar a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:.875rem;text-decoration:underline;text-underline-offset:4px}
  .route-catalog-end{margin:var(--space-24) 0 0;padding:0;border:0}
  .route-about{padding:var(--space-48) 0 0;margin:0;border:0}
- .route-about>p,html:has(.rota-home) .contact>p{font-size:1rem;line-height:1.5;color:var(--dim);margin:0 0 var(--space-16);max-width:70ch}
+ .route-about>p,main:has(.rota-home) .contact>p{font-size:1rem;line-height:1.5;color:var(--dim);margin:0 0 var(--space-16);max-width:70ch}
  .route-about .home-skills{font-size:.875rem;line-height:1.6;display:block}
  .route-about .trajectory{margin:var(--space-24) 0 0;padding:0}
  .route-about .timeline{display:grid;gap:var(--space-20);list-style:none;padding:0 0 0 var(--space-24);margin:0;border-left:2px solid var(--home-wine)}
  .route-about .timeline li{position:relative;display:grid;gap:var(--space-4);padding:0;border:0;line-height:1.5;font-size:1rem}
  .route-about .timeline li::before{content:"";position:absolute;left:-32px;top:4px;width:16px;height:16px;background:var(--home-wine);clip-path:polygon(0 40%,30% 0,100% 30%,72% 100%,20% 80%)}
  .route-about .timeline-date{font-size:.875rem;color:var(--dim);font-weight:500}
- html:has(.rota-home) .contact{border:0;background:none;box-shadow:none;margin:0;padding:var(--space-48) 0}
- html:has(.rota-home) .contact h2{margin-bottom:var(--space-16)}
- html:has(.rota-home) .contact .actions{display:flex;flex-wrap:wrap;gap:var(--space-8);margin:0;align-items:center}
- html:has(.rota-home) .contact .button{min-height:44px;padding:var(--space-8) var(--space-16);overflow-wrap:anywhere;border-radius:var(--editorial-radius)}
+ main:has(.rota-home) .contact{border:0;background:none;box-shadow:none;margin:0;padding:var(--space-48) 0}
+ main:has(.rota-home) .contact h2{margin-bottom:var(--space-16)}
+ main:has(.rota-home) .contact .actions{display:flex;flex-wrap:wrap;gap:var(--space-8);margin:0;align-items:center}
+ main:has(.rota-home) .contact .button{min-height:44px;padding:var(--space-8) var(--space-16);overflow-wrap:anywhere;border-radius:var(--editorial-radius)}
 
  footer.bar{display:flex;justify-content:space-between;align-items:center;gap:var(--space-8);padding-block:var(--space-16);border:0}
  header.bar nav a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
  @media(max-width:899px){
-  html:has(.rota-home) header.bar{padding-block:var(--space-8)}
+  body:has(.rota-home) header.bar{padding-block:var(--space-8)}
   .editorial-hero.rota-home.career-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "art";gap:var(--space-16);padding:var(--space-16) 0 var(--space-24)}
   .editorial-hero.rota-home.career-hero .route-hero-copy{width:100%;margin:0;padding:0;text-align:left}
   .editorial-hero.rota-home .route-hero-copy :is(h1,.lead){margin-inline:0;text-align:left}
@@ -75,7 +75,7 @@
   .road-landscape .engraving-sky-window{clip-path:url(#rota-sky-mobile)}
  }
  @media(max-width:759px){
-  html:has(.rota-home) footer.wrap{display:flex;flex-wrap:nowrap;position:relative;visibility:visible}
+  body:has(.rota-home) footer.wrap{display:flex;flex-wrap:nowrap;position:relative;visibility:visible}
   .route-projects .route-index,.route-about h2{margin-bottom:var(--space-16)}
   .route-projects .grid{grid-template-columns:minmax(0,1fr);gap:var(--space-24)}
   .route-projects .project.route-bevans{grid-template-columns:minmax(0,1fr);gap:var(--space-16)}
@@ -83,6 +83,11 @@
   .route-projects .bevans-showcase{height:clamp(300px,89vw,440px);aspect-ratio:auto;padding:var(--space-8);gap:var(--space-8)}
   .route-projects .project.route-stop{padding:var(--space-12)}
   .route-about{padding-top:var(--space-48)}
-  html:has(.rota-home) .contact{padding:var(--space-48) 0 var(--space-24)}
+  main:has(.rota-home) .contact{padding:var(--space-48) 0 var(--space-24)}
  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+ /* Garante a preferência do sistema mesmo em controles com transição específica. */
+ *, *::before, *::after {transition:none!important;}
 }

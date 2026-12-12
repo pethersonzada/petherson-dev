@@ -10,20 +10,17 @@
  .hero h1{font-size:clamp(2.5rem,5.9vw,5rem);line-height:1.06;letter-spacing:-.05em;font-weight:750}
  .hero h1 em{color:var(--ink);font-weight:650}
  .hero .lead{max-width:49ch;line-height:1.65}
- .hero>div,.hero>aside,.project,.evidence-grid article,.github-card{animation:none!important;transform:none}
+ .hero>div,.hero>aside,.project,.evidence-grid article,.github-card{animation:none;transform:none}
  .hero::before{display:none}
  .hero-eyebrow>span{box-shadow:none}
  .kicker{color:var(--dim);letter-spacing:.035em;font-weight:600}
  .hero-eyebrow{color:var(--ink)}
- .hero-proof{gap:var(--space-16);border-block:0;border-top:1px solid var(--line);padding-block:var(--space-16) 0;margin-top:var(--space-24)}
  .hero-stack{gap:var(--space-8) var(--space-12);margin-top:var(--space-20)}
- .hero-stack span,.project-tags li{background:transparent;border:0;border-radius:0;padding:var(--space-4) 0;color:var(--dim);font-size:.82rem;transform:none!important}
+ .hero-stack span,.project-tags li{background:transparent;border:0;border-radius:0;padding:var(--space-4) 0;color:var(--dim);font-size:.82rem;transform:none}
  .hero-stack span+span::before,.project-tags li+li::before{content:"·";margin-right:var(--space-12);color:var(--dim)}
  .project-tags{gap:var(--space-4) var(--space-8)}
  .button,button{border-radius:var(--radius-sm);box-shadow:none;transition:background-color var(--control-duration) var(--control-easing),border-color var(--control-duration) var(--control-easing);min-height:44px}
- .primary,button[aria-pressed="true"]{color:var(--accent-ink);background:var(--amber);border-color:var(--amber)}
- .profile-card,.feature,.project,.gallery figure,.catalog-card,.resume-paper{border-radius:var(--radius-lg);box-shadow:none;background:var(--panel)}
- .profile-card{padding:round(nearest,clamp(var(--space-20),3vw,var(--space-32)),var(--space-4));gap:var(--space-20)}
+ .primary,button[aria-pressed="true"]{color:var(--accent-ink);background:var(--amber);border-color:var(--amber)}.feature,.project,.gallery figure,.catalog-card,.resume-paper{border-radius:var(--radius-lg);box-shadow:none;background:var(--panel)}
  .profile-photo{border-radius:var(--radius-lg)}
  .profile-links a{border:0;padding:var(--space-4) var(--space-4) var(--space-4) 0}
  .flagship{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:var(--section-gap) 0;margin:0;box-shadow:none}
@@ -32,16 +29,15 @@
  .flagship .devices,.devices,.project-visual.mobile-visual{background:var(--soft)}
  .project-visual{background:var(--soft)}
  .project-visual.mobile-visual img,.devices img{border-width:2px}
- .grid,.evidence-grid,.recruiter-grid,.skill-grid,.github-grid,.catalog-grid{gap:round(nearest,clamp(var(--space-16),2vw,var(--space-24)),var(--space-4))}
+ .grid,.evidence-grid,.skill-grid,.github-grid,.catalog-grid{gap:round(nearest,clamp(var(--space-16),2vw,var(--space-24)),var(--space-4))}
  .project-content{padding:round(nearest,clamp(var(--space-20),2.3vw,var(--space-28)),var(--space-4));gap:var(--space-12)}
  .project-content h3{font-weight:700}
- .project-content p{line-height:1.65}
- .recruiter-grid article,.skill-grid article,.evidence-grid article,.github-card,.catalog-card{
+ .project-content p{line-height:1.65}.skill-grid article,.evidence-grid article,.github-card,.catalog-card{
   border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;
   box-shadow:none;padding:var(--space-24) 0;gap:var(--space-12)
  }
- .feature:hover,.project:hover,.recruiter-grid article:hover,.profile-card:hover,.catalog-card:hover{transform:none;box-shadow:none;border-color:var(--control-border)}
- .feature img,.project-visual img{transition:none;transform:none!important}
+ .feature:hover,.project:hover,.catalog-card:hover{transform:none;box-shadow:none;border-color:var(--control-border)}
+ .feature img,.project-visual img{transition:none;transform:none}
  .contact{background:transparent;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:var(--section-gap) 0;margin:0}
  .case header{padding-block:round(nearest,clamp(var(--space-32),5vw,var(--space-64)),var(--space-4))}
  .case header h1{font-size:clamp(2.25rem,5vw,4rem)}
@@ -83,10 +79,7 @@
  @media(max-width:430px){
   .hero h1{font-size:clamp(2.3rem,10vw,3rem)}
   .hero{gap:var(--space-28)}
-  .hero-proof{gap:var(--space-8)}
-  .profile-card{padding:var(--space-16);gap:var(--space-12)}
   .architecture-board,.architecture-detail{padding:var(--space-12)}
   .case section{padding-block:var(--space-40)}
  }
- @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 }
