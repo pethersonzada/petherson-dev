@@ -14,6 +14,7 @@ export default function MotionExperience(){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)"),fine=matchMedia("(hover: hover) and (pointer: fine)");
   const svg=main?.querySelector(".intro-preview");
   const nativeProgress=CSS.supports("animation-timeline: scroll(root block)");
+  const needsScroll=!nativeProgress||Boolean(svg);
   let frame=0,pointerFrame=0,active=null,point=null,observer,routeAnimation;
   const animated=new Set();
   const clearCard=()=>{if(active){active.style.removeProperty("--motion-x");active.style.removeProperty("--motion-y");active.removeAttribute("data-motion-pointer");active=null;}};
@@ -55,8 +56,10 @@ export default function MotionExperience(){
    if(reduced.matches||!main||!("IntersectionObserver" in window))return;
    observer?.disconnect();
    // Conteúdo permanece visível antes da animação, inclusive sem JavaScript.
+   const initialized=new WeakSet();
    observer=new IntersectionObserver(entries=>{
     for(const {target,isIntersecting} of entries){
+     if(!initialized.has(target)){initialized.add(target);if(isIntersecting){observer.unobserve(target);continue;}}
      if(!isIntersecting)continue;
      observer.unobserve(target);
      if(target.contains(document.activeElement))continue;
@@ -64,20 +67,18 @@ export default function MotionExperience(){
      animated.add(animation);animation.finished.catch(()=>{}).finally(()=>animated.delete(animation));
     }
    },{threshold:.12});
-   for(const target of main.querySelectorAll(reveals)){
-    if(target.getBoundingClientRect().top>=innerHeight)observer.observe(target);
-   }
+   for(const target of main.querySelectorAll(reveals))observer.observe(target);
   }
   if(previous.current!==path&&!reduced.matches&&main&&!location.hash){
    routeAnimation=main.animate([{opacity:.72,translate:"0 18px"},{opacity:1,translate:"0 0"}],{duration:360,easing:ease});
   }
   previous.current=path;
-  observe();schedule();
+  observe();if(needsScroll)schedule();
   const preference=()=>{stopMotion();observe();schedule();};
   const focus=event=>{for(const animation of animated){if(animation.effect?.target?.contains(event.target))animation.finish();}};
-  window.addEventListener("scroll",schedule,{passive:true});
+  if(needsScroll)window.addEventListener("scroll",schedule,{passive:true});
   window.addEventListener("resize",schedule,{passive:true});
-  const resize=typeof ResizeObserver==="function"?new ResizeObserver(schedule):null;
+  const resize=!nativeProgress&&typeof ResizeObserver==="function"?new ResizeObserver(schedule):null;
   if(main)resize?.observe(main);
   main?.addEventListener("pointermove",pointer,{passive:true});
   main?.addEventListener("pointerout",leave);

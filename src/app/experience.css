@@ -45,7 +45,7 @@
  .showcase-link{display:block;text-decoration:none;color:var(--ink)}
  .showcase-link:hover{text-decoration:none}
  .showcase-card-meta{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:16px 0 0}
- .showcase-card-meta h3{font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.22;margin:8px 0;letter-spacing:-.025em}
+ .showcase-card-meta :is(h2,h3){font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.22;margin:8px 0;letter-spacing:-.025em}
  .showcase-card-meta p{font-size:1rem;line-height:1.5;max-width:48ch}
  .showcase-arrow{width:52px;height:52px;flex:none;border:0;border-radius:10px;background:var(--panel);display:grid;place-items:center;font-size:1.5rem;line-height:1}
  .product-art{--art:#dce9d6;--art-ink:#15251b;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;aspect-ratio:1.5;background:var(--art);border-radius:24px;min-width:0}
