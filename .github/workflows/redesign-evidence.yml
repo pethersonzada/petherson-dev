@@ -1,0 +1,33 @@
+name: Evidências visuais do redesign
+on:
+  push:
+    branches: [experiencia-movimento]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      REQUIRE_CHROMIUM: 1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: node scripts/audit-redesign.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: redesign-evidence
+          path: redesign-evidence/
+          if-no-files-found: error
+          retention-days: 14
