@@ -111,11 +111,11 @@ test("PT/EN share each route, evidence link and contact function",async({page})=
     if(en)expect({links,navigation}).toEqual(ptCase);else ptCase={links,navigation};
    }
    if(path==="/"){
-    const proof=page.locator(".hero-ci-line a");
-    await expect(proof).toHaveText(en?"BeVans · the app and API navigation contract passed CI":"BeVans · contrato de navegação entre app e API aprovado no CI");
-    await expect(proof).toHaveAttribute("href","https://github.com/pethersonzada/bevans-backend/actions/runs/48108361796");
-    const evidence=page.locator("#sobre").getByRole("link",{name:en?"1,615 passing test runs on Dec 8, 2026":"1.615 execuções de teste aprovadas em 08/12/2026",exact:true});
-    await expect(evidence).toHaveAttribute("href",prefix+"/projetos/bevans#evidencias");
+    await expect(page.locator(".career-hero .hero-ci-line,.career-hero .lead")).toHaveCount(0);
+    await expect(page.locator("#sobre > p")).toHaveText(en?["I study Systems Analysis and Development and am a qualified Computer Networks technician, with a focus on full-stack development.","I develop web and mobile applications, working with interfaces, APIs and databases. I also have experience in IT support."]:["Sou estudante de Análise e Desenvolvimento de Sistemas e técnico em Redes de Computadores, com foco em desenvolvimento full stack.","Desenvolvo aplicações web e mobile, trabalhando com interfaces, APIs e bancos de dados. Também tenho experiência com suporte em TI."]);
+    await expect(page.locator("#sobre a")).toHaveCount(0);
+    await expect(page.locator("#trajetoria .timeline-date")).toHaveText(en?["2022–2024","2025–present","2026–present","2026"]:["2022–2024","2025–atual","2026–atual","2026"]);
+    await expect(page.locator("#trajetoria li").last().locator("strong")).toHaveText(en?"IT support coverage":"Cobertura em TI");
    }
    if(path==="/projetos/bevans") await expect(page.locator('a[href="https://github.com/pethersonzada/bevans-backend/actions/runs/48108361796"]').first()).toBeAttached();
    if(path==="/projetos"){

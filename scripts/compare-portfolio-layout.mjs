@@ -176,7 +176,7 @@ try {
   await writeFile(join(output, "index.html"), `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfólio · antes e depois</title>
   <style>body{font:1rem/1.5 system-ui;max-width:90rem;margin:2rem auto;padding:0 1rem;background:#faf7f0;color:#292827}section{border-top:1px solid #cec5b7;padding:1rem 0}section>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}figure{margin:0}img{display:block;width:100%;height:auto}figcaption{font-weight:650}</style>
   <h1>Portfólio · antes e depois</h1><p>Base c5f3ffc. <a href="metrics.json">Métricas e geometria</a></p>${panels}<h2>Documentos impressos</h2><ul>${pdfLinks}</ul></html>`);
-  const firstFoldKeys = ["heroTitle", "heroRole", "heroStack", "primary", "resume", "email", "copy", "ci", "artwork", "projects"];
+  const firstFoldKeys = ["heroTitle", "heroRole", "heroStack", "primary", "resume", "email", "copy", "artwork", "projects"];
   const regressions = captures.filter(({ name, width, depois }) =>
     name.startsWith("home") && [390, 768, 1366].includes(width) &&
     (depois.scrollWidth > width || firstFoldKeys.some(key => !depois[key]?.inViewport)));
