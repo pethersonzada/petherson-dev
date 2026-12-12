@@ -41,8 +41,8 @@ export default function CaseProductPreview({images,slug,en=false}){
  return <GalleryInteraction images={images} originals={images.map(([n])=>caseImage(n,mobile).src)} mobile={mobile} en={en}>
   <figure id="telas" className={"case-product-preview"+(mobile?" case-product-mobile":"")} aria-label={en?"Product screenshots":"Telas do projeto"}>
    <div className="case-preview-stage" onTouchStart={e=>{if(e.touches.length===1)touch.current=[e.touches[0].clientX,e.touches[0].clientY];}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)choose(index+(dx<0?1:-1));}}>
-    <StaticImage {...image} alt={caption} loading="eager" fetchPriority="high" responsiveSrcSet={mobile?bevansPreviewSrcSet(image.src):undefined} sizes={mobile?bevansPreviewSizes(image):"(max-width:759px) calc(100vw - 32px), 1040px"}/>
-    {companion&&<div className="case-preview-companion"><StaticImage {...companionImage} alt={companion[1]} loading="lazy" responsiveSrcSet={bevansPreviewSrcSet(companionImage.src)} sizes={bevansPreviewSizes(companionImage,true)}/></div>}
+    <StaticImage key={name} {...image} alt={caption} loading="lazy" fetchPriority="low" responsiveSrcSet={mobile?bevansPreviewSrcSet(image.src):undefined} sizes={mobile?bevansPreviewSizes(image):"(max-width:759px) calc(100vw - 32px), 1040px"}/>
+    {companion&&<div className="case-preview-companion"><StaticImage key={companion[0]} {...companionImage} alt={companion[1]} loading="lazy" responsiveSrcSet={bevansPreviewSrcSet(companionImage.src)} sizes={bevansPreviewSizes(companionImage,true)}/></div>}
    </div>
    <div className="case-gallery-heading">
     <div><span className="case-preview-format">{mobile?"Android":face?(index===0?"Web":"Desktop"):(en?"Web interface":"Interface web")}</span><strong aria-live="polite">{short(name,caption)}</strong></div>

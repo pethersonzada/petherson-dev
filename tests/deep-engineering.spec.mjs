@@ -1,8 +1,10 @@
 import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("Command palette mounts only on demand and restores focus",async({page})=>{
- await page.goto("/");await expect(page.locator(".quick-dialog")).toHaveCount(0);
- const trigger=page.getByRole("button",{name:"Menu e busca (Ctrl K)"});await trigger.focus();await page.keyboard.press("Control+k");await expect(page.getByRole("dialog",{name:"Navegação rápida"})).toBeVisible();await page.keyboard.press("Escape");await expect(page.locator(".quick-dialog")).toHaveCount(0);await expect(trigger).toBeFocused();
+test("Mobile disclosure closes on Escape and restores focus without command shortcuts",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/");
+ const trigger=page.locator(".mobile-menu-toggle"),nav=page.locator("#main-navigation");
+ await trigger.focus();await page.keyboard.press("Control+k");await expect(nav).toBeHidden();await expect(page.locator("header input[type=search],header dialog,[aria-keyshortcuts]")).toHaveCount(0);
+ await trigger.press("Enter");await expect(nav).toBeVisible();await nav.locator("a").first().focus();await page.keyboard.press("Escape");await expect(nav).toBeHidden();await expect(trigger).toBeFocused();
 });
 test("Playground validates inputs and simulates only local contract examples",async({page})=>{
  await page.setViewportSize({width:360,height:800});await page.goto("/projetos/bevans");await page.locator("#detalhes > summary").click();
@@ -26,4 +28,4 @@ test("Playground cURL copy uses a non-production host",async({page})=>{await pag
 
 test("Gallery dialog is imported only when requested",async({page})=>{await page.goto("/projetos/bevans");await expect(page.locator(".gallery-dialog")).toHaveCount(0);const trigger=page.locator(".gallery-trigger").first();await trigger.click();await expect(page.locator(".gallery-dialog")).toBeVisible();await page.keyboard.press("Escape");await expect(page.locator(".gallery-dialog")).toHaveCount(0);await expect(trigger).toBeFocused();});
 
-test("Early local link signals do not depend on React hydration",async({page})=>{await page.addInitScript(()=>{window.earlySignals=[];window.addEventListener("portfolio:evento",e=>window.earlySignals.push(e.detail));});await page.route("**/_next/static/chunks/*.js",r=>r.abort());await page.goto("/",{waitUntil:"domcontentloaded"});await page.locator('a[data-evento="contact_click"]').first().click();expect(await page.evaluate(()=>window.earlySignals)).toContainEqual({nome:"contact_click",propriedades:{}});await expect(page.locator("#contato").getByRole("button",{name:"Copiar e-mail"})).toBeDisabled();await expect(page.locator(".career-hero #contato a[href^='mailto:']")).toBeInViewport({ratio:1});await expect(page.locator(".copy-email-button")).toHaveCount(1);});
+test("Early local link signals do not depend on React hydration",async({page})=>{await page.addInitScript(()=>{window.earlySignals=[];window.addEventListener("portfolio:evento",e=>window.earlySignals.push(e.detail));});await page.route("**/_next/static/chunks/*.js",r=>r.abort());await page.goto("/",{waitUntil:"domcontentloaded"});await page.locator('a[data-evento="contact_click"]').first().click();expect(await page.evaluate(()=>window.earlySignals)).toContainEqual({nome:"contact_click",propriedades:{}});await expect(page.locator("#contato").getByRole("button",{name:"Copiar e-mail"})).toBeDisabled();await expect(page.locator(".home-intro #contato a[href^='mailto:']")).toBeInViewport({ratio:1});await expect(page.locator(".copy-email-button")).toHaveCount(1);});
