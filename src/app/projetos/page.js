@@ -1,3 +1,4 @@
+import PublicCiEvidence from "../components/PublicCiEvidence";
 import Link from "next/link";
 import { cases } from "../data/cases";
 import { projetos } from "../data/projetos";
@@ -19,6 +20,7 @@ export default function Projetos() {
         <h2>Estudos de caso</h2>
         <CaseFilter cases={cases} />
       </section>
+      <PublicCiEvidence projects={cases}/>
       <section className="secondary-projects"><details><summary><h2>Outros projetos</h2></summary><Catalogo projetos={projetos} /></details></section>
     </div>
   );

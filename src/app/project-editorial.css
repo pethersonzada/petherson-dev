@@ -25,6 +25,8 @@
  .project-editorial-catalog .editorial-catalog-card .editorial-stack{font-size:var(--type-caption);margin-top:auto;padding-top:var(--space-8)}
  .project-editorial-catalog .project-links{margin:0}
  .project-editorial-catalog .project-links a{min-height:44px;display:inline-flex;align-items:center;gap:var(--space-8);text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+ .project-ci-links{display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-20);list-style:none;padding:0}
+ .project-ci-links a{display:inline-flex;align-items:center;min-height:44px}
  .project-editorial-catalog .secondary-projects summary{display:flex;align-items:center;gap:var(--space-16);cursor:pointer;min-height:44px;justify-content:space-between}
  .project-editorial-catalog .secondary-projects summary h2{margin:0}
  .project-editorial-catalog .secondary-projects summary::after{content:"";width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-inline:var(--space-4)}

@@ -7,7 +7,11 @@ for(const en of [false,true])for(const width of [360,393])test("Compact mobile r
  const brand=await header.locator(".brand").boundingBox(),trigger=await menu.boundingBox();expect(Math.abs(brand.y+brand.height/2-trigger.y-trigger.height/2)).toBeLessThanOrEqual(2);expect(trigger.height).toBeGreaterThanOrEqual(44);
  for(const selector of [".actions",".route-profile-links"]){const group=hero.locator(selector);const bounds=await group.boundingBox(),first=await group.locator("a").first().boundingBox();expect(Math.abs(first.x-bounds.x)).toBeLessThanOrEqual(2);}
  await expect(hero.locator(".actions a")).toHaveCount(2);await expect(hero.locator("a[download]")).toHaveCount(1);
- await expect(hero.locator(".route-profile-links a")).toHaveText(["GitHub","LinkedIn"]);await expect(hero.locator("a[href^='mailto:'],.copy-email-button,.hero-proof-line")).toHaveCount(0);
+ await expect(hero.locator(".route-profile-links a")).toHaveText(["GitHub","LinkedIn"]);await expect(hero.locator("a[href^='mailto:']")).toBeInViewport({ratio:1});
+ await expect(hero.locator(".copy-email-button")).toBeInViewport({ratio:1});
+ const proof=hero.locator(".hero-ci-line a");
+ await expect(proof).toHaveText(en?"Public CI on 5 of 6 projects":"CI público em 5 de 6 projetos");
+ await expect(proof).toHaveAttribute("href",(en?"/en":"")+"/projetos#ci-publico");
  await expect(projects.locator("h2")).toHaveText(en?"Projects":"Projetos");await expect(projects.locator("article")).toHaveCount(3);
  await expect(projects.locator("#bevans .project-status-line")).toHaveText(en?"Pilot in validation":"Piloto em validação");
  for(const card of await projects.locator("article").all()){await expect(card.locator("a")).toHaveCount(1);await expect(card.locator(".project-links a")).toHaveText(en?"View project":"Ver projeto");expect(await card.locator(".project-tags li").count()).toBeLessThanOrEqual(3);await expect(card.locator("figcaption")).toHaveCount(0);}
