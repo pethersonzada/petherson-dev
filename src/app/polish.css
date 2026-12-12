@@ -96,7 +96,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
         .feature img,.project-visual img { transition:transform var(--control-duration) var(--control-easing); }
         @media(max-width:760px) { .recruiter-grid { grid-template-columns:1fr; } }
       
-:root { --radius-lg: 24px; }
 body { background: var(--bg); }
 .hero { min-height: min(620px, 80vh); }
 .hero::before { display:none; }
@@ -182,7 +181,7 @@ body { background: var(--bg); }
 
 
 /* Editorial engineering portfolio. Mobile is the baseline. */
-:root{--blueprint:color-mix(in srgb,var(--line) 70%,transparent);--section-gap:clamp(2.75rem,7vw,6rem)}
+:root{--blueprint:color-mix(in srgb,var(--line) 70%,transparent)}
 .wrap{width:min(1200px,calc(100% - 2rem))}
 body{background:var(--bg)}
 h1,h2,h3{overflow-wrap:anywhere}

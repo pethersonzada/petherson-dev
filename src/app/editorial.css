@@ -1,35 +1,6 @@
 /* Editorial layout system: flow-based hero and engineering documentation.
    Scope to screen so the existing resume and case print styles remain intact. */
-:root{
-  --space-4:0.25rem;
-  --space-8:0.5rem;
-  --space-12:0.75rem;
-  --space-16:1rem;
-  --space-20:1.25rem;
-  --space-24:1.5rem;
-  --space-28:1.75rem;
-  --space-32:2rem;
-  --space-36:2.25rem;
-  --space-40:2.5rem;
-  --space-48:3rem;
-  --space-56:3.5rem;
-  --space-60:3.75rem;
-  --space-64:4rem;
-  --space-72:4.5rem;
-  --space-80:5rem;
-  --space-88:5.5rem;
-  --space-96:6rem;
-  --space-112:7rem;
-}
 @media screen {
- :root{
-  --editorial-radius:4px;
-  --editorial-card-radius:8px;
-  --editorial-outline:var(--line);
-  --editorial-meta:var(--soft);
-  --control-duration:160ms;
-  --control-easing:ease-out;
- }
  :is(.rota-home,.route-bevans,.rota-study,.route-projects,.rota-catalog,.contact) .button{border-radius:var(--editorial-radius);padding:var(--space-8) var(--space-16);min-height:44px;transition:background-color var(--control-duration) var(--control-easing),border-color var(--control-duration) var(--control-easing),color var(--control-duration) var(--control-easing);box-shadow:none}
  :is(.rota-home,.route-bevans,.rota-study,.route-projects,.contact) .button.primary{background:var(--wine);border-color:var(--wine);color:var(--wine-on)}
  :is(.rota-home,.rota-study,.route-projects,.contact) .button:not(.primary){border:1px solid var(--editorial-outline);background:transparent;color:var(--ink)}

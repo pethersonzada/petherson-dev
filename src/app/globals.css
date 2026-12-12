@@ -1,12 +1,4 @@
 :root {
-  color-scheme: dark;
-  --bg: #101112;
-  --panel: #191b1d;
-  --line: #414244;
-  --ink: #faf7ef;
-  --dim: #c0beb7;
-  --amber: #ffc369;
-  --space:round(nearest,clamp(var(--space-40),7vw,var(--space-96)),var(--space-4));
   --mono: ui-monospace, monospace;
 }
 * {
@@ -391,12 +383,6 @@ main > h1 {
 
 /* Identidade visual do portfólio: contraste, ritmo e evidências de trabalho. */
 :root {
-  --bg: #101214;
-  --panel: #191d21;
-  --line: #343a40;
-  --ink: #f5f3ed;
-  --dim: #b9c0c8;
-  --amber: #ffca80;
   --space: clamp(3rem, 6vw, 5.5rem);
 }
 html {scroll-padding-top: var(--space-16); -webkit-text-size-adjust:100%;}
