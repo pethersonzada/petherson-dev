@@ -7,17 +7,17 @@
 .adr-record dd{margin:0;color:var(--dim)}
 .case-print-button{margin-top:1rem}
 @media print{
- body:has(.case) header.bar,body:has(.case) footer,body:has(.case) .contact,body:has(.case) .medicao,body:has(.case) .skip,body:has(.case) main>nav,body:has(.case) main>a,body:has(.case) main>div[lang]>nav,body:has(.case) main>div[lang]>a{display:none!important}
- .case .case-navigation,.case .actions,.case .project-share,.case .case-print-button,.case #arquitetura,.case #demonstracao,.case #laboratorio,.case #infraestrutura,.case #api,.case #adrs,.case #playground,.case #telas,.case #codigo{display:none!important}
- .case-dossier{display:block!important}
- .case,.case *{color:#171717!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
- .case{font:10.5pt/1.4 Arial,sans-serif!important;width:100%;max-width:none}
- .case h1{font:700 24pt/1.15 Arial,sans-serif!important}
- .case h2{font:700 15pt/1.25 Arial,sans-serif!important;break-after:avoid}
- .case h3{font:700 12pt/1.25 Arial,sans-serif!important;break-after:avoid}
- .case p,.case pre{font:10pt/1.4 Arial,sans-serif!important;overflow-wrap:anywhere;white-space:pre-wrap;max-width:none}
- .case header,.casebody section,.case-dossier>div{display:block!important;padding:4mm 0!important;break-inside:avoid;border-bottom:1px solid #ccc!important}
- .case .casebody{display:block!important}
+ body:has(.case) header.bar,body:has(.case) footer,body:has(.case) .contact,body:has(.case) .medicao,body:has(.case) .skip,body:has(.case) main>nav,body:has(.case) main>a,body:has(.case) main>div[lang]>nav,body:has(.case) main>div[lang]>a{/* Oculta controles e conteúdo interativo sem função no papel. */display:none!important}
+ .case .case-navigation,.case .actions,.case .project-share,.case .case-print-button,.case #arquitetura,.case #demonstracao,.case #laboratorio,.case #infraestrutura,.case #api,.case #adrs,.case #playground,.case #telas,.case #codigo{/* Oculta controles e conteúdo interativo sem função no papel. */display:none!important}
+ .case-dossier{/* Exibe o conteúdo destinado à versão impressa apesar das regras de tela. */display:block!important}
+ .case,.case *{/* Mantém texto legível no papel independentemente do tema. */color:#171717!important;/* Evita fundos de tela e gasto desnecessário de tinta. */background:transparent!important;/* Remove sombras decorativas da interface no papel. */box-shadow:none!important;/* Evita sombras de texto que prejudiquem a leitura no papel. */text-shadow:none!important}
+ .case{/* Fixa a tipografia e entrelinhas próprias do documento impresso. */font:10.5pt/1.4 Arial,sans-serif!important;width:100%;max-width:none}
+ .case h1{/* Fixa a tipografia e entrelinhas próprias do documento impresso. */font:700 24pt/1.15 Arial,sans-serif!important}
+ .case h2{/* Fixa a tipografia e entrelinhas próprias do documento impresso. */font:700 15pt/1.25 Arial,sans-serif!important;break-after:avoid}
+ .case h3{/* Fixa a tipografia e entrelinhas próprias do documento impresso. */font:700 12pt/1.25 Arial,sans-serif!important;break-after:avoid}
+ .case p,.case pre{/* Fixa a tipografia e entrelinhas próprias do documento impresso. */font:10pt/1.4 Arial,sans-serif!important;overflow-wrap:anywhere;white-space:pre-wrap;max-width:none}
+ .case header,.casebody section,.case-dossier>div{/* Exibe o conteúdo destinado à versão impressa apesar das regras de tela. */display:block!important;/* Preserva o espaçamento previsto na página impressa. */padding:4mm 0!important;break-inside:avoid;/* Preserva os separadores previstos no documento. */border-bottom:1px solid #ccc!important}
+ .case .casebody{/* Exibe o conteúdo destinado à versão impressa apesar das regras de tela. */display:block!important}
  .case-dossier pre{border:1px solid #ccc;padding:3mm}
 }
 

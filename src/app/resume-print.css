@@ -1,15 +1,15 @@
 @page{size:A4;margin:12mm 14mm}
 @media print{
- html,body{margin:0!important;padding:0!important;background:#fff!important;color:#161616!important}
- .wrap{width:100%!important;max-width:none!important;margin:0!important}
- .resume-paper{max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#fff!important;color:#161616!important;font-family:Arial,Helvetica,sans-serif!important}
- .resume-paper :is(h1,h2,h3,p,a){font-family:Arial,Helvetica,sans-serif!important;color:#161616!important;letter-spacing:0!important;line-height:1.32!important;max-width:none!important;text-wrap:wrap!important}
- .resume-paper h1{font-size:20pt!important;margin:0 0 4pt!important;font-weight:700}
- .resume-paper h2{font-size:11pt!important;margin:0 0 3pt!important;font-weight:700}
- .resume-paper h3{font-size:10pt!important;margin:4pt 0 2pt!important;font-weight:700}
- .resume-paper p{font-size:9.5pt!important;margin:0 0 3pt!important;font-weight:400}
+ html,body{/* Neutraliza as margens de tela para a composição impressa. */margin:0!important;/* Preserva o espaçamento previsto na página impressa. */padding:0!important;/* Evita fundos de tela e gasto desnecessário de tinta. */background:#fff!important;/* Mantém texto legível no papel independentemente do tema. */color:#161616!important}
+ .wrap{/* Usa a largura útil da página impressa. */width:100%!important;/* Remove o limite de largura do layout de tela. */max-width:none!important;/* Neutraliza as margens de tela para a composição impressa. */margin:0!important}
+ .resume-paper{/* Remove o limite de largura do layout de tela. */max-width:none!important;/* Preserva o espaçamento previsto na página impressa. */padding:0!important;/* Neutraliza as margens de tela para a composição impressa. */margin:0!important;/* Elimina a moldura decorativa de tela na impressão. */border:0!important;/* Remove arredondamentos decorativos no papel. */border-radius:0!important;/* Evita fundos de tela e gasto desnecessário de tinta. */background:#fff!important;/* Mantém texto legível no papel independentemente do tema. */color:#161616!important;/* Fixa uma fonte de impressão independente das fontes web. */font-family:Arial,Helvetica,sans-serif!important}
+ .resume-paper :is(h1,h2,h3,p,a){/* Fixa uma fonte de impressão independente das fontes web. */font-family:Arial,Helvetica,sans-serif!important;/* Mantém texto legível no papel independentemente do tema. */color:#161616!important;/* Remove o espaçamento tipográfico específico da tela. */letter-spacing:0!important;/* Mantém entrelinhas legíveis e previsíveis no papel. */line-height:1.32!important;/* Remove o limite de largura do layout de tela. */max-width:none!important;/* Permite a quebra de títulos na largura impressa. */text-wrap:wrap!important}
+ .resume-paper h1{/* Fixa a hierarquia tipográfica em pontos na impressão. */font-size:20pt!important;/* Neutraliza as margens de tela para a composição impressa. */margin:0 0 4pt!important;font-weight:700}
+ .resume-paper h2{/* Fixa a hierarquia tipográfica em pontos na impressão. */font-size:11pt!important;/* Neutraliza as margens de tela para a composição impressa. */margin:0 0 3pt!important;font-weight:700}
+ .resume-paper h3{/* Fixa a hierarquia tipográfica em pontos na impressão. */font-size:10pt!important;/* Neutraliza as margens de tela para a composição impressa. */margin:4pt 0 2pt!important;font-weight:700}
+ .resume-paper p{/* Fixa a hierarquia tipográfica em pontos na impressão. */font-size:9.5pt!important;/* Neutraliza as margens de tela para a composição impressa. */margin:0 0 3pt!important;font-weight:400}
  .resume-paper header{padding-bottom:5pt;border-bottom:1px solid #aaa}
- .resume-paper section{padding:6pt 0!important;border-bottom:1px solid #ddd!important;break-inside:avoid}
- .resume-paper section:last-child{border-bottom:0!important}
+ .resume-paper section{/* Preserva o espaçamento previsto na página impressa. */padding:6pt 0!important;/* Preserva os separadores previstos no documento. */border-bottom:1px solid #ddd!important;break-inside:avoid}
+ .resume-paper section:last-child{/* Remove o separador após a última seção do documento. */border-bottom:0!important}
  .resume-paper a{text-decoration:none}
 }
