@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 test("Estudos de caso podem ser filtrados por tecnologia e busca", async ({page}) => {
   await page.goto("/projetos");
-  await page.locator(".secondary-discovery").first().locator("summary").click();
+  await page.locator(".secondary-discovery").first().locator(":scope > summary").click();
   const filter=page.locator(".case-filter");
   await expect(filter.getByRole("article")).toHaveCount(6);
   await filter.getByRole("button",{name:"Spring Boot",exact:true}).click();

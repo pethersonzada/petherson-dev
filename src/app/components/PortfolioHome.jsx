@@ -20,7 +20,7 @@ export default function PortfolioHome({projects,en=false}){
    <div className="intro-bottom"><div className="intro-contact"><p className="hero-stack-line">React Native · Java · Spring Boot · TypeScript</p>
     <div className="actions"><Link className="button primary" href="#projetos" prefetch={false}>{en?"View projects":"Ver projetos"} <span aria-hidden="true">↘</span></Link><ResumeDownload en={en} compact/></div>
     <div id="contato" className="hero-contact"><a href={"mailto:"+CONTACT_EMAIL} data-evento="email_click">{CONTACT_EMAIL}</a><CopyEmail en={en}/></div><div className="route-profile-links"><a href="https://github.com/pethersonzada" data-evento="github_click">GitHub ↗</a><a href="https://www.linkedin.com/in/pethersonzada/" data-evento="linkedin_click">LinkedIn ↗</a></div>
-   </div><a className="intro-preview" href={assetPath(prefix+"/projetos/")} aria-label={en?"Explore all projects":"Explorar todos os projetos"}>
+   </div><a className="intro-preview" href={assetPath(prefix+"/projetos/")} aria-label={en?"Explore my work ↗":"Explore meus projetos ↗"}>
     <div className="intro-preview-grid" aria-hidden="true"/><div className="intro-web"><ProductScreen project={dp} name="devproof-resume" eager sizes="(max-width: 600px) 62vw, (max-width: 900px) 35vw, 550px"/></div><div className="intro-phone"><ProductScreen project={bv} name="bevans-navegacao-clara" eager priority={false} sizes="(max-width: 760px) 22vw, 150px"/></div><span className="intro-preview-label">{en?"Explore my work":"Explore meus projetos"} ↗</span>
    </a></div>
   </section>
