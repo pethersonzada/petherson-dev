@@ -1,7 +1,7 @@
 import {createRequire} from "node:module";
 import {mkdir,stat,readdir} from "node:fs/promises";
 import {join} from "node:path";
-import {homeImageVariants} from "../src/app/components/homeImageVariants.mjs";
+import {productImageVariants} from "../src/app/components/homeImageVariants.mjs";
 import {bevansPreviewExtraWidths} from "../src/app/components/bevansPreviewImages.mjs";
 
 // Reuse the image processor already installed by Next. No additional runtime
@@ -12,7 +12,7 @@ const directory=join(process.cwd(),"public","cases");
 const target=join(directory,"optimized");
 await mkdir(target,{recursive:true});
 // The extra case-only width does not change the Home srcsets or existing derivatives.
-const imageVariants=Object.fromEntries(Object.entries(homeImageVariants).map(([file,widths])=>[file,[...widths,...(bevansPreviewExtraWidths[file]??[])]]));
+const imageVariants=Object.fromEntries(Object.entries(productImageVariants).map(([file,widths])=>[file,[...new Set([...widths,...(bevansPreviewExtraWidths[file]??[])])]]));
 for(const [file,widths] of Object.entries(imageVariants)){
  const source=join(directory,file),metadata=await sharp(source).metadata();
  for(const width of widths){
