@@ -3,7 +3,7 @@ import {caseImage} from "../data/caseImages";
 import {productExperience} from "../data/productExperience";
 export function ProductScreen({project,name,eager=false,priority=eager,sizes="(max-width: 760px) 90vw, 850px"}){
  const caption=project.images.find(([file])=>file===name)?.[1]??project.name;
- return <StaticImage naturalRatio {...caseImage(name,project.slug==="bevans")} alt={caption} sizes={sizes} loading={eager?"eager":"lazy"} fetchPriority={priority?"high":"low"}/>;
+ return <StaticImage preloadImage={priority} naturalRatio {...caseImage(name,project.slug==="bevans")} alt={caption} sizes={sizes} loading={eager?"eager":"lazy"} fetchPriority={priority?"high":"low"}/>;
 }
 export default function ProductArtwork({project,en=false,eager=false,shared=false,hero=false}){
  const {cover}=productExperience(project.slug,en);

@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import { getImageProps } from "next/image";
 import { responsiveCaseImage } from "./homeImageVariants.mjs";
 // Keep the existing intrinsic dimensions and lazy loading. The Home's four
@@ -7,8 +8,9 @@ export function staticImageProps({responsiveSrcSet,naturalRatio=false,...options
  const {props}=getImageProps({...options,fetchPriority:options.fetchPriority??"low",...(srcSet?{unoptimized:true}:{})});
  return {...props,...(srcSet?{srcSet,sizes:options.sizes??"100vw"}:{}),style:{...props.style,aspectRatio:!naturalRatio&&options.width&&options.height?String(options.width)+" / "+String(options.height):undefined}};
 }
-export default function StaticImage(options){
+export default function StaticImage({preloadImage=false,...options}){
  const props=staticImageProps(options);
+ if(preloadImage)preload(props.src,{as:"image",imageSrcSet:props.srcSet,imageSizes:props.sizes,fetchPriority:"high"});
  // eslint-disable-next-line @next/next/no-img-element
  return <img {...props}/>;
 }

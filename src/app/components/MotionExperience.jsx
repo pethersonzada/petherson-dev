@@ -58,8 +58,8 @@ export default function MotionExperience(){
    // Conteúdo permanece visível antes da animação, inclusive sem JavaScript.
    const initialized=new WeakSet();
    observer=new IntersectionObserver(entries=>{
-    for(const {target,isIntersecting} of entries){
-     if(!initialized.has(target)){initialized.add(target);if(isIntersecting){observer.unobserve(target);continue;}}
+    for(const {target,isIntersecting,boundingClientRect} of entries){
+     if(!initialized.has(target)){initialized.add(target);if(boundingClientRect.top<innerHeight){observer.unobserve(target);continue;}}
      if(!isIntersecting)continue;
      observer.unobserve(target);
      if(target.contains(document.activeElement))continue;
