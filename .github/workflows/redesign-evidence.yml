@@ -3,6 +3,11 @@ on:
   push:
     branches: [experiencia-movimento]
   workflow_dispatch:
+    inputs:
+      external:
+        description: Conferir a prévia pública da Render
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -24,6 +29,15 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: node scripts/audit-redesign.mjs
+        if: github.event_name != 'workflow_dispatch' || !inputs.external
+      - name: Conferir commit e navegar na prévia pública
+        if: github.event_name == 'workflow_dispatch' && inputs.external
+        env:
+          AUDIT_URL: https://petherson-dev-previa-movimento.onrender.com
+        run: |
+          curl -fsS "$AUDIT_URL/version.json?commit=$GITHUB_SHA" -o /tmp/preview-version.json
+          node -e 'const v=require("/tmp/preview-version.json");if(v.commit!==process.env.GITHUB_SHA)throw Error("Commit da prévia incorreto: "+v.commit);console.log("Commit público:",v.commit)'
+          node scripts/audit-redesign.mjs
       - uses: actions/upload-artifact@v6
         if: always()
         with:

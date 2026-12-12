@@ -4,6 +4,7 @@
   --paper:light-dark(#f4f5f0,#181b1a);--paper-raised:light-dark(#fff,#232725);--paper-recessed:light-dark(#e9ece5,#2c302e);
   --paper-ink:light-dark(#202722,#f1f4ed);--paper-secondary:light-dark(#414d46,#c4cdc4);--paper-muted:light-dark(#536259,#aab7ae);
   --paper-line:light-dark(#c7cdc3,#505d54);--paper-control:light-dark(#65736a,#a2b1a4);--wine:light-dark(#285a42,#b6e879);--wine-on:light-dark(#fff,#17231a);--ochre:#b6e879;
+  --bg:var(--paper);--panel:var(--paper-raised);--soft:var(--paper-recessed);--ink:var(--paper-ink);--dim:var(--paper-secondary);--muted:var(--paper-muted);--line:var(--paper-line);--control-border:var(--paper-control);--amber:var(--wine);--accent-ink:var(--wine-on);--home-wine:var(--wine);--editorial-wine:var(--wine);--editorial-paper:var(--soft);--editorial-outline:var(--line);
   --type-title:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--type-ui:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --editorial-radius:24px;--editorial-card-radius:20px;
  }
@@ -104,6 +105,7 @@
  .experience-case .product-opening h1{font-size:clamp(3.5rem,7.4vw,8rem);line-height:.91;letter-spacing:-.08em;margin:16px 0 0;max-width:none;font-weight:760;overflow-wrap:anywhere}
  .product-description{font-size:clamp(1.05rem,1.8vw,1.45rem);line-height:1.5;color:var(--ink);margin:0 0 8px}
  .product-scope{margin:0 0 12px}
+ .opening-role{font-size:.9rem;color:var(--ink);margin:8px 0 16px;font-weight:600}
  .product-actions{margin:0;gap:8px;justify-content:flex-start}
  .product-actions .textlink{color:var(--ink)}
  .experience-case .product-art-hero{aspect-ratio:2.1;max-height:720px;border-radius:28px}
@@ -157,6 +159,10 @@
  .walkthrough-copy h3{font-size:clamp(1.8rem,3.8vw,3.6rem);color:var(--art-ink,#17291b);line-height:1}
  .walkthrough-copy p{color:var(--art-ink,#17291b);font-size:1.05rem;margin:16px 0 24px}
  .walkthrough-copy button{background:#17291b;color:#fff;border-color:#17291b}
+ .experience-case .product-interactive{padding:24px 0 48px}
+ .product-interactive details{padding:20px 24px;border-radius:20px;border:1px solid var(--line);background:var(--panel)}
+ .product-interactive summary{font-weight:700;font-size:clamp(1.3rem,2.5vw,2rem);cursor:pointer;min-height:44px}
+ .product-interactive details[open]>div{margin-top:24px}
  .experience-case .case-gallery-section{padding:64px 0 48px}
  .experience-case .case-gallery-section .case-product-preview{margin:0}
  .experience-case .case-preview-stage{background:var(--soft);border-radius:24px}
