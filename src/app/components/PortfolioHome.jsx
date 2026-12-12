@@ -41,8 +41,8 @@ export default function PortfolioHome({projects,en=false}){
    <GougeDivider/>
    <h2>{en?"About me and timeline":"Sobre mim e trajetória"}</h2>
    <p>{en
-     ?"I developed the BeVans Android app, Spring Boot API, and web dashboard. BeVans began as an academic team project. I was responsible for the architecture, end-to-end development, and CI and deployment infrastructure."
-     :"Desenvolvi o app Android, a API em Spring Boot e o painel web do BeVans. O projeto nasceu em equipe acadêmica. Fui responsável pela arquitetura, pelo desenvolvimento de ponta a ponta e pela infraestrutura de CI e deploy."}</p>
+     ?"I built BeVans and developed its technical foundation end to end: the Android app, Spring Boot API, and web dashboard. BeVans is an academic project."
+     :"Criei o BeVans e desenvolvi sua base técnica de ponta a ponta: o app Android, a API em Spring Boot e o painel web. O BeVans é um projeto acadêmico."}</p>
    <p>{en
      ?"Validated class creation and a round-trip route across two Android emulators using test accounts and simulated GPS. Field GPS testing is still pending."
      :"Validei a criação de turma e uma viagem de ida e volta em dois emuladores Android, com contas de teste e GPS simulado. O teste de GPS em campo está pendente."} <a href="https://github.com/pethersonzada/bevans-frontend/blob/3fabc1a/docs/validacao-turma-guiada.md">{en?"Emulator validation record":"Registro da validação em emuladores"}</a>.</p>
