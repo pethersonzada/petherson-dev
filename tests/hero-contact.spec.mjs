@@ -29,7 +29,12 @@ for(const en of [false,true])test("Hero social links, contact and flagship budge
   else expect(art.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);
   expect(index.y-Math.max(art.y+art.height,links.y+links.height)).toBeGreaterThanOrEqual(24);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-  if(width===390||width===1366)expect(index.y+index.height).toBeLessThanOrEqual(height);
+  if(width===390||width===1366){
+   expect(index.y+index.height).toBeLessThanOrEqual(height);
+   for(const selector of ["h1",".hero-eyebrow",".hero-stack-line",".hero-ci-line"]){
+    await expect(hero.locator(selector)).toBeInViewport({ratio:1});
+   }
+  }
   for(const link of await hero.locator(".actions a,.route-profile-links a,.hero-contact a,.hero-contact button").all()){
    const box=await link.boundingBox();expect(Math.round(box.height)).toBeGreaterThanOrEqual(44);expect(box.y+box.height).toBeLessThanOrEqual(height);
   }
