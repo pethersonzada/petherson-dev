@@ -98,7 +98,7 @@
  .copy-email-reserve{visibility:hidden}
  .copy-email-button[data-copied=true]{background:var(--soft);border-color:var(--control-border);color:var(--ink)}
  .copy-email-feedback.copy-email-error{position:absolute;top:100%;left:0;z-index:5;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:var(--space-4) var(--space-8);min-width:160px;border-radius:var(--editorial-radius)}
- .header-controls .language-switch a,.header-controls .theme-switch,.header-controls .quick-trigger{min-width:44px;min-height:44px}
+ .header-controls .language-switch a,.header-controls .theme-switch,.mobile-menu-toggle{min-width:44px;min-height:44px}
  header.bar nav a{min-width:44px;min-height:44px;justify-content:center}
 
  .header-controls .language-switch a:not([aria-current]):hover{background:var(--soft);color:var(--ink)}

@@ -1,0 +1,32 @@
+/* Motion follows product imagery and never delays the availability of links. */
+.motion-reading-progress{display:none}
+@media screen{
+ .motion-reading-progress{display:block;position:fixed;inset:0 0 auto;height:3px;background:var(--amber);transform:scaleX(0);transform-origin:left;z-index:70;pointer-events:none}
+ @supports(animation-timeline:scroll(root block)){.motion-reading-progress{animation:motion-progress linear both;animation-timeline:scroll(root block)}}
+ @keyframes motion-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .home-intro h1>span{display:inline-block;animation:name-enter 680ms cubic-bezier(.2,.8,.2,1) backwards}
+ .home-intro h1>span:nth-child(2){animation-delay:80ms}
+ @keyframes name-enter{from{clip-path:inset(100% 0 0 0);transform:translateY(32%)}to{clip-path:inset(-.2em -.1em -.25em -.1em);transform:translateY(0)}}
+ /* A máscara é removida depois da revelação para não recortar descendentes. */
+ .intro-preview,.product-art-hero{animation:art-enter 760ms cubic-bezier(.2,.8,.2,1) both}
+ @keyframes art-enter{from{clip-path:inset(0 100% 0 0);opacity:.6}to{clip-path:inset(0);opacity:1}}
+ .intro-web{translate:0 var(--motion-cloud,0px)}.intro-phone{translate:0 calc(-1 * var(--motion-sky,0px))}
+ .showcase-card .art-screens{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+ .showcase-card[data-motion-pointer] .art-screens{transform:perspective(1200px) translate(var(--motion-x,0px),var(--motion-y,0px)) scale(1.075)}
+ .showcase-arrow{transition:transform .3s ease,background-color .3s ease}
+ .showcase-link:is(:hover,:focus-visible) .showcase-arrow{transform:rotate(12deg);background:var(--amber);color:var(--accent-ink)}
+ .walkthrough-images{animation:story-switch .48s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes story-switch{from{clip-path:inset(0 15% 0 0);translate:20px 0;opacity:.4}to{clip-path:inset(0);translate:0 0;opacity:1}}
+ .case-preview-stage>img,.case-preview-companion>img,.gallery-full-image>img{animation:story-switch 260ms ease-out both}
+ :is(.button,.mobile-menu-toggle,.theme-switch,.copy-email-button,.case-thumb,.gallery-trigger){transition:background-color .2s ease,color .2s ease,border-color .2s ease,scale .15s ease}
+ :is(.button,.mobile-menu-toggle,.theme-switch,.copy-email-button,.case-thumb,.gallery-trigger):active{scale:.96}
+ .gallery-dialog[open]{animation:motion-dialog 240ms cubic-bezier(.22,.8,.26,1) both}
+ @keyframes motion-dialog{from{opacity:.5;translate:0 24px}to{opacity:1;translate:0 0}}
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:330ms;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+ ::view-transition-group(*){animation-duration:540ms;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-old(root),::view-transition-new(root){animation:none}.product-art{view-transition-name:none!important}}
+@media print{.motion-reading-progress{display:none}}
