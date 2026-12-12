@@ -88,13 +88,15 @@ test("Home sections retain their full layout before scrolling",async({page})=>{
 });
 
 // O shell do case não pode depender da chegada do artigo para definir a marca.
-for(const route of ["/projetos/rm-control","/en/projetos/rm-control"])test("Case brand is stable before the article arrives "+route,async({page})=>{
+for(const route of ["/projetos/rm-control","/en/projetos/rm-control","/projetos/bevans","/en/projetos/bevans"])test("Case brand is stable before the article arrives "+route,async({page})=>{
  await page.setViewportSize({width:412,height:823});
  await page.goto(route);
  await page.evaluate(()=>document.fonts.ready);
- await expect(page.locator("header.bar")).toHaveClass(/case-chrome/);
+ await expect(page.locator("header.bar")).toHaveClass(/editorial-chrome/);
+ if(route.endsWith("/bevans"))await expect(page.locator("header.bar")).toHaveClass(/case-chrome/);
+ else await expect(page.locator("header.bar")).not.toHaveClass(/case-chrome/);
  const before=await page.locator("header.bar .brand-name").evaluate(node=>({width:node.getBoundingClientRect().width,font:getComputedStyle(node).fontFamily}));
- await page.locator(".rota-case").evaluate(node=>node.classList.remove("rota-case","rota-study"));
+ await page.locator("article.rota-study").evaluate(node=>node.classList.remove("rota-case","rota-study"));
  const after=await page.locator("header.bar .brand-name").evaluate(node=>({width:node.getBoundingClientRect().width,font:getComputedStyle(node).fontFamily}));
  expect(after).toEqual(before);
  await page.goto(route.startsWith("/en/")?"/en/projetos":"/projetos");
