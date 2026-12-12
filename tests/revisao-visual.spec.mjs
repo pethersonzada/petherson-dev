@@ -34,7 +34,7 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await expect(page.getByRole("link",{name:en?/View all 6 projects/:/Ver os 6 projetos/})).toBeVisible();
   await expect(page.locator("[data-route-stop]")).toHaveCount(3);
   const artwork=await page.locator(".road-landscape").boundingBox(),copy=await page.locator(".route-hero-copy").boundingBox();
-  if(width>=900)expect(artwork.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);else expect(artwork.y+artwork.height).toBeLessThanOrEqual(copy.y+1);
+  if(width>=900)expect(artwork.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);else expect(copy.y+copy.height).toBeLessThanOrEqual(artwork.y+1);
   expect(Math.abs(artwork.x+artwork.width-width)).toBeLessThanOrEqual(2);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.evaluate(()=>document.fonts.ready);

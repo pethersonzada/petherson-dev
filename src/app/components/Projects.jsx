@@ -38,7 +38,7 @@ export function ProjectCard({project,en=false,route=false}){
    <h3><Link prefetch={false} href={href}>{project.name}</Link></h3>
    <p>{project.summary}</p><p className="project-status-line"><span className="case-status">{caseStatus(project.slug,en).label}</span></p>
    <ul className="project-tags" aria-label={en?"Technologies":"Tecnologias"}>{project.stack.slice(0,5).map(tech=><li key={tech}>{tech}</li>)}</ul>
-   <div className="project-links"><Link prefetch={false} className="textlink" href={href}>{en?"View case":"Ver case"} {project.name} →</Link><a className="textlink" data-evento="github_click" href={project.links.find(([,url])=>url.startsWith("https://github.com/"))?.[1]}>{en?"Source ↗":"Código ↗"}</a></div>
+   <div className="project-links"><Link prefetch={false} className="textlink" href={href}>{en?"View case":"Ver case"} {project.name}</Link><a className="textlink" data-evento="github_click" href={project.links.find(([,url])=>url.startsWith("https://github.com/"))?.[1]}>{en?"Source":"Código"}</a></div>
   </div>
  </article>;
 }

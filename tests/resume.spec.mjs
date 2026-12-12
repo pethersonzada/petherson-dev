@@ -25,7 +25,7 @@ for(const [locale,data] of Object.entries(resumes)){
    await page.goto(route);
    await expect(page.locator(".resume-paper h1")).toHaveText(data.name);
    await expect(page.locator(".resume-paper")).toContainText("Face Recognition");
-   const link=page.getByRole("link",{name:en?"Download Resume PDF ↓":"Baixar currículo PDF ↓"});
+   const link=page.getByRole("link",{name:en?"Download Resume PDF":"Baixar currículo PDF"});
    await expect(link).toHaveAttribute("href",url);
    const downloaded=page.waitForEvent("download");
    await link.click();

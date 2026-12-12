@@ -8,7 +8,7 @@ for(const en of [false,true]){
   await expect(button).toBeEnabled();
   const before=await button.boundingBox();
   await button.click();
-  await expect(button.locator("span").last()).toHaveText(en?"Copied!":"Copiado!");
+  await expect(button.locator("span").last()).toHaveText(en?"Copied":"Copiado");
   await expect(button).toHaveAttribute("data-copied","true");
   await expect(button.locator("svg path")).toHaveAttribute("d","m5 12 4 4L19 6");
   expect(await page.evaluate(()=>window.copiedEmail)).toBe("pethersonzada@gmail.com");
