@@ -144,9 +144,18 @@ try {
             await page.evaluate(() => document.fonts.ready);
             await page.emulateMedia({ media: "print" });
             await page.evaluate(() => document.fonts.ready);
+            const print = await page.evaluate(() => ({
+              colorScheme: getComputedStyle(document.documentElement).colorScheme,
+              background: getComputedStyle(document.body).backgroundColor,
+              footerHidden: getComputedStyle(document.querySelector("footer.bar")).display === "none",
+              headerHidden: getComputedStyle(document.querySelector("header.bar")).display === "none",
+            }));
+            if (version === "depois" && (print.colorScheme !== "light" || print.background !== "rgb(255, 255, 255)" || !print.footerHidden || !print.headerHidden)) {
+              throw new Error("Regressão de impressão: " + pair.name + " " + JSON.stringify(print));
+            }
             const file = version + "-" + pair.name + ".pdf";
             const bytes = await page.pdf({ path: join(output, file), format: "A4", preferCSSPageSize: true, printBackground: true, tagged: true });
-            pair[version] = { file, bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") };
+            pair[version] = { file, bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex"), print };
           } finally {
             await context.close();
           }
