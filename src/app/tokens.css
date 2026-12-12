@@ -1,5 +1,5 @@
 :root {
-  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: var(--font-geist,system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --type-body: 1rem;
   --type-caption: .875rem;
 }
@@ -63,17 +63,24 @@ body:has(.rota-home){--font-body:var(--home-inter,system-ui)}
 
 :root {
   color-scheme:light dark;
-  --paper:light-dark(#faf7f0,#25211f);
-  --paper-raised:light-dark(#fffdf8,#302a27);
-  --paper-recessed:light-dark(#f0ebe2,#3a312d);
-  --paper-ink:light-dark(#292827,#f5f1e8);
-  --paper-secondary:light-dark(#575451,#d2c9bc);
-  --paper-muted:light-dark(#70685e,#b2a497);
-  --paper-line:light-dark(#cec5b7,#72635b);
-  --paper-control:light-dark(#82786a,#a99c91);
-  --wine:light-dark(#843429,#efa99a);
-  --wine-on:light-dark(#fff7e9,#30201f);
-  --ochre:#d5a13c;
+  --paper:light-dark(#FBF9F5,#121110);
+  --paper-raised:light-dark(#F2EFE9,#1C1A18);
+  --paper-recessed:light-dark(#E9E4DC,#282421);
+  --paper-ink:light-dark(#1A1310,#F3EFEA);
+  --paper-secondary:light-dark(#50453E,#C6BDB5);
+  --paper-muted:light-dark(#6C5F55,#A99D94);
+  --paper-line:light-dark(#D5CCC2,#4C433D);
+  --paper-control:light-dark(#8B796B,#A99A8F);
+  --accent-primary:light-dark(#C84B31,#E07A5F);
+  --accent-secondary:light-dark(#2D5A27,#81B29A);
+  /* Terracota ligeiramente mais escura no claro para texto e controles AA. */
+  --wine:light-dark(#A63D28,#E07A5F);
+  --wine-on:light-dark(#FFFFFF,#1A1310);
+  --accent-hover:light-dark(#84301F,#F0A18B);
+  --focus-ring:var(--wine);
+  --selection-bg:light-dark(#F1D2C7,#57352B);
+  --selection-ink:var(--paper-ink);
+  --ochre:var(--accent-secondary);
 }
 
 html[data-theme=light]{color-scheme:light}
@@ -96,3 +103,5 @@ html[data-theme=dark]{color-scheme:dark}
   --route-road-mark:#29231e;
  }
 }
+
+@media screen{::selection{background:var(--selection-bg);color:var(--selection-ink)} :focus-visible{outline-color:var(--focus-ring)}}

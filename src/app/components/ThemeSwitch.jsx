@@ -39,7 +39,7 @@ export default function ThemeSwitch({en=false}) {
       document.startViewTransition(()=>flushSync(update));return;
     }
     update();
-    // Em navegadores sem snapshots, ou dentro do menu modal, anime apenas o ícone.
+    // Em navegadores sem snapshots, ou dentro de um diálogo aberto, anime apenas o ícone.
     document.querySelectorAll(".theme-switch svg").forEach(icon=>icon.animate?.([{opacity:.45,scale:".88"},{opacity:1,scale:"1"}],{duration:180,easing:"ease-out"}));
   }
   return <button type="button" className="theme-switch" aria-label={en?"Theme: "+names[current]+". Change theme":"Tema: "+names[current]+". Alterar tema"} onClick={change}>
