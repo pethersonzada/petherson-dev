@@ -314,4 +314,4 @@ header.bar nav a{font-size:.82rem}
 /* Offscreen home sections retain semantic content while deferring layout and paint. */
 @supports(content-visibility:auto){@media screen{html[data-defer-paint="true"] .hero~section:not(.flagship){content-visibility:auto;contain-intrinsic-size:auto 520px}}}
 
-@supports(content-visibility:auto){@media screen{html[data-defer-paint="true"] .hero~section.flagship{content-visibility:auto;contain-intrinsic-size:auto 520px}html[data-defer-paint="true"] .case :is(#laboratorio,#telas,#infraestrutura,#api,#playground,#adrs,.casebody){content-visibility:auto;contain-intrinsic-size:auto 500px}}}
+@supports(content-visibility:auto){@media screen{html[data-defer-paint="true"] .hero~section.flagship{content-visibility:auto;contain-intrinsic-size:auto 520px}html[data-defer-paint="true"] .case :is(#laboratorio:not(details),#telas,#infraestrutura,#api,#playground,#adrs,.casebody){content-visibility:auto;contain-intrinsic-size:auto 500px}}}
