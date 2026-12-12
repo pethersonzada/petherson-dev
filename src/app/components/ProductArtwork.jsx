@@ -1,15 +1,15 @@
 import StaticImage from "./StaticImage";
 import {caseImage} from "../data/caseImages";
 import {productExperience} from "../data/productExperience";
-export function ProductScreen({project,name,eager=false,sizes="(max-width: 760px) 90vw, 850px"}){
+export function ProductScreen({project,name,eager=false,priority=eager,sizes="(max-width: 760px) 90vw, 850px"}){
  const caption=project.images.find(([file])=>file===name)?.[1]??project.name;
- return <StaticImage {...caseImage(name,project.slug==="bevans")} alt={caption} sizes={sizes} loading={eager?"eager":"lazy"} fetchPriority={eager?"high":"low"}/>;
+ return <StaticImage {...caseImage(name,project.slug==="bevans")} alt={caption} sizes={sizes} loading={eager?"eager":"lazy"} fetchPriority={priority?"high":"low"}/>;
 }
 export default function ProductArtwork({project,en=false,eager=false,shared=false,hero=false}){
  const {cover}=productExperience(project.slug,en);
  return <div className={"product-art"+(hero?" product-art-hero":"")} data-product={project.slug} style={shared?{viewTransitionName:"product-"+project.slug}:undefined}>
   <div className="art-grid" aria-hidden="true"/><div className="art-screens">
-   {cover.map((name,i)=><div className={"product-screen screen-"+(i+1)} key={name}><ProductScreen project={project} name={name} eager={eager&&i===0} sizes={project.slug==="bevans"?"(max-width: 760px) 32vw, 240px":"(max-width: 760px) 78vw, 820px"}/></div>)}
+   {cover.map((name,i)=><div className={"product-screen screen-"+(i+1)} key={name}><ProductScreen project={project} name={name} eager={eager} priority={eager&&i===0} sizes={project.slug==="bevans"?"(max-width: 760px) 32vw, 240px":"(max-width: 760px) 78vw, 820px"}/></div>)}
   </div>
  </div>;
 }
