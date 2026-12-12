@@ -28,3 +28,17 @@ for(const en of [false,true])for(const scheme of ["light","dark"])for(const widt
  await page.goto((en?"/en":"")+"/projetos/bevans");const details=page.locator("#detalhes");await expect(details).toHaveCSS("border-top-width","0px");await expect(details).toHaveCSS("border-left-width","0px");await expect(details).toHaveCSS("border-top-left-radius","0px");
  const title=await page.locator(".product-opening h1").evaluate(n=>parseFloat(getComputedStyle(n).fontSize));expect(title).toBeGreaterThanOrEqual(36);expect(title).toBeLessThanOrEqual(56);
 });
+
+for(const en of [false,true])test("Product images use responsive local assets and only the opening image has high priority "+(en?"EN":"PT"),async({page})=>{
+ const prefix=en?"/en":"";await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:"reduce"});
+ for(const path of [prefix||"/",prefix+"/projetos",...slugs.map(s=>prefix+"/projetos/"+s)]){
+  await page.goto(path);
+  const hero=page.locator("main img[fetchpriority=high]");await expect(hero).toHaveCount(1);await expect(hero).toHaveAttribute("loading","eager");
+  for(const image of await page.locator(".product-art img,.intro-preview img,.story-screen img,.walkthrough-images img").all()){
+   await expect(image).toHaveAttribute("srcset",/\/cases\/optimized\//);await expect(image).toHaveAttribute("sizes",/\S/);
+   await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);
+   const src=await image.evaluate(n=>n.currentSrc);expect(src).toContain("/cases/optimized/");expect((await page.request.get(src)).ok()).toBe(true);
+  }
+  if(path.includes("/projetos/")){await expect(page.locator(".case-preview-stage > img")).toHaveAttribute("loading","lazy");await expect(page.locator(".case-preview-stage > img")).toHaveAttribute("fetchpriority","low");}
+ }
+});
