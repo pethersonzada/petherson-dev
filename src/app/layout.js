@@ -20,7 +20,7 @@ import "./experience.css";
 import { origin } from "./data/site";
 const geist = Geist({subsets:["latin"],variable:"--font-geist",display:"swap",preload:true});
 const homeInter = Inter({subsets:["latin"],weight:["400","700"],variable:"--home-inter",display:"optional",preload:false});
-const fraunces = Fraunces({subsets:["latin"],weight:"800",variable:"--font-rota",display:"optional",preload:true});
+const fraunces = Fraunces({subsets:["latin"],weight:"800",variable:"--font-rota",display:"optional",preload:false});
 
 export const metadata = {
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined },
