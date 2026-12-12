@@ -3,8 +3,8 @@ import {useEffect,useRef} from "react";
 import {usePathname} from "next/navigation";
 
 const ease="cubic-bezier(.22,.8,.26,1)";
-const cards=".route-projects .project,.editorial-catalog-card";
-const reveals=".route-projects .project,.editorial-catalog-card,.route-about>p,.timeline li,.case-reading-content #decisoes>section,.case-current-state,.editorial-next-project";
+const cards=".showcase-card";
+const reveals=".showcase-card .product-art,.story-images,.walkthrough-stage,.contribution-band h2,.next-product-link";
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 
 export default function MotionExperience(){
@@ -12,7 +12,7 @@ export default function MotionExperience(){
  useEffect(()=>{
   const main=document.getElementById("conteudo"),root=document.documentElement,progress=bar.current;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)"),fine=matchMedia("(hover: hover) and (pointer: fine)");
-  const svg=main?.querySelector(".road-landscape");
+  const svg=main?.querySelector(".intro-preview");
   const nativeProgress=CSS.supports("animation-timeline: scroll(root block)");
   let frame=0,pointerFrame=0,active=null,point=null,observer,routeAnimation;
   const animated=new Set();
@@ -26,8 +26,8 @@ export default function MotionExperience(){
    }
    if(svg&&!reduced.matches){
     const distance=clamp(y,0,360);
-    svg.style.setProperty("--motion-sky",distance*.026+"px");
-    svg.style.setProperty("--motion-cloud",distance*.014+"px");
+    svg.style.setProperty("--motion-sky",distance*.07+"px");
+    svg.style.setProperty("--motion-cloud",distance*.035+"px");
    }else svg?.style.removeProperty("--motion-sky");
   }
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(paint);};
@@ -41,8 +41,8 @@ export default function MotionExperience(){
    pointerFrame=requestAnimationFrame(()=>{
     pointerFrame=0;if(!active||!point)return;
     const rect=active.getBoundingClientRect();
-    active.style.setProperty("--motion-x",clamp((point[0]-rect.left)/rect.width-.5,-.5,.5)*8+"px");
-    active.style.setProperty("--motion-y",clamp((point[1]-rect.top)/rect.height-.5,-.5,.5)*6+"px");
+    active.style.setProperty("--motion-x",clamp((point[0]-rect.left)/rect.width-.5,-.5,.5)*30+"px");
+    active.style.setProperty("--motion-y",clamp((point[1]-rect.top)/rect.height-.5,-.5,.5)*24+"px");
    });
   }
   const leave=event=>{if(active&&!active.contains(event.relatedTarget))clearCard();};
@@ -60,7 +60,7 @@ export default function MotionExperience(){
      if(!isIntersecting)continue;
      observer.unobserve(target);
      if(target.contains(document.activeElement))continue;
-     const animation=target.animate([{opacity:.82},{opacity:1}],{duration:300,easing:ease});
+     const animation=target.animate([{clipPath:"inset(12% 0 12% 0)",translate:"0 28px",opacity:.72},{clipPath:"inset(0 0 0 0)",translate:"0 0",opacity:1}],{duration:620,easing:ease});
      animated.add(animation);animation.finished.catch(()=>{}).finally(()=>animated.delete(animation));
     }
    },{threshold:.12});
@@ -69,7 +69,7 @@ export default function MotionExperience(){
    }
   }
   if(previous.current!==path&&!reduced.matches&&main&&!location.hash){
-   routeAnimation=main.animate([{opacity:.91},{opacity:1}],{duration:210,easing:ease});
+   routeAnimation=main.animate([{opacity:.72,translate:"0 18px"},{opacity:1,translate:"0 0"}],{duration:360,easing:ease});
   }
   previous.current=path;
   observe();schedule();

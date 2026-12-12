@@ -16,6 +16,7 @@ import "./rota.css";
 import "./editorial.css";
 import "./road-layout.css";
 import "./motion.css";
+import "./experience.css";
 
 import { origin } from "./data/site";
 const homeInter = Inter({subsets:["latin"],weight:["400","700"],variable:"--home-inter",display:"optional",preload:false});
