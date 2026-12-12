@@ -65,9 +65,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
  .profile-photo{width:76px;border-radius:16px}
 }
 @media print{
- @page{size:A4;margin:14mm}
+ @page{size:A4;margin:14mm;background:#fff}
+ html,html[data-theme]{color-scheme:light}
  html,body{color:#111;background:#fff}
- body>header,body>footer,.skip,.resume-tools,.contact,.medicao{display:none}
+ body>header,body>header.bar,body>footer,body>footer.bar,.skip,.resume-tools,.contact,.medicao{display:none}
  main.wrap{width:100%;padding:0}
  .resume-page{padding:0}
  .resume-paper{border:0;background:#fff;color:#111;padding:0;margin:0;max-width:none}
