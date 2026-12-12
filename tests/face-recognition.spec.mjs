@@ -3,7 +3,7 @@ for(const en of [false,true]){
  test("Face Recognition bilingual case and engineering details "+(en?"EN":"PT"),async({page,request})=>{
   const prefix=en?"/en":"";
   await page.goto(prefix+"/projetos");
-  await expect(page.locator(".case-filter").getByRole("heading",{name:"Face Recognition",exact:true})).toBeVisible();
+  await expect(page.locator(".showcase-section").getByRole("heading",{name:"Face Recognition",exact:true})).toBeVisible();
   await page.goto(en?"/en/projects/face-recognition":"/projetos/face-recognition");
   await expect(page).toHaveURL(new RegExp(prefix+"/projetos/face-recognition$"));
   await expect(page.locator("html")).toHaveAttribute("lang",en?"en":"pt-BR");
