@@ -16,8 +16,8 @@ for(const en of [false,true]){
   expect(Math.abs(after.width-before.width)).toBeLessThan(1);expect(Math.abs(after.height-before.height)).toBeLessThan(1);
   await expect(button).toHaveAttribute("data-copied","false",{timeout:3500});
   await expect(page.locator("header.bar nav")).toBeHidden();
-  await page.locator(".quick-trigger").click();
-  for(const selector of [".quick-menu .language-switch a",".quick-menu .theme-switch",".quick-trigger",".quick-menu-links a"]){
+  await page.locator(".mobile-menu-toggle").click();
+  for(const selector of ["#header-preferences .language-switch a","#header-preferences .theme-switch",".mobile-menu-toggle","#main-navigation a"]){
    for(const control of await page.locator(selector).all()){const box=await control.boundingBox();expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);}
   }
  });
