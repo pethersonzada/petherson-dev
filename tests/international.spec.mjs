@@ -89,9 +89,16 @@ test("PT/EN share each route, evidence link and contact function",async({page})=
    await expect(page.locator("html")).toHaveAttribute("lang",en?"en":"pt-BR");
    await expect(page.locator("h1")).toHaveCount(1);
    await expect(page.locator("#contato a[href^='mailto:']")).toHaveCount(1);
-   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href","https://petherson.dev"+route);
-   await expect(page.locator('link[hreflang="pt-BR"]')).toHaveAttribute("href","https://petherson.dev"+path);
-   await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href","https://petherson.dev"+(path==="/" ? "/en" : "/en"+path));
+   // Next serializes the origin root with or without a final slash. Compare absolute URLs.
+   for(const [selector,target] of [
+    ['link[rel="canonical"]',route],
+    ['link[hreflang="pt-BR"]',path],
+    ['link[hreflang="en"]',path==="/" ? "/en" : "/en"+path],
+   ]){
+    const tag=page.locator(selector);
+    await expect(tag).toHaveCount(1);
+    await expect.poll(async()=>new URL(await tag.getAttribute("href")).href).toBe(new URL(target,"https://petherson.dev").href);
+   }
    if(path.startsWith("/projetos/")){
     const records=page.locator("#codigo a");
     const links=await records.evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")).sort());
