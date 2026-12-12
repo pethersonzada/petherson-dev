@@ -6,7 +6,7 @@
   --ink: #faf7ef;
   --dim: #c0beb7;
   --amber: #ffc369;
-  --space: clamp(2.5rem, 7vw, 6rem);
+  --space:round(nearest,clamp(var(--space-40),7vw,var(--space-96)),var(--space-4));
   --mono: ui-monospace, monospace;
 }
 * {
@@ -207,8 +207,8 @@ button:hover {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  gap: 5%;
-  padding: 1.3rem 4% 0;
+  gap:var(--space-16);
+  padding:var(--space-20) var(--space-16) 0;
   background:var(--soft);
 }
 .devices img {
@@ -446,7 +446,7 @@ main {padding-top:0;}
 .project:hover {border-color:#75818c;}
 .project-visual {display:block;position:relative;aspect-ratio:16/10;background:var(--soft);overflow:hidden;border-bottom:1px solid var(--line);}
 .project-visual img {width:100%;height:100%;object-fit:cover;object-position:top;}
-.project-visual.mobile-visual {background:var(--soft);display:flex;align-items:flex-start;justify-content:center;gap:5%;padding:12px 10% 0;}
+.project-visual.mobile-visual {background:var(--soft);display:flex;align-items:flex-start;justify-content:center;gap:var(--space-16);padding:var(--space-12) var(--space-16) 0;}
 .project-visual.mobile-visual img {width:40%;height:auto;max-width:140px;border:4px solid var(--ink);border-radius:12px;}
 .project-visual.mobile-visual img+img {margin-top:var(--space-20);}
 .project-content {display:flex;flex-direction:column;flex:1;gap:var(--space-12);padding:var(--space-20);min-width:0;}

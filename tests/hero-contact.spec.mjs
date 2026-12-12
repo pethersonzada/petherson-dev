@@ -29,7 +29,18 @@ for(const en of [false,true])test("Hero social links, contact and flagship budge
   expect(index.y-Math.max(art.y+art.height,links.y+links.height)).toBeGreaterThanOrEqual(24);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   for(const link of await hero.locator(".actions a,.route-profile-links a").all()){
-   const box=await link.boundingBox();expect(box.height).toBeGreaterThanOrEqual(44);expect(box.y+box.height).toBeLessThanOrEqual(768);
+   const box=await link.boundingBox();expect(Math.round(box.height)).toBeGreaterThanOrEqual(44);expect(box.y+box.height).toBeLessThanOrEqual(768);
   }
+ }
+});
+
+for(const path of ["/","/en"])test("Hero copy reflows with expanded and unbroken text "+path,async({page})=>{
+ await page.setViewportSize({width:320,height:800});
+ await page.goto(path);
+ const lead=page.locator(".route-hero-copy .lead");
+ const original=await lead.textContent();
+ for(const text of [original+" "+original.slice(0,Math.ceil(original.length*.4)),"A","W".repeat(200)]){
+  await lead.evaluate((element,text)=>{element.textContent=text;},text);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  }
 });

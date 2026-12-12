@@ -8,7 +8,8 @@ header.bar nav{margin-left:auto;gap:round(nearest,clamp(var(--space-12),2.2vw,va
 .theme-switch{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);padding:var(--space-8) var(--space-12);font-size:.8rem;min-height:44px;white-space:nowrap;border-color:var(--control-border);background:var(--panel);color:var(--ink)}
 .button,button{border-color:var(--control-border)}
 .primary,button[aria-pressed="true"]{color:var(--accent-ink);background:var(--amber);border-color:var(--amber)}
-.primary:hover,button[aria-pressed="true"]:hover{filter:brightness(1.08);background:var(--amber)}
+.primary:hover{background:color-mix(in srgb,var(--wine) 90%,var(--wine-on))}
+button[aria-pressed="true"]:hover{border-color:var(--wine)}
 button:disabled{opacity:.55;cursor:not-allowed}
 .hero {grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
 .profile-card{background:var(--profile-surface);box-shadow:var(--shadow);position:relative;padding:round(nearest,clamp(var(--space-20),3vw,var(--space-40)),var(--space-4))}
