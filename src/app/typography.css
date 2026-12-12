@@ -38,7 +38,7 @@ h3 {font-size: clamp(1.2rem, 1.65vw, 1.5rem);letter-spacing: -.025em;}
 .hero > div,.flagship-copy {min-width: 0;}
 .hero h1 em {font-weight: 650;letter-spacing: inherit;}
 .hero .lead,.lead {font-size: clamp(1.05rem, 1.35vw, 1.25rem);line-height: 1.65;letter-spacing: 0;}
-p {text-wrap: wrap;line-height: 1.7;}
+p {text-wrap: wrap;line-height: 1.7;overflow-wrap:anywhere;}
 .kicker {font-family: var(--type-ui);font-size: .8rem;font-weight: 600;line-height: 1.5;letter-spacing: 0;}
 .hero-eyebrow {font-size: .85rem;letter-spacing: 0;}
 .section-index {font-variant-numeric: tabular-nums;letter-spacing: 0;}
