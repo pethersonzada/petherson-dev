@@ -47,7 +47,7 @@ test("Navegação por teclado e retorno ao catálogo", async ({ page }) => {
   await expect(page.getByText("Pular para o conteúdo")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:"Ver projeto BeVans",exact:true}).click();
+  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/^Ver projeto BeVans:/}).click();
   await expect(page).toHaveURL(/\/projetos\/bevans$/);
   await page.locator(".case-breadcrumb").click();
   await expect(page).toHaveURL(/\/projetos$/);
@@ -155,7 +155,7 @@ test("Ativações de canais emitem um sinal por ação", async ({ page, context,
   expect(await page.evaluate(() => window.sinais)).toEqual([
     "contact_click", "email_click", "linkedin_click", "github_click", "email_copy",
   ]);
-  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:"Ver projeto BeVans",exact:true}).click();
+  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/^Ver projeto BeVans:/}).click();
   await expect.poll(()=>page.evaluate(()=>window.sinais.at(-1))).toBe("case_study_view");
   await page.locator('a[data-evento="demo_click"]').first().click();
   expect(await page.evaluate(() => window.sinais.slice(-2))).toEqual(["case_study_view","demo_click"]);

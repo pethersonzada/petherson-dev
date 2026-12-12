@@ -8,7 +8,7 @@ test("Exact technology aliases and Java/JavaScript distinction",()=>{
  expect(matchesCase({slug:"devproof",name:"DevProof"},"Java")).toBe(false);
 });
 for(const en of [false,true])test("Technology search and combined filters "+(en?"EN":"PT"),async({page})=>{
- await page.goto((en?"/en":"")+"/projetos");await page.locator(".secondary-discovery").first().locator("summary").click();const filter=page.locator(".case-filter"),input=filter.getByRole("searchbox");
+ await page.goto((en?"/en":"")+"/projetos");await page.locator(".secondary-discovery").first().locator(":scope > summary").click();const filter=page.locator(".case-filter"),input=filter.getByRole("searchbox");
  for(const [term,slugs] of Object.entries(expected)){
   await input.fill(term);await expect(filter.locator(".search-project")).toHaveCount(slugs.length);
   for(const slug of slugs)await expect(filter.locator('.search-project[data-product="'+slug+'"]')).toBeVisible();

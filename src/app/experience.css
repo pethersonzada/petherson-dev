@@ -14,7 +14,7 @@
  .experience-label,.showcase-index,.intro-top,.product-scope{font-family:var(--type-ui);font-size:.875rem;letter-spacing:0;line-height:1.5;color:var(--dim)}
  .home-intro{padding:clamp(32px,5vw,80px) 0 0}
  .intro-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:clamp(.85rem,1.4vw,1.05rem);font-family:var(--type-ui);font-weight:600;color:var(--ink)}
- .home-intro h1{font-size:clamp(3.5rem,10.7vw,10rem);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.1;font-weight:780;overflow:visible;letter-spacing:-.093em;margin:24px 0 32px;text-wrap:nowrap}
+ .home-intro h1{text-align:left;font-size:clamp(3.5rem,10.7vw,10rem);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.1;font-weight:780;overflow:visible;letter-spacing:-.093em;margin:24px 0 32px;text-wrap:nowrap}
  .name-period,.catalog-intro h1 span{color:var(--accent-primary)}
  .intro-bottom{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:end}
  .intro-contact{padding:0 0 8px;min-width:0}
