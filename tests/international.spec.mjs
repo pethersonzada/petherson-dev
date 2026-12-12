@@ -81,6 +81,7 @@ test("English pages consistently use Resume and translated labels",async({page})
 test("PT/EN share each route, evidence link and contact function",async({page})=>{
  const pages=["/","/projetos","/curriculo",...["bevans","devproof","face-recognition","helpdesk-ti","marketplace-de-servicos","rm-control"].map(slug=>"/projetos/"+slug)];
  for(const path of pages){
+  let ptCase;
   for(const en of [false,true]){
    const prefix=en?"/en":"";
    const route=path==="/"?(prefix||"/"):prefix+path;
@@ -88,6 +89,20 @@ test("PT/EN share each route, evidence link and contact function",async({page})=
    await expect(page.locator("html")).toHaveAttribute("lang",en?"en":"pt-BR");
    await expect(page.locator("h1")).toHaveCount(1);
    await expect(page.locator("#contato a[href^='mailto:']")).toHaveCount(1);
+   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href","https://petherson.dev"+route);
+   await expect(page.locator('link[hreflang="pt-BR"]')).toHaveAttribute("href","https://petherson.dev"+path);
+   await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href","https://petherson.dev"+(path==="/" ? "/en" : "/en"+path));
+   if(path.startsWith("/projetos/")){
+    const records=page.locator("#codigo a");
+    const links=await records.evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")).sort());
+    expect(links.length).toBeGreaterThan(0);
+    expect(await records.evaluateAll(nodes=>nodes.every(a=>a.textContent.trim().length>0))).toBe(true);
+    const navigation=await page.locator(".case-navigation a").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")));
+    expect(navigation.length).toBeGreaterThan(0);
+    const status=path==="/projetos/bevans"?(en?"Pilot":"Piloto"):"Demo";
+    await expect(page.locator("#estado-atual .case-status")).toHaveText(status);
+    if(en)expect({links,navigation}).toEqual(ptCase);else ptCase={links,navigation};
+   }
    if(path==="/"){
     const proof=page.locator(".hero-ci-line a");
     await expect(proof).toHaveText(en?"BeVans · the app and API navigation contract passed CI":"BeVans · contrato de navegação entre app e API aprovado no CI");
