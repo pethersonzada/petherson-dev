@@ -30,7 +30,7 @@ export default function QuickNavDialog({en=false,home,pt,english,projects,onClos
  }
  useEffect(()=>{const d=dialog.current;if(!d.open)d.showModal();input.current.focus();},[]);
  return <><dialog ref={dialog} className="quick-dialog" aria-labelledby="quick-title" onClose={restore} onClick={e=>{if(e.target===dialog.current)close();}}>
-  <div className="quick-inner"><div className="quick-top"><h2 id="quick-title">{en?"Quick navigation":"Navegação rápida"}</h2><button type="button" onClick={close}>{en?"Close":"Fechar"} ×</button></div>
+  <div className="quick-inner"><div className="quick-top"><h2 id="quick-title">{en?"Quick navigation":"Navegação rápida"}</h2><button type="button" onClick={close}>{en?"Close":"Fechar"}</button></div>
    <div className="quick-menu" hidden={Boolean(query.trim())}>
    <div className="quick-menu-links" role="navigation" aria-label={en?"Main menu":"Menu principal"}>
     <Link prefetch={false} href={prefix+"/projetos"} onClick={close}>{en?"Projects":"Projetos"}</Link>
@@ -44,7 +44,7 @@ export default function QuickNavDialog({en=false,home,pt,english,projects,onClos
    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(visible.length)setActive(i=>(i+(e.key==="ArrowDown"?1:-1)+visible.length)%visible.length);}
    if(e.key==="Enter"){e.preventDefault();activate(visible[active]);}
   }} placeholder={en?"Example: Java or Resume":"Ex.: Java ou currículo"}/></label>
-  {<><p className={"quick-count"+(!query.trim()?" quick-unfiltered":"")} aria-live="polite">{visible.length} {en?"results":"resultados"}</p><div className={"quick-results"+(!query.trim()?" quick-unfiltered":"")}>{visible.map((p,i)=><button key={p.href} type="button" data-active={active===i} onClick={()=>activate(p)}>{p.label}<span aria-hidden="true">↗</span></button>)}</div></>}
+  {<><p className={"quick-count"+(!query.trim()?" quick-unfiltered":"")} aria-live="polite">{visible.length} {en?"results":"resultados"}</p><div className={"quick-results"+(!query.trim()?" quick-unfiltered":"")}>{visible.map((p,i)=><button key={p.href} type="button" data-active={active===i} onClick={()=>activate(p)}>{p.label}</button>)}</div></>}
   <p className="quick-hint">{en?"Use arrow keys and Enter, or Tab to navigate. Esc closes.":"Use as setas e Enter ou Tab para navegar. Esc fecha."}</p></div>
  </dialog></>;
 }
