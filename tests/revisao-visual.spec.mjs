@@ -13,7 +13,7 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await expect(page.locator(".route-van,.route-progress,.route-channel")).toHaveCount(0);
   await expect(page.locator(".route-stamp")).toHaveCount(0);
   await expect(page.locator("[data-landscape-road]")).toHaveCount(1);
-  await expect(page.locator(".career-hero .lead")).toHaveText(en?"I built BeVans to organize university van trips.":"Criei o BeVans para organizar viagens de van universitária.");
+  await expect(page.locator(".career-hero .lead,.career-hero .hero-ci-line")).toHaveCount(0);
   const name=await page.locator(".hero-eyebrow").boundingBox(),title=await page.locator("h1").boundingBox();expect(name.y+name.height).toBeLessThanOrEqual(title.y+1);
   await expect(page.locator(".hero-location")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
   await expect(page.getByRole("heading",{name:en?"Projects":"Projetos",exact:true})).toBeVisible();
