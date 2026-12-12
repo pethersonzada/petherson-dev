@@ -86,3 +86,17 @@ test("Home sections retain their full layout before scrolling",async({page})=>{
  await expect(page.locator(".career-hero #contato")).toBeInViewport({ratio:1});
  expect(sections.every(section=>section.visibility==="visible")).toBe(true);
 });
+
+// O shell do case não pode depender da chegada do artigo para definir a marca.
+for(const route of ["/projetos/rm-control","/en/projetos/rm-control"])test("Case brand is stable before the article arrives "+route,async({page})=>{
+ await page.setViewportSize({width:412,height:823});
+ await page.goto(route);
+ await page.evaluate(()=>document.fonts.ready);
+ await expect(page.locator("header.bar")).toHaveClass(/case-chrome/);
+ const before=await page.locator("header.bar .brand-name").evaluate(node=>({width:node.getBoundingClientRect().width,font:getComputedStyle(node).fontFamily}));
+ await page.locator(".rota-case").evaluate(node=>node.classList.remove("rota-case","rota-study"));
+ const after=await page.locator("header.bar .brand-name").evaluate(node=>({width:node.getBoundingClientRect().width,font:getComputedStyle(node).fontFamily}));
+ expect(after).toEqual(before);
+ await page.goto(route.startsWith("/en/")?"/en/projetos":"/projetos");
+ await expect(page.locator("header.bar")).not.toHaveClass(/case-chrome/);
+});

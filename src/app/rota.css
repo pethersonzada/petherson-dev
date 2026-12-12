@@ -2,10 +2,11 @@
 @media screen {
  body:has(.rota-home,.rota-study,.rota-catalog){--type-title:var(--font-rota),Georgia,serif}
  body:has(.rota-case) .wrap{width:min(1168px,calc(100% - 2rem))}
- body:has(.rota-case) header.bar{padding-block:var(--space-16)}
- body:has(.rota-case) .brand{font-family:var(--type-ui);font-size:1.35rem;letter-spacing:-.055em}
- body:has(.rota-case) .brand-mark{width:34px;height:34px}
- body:has(.rota-case) .brand-mark rect{rx:3}
+ /* O cabeçalho conhece a rota antes de o conteúdo do case entrar no DOM. */
+ header.bar.case-chrome{width:min(1168px,calc(100% - 2rem));padding-block:var(--space-16)}
+ header.bar.case-chrome .brand{font-family:var(--type-ui);font-size:1.35rem;letter-spacing:-.055em}
+ header.bar.case-chrome .brand-mark{width:34px;height:34px}
+ header.bar.case-chrome .brand-mark rect{rx:3}
  body:has(.rota-case) .button{border-radius:var(--editorial-radius);font-weight:650}
  body:has(.rota-case) :focus-visible{outline:3px solid var(--wine);outline-offset:4px}
 
