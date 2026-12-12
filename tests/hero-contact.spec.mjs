@@ -55,6 +55,12 @@ for(const path of ["/","/en"])test("Hero copy reflows with expanded and unbroken
 for(const en of [false,true])for(const colorScheme of ["light","dark"])for(const [width,height] of [[390,844],[768,900],[1366,768]])test("Complete first fold "+(en?"EN":"PT")+" "+colorScheme+" "+width,async({page})=>{
  await page.setViewportSize({width,height});await page.emulateMedia({colorScheme,reducedMotion:"reduce"});await page.goto(en?"/en":"/");await page.evaluate(()=>document.fonts.ready);
  await expect(page.locator("html")).toHaveAttribute("data-theme",colorScheme);
- for(const selector of [".career-hero h1",".hero-eyebrow",".hero-stack-line",".hero-ci-line",".career-hero .primary",".career-hero a[download]",".hero-contact a[href^='mailto:']",".hero-contact button",".road-landscape","#projects-title"])await expect(page.locator(selector)).toBeInViewport({ratio:1});
+ for(const selector of [".career-hero h1",".hero-eyebrow",".hero-stack-line",".hero-ci-line",".career-hero .primary",".career-hero a[download]",".hero-contact a[href^='mailto:']",".hero-contact button","#projects-title"])await expect(page.locator(selector)).toBeInViewport({ratio:1});
+ // WebKit arredonda a área de interseção do SVG; verifique seus limites reais.
+ const engraving=page.locator(".road-landscape");await expect(engraving).toBeVisible();
+ const art=await engraving.boundingBox();expect(art).not.toBeNull();
+ expect(art.y).toBeGreaterThanOrEqual(0);expect(art.y+art.height).toBeLessThanOrEqual(height);
+ expect(Math.round(art.x)).toBeGreaterThanOrEqual(0);expect(Math.round(art.x+art.width)).toBeLessThanOrEqual(width);
+ expect(art.height/art.width).toBeCloseTo(5/9,2);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
