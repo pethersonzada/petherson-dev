@@ -35,7 +35,7 @@ jobs:
           { free -m; uptime; ps -eo pid,ppid,comm,pcpu,rss,stat --sort=-pcpu | head -25; } > .runner-diagnostics/after-build.txt
       - name: Experimento independente da aplicação
         run: npm exec --yes --package=@lhci/cli@0.15.1 -- node scripts/lighthouse-runner-probe.mjs .runner-diagnostics diagnostic
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: lighthouse-runner-diagnostics-${{ matrix.replicate }}

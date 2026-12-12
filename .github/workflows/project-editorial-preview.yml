@@ -48,7 +48,7 @@ jobs:
         run: |
           npm run start -- --hostname 127.0.0.1 --port 3193 > /tmp/candidate.log 2>&1 &
           node scripts/capture-project-editorial.mjs candidate --home-only
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: project-editorial-preview
