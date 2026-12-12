@@ -5,10 +5,14 @@ for(const width of [375,768,1366,1440,320,760,761,999,1000])for(const en of [fal
  await expect(art).toBeVisible();await expect(art.locator("[data-engraving-layer]")).toHaveCount(6);await expect(art.locator("[data-landscape-road]")).toHaveCount(1);
  await expect(page.locator(".route-progress,.route-channel,.route-van")).toHaveCount(0);
  const a=await art.boundingBox(),c=await copy.boundingBox();
- if(width<900){expect(Math.abs(a.x)).toBeLessThanOrEqual(1);expect(Math.abs(a.width-width)).toBeLessThanOrEqual(1);expect(a.height/768).toBeCloseTo(.4,2);expect(a.y+a.height).toBeLessThanOrEqual(c.y+1);}
+ if(width<900){expect(Math.abs(a.x)).toBeLessThanOrEqual(1);expect(Math.abs(a.width-width)).toBeLessThanOrEqual(1);expect(a.height/a.width).toBeCloseTo(5/9,2);expect(c.y+c.height).toBeLessThanOrEqual(a.y+1);}
  else{expect(a.x).toBeGreaterThanOrEqual(c.x+c.width-1);expect(Math.abs(a.x+a.width-width)).toBeLessThanOrEqual(1);}
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  const header=page.locator("header.bar");if(width<900){await expect(header.locator("nav")).toBeHidden();const brand=await header.locator(".brand").boundingBox(),menu=await header.locator(".quick-trigger").boundingBox();expect(Math.abs(brand.y+brand.height/2-menu.y-menu.height/2)).toBeLessThanOrEqual(2);}
+ const cut=theme==="dark"?"rgb(199, 184, 159)":"rgb(250, 247, 240)";
+ await expect(art.locator(".engraving-clouds path").first()).toHaveCSS("fill",cut);
+ await expect(art.locator("#rota-earth-cuts path")).toHaveCSS("stroke",cut);
+ for(const divider of await page.locator(".gouge-divider").all())await expect(divider).toBeVisible();
  await expect(page.locator(".gouge-divider")).toHaveCount(2);
  for(const card of await page.locator(".route-projects article").all()){await expect(card.locator("a")).toHaveCount(1);await expect(card.locator("a")).toBeVisible();}
  const images=await page.locator(".bevans-showcase img").evaluateAll(nodes=>nodes.map(n=>({width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height})));
