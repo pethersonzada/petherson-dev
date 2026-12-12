@@ -18,7 +18,8 @@ for(const [file,widths] of Object.entries(imageVariants)){
  for(const width of widths){
   if(width>metadata.width)throw Error("Invalid derivative width for "+file+": "+width);
   const destination=join(target,file+"-"+width+".webp");
-  const result=await sharp(source).resize({width,withoutEnlargement:true}).webp({quality:78}).toFile(destination);
+  const height=Math.round(metadata.height*width/metadata.width);
+  const result=await sharp(source).resize({width,height,fit:"fill",withoutEnlargement:true}).webp({quality:78}).toFile(destination);
   if(result.width!==width||result.height!==Math.round(metadata.height*width/metadata.width))throw Error("Invalid derivative dimensions: "+destination);
   const {size}=await stat(destination);
   console.log(file+" "+result.width+"x"+result.height+" "+size+" bytes");
