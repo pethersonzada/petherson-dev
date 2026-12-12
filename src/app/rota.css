@@ -1,60 +1,5 @@
 /* Paper palette and the editorial route layouts. */
 @media screen {
- :root {
-  --paper:#faf7f0;
-  --paper-raised:#fffdf8;
-  --paper-recessed:#f0ebe2;
-  --paper-ink:#292827;
-  --paper-secondary:#575451;
-  --paper-muted:#70685e;
-  --paper-line:#cec5b7;
-  --paper-control:#82786a;
-  --wine:#843429;
-  --wine-on:#fff7e9;
-  --ochre:#d5a13c;
- }
- html[data-theme=dark] {
-  color-scheme:dark;
-  --paper:#25211f;
-  --paper-raised:#302a27;
-  --paper-recessed:#3a312d;
-  --paper-ink:#f5f1e8;
-  --paper-secondary:#d2c9bc;
-  --paper-muted:#b2a497;
-  --paper-line:#72635b;
-  --paper-control:#a99c91;
-  --wine:#efa99a;
-  --wine-on:#30201f;
- }
- :root {
-  color-scheme:light;
-  --shadow:none;
-  --bg:var(--paper);
-  --panel:var(--paper-raised);
-  --soft:var(--paper-recessed);
-  --ink:var(--paper-ink);
-  --dim:var(--paper-secondary);
-  --muted:var(--paper-muted);
-  --line:var(--paper-line);
-  --control-border:var(--paper-control);
-  --amber:var(--wine);
-  --accent-ink:var(--wine-on);
-  --portrait-surface:var(--soft);
-  --profile-surface:var(--panel);
-  --route-ochre:var(--ochre);
-  --home-wine:var(--wine);
-  --editorial-wine:var(--wine);
-  --home-ochre:var(--ochre);
-  --editorial-paper:var(--soft);
- }
- @media(prefers-color-scheme:dark){
-  html:not([data-theme]){
-   color-scheme:dark;
-   --paper:#25211f;--paper-raised:#302a27;--paper-recessed:#3a312d;
-   --paper-ink:#f5f1e8;--paper-secondary:#d2c9bc;--paper-muted:#b2a497;
-   --paper-line:#72635b;--paper-control:#a99c91;--wine:#efa99a;--wine-on:#30201f;
-  }
- }
  html:has(.rota-home,.rota-study,.rota-catalog){--type-title:var(--font-rota),Georgia,serif}
  html:has(.rota-case) .wrap{width:min(1168px,calc(100% - 2rem))}
  html:has(.rota-case) header.bar{padding-block:var(--space-16)}
@@ -139,7 +84,6 @@
 
 /* Xilogravura contínua: illustration is in its own column, never under copy. */
 @media screen{
- html:has(.rota-home){--engrave-wine:#843429;--engrave-earth:#47312b;--route-road:var(--ochre);--route-road-mark:#faf7f0;--home-bevans-panel:var(--soft)}
  
 
  .rota-study .advanced-details,.rota-study .case-navigation,.rota-catalog>section{border-top:1px solid var(--line)}
@@ -152,8 +96,6 @@
 
 /* Final geometry: heading in normal flow, landscape bleeds to the viewport edge. */
 @media screen{
- html:has(.rota-home){--engrave-ridge:#843429}
- html[data-theme=dark]:has(.rota-home){--engrave-wine:#53242f;--engrave-ridge:#70404a;--engrave-earth:#30272b;--route-ochre:#d5a13c;--route-road:#c89b48;--route-road-mark:#29231e}
 
 }
 

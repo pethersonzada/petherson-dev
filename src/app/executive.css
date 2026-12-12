@@ -1,11 +1,5 @@
 /* Executive visual system. Screen-only: printed dossiers and resumes keep their own typography. */
 @media screen {
- :root{
-  --radius-lg:12px;
-  --radius-md:8px;
-  --radius-sm:4px;
-  --section-gap:round(nearest,clamp(52px,7vw,100px),4px);
- }
  body{background:var(--bg)}
  h1,h2,h3,p{text-wrap:wrap}
  h1,h2,h3{line-height:1.2;letter-spacing:-.035em}
