@@ -4,7 +4,6 @@ import {ProjectCard} from "./Projects";
 import Trajectory from "./Trajectory";
 import CopyEmail from "./CopyEmail";
 import { CONTACT_EMAIL } from "../data/contact.mjs";
-import { projectsWithPublicCi } from "../data/publicCi.mjs";
 import {origin} from "../data/site";
 import {RoadEngraving} from "./RoadArtwork";
 
@@ -14,7 +13,7 @@ const skills=["Java","Spring Boot","TypeScript","React","React Native","Next.js"
 
 export default function PortfolioHome({projects,en=false}){
  const prefix=en?"/en":"";
- const ciCount=projectsWithPublicCi(projects).length;
+ const navigationContract=projects.find(p=>p.slug==="bevans")?.links.find(([,url])=>url==="https://github.com/pethersonzada/bevans-backend/actions/runs/48108361796")?.[1];
  const schema={"@context":"https://schema.org","@type":"Person","@id":origin+"/#person",name:"Miguel Petherson Silva",jobTitle:en?"Junior full-stack developer":"Desenvolvedor Full Stack Júnior",url:origin,sameAs:["https://github.com/pethersonzada","https://www.linkedin.com/in/pethersonzada"]};
  return <>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
@@ -24,7 +23,7 @@ export default function PortfolioHome({projects,en=false}){
     <h1>Miguel Petherson</h1>
     <p className="lead">{en?"I built BeVans to organize university van trips.":"Criei o BeVans para organizar viagens de van universitária."}</p>
     <p className="hero-stack-line">React Native · Java · Spring Boot · TypeScript</p>
-    <p className="hero-ci-line"><Link prefetch={false} href={prefix+"/projetos#ci-publico"}>{en?`Public CI on ${ciCount} of ${projects.length} projects`:`CI público em ${ciCount} de ${projects.length} projetos`}</Link></p>
+    {navigationContract&&<p className="hero-ci-line"><a href={navigationContract}>{en?"BeVans · the app and API navigation contract passed CI":"BeVans · contrato de navegação entre app e API aprovado no CI"}</a></p>}
     <div className="actions"><Link prefetch={false} className="button primary" href="#projetos">{en?"View projects":"Ver projetos"}</Link><ResumeDownload en={en} compact/></div>
     <div id="contato" className="hero-contact"><a href={"mailto:"+CONTACT_EMAIL} data-evento="email_click">{CONTACT_EMAIL}</a><CopyEmail en={en}/></div>
     <div className="route-profile-links"><a data-evento="github_click" href="https://github.com/pethersonzada">GitHub</a><a data-evento="linkedin_click" href="https://www.linkedin.com/in/pethersonzada/">LinkedIn</a></div>
