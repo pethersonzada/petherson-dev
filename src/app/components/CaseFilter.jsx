@@ -1,8 +1,8 @@
 "use client";
 import {useState} from "react";
-import CatalogProjectCard from "./CatalogProjectCard";
+import Link from "next/link";
 import {allTechnologies,matchesCase} from "../data/caseTechnologies.mjs";
-import "../project-editorial.css";
+
 const primary=["Java","Python","TypeScript","JavaScript","React","Spring Boot","FastAPI"];
 export default function CaseFilter({cases,en=false}){
  const [query,setQuery]=useState(""),[selected,setSelected]=useState([]);
@@ -19,6 +19,6 @@ export default function CaseFilter({cases,en=false}){
    <details className="technology-more"><summary>{en?"More technologies":"Mais tecnologias"}{selected.filter(t=>!primary.includes(t)).length>0&&<span> · {selected.filter(t=>!primary.includes(t)).length}</span>}</summary><div className="technology-extra">{allTechnologies.filter(t=>!primary.includes(t)).map(chip)}</div></details>
   </div>
   <p className="filter-count" role="status">{visible.length} {en?(visible.length===1?"case study found":"case studies found"):(visible.length===1?"estudo de caso encontrado":"estudos de caso encontrados")}</p>
-  {visible.length?<div className="grid editorial-catalog-grid">{visible.map(p=><CatalogProjectCard key={p.slug} project={p} en={en}/>)}</div>:<div className="empty-state editorial-empty"><p>{en?"No projects match these filters. Try another technology or reset the search.":"Nenhum estudo de caso corresponde aos filtros. Experimente outra tecnologia ou reinicie a busca."}</p><button type="button" onClick={clear}>{en?"Show all projects":"Mostrar todos os projetos"}</button></div>}
+  {visible.length?<div className="grid editorial-catalog-grid">{visible.map(p=><article className="search-project" key={p.slug}><h3><Link prefetch={false} href={(en?"/en":"")+"/projetos/"+p.slug}>{p.name}</Link></h3><p>{p.summary}</p></article>)}</div>:<div className="empty-state editorial-empty"><p>{en?"No projects match these filters. Try another technology or reset the search.":"Nenhum estudo de caso corresponde aos filtros. Experimente outra tecnologia ou reinicie a busca."}</p><button type="button" onClick={clear}>{en?"Show all projects":"Mostrar todos os projetos"}</button></div>}
  </div>;
 }

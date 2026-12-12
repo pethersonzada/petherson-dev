@@ -10,5 +10,5 @@ export default function AdvancedDetails({en,children}){
   onHash();window.addEventListener("hashchange",onHash);document.addEventListener("click",onClick);
   return()=>{window.removeEventListener("hashchange",onHash);document.removeEventListener("click",onClick);};
  },[path]);
- return <details className="advanced-details" id="detalhes" ref={ref}><summary>{en?"Advanced technical details":"Detalhes técnicos avançados"}</summary><div className="advanced-content">{children}</div></details>;
+ return <details className="advanced-details" id="detalhes" ref={ref}><summary>{en?"Technical details":"Detalhes técnicos"}</summary><div className="advanced-content">{children}</div></details>;
 }
