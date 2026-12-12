@@ -15,6 +15,7 @@ body {
   line-height: 1.7;
   letter-spacing: 0;
   font-synthesis: none;
+  font-variant-numeric: tabular-nums;
 }
 button,input,select,textarea {font-family: var(--type-ui);}
 h1,h2,h3 {
@@ -36,11 +37,11 @@ h3 {font-size: clamp(1.2rem, 1.65vw, 1.5rem);letter-spacing: -.025em;}
 }
 .hero > div,.flagship-copy {min-width: 0;}
 .hero h1 em {font-weight: 650;letter-spacing: inherit;}
-.hero .lead,.lead {font-size: clamp(1.05rem, 1.35vw, 1.25rem);line-height: 1.65;letter-spacing: -.012em;}
+.hero .lead,.lead {font-size: clamp(1.05rem, 1.35vw, 1.25rem);line-height: 1.65;letter-spacing: 0;}
 p {text-wrap: wrap;line-height: 1.7;}
-.kicker {font-family: var(--type-ui);font-size: .8rem;font-weight: 600;line-height: 1.5;letter-spacing: .055em;}
-.hero-eyebrow {font-size: .85rem;letter-spacing: .015em;}
-.section-index {font-variant-numeric: tabular-nums;letter-spacing: .055em;}
+.kicker {font-family: var(--type-ui);font-size: .8rem;font-weight: 600;line-height: 1.5;letter-spacing: 0;}
+.hero-eyebrow {font-size: .85rem;letter-spacing: 0;}
+.section-index {font-variant-numeric: tabular-nums;letter-spacing: 0;}
 .stack,figcaption {font-family: var(--type-ui);font-size: var(--type-caption);font-weight: 400;line-height: 1.6;letter-spacing: 0;}
 .brand {font-family: var(--type-title);font-size: 1.95rem;font-weight: 800;line-height: 1.05;letter-spacing: -.065em;}
 .bar nav a,.button,button {font-size: .9375rem;font-weight: 550;line-height: 1.4;letter-spacing: 0;}
@@ -54,7 +55,7 @@ p {text-wrap: wrap;line-height: 1.7;}
 .featureCaption span,.heading>a,.textlink {font-size: .9375rem;font-weight: 550;}
 .project-content h3 {font-size: clamp(1.25rem, 1.6vw, 1.5rem);font-weight: 750;line-height: 1.25;}
 .project-content p {font-size: .9375rem;line-height: 1.65;}
-.project-content .kicker {font-size: .75rem;line-height: 1.5;letter-spacing: .02em;}
+.project-content .kicker {font-size: .75rem;line-height: 1.5;letter-spacing: 0;}
 .project-content .stack {font-size: .8125rem;line-height: 1.55;}
 .project-content .textlink {font-size: .875rem;font-weight: 600;}
 .rows h3,.skill-grid h3 {font-weight: 700;letter-spacing: -.02em;}
