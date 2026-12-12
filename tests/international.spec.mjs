@@ -89,10 +89,13 @@ test("PT/EN share each route, evidence link and contact function",async({page})=
    await expect(page.locator("h1")).toHaveCount(1);
    await expect(page.locator("#contato a[href^='mailto:']")).toHaveCount(1);
    if(path==="/"){
-    await expect(page.locator(".hero-ci-line a")).toHaveAttribute("href",prefix+"/projetos#ci-publico");
+    const proof=page.locator(".hero-ci-line a");
+    await expect(proof).toHaveText(en?"BeVans · the app and API navigation contract passed CI":"BeVans · contrato de navegação entre app e API aprovado no CI");
+    await expect(proof).toHaveAttribute("href","https://github.com/pethersonzada/bevans-backend/actions/runs/48108361796");
     const evidence=page.locator("#sobre").getByRole("link",{name:en?"1,615 passing test runs on Dec 8, 2026":"1.615 execuções de teste aprovadas em 08/12/2026",exact:true});
     await expect(evidence).toHaveAttribute("href",prefix+"/projetos/bevans#evidencias");
    }
+   if(path==="/projetos/bevans") await expect(page.locator('a[href="https://github.com/pethersonzada/bevans-backend/actions/runs/48108361796"]').first()).toBeAttached();
    if(path==="/projetos"){
     const links=page.locator("#ci-publico a[href*='/actions/runs/']");
     await expect(links).toHaveCount(5);
