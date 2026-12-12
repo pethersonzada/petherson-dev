@@ -4,7 +4,7 @@ for(const en of [false,true]){
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:"no-preference"});
   await page.goto(en?"/en":"/");
-  const bar=page.locator(".motion-reading-progress"),art=page.locator(".road-landscape");
+  const bar=page.locator(".motion-reading-progress"),art=page.locator(".intro-preview");
   await expect(bar).toHaveAttribute("aria-hidden","true");
   await expect(bar).toHaveCSS("pointer-events","none");
   const original=await art.boundingBox();
@@ -14,23 +14,23 @@ for(const en of [false,true]){
   const moved=await art.boundingBox();expect(moved.width).toBeCloseTo(original.width,2);expect(moved.height).toBeCloseTo(original.height,2);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.emulateMedia({reducedMotion:"reduce"});
-  await expect.poll(()=>art.evaluate(n=>getComputedStyle(n.querySelector(".engraving-sun")).translate)).toBe("none");
-  await expect(page.locator(".route-hero-copy h1")).toHaveCSS("animation-name","none");
+  await expect.poll(()=>art.evaluate(n=>getComputedStyle(n.querySelector(".intro-phone")).translate)).toBe("none");
+  await expect(page.locator(".home-intro h1>span:first-child")).toHaveCSS("animation-name","none");
  });
 }
 test("Pointer feedback is optional and keyboard navigation remains available",async({page})=>{
  await page.setViewportSize({width:1366,height:768});
  await page.emulateMedia({reducedMotion:"no-preference"});
  await page.goto("/");
- const card=page.locator(".route-projects .project").first();
+ const card=page.locator(".showcase-card").first();
  await card.scrollIntoViewIfNeeded();await card.hover();
  await expect(card).toHaveAttribute("data-motion-pointer","");
  await expect.poll(()=>card.evaluate(n=>n.style.getPropertyValue("--motion-x"))).not.toBe("");
- await card.locator(".project-links a").focus();
- await expect(card.locator(".project-links a")).toBeFocused();
+ await card.locator(".showcase-link").focus();
+ await expect(card.locator(".showcase-link")).toBeFocused();
  await page.emulateMedia({reducedMotion:"reduce"});
  await expect(card).not.toHaveAttribute("data-motion-pointer","");
- await card.locator(".project-links a").press("Enter");
+ await card.locator(".showcase-link").press("Enter");
  await expect(page).toHaveURL(/\/projetos\/bevans\/?$/);
 });
 test("Theme remains usable with reduced motion",async({page})=>{
