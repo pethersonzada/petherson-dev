@@ -10,39 +10,43 @@ for(const scheme of ["light","dark"])for(const url of ["/","/projetos","/projeto
    expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
  });
 }
-test("Engraving motion respects reduced motion and does not change navigation",async({page})=>{
- await page.setViewportSize({width:393,height:700});await page.emulateMedia({reducedMotion:"no-preference"});await page.goto("/");
- const sky=page.locator(".engraving-sky"),ground=page.locator("[data-engraving-layer=ground]");
- const offset=async n=>n.evaluate(el=>{const t=getComputedStyle(el).transform;return t==="none"?0:new DOMMatrixReadOnly(t).m42*el.ownerSVGElement.getScreenCTM().d;});
- await page.evaluate(()=>scrollTo(0,180));
- await expect.poll(async()=>Math.abs(await offset(sky)-await offset(ground))).toBeGreaterThanOrEqual(16);
- expect(Math.abs(await offset(sky)-await offset(ground))).toBeLessThanOrEqual(24);
- await page.emulateMedia({reducedMotion:"reduce"});
- await expect.poll(()=>offset(sky)).toBe(0);await expect.poll(()=>offset(ground)).toBe(0);
- await page.goto("/projetos/devproof");await expect(page.locator(".rota-home")).toHaveCount(0);
+test("The engraving and gouge dividers render without scroll effects",async({page})=>{
+ await page.setViewportSize({width:393,height:700});
+ await page.goto("/");
+ await expect(page.locator(".road-landscape [data-landscape-road]")).toBeVisible();
+ for(const divider of await page.locator(".gouge-divider").all())await expect(divider).toBeVisible();
+ await expect(page.locator(".gouge-divider")).toHaveCount(2);
+ for(const reducedMotion of ["no-preference","reduce"]){
+  await page.emulateMedia({reducedMotion});
+  await page.evaluate(()=>scrollTo(0,180));
+  for(const selector of [".engraving-sky",".engraving-clouds",".engraving-sun",".engraving-ridge",".engraving-ground",".route-stop"]){
+   for(const element of await page.locator(selector).all()){
+    await expect(element).toHaveCSS("animation-name","none");
+    await expect(element).toHaveCSS("transform","none");
+   }
+  }
+ }
+ await page.goto("/projetos/devproof");
+ await expect(page.locator(".rota-home")).toHaveCount(0);
  await expect(page.locator(".rota-study.identity-devproof .case-product-preview")).toBeVisible();
  await page.locator("#detalhes > summary").click();
  await expect(page.locator(".rota-study.identity-devproof .case-diagram")).toBeVisible();
 });
 
-test("Six cases have distinct visual accents and retain their own screenshots",async({page})=>{
- await page.goto("/projetos");
+test("Six cases share the editorial palette and retain their own screenshots",async({page})=>{
  const cards=page.locator(".case-filter .project-identity");
- await expect(cards).toHaveCount(6);
- const colors=await cards.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).getPropertyValue("--project-accent").trim()));
- expect(new Set(colors).size).toBe(6);
- await page.emulateMedia({colorScheme:"dark"});
- await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
- const dark=await cards.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).getPropertyValue("--project-accent").trim()));
- expect(new Set(dark).size).toBe(6);
-});
-
-for(const [width,height] of [[1366,768],[390,844]])test("Projects stamp once without hiding content "+width,async({page})=>{
- await page.setViewportSize({width,height});await page.emulateMedia({reducedMotion:"no-preference"});await page.goto("/");
- const cards=page.locator(".route-projects article");await expect(cards).toHaveCount(3);
- for(const card of await cards.all()){await card.scrollIntoViewIfNeeded();await expect(card).toHaveAttribute("data-stamped","true");await expect(card).toHaveCSS("animation-name","cordel-stamp");await expect(card.locator("a")).toBeVisible();}
- await page.evaluate(()=>scrollTo(0,0));for(const card of await cards.all())await expect(card).toHaveAttribute("data-stamped","true");
- await page.emulateMedia({reducedMotion:"reduce"});for(const card of await cards.all())await expect(card).toHaveCSS("animation-name","none");
+ for(const scheme of ["light","dark"]){
+  await page.emulateMedia({colorScheme:scheme});
+  await page.goto("/projetos");
+  await expect(cards).toHaveCount(6);
+  await expect(page.locator("html")).toHaveAttribute("data-theme",scheme);
+  expect(await cards.evaluateAll(nodes=>nodes.every(node=>{
+   const style=getComputedStyle(node);
+   return style.getPropertyValue("--project-accent").trim()===style.getPropertyValue("--wine").trim();
+  }))).toBe(true);
+ }
+ const coverURLs=await cards.locator(".editorial-cover img:first-child").evaluateAll(images=>images.map(image=>image.src));
+ expect(new Set(coverURLs).size).toBe(6);
 });
 
 // Cada combinação tem um contexto novo e seu próprio orçamento de tempo.
