@@ -22,7 +22,7 @@ for(const en of [false,true]){
    await expect(page.locator("#arquitetura")).not.toBeVisible();
    const order=await page.locator(".experience-case").evaluate(n=>[...n.children].map(c=>c.id).filter(Boolean));
    expect(order.indexOf("contribuicao")).toBeLessThan(order.indexOf("problema"));expect(order.indexOf("problema")).toBeLessThan(order.indexOf("estado-atual"));expect(order.indexOf("estado-atual")).toBeLessThan(order.indexOf("detalhes"));
-   await expect(page.locator("#detalhes .casebody").first().locator("> section")).toHaveCount(2);
+   await expect(page.locator("#detalhes .casebody").first().locator(":scope > section")).toHaveCount(2);
    await expect(page.locator(".product-jump-nav a")).toHaveText(prefix?["Contribution","Product","Screens","Technical details"]:["Contribuição","Produto","Telas","Detalhes técnicos"]);
    expect(await page.locator(".product-jump-nav a").evaluateAll(links=>links.map(a=>a.getAttribute("href")))).toEqual(["#contribuicao","#problema","#telas","#detalhes"]);
    await expect(page.locator(".case header .project-share, .case header .case-print-button")).toHaveCount(0);
