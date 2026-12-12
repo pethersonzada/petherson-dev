@@ -59,7 +59,10 @@ for(const width of [360,390,430,1366])for(const lang of ["/","/en"])for(const co
  await expect(page.locator("#bevans")).toBeVisible();
  await page.evaluate(()=>document.fonts.ready);
  const head=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();
- expect(card.y-head.y-head.height).toBeGreaterThanOrEqual(width<760?16:24);
+ const gap=width<760?16:24;
+ await expect(page.locator(".route-index")).toHaveCSS("margin-bottom",`${gap}px`);
+ // DOMRect no Firefox pode devolver 23.99994 para um intervalo CSS de 24 px.
+ expect(card.y-head.y-head.height).toBeGreaterThanOrEqual(gap-0.001);
  await expect(page.locator(".route-index a")).toHaveCount(0);
  await expect(page.locator(".route-catalog-end a")).toHaveCount(1);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -79,6 +82,7 @@ test("Home sections retain their full layout before scrolling",async({page})=>{
  await expect(page.locator(".route-progress,.route-channel,.route-van")).toHaveCount(0);
  await page.evaluate(()=>document.fonts.ready);
  const sections=await page.locator(".hero.rota-home~section").evaluateAll(nodes=>nodes.map(node=>({id:node.id,visibility:getComputedStyle(node).contentVisibility||"visible"})));
- expect(sections.some(section=>section.id==="contato")).toBe(true);
+ expect(sections.map(section=>section.id)).toEqual(["projetos","sobre"]);
+ await expect(page.locator(".career-hero #contato")).toBeInViewport({ratio:1});
  expect(sections.every(section=>section.visibility==="visible")).toBe(true);
 });
