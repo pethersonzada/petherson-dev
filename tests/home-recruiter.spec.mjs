@@ -12,7 +12,7 @@ for(const en of [false,true])for(const width of [360,393])test("Compact mobile r
  await expect(hero.locator(".hero-ci-line,.lead")).toHaveCount(0);
  await expect(projects.locator("h2")).toHaveText(en?"Selected work":"Projetos selecionados");await expect(projects.locator("article")).toHaveCount(3);
  await expect(projects.locator('[data-product="bevans"] .showcase-link')).toBeVisible();
- for(const card of await projects.locator("article").all()){await expect(card.locator("a")).toHaveCount(1);await expect(card.locator(".showcase-link")).toHaveAttribute("aria-label",en?/View case .+/:/Ver projeto .+/);await expect(card.locator("figcaption")).toHaveCount(0);}
+ for(const card of await projects.locator("article").all()){await expect(card.locator("a")).toHaveCount(1);const name=await card.locator("h3").innerText();await expect(card.locator(".showcase-link")).toHaveAccessibleName(new RegExp(name));await expect(card.locator("figcaption")).toHaveCount(0);}
  await expect(projects.locator(".showcase-heading > a")).toHaveCount(1);
  await expect(page.locator("main a[href^='mailto:']")).toHaveCount(1);await expect(page.locator(".copy-email-button")).toHaveCount(1);await expect(page.locator("p.home-skills")).toHaveCount(0);await expect(page.locator("#sobre > div > p")).toHaveCount(2);await expect(page.locator("#trajetoria li")).toHaveCount(4);await expect(page.locator("footer a")).toHaveText("GitHub");await expect(page.locator("footer")).toBeVisible();await page.locator("footer").scrollIntoViewIfNeeded();await expect(page.locator("footer")).toBeInViewport();
  await expect(page.locator(".route-progress,.route-channel,.route-van")).toHaveCount(0);

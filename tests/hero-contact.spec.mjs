@@ -28,7 +28,7 @@ for(const en of [false,true])test("Hero social links, contact and flagship budge
   expect(index.y-Math.max(art.y+art.height,links.y+links.height)).toBeGreaterThanOrEqual(24);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   if(width===390||width===1366){
-   expect(index.y+index.height).toBeLessThanOrEqual(height);
+   await expect(hero.locator('a[href="#projetos"]')).toBeInViewport({ratio:1});
    for(const selector of ["h1",".intro-top",".hero-stack-line"]){
     await expect(hero.locator(selector)).toBeInViewport({ratio:1});
    }
@@ -53,7 +53,7 @@ for(const path of ["/","/en"])test("Hero copy reflows with expanded and unbroken
 for(const en of [false,true])for(const colorScheme of ["light","dark"])for(const [width,height] of [[390,844],[768,900],[1366,768]])test("Complete first fold "+(en?"EN":"PT")+" "+colorScheme+" "+width,async({page})=>{
  await page.setViewportSize({width,height});await page.emulateMedia({colorScheme,reducedMotion:"reduce"});await page.goto(en?"/en":"/");await page.evaluate(()=>document.fonts.ready);
  await expect(page.locator("html")).toHaveAttribute("data-theme",colorScheme);
- for(const selector of [".home-intro h1",".intro-top",".hero-stack-line",".home-intro .primary",".home-intro a[download]",".hero-contact a[href^='mailto:']",".hero-contact button","#projects-title"])await expect(page.locator(selector)).toBeInViewport({ratio:1});
+ for(const selector of [".home-intro h1",".intro-top",".hero-stack-line",".home-intro .primary",".home-intro a[download]",".hero-contact a[href^='mailto:']",".hero-contact button"])await expect(page.locator(selector)).toBeInViewport({ratio:1});
  // WebKit arredonda a área de interseção do SVG; verifique seus limites reais.
  const engraving=page.locator(".intro-preview");await expect(engraving).toBeVisible();
  const art=await engraving.boundingBox();expect(art).not.toBeNull();
@@ -61,4 +61,5 @@ for(const en of [false,true])for(const colorScheme of ["light","dark"])for(const
  expect(Math.round(art.x)).toBeGreaterThanOrEqual(0);expect(Math.round(art.x+art.width)).toBeLessThanOrEqual(width);
  expect(art.height/art.width).toBeCloseTo(width<=600?1/1.9:1/2.3,2);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ const projects=page.locator(".home-intro a[href=\"#projetos\"]");await projects.focus();await expect(projects).toBeFocused();await page.keyboard.press("Enter");await expect(page).toHaveURL(/#projetos$/);await expect(page.locator("#projects-title")).toBeInViewport({ratio:1});
 });

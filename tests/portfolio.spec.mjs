@@ -47,7 +47,7 @@ test("Navegação por teclado e retorno ao catálogo", async ({ page }) => {
   await expect(page.getByText("Pular para o conteúdo")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/^Ver projeto BeVans:/}).click();
+  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/}).click();
   await expect(page).toHaveURL(/\/projetos\/bevans$/);
   await page.locator(".case-breadcrumb").click();
   await expect(page).toHaveURL(/\/projetos$/);
@@ -63,7 +63,7 @@ test("Catálogo, filtro e retorno ao case", async ({ page }) => {
   await page.locator(".secondary-discovery").last().locator("summary").click();
   await page.getByRole("button", { name: "Automação" }).click();
   await expect(page.locator(".catalog-browser").getByRole("status")).toHaveText("2 projetos");
-  await page.getByRole("link", { name: "Ver projeto BeVans" }).click();
+  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/}).click();
   await expect(page.locator("h1")).toHaveText("BeVans");
   await page.locator(".case-breadcrumb").click();
   await expect(page.locator("h1")).toHaveText("Projetos.");
@@ -107,7 +107,7 @@ test("Sinais locais usam apenas o nome da ação e o slug conhecido", async ({ p
     window.addEventListener("portfolio:evento", event => {window.sinais.push(event.detail);sessionStorage.setItem("test-signals",JSON.stringify(window.sinais));});
   });
   await page.goto("/projetos?email=dado-privado");
-  await page.getByRole("link", { name: "Ver projeto BeVans" }).click();
+  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/}).click();
   await expect.poll(()=>page.evaluate(()=>window.sinais.map(e=>e.nome))).toEqual(["project_view","case_study_view"]);
   await page.getByRole("link", { name: "Contato", exact: true }).click();
   expect(await page.evaluate(() => window.sinais)).toEqual([
@@ -155,7 +155,7 @@ test("Ativações de canais emitem um sinal por ação", async ({ page, context,
   expect(await page.evaluate(() => window.sinais)).toEqual([
     "contact_click", "email_click", "linkedin_click", "github_click", "email_copy",
   ]);
-  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/^Ver projeto BeVans:/}).click();
+  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/}).click();
   await expect.poll(()=>page.evaluate(()=>window.sinais.at(-1))).toBe("case_study_view");
   await page.locator('a[data-evento="demo_click"]').first().click();
   expect(await page.evaluate(() => window.sinais.slice(-2))).toEqual(["case_study_view","demo_click"]);
@@ -167,7 +167,7 @@ test("Home apresenta perfil e projeto principal com links funcionais", async ({ 
   await expect(page.locator(".route-profile-links a")).toHaveCount(2);
   await expect(page.locator(".route-profile-links a").first()).toHaveAttribute("href", "https://github.com/pethersonzada");
   await expect(page.locator('.showcase-card[data-product="bevans"]')).toContainText("BeVans");
-  await expect(page.getByRole("link", { name: "Ver projeto BeVans" })).toHaveAttribute("href", "/projetos/bevans/");
+  await expect(page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/})).toHaveAttribute("href", "/projetos/bevans/");
   await expect(page.locator("p.home-skills")).toHaveCount(0);await expect(page.locator(".hero-stack-line")).toHaveText("React Native · Java · Spring Boot · TypeScript");
 });
 

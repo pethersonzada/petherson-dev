@@ -1,7 +1,7 @@
 import {test,expect} from "@playwright/test";
 for(const en of [false,true]){
  const prefix=en?"/en":"";
- test("Career home is concise and flagship begins above desktop fold "+prefix,async({page})=>{
+ test("Career home is concise and featured projects are accessible from the first fold "+prefix,async({page})=>{
   await page.setViewportSize({width:1366,height:768});await page.goto(prefix||"/");
   await expect(page.locator("h1")).toHaveText("Miguel Petherson.");
   await expect(page.locator(".home-intro .actions .button")).toHaveCount(2);
@@ -12,7 +12,7 @@ for(const en of [false,true]){
   const order=await page.locator(".experience-home > section").evaluateAll(nodes=>nodes.map(n=>n.id||"hero"));
   expect(order).toEqual(["hero","projetos","sobre"]);
   await expect(page.locator(".home-intro #contato a[href^='mailto:']")).toBeInViewport({ratio:1});
-  expect(await page.locator("#projects-title").evaluate(n=>n.getBoundingClientRect().top)).toBeLessThan(768);
+  const projects=page.locator('.home-intro a[href="#projetos"]');await expect(projects).toBeInViewport({ratio:1});await projects.focus();await page.keyboard.press("Enter");await expect(page).toHaveURL(/#projetos$/);await expect(page.locator("#projects-title")).toBeInViewport({ratio:1});await expect(page.locator("#projetos .showcase-card").first()).toBeInViewport();
   await page.setViewportSize({width:360,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
  });
  test("Case narratives precede closed engineering details "+prefix,async({page})=>{

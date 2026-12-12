@@ -43,3 +43,8 @@ for(const en of [false,true])test("Product images use responsive local assets an
   if(path.includes("/projetos/")){await expect(page.locator(".case-preview-stage > img")).toHaveAttribute("loading","lazy");await expect(page.locator(".case-preview-stage > img")).toHaveAttribute("fetchpriority","low");}
  }
 });
+
+for(const en of [false,true])test("Card link names use visible text and keyboard navigation "+(en?"EN":"PT"),async({page})=>{
+ const prefix=en?"/en":"";for(const path of [prefix||"/",prefix+"/projetos"]){await page.goto(path);const cards=page.locator(".showcase-card");for(const card of await cards.all()){const link=card.locator(".showcase-link"),name=await card.locator("h2,h3").innerText();await expect(link).toHaveAccessibleName(new RegExp(name));await expect(link).not.toHaveAttribute("aria-label",/./);await expect(link).toHaveAttribute("href",/\/projetos\//);}
+ const first=cards.first().locator(".showcase-link");await first.focus();await expect(first).toBeFocused();await page.keyboard.press("Enter");await expect(page).toHaveURL(new RegExp(prefix+"/projetos/bevans/?$"));await expect(page.locator("h1")).toHaveText("BeVans");}
+});
