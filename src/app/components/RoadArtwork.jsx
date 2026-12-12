@@ -1,10 +1,10 @@
 // Original vector engraving: all paths, cuts, patterns and the internal road are preserved.
-// The groups provide independent movement without changing the drawing.
+// The groups keep the sky, ridge and foreground independently addressable.
 export function RoadEngraving(){
  return <svg className="road-landscape" aria-hidden="true" focusable="false" viewBox="0 0 540 300" preserveAspectRatio="xMidYMid slice">
   <defs>
-   <pattern id="rota-sky-cuts" width="96" height="27" patternUnits="userSpaceOnUse"><path d="M5 5h26m12 0h37M0 14h15m10 0h53m9 0h9M18 23h45m11 0h15" stroke="var(--engrave-cut, var(--route-paper))" strokeWidth="1.5" opacity=".56"/></pattern>
-   <pattern id="rota-earth-cuts" width="17" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M4 1v15m8-7v14" stroke="var(--engrave-cut, var(--route-paper))" strokeWidth="1.8" opacity=".7"/></pattern>
+   <pattern id="rota-sky-cuts" width="96" height="27" patternUnits="userSpaceOnUse"><path d="M5 5h26m12 0h37M0 14h15m10 0h53m9 0h9M18 23h45m11 0h15" stroke="var(--engrave-cut, var(--paper))" strokeWidth="1.5" opacity=".56"/></pattern>
+   <pattern id="rota-earth-cuts" width="17" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M4 1v15m8-7v14" stroke="var(--engrave-cut, var(--paper))" strokeWidth="1.8" opacity=".7"/></pattern>
    <clipPath id="rota-engraving-edge"><path d="M0 213 19 205 8 195 37 185 20 176 46 163 29 148 54 128 30 113 52 92 25 78 54 58 36 44 66 23 113 28 174 18 235 23 280 15 332 21 388 16 440 23 488 16 525 20 536 28 521 35 539 47 528 59 537 72 518 83 534 94 524 105 540 118 530 130 536 142 520 154 538 169 526 182 540 193 528 207 535 218 522 231 539 244 527 255 536 266 518 278 531 288 524 288 514 298 487 289 473 294 441 285 421 296 395 285 363 289 341 281 314 291 284 282 254 289 224 279 202 285 175 277 144 282 115 275 84 280 55 275 20 280 0 276 17 265 0 255 21 247 0 238 14 230 3 223 18 217Z"/></clipPath><clipPath id="rota-sky-shape"><path d="M57 29 93 24 130 28 178 19 236 23 279 15 331 21 385 16 439 23 487 16 540 20V151H57L38 132 75 120 36 105 74 92 28 78 70 60 40 49Z"/></clipPath>
    {/* Keep the original ink silhouette; trim the exposed road end with irregular gouge cuts. */}
    <clipPath id="rota-road-cut"><path d="M0 0H540V300H32L22 293 12 296 17 287 3 290 12 280 0 276 15 268 4 261 18 253 0 245Z"/></clipPath>
@@ -17,20 +17,20 @@ export function RoadEngraving(){
    <g className="engraving-sky" data-engraving-layer="sky">
    <rect x="0" y="-20" width="540" height="277" fill="url(#rota-sky-cuts)"/>
    <g data-engraving-layer="sun" className="engraving-sun">
-   <circle cx="425" cy="79" r="49" fill="var(--route-ochre)" stroke="var(--engrave-cut, var(--route-paper))" strokeWidth="3"/>
+   <circle cx="425" cy="79" r="49" fill="var(--route-ochre)" stroke="var(--engrave-cut, var(--paper))" strokeWidth="3"/>
    </g>
    <g data-engraving-layer="clouds" className="engraving-clouds">
-   <path d="M86 57q14-14 34-7 14-22 40-10 13 6 20 15 18-4 36 6l-13 5-120 2-20-5ZM289 101q21-13 42-7 15-16 37-4l23 9 21-2 23 9-124 7-39-5Z" fill="var(--engrave-cut, var(--route-paper))"/>
-   <path d="M65 75h95m91-26h53m-54 6h31m201-7h47M90 95h48m306 25h85" stroke="var(--engrave-cut, var(--route-paper))" strokeWidth="2.5"/>
+   <path d="M86 57q14-14 34-7 14-22 40-10 13 6 20 15 18-4 36 6l-13 5-120 2-20-5ZM289 101q21-13 42-7 15-16 37-4l23 9 21-2 23 9-124 7-39-5Z" fill="var(--engrave-cut, var(--paper))"/>
+   <path d="M65 75h95m91-26h53m-54 6h31m201-7h47M90 95h48m306 25h85" stroke="var(--engrave-cut, var(--paper))" strokeWidth="2.5"/>
    </g>
    </g>
   </g>
   {/* Serra: interlocking solid silhouettes and deliberately irregular cuts. */}
   <g className="engraving-ridge" data-engraving-layer="ridge">
   <path d="M0 212 48 183 95 169 126 147 167 156 217 113 246 86 278 89 317 124 352 139 390 120 430 91 455 98 493 130 540 123V245H0Z" fill="var(--engrave-ridge)"/>
-  <path d="m0 212 53-27 48-15 28-16 36 13 53-41 29-29 28 3 39 34 39 15 39-17 40-30 22 7 40 32 46-12v17l-52 4-36-25-23-8-49 34-30 8-50-18-26-23-25-11-37 31-45 29-42-10-27 13-49 13Z" fill="var(--engrave-cut, var(--route-paper))"/>
+  <path d="m0 212 53-27 48-15 28-16 36 13 53-41 29-29 28 3 39 34 39 15 39-17 40-30 22 7 40 32 46-12v17l-52 4-36-25-23-8-49 34-30 8-50-18-26-23-25-11-37 31-45 29-42-10-27 13-49 13Z" fill="var(--engrave-cut, var(--paper))"/>
   <path d="M0 232 67 211 121 196 163 185 203 177 244 147 275 134 301 145 335 172 373 163 414 140 450 127 481 143 540 156V325H0Z" fill="var(--engrave-earth)"/>
-  <g stroke="var(--engrave-cut, var(--route-paper))" strokeWidth="3.4" strokeLinecap="round" fill="none">
+  <g stroke="var(--engrave-cut, var(--paper))" strokeWidth="3.4" strokeLinecap="round" fill="none">
    <path d="m69 205 29-18m15 13 25-19m15 13 27-19m44 1 24-22m-11 34 35-35m-12 35 28-26m9 26 14-13m65 0 37-24m-22 37 38-37m-19 43 34-32m11 20 19-16"/>
    <path d="m8 232 57-17m-36 27 51-16m24-10 40-14m142-13 38-11m113 13 46-17m-27 26 51-16" strokeWidth="2"/>
   </g>
@@ -64,5 +64,5 @@ export function RoadEngraving(){
  </svg>;
 }
 export function RouteTicket({en=false}){
- return <figure className="route-ticket"><div className="route-ticket-top"><strong>BeVans</strong><span>{en?"Stop 01":"Parada 01"}</span></div><svg viewBox="0 0 300 125" aria-hidden="true" focusable="false"><path d="M24 92C100 92 77 27 151 27S211 92 276 92" fill="none" stroke="currentColor" strokeWidth="7"/><path d="M24 92C100 92 77 27 151 27S211 92 276 92" fill="none" stroke="var(--route-paper)" strokeWidth="1.5" strokeDasharray="7 7"/>{[[24,92],[151,27],[276,92]].map(([x,y])=><circle key={x} cx={x} cy={y} r="9" fill="var(--route-paper)" stroke="currentColor" strokeWidth="3"/>)}<path d="m146 27 4 4 8-10" stroke="var(--route-brick)" strokeWidth="2.5" fill="none"/></svg><figcaption><span>{en?"Outbound":"Ida"}</span><span>{en?"Boarding":"Embarque"}</span><span>{en?"Return":"Volta"}</span></figcaption><div className="route-ticket-foot">{en?"University transportation · academic project":"Transporte universitário · projeto acadêmico"}</div></figure>;
+ return <figure className="route-ticket"><div className="route-ticket-top"><strong>BeVans</strong><span>{en?"Stop 01":"Parada 01"}</span></div><svg viewBox="0 0 300 125" aria-hidden="true" focusable="false"><path d="M24 92C100 92 77 27 151 27S211 92 276 92" fill="none" stroke="currentColor" strokeWidth="7"/><path d="M24 92C100 92 77 27 151 27S211 92 276 92" fill="none" stroke="var(--paper)" strokeWidth="1.5" strokeDasharray="7 7"/>{[[24,92],[151,27],[276,92]].map(([x,y])=><circle key={x} cx={x} cy={y} r="9" fill="var(--paper)" stroke="currentColor" strokeWidth="3"/>)}<path d="m146 27 4 4 8-10" stroke="var(--wine)" strokeWidth="2.5" fill="none"/></svg><figcaption><span>{en?"Outbound":"Ida"}</span><span>{en?"Boarding":"Embarque"}</span><span>{en?"Return":"Volta"}</span></figcaption><div className="route-ticket-foot">{en?"University transportation · academic project":"Transporte universitário · projeto acadêmico"}</div></figure>;
 }

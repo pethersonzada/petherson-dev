@@ -24,7 +24,7 @@ for(const en of [false,true])test("Hero social links, contact and flagship budge
   await expect(page.locator(".route-progress,.route-channel,.route-van")).toHaveCount(0);
   await expect(hero.locator("h1")).toHaveCSS("text-align","left");
   const art=await hero.locator(".road-landscape").boundingBox(),copy=await hero.locator(".route-hero-copy").boundingBox(),index=await page.locator(".route-index").boundingBox(),links=await social.boundingBox();
-  if(width<900){expect(art.y+art.height).toBeLessThanOrEqual(copy.y+1);expect(art.width).toBeCloseTo(width,0);}
+  if(width<900){expect(copy.y+copy.height).toBeLessThanOrEqual(art.y+1);expect(art.width).toBeCloseTo(width,0);}
   else expect(art.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);
   expect(index.y-Math.max(art.y+art.height,links.y+links.height)).toBeGreaterThanOrEqual(24);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
