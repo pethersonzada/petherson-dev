@@ -40,3 +40,18 @@ for(const [locale,data] of Object.entries(resumes)){
   }
  });
 }
+
+for(const en of [false,true])for(const colorScheme of ["light","dark"])test("Printing uses white paper without site chrome "+(en?"EN":"PT")+" "+colorScheme,async({page})=>{
+ await page.emulateMedia({colorScheme});
+ for(const route of ["/curriculo","/projetos/bevans"]){
+  await page.emulateMedia({media:"screen"});
+  await page.goto((en?"/en":"")+route);
+  await expect(page.locator("html")).toHaveAttribute("data-theme",colorScheme);
+  await page.emulateMedia({media:"print"});
+  await expect(page.locator("html")).toHaveCSS("color-scheme","light");
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(255, 255, 255)");
+  await expect(page.locator("header.bar")).toBeHidden();
+  await expect(page.locator("footer.bar")).toBeHidden();
+  await expect(page.locator(route==="/curriculo"?".resume-paper":".case-dossier")).toBeVisible();
+ }
+});
