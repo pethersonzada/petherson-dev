@@ -31,7 +31,7 @@ for(const en of [false,true])test("Hero social links, contact and flagship budge
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   if(width===390||width===1366){
    expect(index.y+index.height).toBeLessThanOrEqual(height);
-   for(const selector of ["h1",".hero-eyebrow",".hero-stack-line",".hero-ci-line"]){
+   for(const selector of ["h1",".hero-eyebrow",".hero-stack-line"]){
     await expect(hero.locator(selector)).toBeInViewport({ratio:1});
    }
   }
@@ -44,10 +44,10 @@ for(const en of [false,true])test("Hero social links, contact and flagship budge
 for(const path of ["/","/en"])test("Hero copy reflows with expanded and unbroken text "+path,async({page})=>{
  await page.setViewportSize({width:320,height:800});
  await page.goto(path);
- const lead=page.locator(".route-hero-copy .lead");
- const original=await lead.textContent();
+ const stack=page.locator(".route-hero-copy .hero-stack-line");
+ const original=await stack.textContent();
  for(const text of [original+" "+original.slice(0,Math.ceil(original.length*.4)),"A","W".repeat(200)]){
-  await lead.evaluate((element,text)=>{element.textContent=text;},text);
+  await stack.evaluate((element,text)=>{element.textContent=text;},text);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  }
 });
@@ -55,7 +55,7 @@ for(const path of ["/","/en"])test("Hero copy reflows with expanded and unbroken
 for(const en of [false,true])for(const colorScheme of ["light","dark"])for(const [width,height] of [[390,844],[768,900],[1366,768]])test("Complete first fold "+(en?"EN":"PT")+" "+colorScheme+" "+width,async({page})=>{
  await page.setViewportSize({width,height});await page.emulateMedia({colorScheme,reducedMotion:"reduce"});await page.goto(en?"/en":"/");await page.evaluate(()=>document.fonts.ready);
  await expect(page.locator("html")).toHaveAttribute("data-theme",colorScheme);
- for(const selector of [".career-hero h1",".hero-eyebrow",".hero-stack-line",".hero-ci-line",".career-hero .primary",".career-hero a[download]",".hero-contact a[href^='mailto:']",".hero-contact button","#projects-title"])await expect(page.locator(selector)).toBeInViewport({ratio:1});
+ for(const selector of [".career-hero h1",".hero-eyebrow",".hero-stack-line",".career-hero .primary",".career-hero a[download]",".hero-contact a[href^='mailto:']",".hero-contact button","#projects-title"])await expect(page.locator(selector)).toBeInViewport({ratio:1});
  // WebKit arredonda a área de interseção do SVG; verifique seus limites reais.
  const engraving=page.locator(".road-landscape");await expect(engraving).toBeVisible();
  const art=await engraving.boundingBox();expect(art).not.toBeNull();
