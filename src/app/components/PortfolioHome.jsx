@@ -40,7 +40,19 @@ export default function PortfolioHome({projects,en=false}){
   <section id="sobre" className="route-about">
    <GougeDivider/>
    <h2>{en?"About me and timeline":"Sobre mim e trajetória"}</h2>
-   <p>{en?"I study Systems Analysis and Development and work as an apprentice, with 30 days of IT support coverage.":"Estudo Análise e Desenvolvimento de Sistemas e trabalho como jovem aprendiz, com 30 dias de cobertura em TI."}</p>
+   <p>{en
+     ?"I developed the BeVans Android app, Spring Boot API, and web dashboard. BeVans began as an academic team project. I was responsible for the architecture, end-to-end development, and CI and deployment infrastructure."
+     :"Desenvolvi o app Android, a API em Spring Boot e o painel web do BeVans. O projeto nasceu em equipe acadêmica. Fui responsável pela arquitetura, pelo desenvolvimento de ponta a ponta e pela infraestrutura de CI e deploy."}</p>
+   <p>{en
+     ?"Validated class creation and a round-trip route across two Android emulators using test accounts and simulated GPS. Field GPS testing is still pending."
+     :"Validei a criação de turma e uma viagem de ida e volta em dois emuladores Android, com contas de teste e GPS simulado. O teste de GPS em campo está pendente."} <a href="https://github.com/pethersonzada/bevans-frontend/blob/3fabc1a/docs/validacao-turma-guiada.md">{en?"Emulator validation record":"Registro da validação em emuladores"}</a>.</p>
+   <p>{en?"BeVans backend · ":"Backend do BeVans · "}<Link prefetch={false} href={prefix+"/projetos/bevans#evidencias"}>{en?"1,615 passing test runs on Dec 8, 2026":"1.615 execuções de teste aprovadas em 08/12/2026"}</Link>.</p>
+   <p>{en
+     ?"I also built DevProof, which uses public repositories to create resumes with references to code and documentation."
+     :"Também desenvolvi o DevProof, que usa repositórios públicos para montar currículos com referências ao código e à documentação."}</p>
+   <p>{en
+     ?"I study Systems Analysis and Development at UNINASSAU Caruaru and work as an apprentice in the receiving department at Novo Atacarejo, where I covered IT support."
+     :"Estudo Análise e Desenvolvimento de Sistemas na UNINASSAU Caruaru e sou jovem aprendiz no recebimento do Novo Atacarejo, onde fiz cobertura de suporte em TI."}</p>
    <p className="home-skills"><strong>{en?"Technologies:":"Tecnologias:"}</strong> {skills.join(" · ")}</p>
    <Trajectory en={en}/>
   </section>
