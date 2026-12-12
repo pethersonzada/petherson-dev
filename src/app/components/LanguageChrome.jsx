@@ -28,5 +28,5 @@ export function Header({projects,englishProjects}){
   <div className="header-controls"><div className="language-switch" role="group" aria-label={en?"Language":"Idioma"}><Link prefetch={false} href={pt} lang="pt-BR" aria-label="PT Português" aria-current={!en?"true":undefined} onClick={()=>save("pt-BR")}>PT</Link><Link prefetch={false} href={english} lang="en" aria-label="EN English" aria-current={en?"true":undefined} onClick={()=>save("en")}>EN</Link></div><ThemeSwitch en={en}/><QuickNav key={String(en)} en={en} home={home} pt={pt} english={english} projects={en?englishProjects:projects}/></div>
  </header></>;
 }
-export function Contact(){const {en}=useLanguage();return <Contato key={String(en)} en={en}/>;}
+export function Contact(){const {en,pt}=useLanguage();return pt==="/" ? null : <Contato key={String(en)} en={en}/>;}
 export function Footer(){return <footer className="wrap bar"><span>© {new Date().getFullYear()} Miguel Petherson</span><a data-evento="github_click" href="https://github.com/pethersonzada">GitHub</a></footer>;}

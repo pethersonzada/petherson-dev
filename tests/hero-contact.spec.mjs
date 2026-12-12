@@ -3,7 +3,7 @@ for(const en of [false,true])test("Hero social links, contact and flagship budge
  await page.addInitScript(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async v=>{window.heroCopied=v;}}}));
  await page.goto(en?"/en":"/");
  const hero=page.locator(".career-hero"),contact=page.locator("#contato"),social=hero.locator(".route-profile-links");
- await expect(hero.locator(".hero-proof-line,.hero-contact,.route-portrait")).toHaveCount(0);
+ await expect(hero.locator(".route-portrait")).toHaveCount(0);
  await expect(hero.locator(".portrait-monogram")).toHaveCount(0);
  await expect(hero.locator(".road-landscape #rota-sky-cuts")).toHaveCount(1);
  await expect(hero.locator(".road-landscape #rota-earth-cuts")).toHaveCount(1);
@@ -19,8 +19,9 @@ for(const en of [false,true])test("Hero social links, contact and flagship budge
  await contact.getByRole("button",{name:en?"Copy email":"Copiar e-mail"}).click();
  await expect(contact.getByRole("status")).toHaveText(en?"Email copied.":"E-mail copiado.");
  expect(await page.evaluate(()=>window.heroCopied)).toBe("pethersonzada@gmail.com");
- for(const width of [360,393,768,1366,1440]){
-  await page.setViewportSize({width,height:768});await page.reload();await page.evaluate(()=>document.fonts.ready);await page.evaluate(()=>scrollTo(0,0));
+ for(const width of [360,390,768,1366,1440]){
+  const height=width===390?844:768;
+  await page.setViewportSize({width,height});await page.reload();await page.evaluate(()=>document.fonts.ready);await page.evaluate(()=>scrollTo(0,0));
   await expect(page.locator(".route-progress,.route-channel,.route-van")).toHaveCount(0);
   await expect(hero.locator("h1")).toHaveCSS("text-align","left");
   const art=await hero.locator(".road-landscape").boundingBox(),copy=await hero.locator(".route-hero-copy").boundingBox(),index=await page.locator(".route-index").boundingBox(),links=await social.boundingBox();
@@ -28,8 +29,9 @@ for(const en of [false,true])test("Hero social links, contact and flagship budge
   else expect(art.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);
   expect(index.y-Math.max(art.y+art.height,links.y+links.height)).toBeGreaterThanOrEqual(24);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-  for(const link of await hero.locator(".actions a,.route-profile-links a").all()){
-   const box=await link.boundingBox();expect(Math.round(box.height)).toBeGreaterThanOrEqual(44);expect(box.y+box.height).toBeLessThanOrEqual(768);
+  if(width===390||width===1366)expect(index.y+index.height).toBeLessThanOrEqual(height);
+  for(const link of await hero.locator(".actions a,.route-profile-links a,.hero-contact a,.hero-contact button").all()){
+   const box=await link.boundingBox();expect(Math.round(box.height)).toBeGreaterThanOrEqual(44);expect(box.y+box.height).toBeLessThanOrEqual(height);
   }
  }
 });

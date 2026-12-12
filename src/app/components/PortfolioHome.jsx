@@ -2,6 +2,9 @@ import Link from "next/link";
 import ResumeDownload from "./ResumeDownload";
 import {ProjectCard} from "./Projects";
 import Trajectory from "./Trajectory";
+import CopyEmail from "./CopyEmail";
+import { CONTACT_EMAIL } from "../data/contact.mjs";
+import { projectsWithPublicCi } from "../data/publicCi.mjs";
 import {origin} from "../data/site";
 import {RoadEngraving} from "./RoadArtwork";
 
@@ -11,6 +14,7 @@ const skills=["Java","Spring Boot","TypeScript","React","React Native","Next.js"
 
 export default function PortfolioHome({projects,en=false}){
  const prefix=en?"/en":"";
+ const ciCount=projectsWithPublicCi(projects).length;
  const schema={"@context":"https://schema.org","@type":"Person","@id":origin+"/#person",name:"Miguel Petherson Silva",jobTitle:en?"Junior full-stack developer":"Desenvolvedor Full Stack Júnior",url:origin,sameAs:["https://github.com/pethersonzada","https://www.linkedin.com/in/pethersonzada"]};
  return <>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
@@ -18,8 +22,11 @@ export default function PortfolioHome({projects,en=false}){
    <div className="route-hero-copy">
     <p className="kicker hero-eyebrow">{en?"Junior Full-Stack Developer":"Desenvolvedor Full Stack Júnior"} <span className="hero-location">• {en?"Pernambuco, Brazil":"Pernambuco, Brasil"}</span></p>
     <h1>Miguel Petherson</h1>
-    <p className="lead">{en?"I build Android apps, APIs and web systems with Java, Spring Boot and TypeScript.":"Desenvolvo apps Android, APIs e sistemas web com Java, Spring Boot e TypeScript."}</p>
+    <p className="lead">{en?"I built BeVans to organize university van trips.":"Criei o BeVans para organizar viagens de van universitária."}</p>
+    <p className="hero-stack-line">React Native · Java · Spring Boot · TypeScript</p>
+    <p className="hero-ci-line"><Link prefetch={false} href={prefix+"/projetos#ci-publico"}>{en?`Public CI on ${ciCount} of ${projects.length} projects`:`CI público em ${ciCount} de ${projects.length} projetos`}</Link></p>
     <div className="actions"><Link prefetch={false} className="button primary" href="#projetos">{en?"View projects":"Ver projetos"}</Link><ResumeDownload en={en} compact/></div>
+    <div id="contato" className="hero-contact"><a href={"mailto:"+CONTACT_EMAIL} data-evento="email_click">{CONTACT_EMAIL}</a><CopyEmail en={en}/></div>
     <div className="route-profile-links"><a data-evento="github_click" href="https://github.com/pethersonzada">GitHub</a><a data-evento="linkedin_click" href="https://www.linkedin.com/in/pethersonzada/">LinkedIn</a></div>
    </div>
    <div className="career-profile route-engraving-panel" aria-hidden="true"><figure className="road-engraving"><RoadEngraving/></figure></div>
