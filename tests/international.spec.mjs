@@ -77,3 +77,27 @@ test("English pages consistently use Resume and translated labels",async({page})
   expect(await page.title()).not.toMatch(/r[éÉ]sum[éÉ]/i);
  }
 });
+
+test("PT/EN share each route, evidence link and contact function",async({page})=>{
+ const pages=["/","/projetos","/curriculo",...["bevans","devproof","face-recognition","helpdesk-ti","marketplace-de-servicos","rm-control"].map(slug=>"/projetos/"+slug)];
+ for(const path of pages){
+  for(const en of [false,true]){
+   const prefix=en?"/en":"";
+   const route=path==="/"?(prefix||"/"):prefix+path;
+   expect((await page.goto(route)).ok()).toBe(true);
+   await expect(page.locator("html")).toHaveAttribute("lang",en?"en":"pt-BR");
+   await expect(page.locator("h1")).toHaveCount(1);
+   await expect(page.locator("#contato a[href^='mailto:']")).toHaveCount(1);
+   if(path==="/"){
+    await expect(page.locator(".hero-ci-line a")).toHaveAttribute("href",prefix+"/projetos#ci-publico");
+    const evidence=page.locator("#sobre").getByRole("link",{name:en?"1,615 passing test runs on Dec 8, 2026":"1.615 execuções de teste aprovadas em 08/12/2026",exact:true});
+    await expect(evidence).toHaveAttribute("href",prefix+"/projetos/bevans#evidencias");
+   }
+   if(path==="/projetos"){
+    const links=page.locator("#ci-publico a[href*='/actions/runs/']");
+    await expect(links).toHaveCount(5);
+    await expect(links).toHaveText(["BeVans","DevProof","RM Control",en?"Service Marketplace":"Marketplace de Serviços","Face Recognition"]);
+   }
+  }
+ }
+});
