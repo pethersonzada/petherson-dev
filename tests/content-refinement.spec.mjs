@@ -10,7 +10,8 @@ for(const en of [false,true]){
   await expect(page.locator("#projetos a[href$='/bevans']")).toHaveCount(1);
   await expect(page.locator("#servicos,.github-card")).toHaveCount(0);
   const order=await page.locator("main > section, main > div[lang=en] > section").evaluateAll(nodes=>nodes.map(n=>n.id||"hero"));
-  expect(order).toEqual(["hero","projetos","sobre","contato"]);
+  expect(order).toEqual(["hero","projetos","sobre"]);
+  await expect(page.locator(".career-hero #contato a[href^='mailto:']")).toBeInViewport({ratio:1});
   expect(await page.locator("#flagship-title").evaluate(n=>n.getBoundingClientRect().top)).toBeLessThan(768);
   await page.setViewportSize({width:360,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
  });

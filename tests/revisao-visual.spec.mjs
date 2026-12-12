@@ -18,7 +18,7 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await expect(page.locator(".hero-location")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
   await expect(page.getByRole("heading",{name:en?"Projects":"Projetos",exact:true})).toBeVisible();
   await page.evaluate(()=>document.fonts.ready);
-  const checkGap=async()=>{const index=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();expect(card.y-index.y-index.height).toBeGreaterThanOrEqual(width<760?16:24);await expect(page.locator(".route-index a")).toHaveCount(0);await expect(page.locator(".route-catalog-end a")).toHaveCount(1);};
+  const checkGap=async()=>{const index=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();const gap=width<760?16:24;await expect(page.locator(".route-index")).toHaveCSS("margin-bottom",`${gap}px`);expect(card.y-index.y-index.height).toBeGreaterThanOrEqual(gap-0.001);await expect(page.locator(".route-index a")).toHaveCount(0);await expect(page.locator(".route-catalog-end a")).toHaveCount(1);};
   await checkGap();
   const checkMobileHero=async()=>{
    if(width>=760)return;

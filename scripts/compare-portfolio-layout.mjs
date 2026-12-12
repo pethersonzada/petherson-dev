@@ -67,6 +67,19 @@ try {
             if (!response?.ok()) throw new Error(`Falha ao abrir ${route} (${version})`);
             await page.locator(`html[data-theme=${colorScheme}]`).waitFor({ state: "attached" });
             await page.evaluate(() => document.fonts.ready);
+            if (name === "bevans") {
+              await page.waitForFunction(() => {
+                const rail = document.querySelector(".case-thumb-rail");
+                if (!rail) return true;
+                const rect = rail.getBoundingClientRect();
+                return [...rail.querySelectorAll(".case-thumb-image")].every(thumb => {
+                  const box = thumb.getBoundingClientRect();
+                  if (box.top >= innerHeight || box.left >= rect.right || box.right <= rect.left) return true;
+                  const image = thumb.querySelector("img");
+                  return image?.complete && !image.classList.contains("case-deferred-placeholder") && image.naturalWidth > 0;
+                });
+              });
+            }
             const details = await page.evaluate(() => {
               const area = selector => {
                 const node = document.querySelector(selector);

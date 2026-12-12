@@ -57,7 +57,7 @@ export default function CaseProductPreview({images,slug,en=false}){
     </div>)}
    </div>
    <figcaption><details className="case-caption"><summary>{en?"Full caption":"Legenda completa"}</summary><p>{caption}</p></details>{mobile&&<p className="case-capture-note">{en?"Test screenshots with sample personal data.":"Capturas do ambiente de teste, com dados pessoais fictícios."}</p>}</figcaption>
-   <noscript><style>{".case-thumb-rail .case-deferred-placeholder{display:none!important}.case-zoom-trigger{display:none!important}"}</style></noscript>
+   <noscript><style>{".case-thumb-rail .case-deferred-placeholder{display:none}.project-editorial-case .case-zoom-trigger{display:none}"}</style></noscript>
   </figure>
  </GalleryInteraction>;
 }
