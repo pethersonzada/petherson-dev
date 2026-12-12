@@ -24,13 +24,11 @@ for(const en of [false,true]){
  test("Case navigation follows sections and returns to catalog "+(en?"EN":"PT"),async({page})=>{
   const base=en?"/en":"";
   await page.setViewportSize({width:1440,height:900});await page.goto(base+"/projetos/bevans");
-  const nav=page.locator(".case-navigation");
-  await expect(nav.locator('[aria-current="location"]')).toHaveCount(1);
-  await page.locator("#evidencias").evaluate(n=>n.scrollIntoView({block:"start",behavior:"instant"}));
-  await expect(nav.locator('a[href="#evidencias"]')).toHaveAttribute("aria-current","location");
-  await nav.locator('a[href="#estado-atual"]').click();
-  await expect(nav.locator('a[href="#estado-atual"]')).toHaveAttribute("aria-current","location");
-  await expect(page.locator(".case-breadcrumb")).toHaveAttribute("href",base+"/projetos");
+  const nav=page.locator(".product-jump-nav");await expect(nav.locator("a")).toHaveCount(4);
+  await nav.locator('a[href="#contribuicao"]').click();await expect(page).toHaveURL(/#contribuicao$/);await expect(page.locator("#contribuicao")).toBeInViewport();
+  await nav.locator('a[href="#telas"]').click();await expect(page).toHaveURL(/#telas$/);await expect(page.locator("#telas")).toBeInViewport();
+  await nav.locator('a[href="#detalhes"]').click();await expect(page).toHaveURL(/#detalhes$/);
+  await expect(page.locator(".case-breadcrumb")).toHaveAttribute("href",base+"/projetos/");
   await expect(page.locator(".case-return")).toHaveAttribute("href",base+"/projetos");
   await page.locator(".case-return").click();await expect(page).toHaveURL(new RegExp(base+"/projetos/?$"));
  });
