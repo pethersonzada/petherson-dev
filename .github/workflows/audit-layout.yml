@@ -1,14 +1,14 @@
 name: Evidências de revisão do portfólio
 on:
   push:
-    branches: [revisao-portfolio]
+    branches: [revisao-portfolio, refinar-gravura-editorial]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       NEXT_TELEMETRY_DISABLED: 1
       REQUIRE_CHROMIUM: 1
@@ -24,6 +24,21 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: node scripts/audit-portfolio-layout.mjs
+        if: github.ref_name != 'refinar-gravura-editorial'
+      - uses: actions/checkout@v5
+        if: github.ref_name == 'refinar-gravura-editorial'
+        with:
+          ref: c5f3ffcda0cf383f1f291d10a7dfa9d010db8328
+          path: baseline
+          persist-credentials: false
+      - run: npm ci
+        if: github.ref_name == 'refinar-gravura-editorial'
+        working-directory: baseline
+      - run: npm run build
+        if: github.ref_name == 'refinar-gravura-editorial'
+        working-directory: baseline
+      - run: node scripts/compare-portfolio-layout.mjs
+        if: github.ref_name == 'refinar-gravura-editorial'
       - uses: actions/upload-artifact@v6
         if: always()
         with:
