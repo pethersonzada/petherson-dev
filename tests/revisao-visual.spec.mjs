@@ -13,12 +13,12 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await expect(page.locator(".route-van,.route-progress,.route-channel")).toHaveCount(0);
   await expect(page.locator(".route-stamp")).toHaveCount(0);
   await expect(page.locator("[data-landscape-road]")).toHaveCount(1);
-  await expect(page.locator(".career-hero .lead")).toHaveText(en?"I build Android apps, APIs and web systems with Java, Spring Boot and TypeScript.":"Desenvolvo apps Android, APIs e sistemas web com Java, Spring Boot e TypeScript.");
+  await expect(page.locator(".career-hero .lead")).toHaveText(en?"I built BeVans to organize university van trips.":"Criei o BeVans para organizar viagens de van universitária.");
   const name=await page.locator(".hero-eyebrow").boundingBox(),title=await page.locator("h1").boundingBox();expect(name.y+name.height).toBeLessThanOrEqual(title.y+1);
   await expect(page.locator(".hero-location")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
   await expect(page.getByRole("heading",{name:en?"Projects":"Projetos",exact:true})).toBeVisible();
   await page.evaluate(()=>document.fonts.ready);
-  const checkGap=async()=>{const index=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();expect(card.y-index.y-index.height).toBeGreaterThanOrEqual(width<760?16:24);await expect(page.locator(".route-index a")).toHaveCount(0);await expect(page.locator(".route-catalog-end a")).toHaveCount(1);};
+  const checkGap=async()=>{const index=await page.locator(".route-index").boundingBox(),card=await page.locator("#bevans").boundingBox();const gap=width<760?16:24;await expect(page.locator(".route-index")).toHaveCSS("margin-bottom",`${gap}px`);expect(card.y-index.y-index.height).toBeGreaterThanOrEqual(gap-0.001);await expect(page.locator(".route-index a")).toHaveCount(0);await expect(page.locator(".route-catalog-end a")).toHaveCount(1);};
   await checkGap();
   const checkMobileHero=async()=>{
    if(width>=760)return;
@@ -34,7 +34,7 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   await expect(page.getByRole("link",{name:en?/View all 6 projects/:/Ver os 6 projetos/})).toBeVisible();
   await expect(page.locator("[data-route-stop]")).toHaveCount(3);
   const artwork=await page.locator(".road-landscape").boundingBox(),copy=await page.locator(".route-hero-copy").boundingBox();
-  if(width>=900)expect(artwork.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);else expect(artwork.y+artwork.height).toBeLessThanOrEqual(copy.y+1);
+  if(width>=900)expect(artwork.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);else expect(copy.y+copy.height).toBeLessThanOrEqual(artwork.y+1);
   expect(Math.abs(artwork.x+artwork.width-width)).toBeLessThanOrEqual(2);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.evaluate(()=>document.fonts.ready);

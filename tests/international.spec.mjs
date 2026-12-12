@@ -77,3 +77,52 @@ test("English pages consistently use Resume and translated labels",async({page})
   expect(await page.title()).not.toMatch(/r[éÉ]sum[éÉ]/i);
  }
 });
+
+test("PT/EN share each route, evidence link and contact function",async({page})=>{
+ const pages=["/","/projetos","/curriculo",...["bevans","devproof","face-recognition","helpdesk-ti","marketplace-de-servicos","rm-control"].map(slug=>"/projetos/"+slug)];
+ for(const path of pages){
+  let ptCase;
+  for(const en of [false,true]){
+   const prefix=en?"/en":"";
+   const route=path==="/"?(prefix||"/"):prefix+path;
+   expect((await page.goto(route)).ok()).toBe(true);
+   await expect(page.locator("html")).toHaveAttribute("lang",en?"en":"pt-BR");
+   await expect(page.locator("h1")).toHaveCount(1);
+   await expect(page.locator("#contato a[href^='mailto:']")).toHaveCount(1);
+   // Next serializes the origin root with or without a final slash. Compare absolute URLs.
+   for(const [selector,target] of [
+    ['link[rel="canonical"]',route],
+    ['link[hreflang="pt-BR"]',path],
+    ['link[hreflang="en"]',path==="/" ? "/en" : "/en"+path],
+   ]){
+    const tag=page.locator(selector);
+    await expect(tag).toHaveCount(1);
+    await expect.poll(async()=>new URL(await tag.getAttribute("href")).href).toBe(new URL(target,"https://petherson.dev").href);
+   }
+   if(path.startsWith("/projetos/")){
+    const records=page.locator("#codigo a");
+    const links=await records.evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")).sort());
+    expect(links.length).toBeGreaterThan(0);
+    expect(await records.evaluateAll(nodes=>nodes.every(a=>a.textContent.trim().length>0))).toBe(true);
+    const navigation=await page.locator(".case-navigation a").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")));
+    expect(navigation.length).toBeGreaterThan(0);
+    const status=path==="/projetos/bevans"?(en?"Pilot":"Piloto"):"Demo";
+    await expect(page.locator("#estado-atual .case-status")).toHaveText(status);
+    if(en)expect({links,navigation}).toEqual(ptCase);else ptCase={links,navigation};
+   }
+   if(path==="/"){
+    const proof=page.locator(".hero-ci-line a");
+    await expect(proof).toHaveText(en?"BeVans · the app and API navigation contract passed CI":"BeVans · contrato de navegação entre app e API aprovado no CI");
+    await expect(proof).toHaveAttribute("href","https://github.com/pethersonzada/bevans-backend/actions/runs/48108361796");
+    const evidence=page.locator("#sobre").getByRole("link",{name:en?"1,615 passing test runs on Dec 8, 2026":"1.615 execuções de teste aprovadas em 08/12/2026",exact:true});
+    await expect(evidence).toHaveAttribute("href",prefix+"/projetos/bevans#evidencias");
+   }
+   if(path==="/projetos/bevans") await expect(page.locator('a[href="https://github.com/pethersonzada/bevans-backend/actions/runs/48108361796"]').first()).toBeAttached();
+   if(path==="/projetos"){
+    const links=page.locator("#ci-publico a[href*='/actions/runs/']");
+    await expect(links).toHaveCount(5);
+    await expect(links).toHaveText(["BeVans","DevProof","RM Control",en?"Service Marketplace":"Marketplace de Serviços","Face Recognition"]);
+   }
+  }
+ }
+});

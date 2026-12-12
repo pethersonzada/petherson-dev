@@ -34,7 +34,7 @@ export default function Catalogo({ projetos, en=false }) {
         {filtrados.map((p) => (
           <article key={p.nome} className="catalog-card"><span className="kicker">{p.grupo}</span>
             <h3>
-              <a data-evento="github_click" href={p.url}>{p.nome} ↗</a>
+              <a data-evento="github_click" href={p.url}>{p.nome}</a>
             </h3>
             <p>{p.resumo}</p>
           </article>
