@@ -11,11 +11,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verificar:
-    name: Playwright (${{ matrix.browser }})
+    name: Playwright (${{ matrix.browser }}, ${{ matrix.shard }}/4)
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
+        shard: [1, 2, 3, 4]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -38,13 +39,13 @@ jobs:
       - run: npm run lint
       - run: npx playwright install --with-deps chromium ${{ matrix.browser }}
       - run: npm run build
-      - run: npm test
+      - run: npm test -- --shard=${{ matrix.shard }}/4
         env:
           REVIEW_SCREENSHOTS: ${{ (github.ref_name == 'revisao-portfolio' || github.ref_name == 'simplificar-destaque-bevans') && matrix.browser == 'chromium' && '1' || '0' }}
       - uses: actions/upload-artifact@v6
         if: always() && (github.ref_name == 'revisao-portfolio' || github.ref_name == 'simplificar-destaque-bevans')
         with:
-          name: revisao-visual-${{ matrix.browser }}
+          name: revisao-visual-${{ matrix.browser }}-${{ matrix.shard }}
           path: |
             test-results/**/home.png
             test-results/**/case.png
@@ -59,7 +60,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: failure()
         with:
-          name: playwright-failures-${{ matrix.browser }}
+          name: playwright-failures-${{ matrix.browser }}-${{ matrix.shard }}
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7

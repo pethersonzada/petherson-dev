@@ -1,25 +1,19 @@
 import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("Quick navigation searches and opens projects by keyboard",async({page})=>{
+test("Compact mobile navigation supports keyboard and direct links",async({page})=>{
  await page.setViewportSize({width:360,height:800});await page.goto("/");
- await page.getByRole("button",{name:"Menu e busca (Ctrl K)"}).focus();await page.keyboard.press("Control+k");
- const dialog=page.getByRole("dialog",{name:"Navegação rápida"});await expect(dialog).toBeVisible();
- await dialog.getByRole("searchbox").fill("BeVans");
- await expect(dialog.getByRole("button",{name:"BeVans",exact:true})).toBeVisible();
- await dialog.getByRole("searchbox").press("Enter");
- await expect(page).toHaveURL(/\/projetos\/bevans$/);
- await page.getByRole("button",{name:"Menu e busca (Ctrl K)"}).click();
- await expect(dialog).toBeVisible();
- const result=await new AxeBuilder({page}).include(".quick-dialog").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+ const button=page.locator(".mobile-menu-toggle"),nav=page.locator("#main-navigation");
+ await button.focus();await button.press("Enter");await expect(button).toHaveAttribute("aria-expanded","true");
+ await expect(nav).toBeVisible();await expect(nav.locator("a")).toHaveCount(4);
+ const result=await new AxeBuilder({page}).include("header.bar").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  expect(result.violations.map(v=>v.id)).toEqual([]);
- await page.keyboard.press("Escape");await expect(dialog).not.toBeVisible();
+ await page.keyboard.press("Escape");await expect(nav).toBeHidden();await expect(button).toBeFocused();
+ await button.click();await nav.getByRole("link",{name:"Projetos",exact:true}).click();await expect(page).toHaveURL(/\/projetos\/?$/);
 });
-test("Quick navigation switches language and offers resume download",async({page})=>{
- await page.goto("/");await page.getByRole("button",{name:"Menu e busca (Ctrl K)"}).click();
- await page.getByRole("searchbox",{name:"Buscar páginas, projetos e ações"}).fill("Mudar para inglês");
- await page.getByRole("button",{name:"Mudar para inglês"}).click();await expect(page).toHaveURL(/\/en$/);
- await page.getByRole("button",{name:"Menu and search (Ctrl K)"}).click();await page.getByRole("searchbox").fill("Download Resume PDF");
- const pending=page.waitForEvent("download");await page.getByRole("button",{name:"Download Resume PDF"}).click();
+test("Mobile language switch and resume download remain available",async({page})=>{
+ await page.setViewportSize({width:360,height:800});await page.goto("/");
+ await page.locator(".mobile-menu-toggle").click();await page.getByRole("link",{name:"EN English"}).click();await expect(page).toHaveURL(/\/en\/?$/);
+ const pending=page.waitForEvent("download");await page.locator("a[download]").click();
  expect((await pending).suggestedFilename()).toBe("Miguel-Petherson-Resume.pdf");
 });
 test("Canonical sharing supports clipboard and fallback",async({page})=>{

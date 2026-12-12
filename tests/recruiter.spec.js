@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 test("Estudos de caso podem ser filtrados por tecnologia e busca", async ({page}) => {
   await page.goto("/projetos");
+  await page.locator(".secondary-discovery").first().locator(":scope > summary").click();
   const filter=page.locator(".case-filter");
   await expect(filter.getByRole("article")).toHaveCount(6);
   await filter.getByRole("button",{name:"Spring Boot",exact:true}).click();
@@ -35,7 +36,7 @@ test("Galeria amplia imagens e restaura foco ao fechar", async ({page}) => {
 });
 test("Fluxo técnico demonstra a falha documentada do inventário", async ({page}) => {
   await page.goto("/projetos/helpdesk-ti");
-  await page.locator("#detalhes > summary").click();
+  await page.locator(".product-interactive summary").click();
   const lab=page.locator("#laboratorio");
   await lab.getByRole("button",{name:"Inventário indisponível"}).click();
   await expect(lab.getByText("HTTP 503",{exact:true})).toBeVisible();
@@ -44,7 +45,7 @@ test("Fluxo técnico demonstra a falha documentada do inventário", async ({page
 });
 test("Catálogo combina busca textual e categorias", async ({page}) => {
   await page.goto("/projetos");
-  await page.locator(".secondary-projects summary").click();
+  await page.locator(".secondary-discovery").last().locator("summary").click();
   const catalog=page.locator(".catalog-browser");
   await catalog.getByRole("button",{name:"Automação",exact:true}).click();
   await catalog.getByLabel("Pesquisar outros projetos").fill("OCI Instance Hunter");

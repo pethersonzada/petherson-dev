@@ -47,26 +47,26 @@ test("Navegação por teclado e retorno ao catálogo", async ({ page }) => {
   await expect(page.getByText("Pular para o conteúdo")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  await page.locator("#bevans").getByRole("link",{name:"Ver projeto BeVans",exact:true}).click();
+  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/}).click();
   await expect(page).toHaveURL(/\/projetos\/bevans$/);
-  await page.getByRole("link",{name:"Todos os projetos"}).click();
+  await page.locator(".case-breadcrumb").click();
   await expect(page).toHaveURL(/\/projetos$/);
-  await expect(page.locator("h1")).toHaveText("Projetos");
+  await expect(page.locator("h1")).toHaveText("Projetos.");
 });
 // A segunda jornada começa em uma página nova, sem misturar goto com navegação SPA pendente.
 test("Catálogo, filtro e retorno ao case", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".route-index")).toBeVisible();
-  await page.getByRole("link", { name: "Ver os 6 projetos" }).click();
+  await expect(page.locator(".showcase-heading")).toBeVisible();
+  await page.getByRole("link", { name: /Todos os projetos/ }).click();
   await expect(page).toHaveURL(/\/projetos$/);
-  await expect(page.locator("h1")).toHaveText("Projetos");
-  await page.locator(".secondary-projects summary").click();
+  await expect(page.locator("h1")).toHaveText("Projetos.");
+  await page.locator(".secondary-discovery").last().locator("summary").click();
   await page.getByRole("button", { name: "Automação" }).click();
   await expect(page.locator(".catalog-browser").getByRole("status")).toHaveText("2 projetos");
-  await page.getByRole("link", { name: "Ver case BeVans" }).click();
+  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/}).click();
   await expect(page.locator("h1")).toHaveText("BeVans");
-  await page.getByRole("link", { name: "Todos os projetos" }).click();
-  await expect(page.locator("h1")).toHaveText("Projetos");
+  await page.locator(".case-breadcrumb").click();
+  await expect(page.locator("h1")).toHaveText("Projetos.");
 });
 test("Contato por e-mail e feedback da cópia", async ({ page, context, browserName }) => {
   await prepareClipboard(page,context,browserName);
@@ -103,11 +103,11 @@ test("Sitemap, canonical, imagem social e robots", async ({
 
 test("Sinais locais usam apenas o nome da ação e o slug conhecido", async ({ page }) => {
   await page.addInitScript(() => {
-    window.sinais = [];
-    window.addEventListener("portfolio:evento", event => window.sinais.push(event.detail));
+    window.sinais = JSON.parse(sessionStorage.getItem("test-signals")||"[]");
+    window.addEventListener("portfolio:evento", event => {window.sinais.push(event.detail);sessionStorage.setItem("test-signals",JSON.stringify(window.sinais));});
   });
   await page.goto("/projetos?email=dado-privado");
-  await page.getByRole("link", { name: "Ver case BeVans" }).click();
+  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/}).click();
   await expect.poll(()=>page.evaluate(()=>window.sinais.map(e=>e.nome))).toEqual(["project_view","case_study_view"]);
   await page.getByRole("link", { name: "Contato", exact: true }).click();
   expect(await page.evaluate(() => window.sinais)).toEqual([
@@ -139,8 +139,8 @@ test("Cabeçalhos de defesa e 404 preservam a navegação", async ({page}) => {
 test("Ativações de canais emitem um sinal por ação", async ({ page, context, browserName }) => {
   await prepareClipboard(page,context,browserName);
   await page.addInitScript(() => {
-    window.sinais = [];
-    window.addEventListener("portfolio:evento", e => window.sinais.push(e.detail.nome));
+    window.sinais = JSON.parse(sessionStorage.getItem("test-signals")||"[]");
+    window.addEventListener("portfolio:evento", e => {window.sinais.push(e.detail.nome);sessionStorage.setItem("test-signals",JSON.stringify(window.sinais));});
     // Mantém o teste nos documentos locais e preserva a propagação normal do clique.
     document.addEventListener("click", e => {
       if (e.target.closest?.('a[href^="https:"], a[href^="mailto:"]')) e.preventDefault();
@@ -155,7 +155,7 @@ test("Ativações de canais emitem um sinal por ação", async ({ page, context,
   expect(await page.evaluate(() => window.sinais)).toEqual([
     "contact_click", "email_click", "linkedin_click", "github_click", "email_copy",
   ]);
-  await page.locator("#bevans").getByRole("link",{name:"Ver projeto BeVans",exact:true}).click();
+  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/}).click();
   await expect.poll(()=>page.evaluate(()=>window.sinais.at(-1))).toBe("case_study_view");
   await page.locator('a[data-evento="demo_click"]').first().click();
   expect(await page.evaluate(() => window.sinais.slice(-2))).toEqual(["case_study_view","demo_click"]);
@@ -163,11 +163,11 @@ test("Ativações de canais emitem um sinal por ação", async ({ page, context,
 
 test("Home apresenta perfil e projeto principal com links funcionais", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".career-hero h1")).toHaveText("Miguel Petherson");
+  await expect(page.locator(".home-intro h1")).toHaveText("Miguel Petherson.");
   await expect(page.locator(".route-profile-links a")).toHaveCount(2);
   await expect(page.locator(".route-profile-links a").first()).toHaveAttribute("href", "https://github.com/pethersonzada");
-  await expect(page.locator(".flagship")).toContainText("BeVans");
-  await expect(page.getByRole("link", { name: "Ver projeto BeVans" })).toHaveAttribute("href", "/projetos/bevans");
+  await expect(page.locator('.showcase-card[data-product="bevans"]')).toContainText("BeVans");
+  await expect(page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/})).toHaveAttribute("href", "/projetos/bevans/");
   await expect(page.locator("p.home-skills")).toHaveCount(0);await expect(page.locator(".hero-stack-line")).toHaveText("React Native · Java · Spring Boot · TypeScript");
 });
 
@@ -178,8 +178,8 @@ test("Tipografia editorial usa famílias distintas com fontes carregadas", async
     body: getComputedStyle(document.body).fontFamily,
     heading: getComputedStyle(document.querySelector("h1")).fontFamily,
   }));
-  expect(fonts.body.toLowerCase()).toContain("inter");
-  expect(fonts.heading.toLowerCase()).toContain("fraunces");
+  expect(fonts.body.toLowerCase()).toContain("geist");
+  expect(fonts.heading.toLowerCase()).toContain("system-ui");
   expect(await page.evaluate(()=>document.fonts.check("800 32px "+getComputedStyle(document.querySelector("h1")).fontFamily.split(",")[0]))).toBe(true);
   expect(fonts.body).not.toEqual(fonts.heading);
 });
@@ -238,33 +238,20 @@ test("Demonstração BeVans representa identidade, presença, viagem e localiza�
  await expect(demo.getByRole("status")).toContainText("GPS em campo ainda pendente");
  await demo.getByRole("button",{name:"Reiniciar"}).click();
  await expect(demo.getByRole("status")).toContainText("Aguardando identidade");
- await demo.getByRole("link",{name:/12 telas reais/}).click();await expect(page.locator("#telas .case-thumb")).toHaveCount(12);
+ await page.locator('.product-jump-nav a[href="#telas"]').click();await expect(page.locator("#telas .case-thumb")).toHaveCount(12);
 });
 
 
 test("Destaque BeVans mostra capturas reais do painel e GPS", async ({page}) => {
   for (const route of ["/", "/en"]) {
     await page.goto(route);
-    const showcase=page.locator(".bevans-showcase");
-    await expect(showcase).toHaveCount(1);
-    await expect(showcase.locator("img")).toHaveCount(2);
-    for (const name of ["bevans-painel-atual-demo.jpg","bevans-rota-clara-demo.jpg"]) {
-      const img=showcase.locator("img").filter({hasNotText:"never-matches-this"});
-      const sources=await img.evaluateAll(nodes=>nodes.map(n=>decodeURIComponent(n.getAttribute("src")||"")));
-      expect(sources.some(src=>src.includes(name))).toBeTruthy();
+    const showcase=page.locator('.showcase-card[data-product="bevans"] .product-art');
+    await expect(showcase).toHaveCount(1);await expect(showcase.locator("img")).toHaveCount(3);
+    for(const name of ["bevans-painel-atual-demo.jpg","bevans-navegacao-clara-demo.jpg","bevans-rota-escura-demo.jpg"]){
+      const img=showcase.locator('img[src$="/'+name+'"]');await expect(img).toHaveCount(1);await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);
     }
-    await expect(page.locator("#bevans .project-links a")).toHaveAttribute("href",route==="/" ? "/projetos/bevans" : "/en/projetos/bevans");
-    await expect(showcase).toHaveCSS("background-image","none");
-    await expect(showcase).toHaveCSS("box-shadow","none");
+    await expect(page.locator('.showcase-card[data-product="bevans"] a')).toHaveAttribute("href",route==="/" ? "/projetos/bevans/" : "/en/projetos/bevans/");
     await expect(showcase.locator("figcaption")).toHaveCount(0);
-    for(const width of [1366,390]){
-      await page.setViewportSize({width,height:width===1366?768:844});
-      const figures=showcase.locator("img");
-      for(const figure of await figures.all())await expect(figure).toHaveCSS("transform","none");
-      const [a,b]=await figures.evaluateAll(nodes=>nodes.map(n=>({height:n.getBoundingClientRect().height,top:n.getBoundingClientRect().top})));
-      expect(Math.abs(a.height-b.height)).toBeLessThan(1);
-      expect(Math.abs(a.top-b.top)).toBeLessThan(1);
-      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    }
+    for(const width of [1366,390]){await page.setViewportSize({width,height:width===1366?768:844});const frames=await showcase.locator(".product-screen").evaluateAll(nodes=>nodes.map(n=>({w:n.offsetWidth,h:n.offsetHeight,angle:getComputedStyle(n).transform})));expect(frames).toHaveLength(3);expect(frames.every(n=>n.w>0&&n.h>n.w)).toBe(true);expect(new Set(frames.map(n=>n.angle)).size).toBe(3);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);}
   }
 });

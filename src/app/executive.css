@@ -70,9 +70,7 @@
  .architecture-controls button[aria-pressed="true"],.api-tabs button[aria-pressed="true"],.lab-steps button[aria-pressed="true"],.demo-tabs button[aria-pressed="true"],.infra-flow button[aria-pressed="true"]{
   background:var(--soft);color:var(--ink);border-color:var(--amber);font-weight:650
  }
- .quick-dialog,.gallery-dialog{border-radius:var(--radius-lg);box-shadow:none}
- .quick-results button{background:transparent}
- .quick-results button[data-active="true"]{background:var(--soft);border-color:var(--amber)}
+ .gallery-dialog{border-radius:var(--radius-lg);box-shadow:none}
  .gallery figure{padding:round(nearest,clamp(var(--space-12),2vw,var(--space-20)),var(--space-4))}
  .gallery-full-image{border-radius:0}
  .profile-links a:hover,.case-navigation a:hover{text-decoration:underline}

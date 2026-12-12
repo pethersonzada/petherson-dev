@@ -27,9 +27,11 @@ for(const en of [false,true])test("Header gallery uses its real height on cold n
   const gallery=page.locator("#telas");
   await expect(gallery).toHaveCSS("content-visibility","visible");
   await expect(gallery).toHaveCSS("contain-intrinsic-size","none");
-  await expect(page.locator("#decisoes")).toHaveCSS("content-visibility","auto");
+  await expect(page.locator("#detalhes")).not.toHaveAttribute("open","");
+  if(slug==="helpdesk-ti"){const lab=page.locator(".product-interactive details");await expect(lab).toHaveCSS("content-visibility","visible");await expect(lab).toHaveCSS("contain-intrinsic-size","none");await expect(lab).toHaveJSProperty("open",false);}
+  await gallery.scrollIntoViewIfNeeded();
   await page.evaluate(()=>document.fonts.ready);
-  await gallery.locator(".case-preview-stage>img").evaluate(img=>img.decode());
+  const stage=gallery.locator(".case-preview-stage"),before=await stage.boundingBox();await gallery.locator(".case-preview-stage>img").evaluate(img=>img.decode());const after=await stage.boundingBox();expect(after.width).toBe(before.width);expect(after.height).toBe(before.height);await gallery.locator(".case-thumb").first().scrollIntoViewIfNeeded();
   await expect.poll(()=>gallery.locator(".case-thumb img").first().evaluate(img=>img.complete&&img.naturalWidth>0&&!img.currentSrc.startsWith("data:"))).toBe(true);
   await page.waitForTimeout(500);
   expect(await page.evaluate(()=>window.__galleryLayoutShifts.reduce((sum,value)=>sum+value,0)),slug).toBe(0);

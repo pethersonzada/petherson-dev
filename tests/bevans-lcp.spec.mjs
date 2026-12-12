@@ -4,8 +4,9 @@ for(const en of [false,true])test("BeVans preview and viewport-driven gallery "+
  await page.setViewportSize({width:393,height:500});
  await page.goto(route);
  const main=page.locator(".case-preview-stage > img");
- await expect.poll(()=>main.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
- await expect(main).toHaveAttribute("fetchpriority","high");
+ const opening=page.locator(".product-art-hero img[fetchpriority=high]");
+ await expect(opening).toHaveCount(1);await expect(opening).toHaveAttribute("loading","eager");
+ await expect(main).toHaveAttribute("fetchpriority","low");await expect(main).toHaveAttribute("loading","lazy");
  const gallery=page.locator("#telas .case-thumb");
  await expect(gallery).toHaveCount(12);
  // At the top the below-fold gallery has only intrinsic-size placeholders.
@@ -17,6 +18,7 @@ for(const en of [false,true])test("BeVans preview and viewport-driven gallery "+
   await image.dispose();
  }
  await gallery.first().click();
+ await expect.poll(()=>main.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
  const zoom=page.locator("#telas .case-zoom-trigger");await zoom.click();
  await expect(page.locator(".gallery-dialog img")).toBeVisible();
  await page.keyboard.press("Escape");

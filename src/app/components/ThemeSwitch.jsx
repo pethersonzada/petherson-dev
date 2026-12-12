@@ -1,5 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 
 const key = "portfolio:theme";
 const event = "portfolio:theme-change";
@@ -31,8 +32,15 @@ export default function ThemeSwitch({en=false}) {
   const names = en ? {system:"System",light:"Light",dark:"Dark"} : {system:"Automático",light:"Claro",dark:"Escuro"};
   const next = {system:"light",light:"dark",dark:"system"};
   function change() {
-    try { localStorage.setItem(key, next[current]); } catch { return; }
-    window.dispatchEvent(new Event(event));
+    const update=()=>{try { localStorage.setItem(key, next[preference()]); } catch { return; } window.dispatchEvent(new Event(event));};
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches){update();return;}
+    // O tema é aplicado atomicamente; o snapshot não altera foco nem geometria.
+    if(document.startViewTransition&&!document.querySelector("dialog[open]")){
+      document.startViewTransition(()=>flushSync(update));return;
+    }
+    update();
+    // Em navegadores sem snapshots, ou dentro de um diálogo aberto, anime apenas o ícone.
+    document.querySelectorAll(".theme-switch svg").forEach(icon=>icon.animate?.([{opacity:.45,scale:".88"},{opacity:1,scale:"1"}],{duration:180,easing:"ease-out"}));
   }
   return <button type="button" className="theme-switch" aria-label={en?"Theme: "+names[current]+". Change theme":"Tema: "+names[current]+". Alterar tema"} onClick={change}>
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
