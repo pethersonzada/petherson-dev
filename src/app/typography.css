@@ -1,13 +1,4 @@
 /* Native interface typography outside the home; editorial Fraunces for case titles. */
-:root {
-  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: var(--font-body);
-  --type-ui: var(--font-body), Arial, sans-serif;
-  --type-title: var(--font-display), var(--font-body), Arial, sans-serif;
-  --type-body: 1rem;
-  --type-caption: .875rem;
-}
-html:has(.rota-home){--font-body:var(--home-inter,system-ui)}
 body {
   font-family: var(--type-ui);
   font-size: var(--type-body);
@@ -47,8 +38,6 @@ p {text-wrap: wrap;line-height: 1.7;overflow-wrap:anywhere;}
 .bar nav a,.button,button {font-size: .9375rem;font-weight: 550;line-height: 1.4;letter-spacing: 0;}
 .primary,button[aria-pressed="true"] {font-weight: 650;}
 .hero-stack span {font-size: .8125rem;font-weight: 500;letter-spacing: 0;}
-.profile-card h2 {font-size: clamp(1.4rem, 2.05vw, 1.9rem);font-weight: 750;letter-spacing: -.03em;}
-.profile-card p:not(.kicker) {font-size: .9375rem;line-height: 1.6;}
 .profile-links a {font-size: .875rem;font-weight: 550;}
 .flagship-copy h2 {font-size: clamp(2.25rem, 4vw, 3.65rem);font-weight: 750;}
 .featureCaption strong {font-family: var(--type-title);font-weight: 750;}
@@ -72,15 +61,12 @@ footer {font-size: .875rem;}
 @media (max-width: 760px) {
   .hero h1 {font-size: clamp(2.55rem, 8.8vw, 4.1rem);}
   h2 {font-size: clamp(1.75rem, 5.5vw, 2.35rem);}
-  .profile-card h2 {font-size: 1.35rem;}
   .casebody p {font-size: 1rem;}
 }
 @media (max-width: 420px) {
   .hero h1 {font-size: clamp(2rem, 9.5vw, 2.8rem);}
   .bar nav a {font-size: .825rem;}
   .button,button {font-size: .875rem;}
-  .profile-card h2 {font-size: 1.2rem;}
-  .profile-card p:not(.kicker) {font-size: .875rem;}
   .hero .lead {font-size: 1.05rem;}
   .hero-eyebrow {font-size: .8rem;}
 }

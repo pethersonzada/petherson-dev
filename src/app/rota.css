@@ -1,14 +1,13 @@
 /* Paper palette and the editorial route layouts. */
 @media screen {
- html:has(.rota-home,.rota-study,.rota-catalog){--type-title:var(--font-rota),Georgia,serif}
- html:has(.rota-case) .wrap{width:min(1168px,calc(100% - 2rem))}
- html:has(.rota-case) header.bar{padding-block:var(--space-16)}
- html:has(.rota-case) .brand{font-family:var(--type-ui);font-size:1.35rem;letter-spacing:-.055em}
- html:has(.rota-case) .brand-mark{width:34px;height:34px}
- html:has(.rota-case) .brand-mark rect{rx:3}
- html:has(.rota-case) .button{border-radius:var(--editorial-radius);font-weight:650}
- html:has(.rota-case) :focus-visible{outline:3px solid var(--wine);outline-offset:4px}
-
+ body:has(.rota-home,.rota-study,.rota-catalog){--type-title:var(--font-rota),Georgia,serif}
+ body:has(.rota-case) .wrap{width:min(1168px,calc(100% - 2rem))}
+ body:has(.rota-case) header.bar{padding-block:var(--space-16)}
+ body:has(.rota-case) .brand{font-family:var(--type-ui);font-size:1.35rem;letter-spacing:-.055em}
+ body:has(.rota-case) .brand-mark{width:34px;height:34px}
+ body:has(.rota-case) .brand-mark rect{rx:3}
+ body:has(.rota-case) .button{border-radius:var(--editorial-radius);font-weight:650}
+ body:has(.rota-case) :focus-visible{outline:3px solid var(--wine);outline-offset:4px}
 
  .rota-case>header{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);align-items:center;gap:var(--space-32);padding:var(--space-32) 0 var(--space-40)}
  .rota-case>header h1{font-family:var(--type-title);font-weight:800;font-size:clamp(3.4rem,7vw,6rem);line-height:1;letter-spacing:-.05em}
@@ -30,7 +29,7 @@
  .rota-case .case-actions{border-top:1px solid var(--line);padding-top:var(--space-16)}
  @media(hover:hover) and (prefers-reduced-motion:no-preference){
 
-  .rota-case .gallery-trigger:hover img{transform:scale(1.015)!important}
+  .rota-case .gallery-trigger:hover img{transform:scale(1.015)}
  }
  
  @media(max-width:760px){
@@ -55,7 +54,6 @@
  .case-identity:not(.editorial-case) #decisoes>section h2{border-left:3px solid var(--project-accent);padding-left:var(--space-12)}
  .case-identity #telas .gallery figure{border-top:3px solid var(--project-accent)}
  .rota-case .route-ticket{background:var(--project-surface);color:var(--project-strong);border:1px solid var(--project-accent)}
- .rota-case .route-case-index{font-size:var(--type-caption);color:var(--muted);margin:0 0 var(--space-16)}
  
 }
 
@@ -89,7 +87,6 @@
  .rota-study .advanced-details,.rota-study .case-navigation,.rota-catalog>section{border-top:1px solid var(--line)}
  .rota-study .advanced-details{border-bottom:1px solid var(--line)}
  .rota-study .casebody section{padding-block:var(--space-32)}
- .rota-study>header{animation:none!important}
  .rota-study #telas .gallery{gap:var(--space-24)}
 
 }
@@ -98,14 +95,6 @@
 @media screen{
 
 }
-
-
-
-
-
-
-
-
 
 @media screen{
  .case-status{font-size:var(--type-caption);color:var(--muted);font-weight:600}
