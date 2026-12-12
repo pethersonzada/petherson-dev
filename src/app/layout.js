@@ -3,6 +3,7 @@ import Medicao from "./components/Medicao";
 import { cases } from "./data/cases";
 import { englishCases } from "./data/english";
 import { Header, Contact, Footer } from "./components/LanguageChrome";
+import "./tokens.css";
 import "./globals.css";
 import "./typography.css";
 import "./polish.css";
