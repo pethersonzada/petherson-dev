@@ -34,6 +34,7 @@ for(const en of [false,true])test("Product images use responsive local assets an
  for(const path of [prefix||"/",prefix+"/projetos",...slugs.map(s=>prefix+"/projetos/"+s)]){
   await page.goto(path);
   const hero=page.locator("main img[fetchpriority=high]");await expect(hero).toHaveCount(1);await expect(hero).toHaveAttribute("loading","eager");
+  if(path===prefix+"/projetos"){const montage=page.locator(".showcase-card").first().locator(".product-art img");await expect(montage).toHaveCount(3);for(const image of await montage.all())await expect(image).toHaveAttribute("loading","eager");await expect(montage.last()).toHaveAttribute("fetchpriority","high");}
   for(const image of await page.locator(".product-art img,.intro-preview img,.story-screen img,.walkthrough-images img").all()){
    await expect(image).toHaveAttribute("srcset",/\/cases\/optimized\//);await expect(image).toHaveAttribute("sizes",/\S/);
    await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);
