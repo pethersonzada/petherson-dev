@@ -27,9 +27,9 @@ for(const en of [false,true])test("Header gallery uses its real height on cold n
   const gallery=page.locator("#telas");
   await expect(gallery).toHaveCSS("content-visibility","visible");
   await expect(gallery).toHaveCSS("contain-intrinsic-size","none");
-  await expect(page.locator("#decisoes")).toHaveCSS("content-visibility","auto");
+  await expect(page.locator("#detalhes")).not.toHaveAttribute("open","");await gallery.scrollIntoViewIfNeeded();
   await page.evaluate(()=>document.fonts.ready);
-  await gallery.locator(".case-preview-stage>img").evaluate(img=>img.decode());
+  await gallery.locator(".case-preview-stage>img").evaluate(img=>img.decode());await gallery.locator(".case-thumb").first().scrollIntoViewIfNeeded();
   await expect.poll(()=>gallery.locator(".case-thumb img").first().evaluate(img=>img.complete&&img.naturalWidth>0&&!img.currentSrc.startsWith("data:"))).toBe(true);
   await page.waitForTimeout(500);
   expect(await page.evaluate(()=>window.__galleryLayoutShifts.reduce((sum,value)=>sum+value,0)),slug).toBe(0);
