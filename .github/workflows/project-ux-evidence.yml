@@ -52,7 +52,7 @@ jobs:
       - name: Estados reais e vídeos
         if: always() && steps.candidate.outcome == 'success'
         run: node scripts/capture-project-ux.mjs
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: project-ux-evidence
