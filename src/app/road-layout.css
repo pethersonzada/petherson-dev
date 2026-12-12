@@ -74,6 +74,10 @@
   .editorial-hero.rota-home .road-landscape{height:auto;aspect-ratio:9/5}
   .road-landscape .engraving-sky-window{clip-path:url(#rota-sky-mobile)}
  }
+ /* Tablet: mantém a gravura inteira e a abertura dos projetos na primeira dobra. */
+ @media(min-width:760px) and (max-width:899px){
+  .editorial-hero.rota-home .route-engraving-panel.career-profile{width:min(100%,34rem);margin-inline:auto;justify-self:center}
+ }
  @media(max-width:759px){
   body:has(.rota-home) footer.wrap{display:flex;flex-wrap:nowrap;position:relative;visibility:visible}
   .route-projects .route-index,.route-about h2{margin-bottom:var(--space-16)}

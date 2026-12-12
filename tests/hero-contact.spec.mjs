@@ -25,7 +25,7 @@ for(const en of [false,true])test("Hero social links, contact and flagship budge
   await expect(page.locator(".route-progress,.route-channel,.route-van")).toHaveCount(0);
   await expect(hero.locator("h1")).toHaveCSS("text-align","left");
   const art=await hero.locator(".road-landscape").boundingBox(),copy=await hero.locator(".route-hero-copy").boundingBox(),index=await page.locator(".route-index").boundingBox(),links=await social.boundingBox();
-  if(width<900){expect(copy.y+copy.height).toBeLessThanOrEqual(art.y+1);expect(art.width).toBeCloseTo(width,0);}
+  if(width<900){expect(copy.y+copy.height).toBeLessThanOrEqual(art.y+1);expect(art.width).toBeCloseTo(width<760?width:544,0);expect(art.height/art.width).toBeCloseTo(5/9,2);if(width>=760)expect(art.x+art.width/2).toBeCloseTo(width/2,0);}
   else expect(art.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);
   expect(index.y-Math.max(art.y+art.height,links.y+links.height)).toBeGreaterThanOrEqual(24);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -50,4 +50,11 @@ for(const path of ["/","/en"])test("Hero copy reflows with expanded and unbroken
   await lead.evaluate((element,text)=>{element.textContent=text;},text);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  }
+});
+
+for(const en of [false,true])for(const colorScheme of ["light","dark"])for(const [width,height] of [[390,844],[768,900],[1366,768]])test("Complete first fold "+(en?"EN":"PT")+" "+colorScheme+" "+width,async({page})=>{
+ await page.setViewportSize({width,height});await page.emulateMedia({colorScheme,reducedMotion:"reduce"});await page.goto(en?"/en":"/");await page.evaluate(()=>document.fonts.ready);
+ await expect(page.locator("html")).toHaveAttribute("data-theme",colorScheme);
+ for(const selector of [".career-hero h1",".hero-eyebrow",".hero-stack-line",".hero-ci-line",".career-hero .primary",".career-hero a[download]",".hero-contact a[href^='mailto:']",".hero-contact button",".road-landscape","#projects-title"])await expect(page.locator(selector)).toBeInViewport({ratio:1});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
