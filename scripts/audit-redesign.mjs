@@ -20,8 +20,8 @@ try{
     await page.screenshot({path:dir+"/"+name+"-full.jpg",type:"jpeg",quality:80,fullPage:true,animations:"disabled"});
     const metrics=await page.evaluate(()=>({title:document.querySelector("h1")?.textContent,lang:document.documentElement.lang,overflow:document.documentElement.scrollWidth>innerWidth,images:[...document.querySelectorAll("main img")].map(i=>({alt:i.alt,src:i.getAttribute("src")}))}));
     if(route.startsWith("/projetos/")){
-     const thumb=page.locator(".case-thumb");if(await thumb.count()>1){await thumb.nth(1).click();await page.locator(".case-zoom-trigger").click();await page.keyboard.press("Escape");}
-     const details=page.locator("#detalhes>summary");if(await details.count()){await details.click();await details.scrollIntoViewIfNeeded();}
+     try{const thumb=page.locator(".case-thumb");if(await thumb.count()>1){await thumb.nth(1).click();await page.locator(".case-zoom-trigger").click();await page.locator(".gallery-dialog[open]").waitFor();await page.locator(".gallery-dialog-header button").click();await page.locator(".gallery-dialog[open]").waitFor({state:"hidden"});}
+     const details=page.locator("#detalhes>summary");if(await details.count()){await details.click();await details.scrollIntoViewIfNeeded();}}catch(error){errors.push("Interação: "+error.message);}
     }
     await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));results.push({path,width,status:response.status(),...metrics,errors});await page.close();
    }
