@@ -170,6 +170,8 @@
  .walkthrough-copy p{color:var(--art-ink,#17291b);font-size:1.05rem;margin:16px 0 24px}
  .walkthrough-copy button{background:#17291b;color:#fff;border-color:#17291b}
  .experience-case .product-interactive{padding:24px 0 48px}
+ /* O laboratório já é carregado sob demanda: reservar 500px enquanto está fechado desloca a galeria ao aproximar-se do viewport. */
+ html[data-defer-paint=true] .experience-case .product-interactive>details{content-visibility:visible;contain-intrinsic-size:none}
  .product-interactive details{padding:20px 24px;border-radius:12px;border:0;background:var(--panel)}
  .product-interactive summary{font-weight:700;font-size:clamp(1.25rem,2vw,1.5rem);cursor:pointer;min-height:44px}
  .product-interactive details[open]>div{margin-top:24px}
