@@ -2,6 +2,11 @@ import {test,expect} from "@playwright/test";
 import {homeImageVariants} from "../src/app/components/homeImageVariants.mjs";
 for(const url of ["/","/en"])test("Home screenshots use build-time responsive derivatives "+url,async({page})=>{
  await page.goto(url);
+ const showcase=page.locator(".bevans-showcase img");
+ await expect(showcase.first()).toHaveAttribute("loading","eager");
+ await expect(showcase.first()).toHaveAttribute("fetchpriority","high");
+ await expect(showcase.nth(1)).toHaveAttribute("loading","lazy");
+ await expect(page.locator("main img[fetchpriority=high]")).toHaveCount(1);
  for(const [file,widths] of Object.entries(homeImageVariants)){
   const image=page.locator('main img[src$="/cases/'+file+'"]');
   await expect(image).toHaveCount(1);
