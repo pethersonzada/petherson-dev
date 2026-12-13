@@ -14,7 +14,7 @@ for(const en of [false,true]){
   const moved=await art.boundingBox();expect(moved.width).toBeCloseTo(original.width,2);expect(moved.height).toBeCloseTo(original.height,2);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.emulateMedia({reducedMotion:"reduce"});
-  await expect.poll(()=>art.evaluate(n=>getComputedStyle(n.querySelector(".intro-phone")).translate)).toBe("none");
+  await expect(page.locator(".living-index-frame")).toHaveCSS("animation-name","none");
   await expect(page.locator(".home-intro h1>span:first-child")).toHaveCSS("animation-name","none");
  });
 }
