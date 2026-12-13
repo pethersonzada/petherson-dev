@@ -1,7 +1,7 @@
 name: Evidências visuais do redesign
 on:
   push:
-    branches: [experiencia-movimento]
+    branches: [experiencia-movimento, indice-vivo-impeccable]
   workflow_dispatch:
     inputs:
       external:
@@ -31,11 +31,13 @@ jobs:
       - run: npm run build
       - name: Validar a nova experiência PT/EN
         if: github.event_name != 'workflow_dispatch' || !inputs.external
-        run: PLAYWRIGHT_BROWSER=chromium npm test -- tests/product-experience.spec.mjs tests/evolution.spec.mjs --grep "Product discovery|Finishing:|Product images use responsive|Compact mobile navigation|Mobile language switch"
+        run: PLAYWRIGHT_BROWSER=chromium npm test -- tests/product-experience.spec.mjs tests/evolution.spec.mjs tests/living-index.spec.mjs --grep "Product discovery|Finishing:|Product images use responsive|Compact mobile navigation|Mobile language switch|Índice vivo"
       - run: node scripts/audit-redesign.mjs
+        env:
+          AUDIT_VIDEO: "1"
         if: github.event_name != 'workflow_dispatch' || !inputs.external
       - name: Conferir commit e navegar na prévia pública
-        if: github.event_name == 'push' || inputs.external
+        if: github.ref_name == 'experiencia-movimento' && (github.event_name == 'push' || inputs.external)
         env:
           AUDIT_URL: https://petherson-dev-previa-movimento.onrender.com
         run: |
