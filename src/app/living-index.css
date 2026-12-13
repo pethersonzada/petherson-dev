@@ -7,6 +7,7 @@
   --accent-primary:light-dark(#b43b24,#ff936e);--wine:light-dark(#a73520,#ff936e);--wine-on:light-dark(#fffaf1,#172326);
   --accent-secondary:light-dark(#375c49,#9fcbb6);--accent-hover:light-dark(#802b1d,#ffb297);
   --index-board:light-dark(#173135,#0e191b);--index-board-ink:#f7f4eb;--index-board-line:#627a78;
+  --bg:var(--paper);--panel:var(--paper-raised);--soft:var(--paper-recessed);--ink:var(--paper-ink);--dim:var(--paper-secondary);--muted:var(--paper-muted);--line:var(--paper-line);--control-border:var(--paper-control);--amber:var(--wine);--accent-ink:var(--wine-on);--focus-ring:var(--wine);--home-wine:var(--wine);--editorial-wine:var(--wine);--editorial-paper:var(--soft);--selection-bg:light-dark(#f2d1c4,#754734);--selection-ink:var(--ink);
   --editorial-radius:2px;--editorial-card-radius:4px;
  }
  body:has(.experience-home,.experience-catalog,.experience-case) main.wrap,
