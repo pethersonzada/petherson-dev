@@ -3,10 +3,10 @@ import {productImageVariants} from "../src/app/components/homeImageVariants.mjs"
 for(const url of ["/","/en"])test("Home screenshots use build-time responsive derivatives "+url,async({page})=>{
  await page.goto(url);
  const showcase=page.locator(".intro-preview img");
- await expect(showcase).toHaveCount(2);
+ await expect(showcase).toHaveCount(3);
  await expect(showcase.first()).toHaveAttribute("loading","eager");
- await expect(showcase.first()).toHaveAttribute("fetchpriority","high");
- await expect(showcase.nth(1)).toHaveAttribute("fetchpriority","low");
+ await expect(showcase.last()).toHaveAttribute("fetchpriority","high");
+ await expect(showcase.first()).toHaveAttribute("fetchpriority","auto");
  await expect(page.locator("main img[fetchpriority=high]")).toHaveCount(1);
  const files=["devproof-resume.jpg","bevans-navegacao-clara-demo.jpg","bevans-painel-atual-demo.jpg","bevans-rota-escura-demo.jpg","devproof-home.jpg","marketplace.webp","marketplace-perfil.webp"];
  for(const file of files){
