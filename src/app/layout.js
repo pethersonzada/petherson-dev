@@ -16,6 +16,7 @@ import "./editorial.css";
 import "./road-layout.css";
 import "./motion.css";
 import "./experience.css";
+import "./living-index.css";
 
 import { origin } from "./data/site";
 const geist = Geist({subsets:["latin"],variable:"--font-geist",display:"swap",preload:true});
