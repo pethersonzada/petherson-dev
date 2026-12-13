@@ -17,7 +17,7 @@ export default function LivingProjectIndex({projects,en=false}){
    <div className="living-index-controls" role="group" aria-label={en?"Choose a project":"Escolher projeto"}>
     {projects.map((project,i)=><button key={project.slug} type="button" aria-pressed={active===i} aria-controls={panel} onClick={()=>setActive(i)}><span className="living-index-number" aria-hidden="true">{String(productOrder.indexOf(project.slug)+1).padStart(2,"0")}</span><span>{project.name}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>)}
    </div>
-   <a id={panel} className="intro-preview living-index-preview" href={href} aria-label={(en?"Explore ":"Explorar ")+selected.name}>
+   <a id={panel} className="intro-preview living-index-preview" href={href}>
     <div key={selected.slug} className="living-index-frame"><ProductArtwork project={selected} en={en} eager={active===0}/></div>
     <div className="living-index-caption"><span>{info.kind}</span><strong>{selected.name}</strong><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
    </a>
