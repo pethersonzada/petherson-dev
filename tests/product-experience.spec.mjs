@@ -19,7 +19,7 @@ for(const en of [false,true])for(const scheme of ["light","dark"])for(const widt
  await expect.poll(()=>name.evaluate(n=>getComputedStyle(n).clipPath)).toBe("none");
  const style=await heading.evaluate(n=>({font:getComputedStyle(n).fontFamily,weight:getComputedStyle(n).fontWeight,size:parseFloat(getComputedStyle(n).fontSize),line:parseFloat(getComputedStyle(n).lineHeight),overflow:getComputedStyle(n).overflow}));
  expect(style.font.startsWith("system-ui")).toBe(true);expect(style.weight).toBe("780");expect(style.size).toBeGreaterThan(width===390?50:145);expect(style.line/style.size).toBeGreaterThanOrEqual(1.09);expect(style.overflow).toBe("visible");
- await expect(page.locator("body")).toHaveCSS("background-color",scheme==="light"?"rgb(251, 249, 245)":"rgb(18, 17, 16)");
+ await expect(page.locator("body")).toHaveCSS("background-color",scheme==="light"?"rgb(247, 244, 235)":"rgb(21, 30, 32)");
  expect(await page.locator("body").evaluate(n=>getComputedStyle(n).fontFamily)).toMatch(/Geist/i);
  await expect(page.locator("header dialog,header input[type=search],header [aria-keyshortcuts]")).toHaveCount(0);
  const toggle=page.locator(".mobile-menu-toggle"),nav=page.locator("#main-navigation");
