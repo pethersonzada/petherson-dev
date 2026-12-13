@@ -22,7 +22,7 @@
  .home-intro h1{margin:clamp(16px,2.5vw,40px) 0;line-height:1.1}
  .intro-bottom{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:start;gap:clamp(24px,5vw,72px)}
  .intro-contact{padding-top:20px;border-top:3px solid var(--ink)}
- .intro-contact .hero-stack-line{max-width:24ch;line-height:1.6}
+ .intro-contact .hero-stack-line{max-width:24ch;line-height:1.6;overflow-wrap:anywhere}
  .intro-contact .actions{margin:24px 0 12px}
  .living-index{background:var(--index-board);color:var(--index-board-ink);min-width:0}
  .living-index-top{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--index-board-line);font-size:.83rem;font-weight:600}
@@ -76,7 +76,7 @@
  .product-art[data-product=face-recognition] .screen-1{width:45%!important}
  .product-art[data-product=face-recognition] .screen-2{width:51%!important}
  .experience-case .product-opening{border-top:3px solid var(--ink);padding-top:12px}
- .experience-case .product-opening h1{font-size:clamp(2.6rem,5vw,4.4rem);letter-spacing:-.04em}
+ .experience-case .product-opening h1{font-size:clamp(2.25rem,4vw,3.5rem);letter-spacing:-.04em}
  .experience-case .product-art-hero{border-radius:0;aspect-ratio:1.9}
  .experience-case[data-product=bevans] .product-opening{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
  .experience-case[data-product=bevans] .product-art-hero{aspect-ratio:1.12}
@@ -90,7 +90,7 @@
  .story-images{padding:clamp(12px,2.5vw,32px)}
  .story-screen img{border-radius:2px;box-shadow:none;border:0}
  .experience-case .walkthrough-controls button[aria-pressed=true]{border-color:var(--ink)}
- .experience-case .advanced-details{border-top:1px solid var(--line);border-radius:0}
+ .experience-case .advanced-details{border-top:0;border-left:0;border-radius:0}
  .next-product{border-top:3px solid var(--ink)}
  .next-product-link strong{font-size:clamp(1.8rem,3vw,2.8rem)}
  .experience-about{padding-top:clamp(36px,5vw,72px)}
