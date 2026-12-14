@@ -1,0 +1,27 @@
+name: Hero - revisão visual
+on:
+  push:
+    branches: [indice-vivo-impeccable]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: node scripts/record-hero.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: hero-visual
+          path: hero-evidence/
+          if-no-files-found: error
