@@ -1,0 +1,41 @@
+name: Revisão editorial - evidências
+on:
+  push:
+    branches: [refinamento-editorial]
+    paths-ignore: ['docs/portfolio-home.png']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refinamento-editorial
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: node scripts/verify-editorial.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: editorial-evidence
+          path: editorial-evidence/
+      - name: Versionar captura real da home para o README
+        run: |
+          test "$(git branch --show-current)" = refinamento-editorial
+          mkdir -p docs
+          cp editorial-evidence/pt-1440.png docs/portfolio-home.png
+          git add docs/portfolio-home.png
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Registra captura atualizada da página inicial"
+            git push origin HEAD:refinamento-editorial
+          fi
