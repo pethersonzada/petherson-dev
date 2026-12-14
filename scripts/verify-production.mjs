@@ -16,7 +16,7 @@ try{
     assert.equal((await page.goto(origin+path,{waitUntil:"load"})).status(),200);await page.evaluate(()=>document.fonts.ready);
     const hero=page.locator(".studio-opening");await hero.evaluate(async el=>{await Promise.allSettled(el.getAnimations({subtree:true}).map(a=>a.finished));});
     assert.equal(await hero.locator("svg,canvas,img,input,figure").count(),0);
-    assert.equal(await page.locator(".studio-spread").count(),6);
+    assert.equal(await page.locator(".studio-spread").count(),3);
     assert.equal(await page.locator("#trajetoria li").count(),4);
     const centers=await hero.evaluate(el=>{const mid=document.documentElement.clientWidth/2;return Object.fromEntries(["h1",".studio-location",".studio-role",".studio-hero-details p"].map(s=>{const range=document.createRange();range.selectNodeContents(el.querySelector(s));const r=range.getBoundingClientRect();return [s,r.left+r.width/2-mid]}));});
     for(const n of Object.values(centers))assert.ok(Math.abs(n)<=2,JSON.stringify(centers));
@@ -29,6 +29,7 @@ try{
     await page.emulateMedia({reducedMotion:"reduce"});
     await page.goto(origin+path,{waitUntil:"load"});await page.locator(".studio-explore").click();await page.waitForFunction(()=>location.hash==="#projetos",null,{timeout:400});
     const prefix=lang==="en"?"/en":"";
+    assert.equal((await page.goto(origin+prefix+"/projetos/",{waitUntil:"load"})).status(),200);assert.equal(await page.locator(".studio-spread").count(),6);
     for(const slug of slugs){const response=await page.goto(origin+prefix+"/projetos/"+slug+"/",{waitUntil:"load"});assert.equal(response.status(),200);assert.equal(await page.locator(".experience-case").getAttribute("data-product"),slug);assert.ok(await page.locator(".product-opening h1").isVisible());assert.ok(await page.locator(".product-actions a[href*='github.com']").isVisible());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);results.push({lang,viewport,slug,status:response.status()});}
     assert.deepEqual(errors,[]);
     results.push({lang,viewport,centers,scroll,errors});await page.close();
