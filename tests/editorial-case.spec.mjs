@@ -6,7 +6,7 @@ for(const en of [false,true])test("Engineering case layout and content "+(en?"EN
   await expect(page.locator(".case-diagram svg")).toBeHidden();
   await expect(page.locator(".product-opening .product-description")).not.toBeEmpty();await expect(page.locator(".product-opening .product-actions a[href*=github]")).toBeVisible();
   await expect(page.locator("#contribuicao h2")).not.toBeEmpty();
-  await expect(page.locator("#detalhes .casebody").first().locator(":scope > section")).toHaveCount(2);
+  await expect(page.locator("#detalhes .casebody").first().locator(":scope > section")).toHaveCount(3);
   await expect(page.locator(".decision-card")).toHaveCount(0);
   await expect(page.locator("#estado-atual h2")).toBeVisible();
   await expect(page.locator(".product-jump-nav a")).toHaveCount(4);
@@ -48,12 +48,12 @@ for(const en of [false,true])test("Product selector, gallery and next case "+(en
  await page.keyboard.press("ArrowRight");await expect(dialog.getByRole("status")).toContainText(en?"2 of 3":"2 de 3");
  await page.keyboard.press("Escape");await expect(trigger).toBeFocused();
  await page.locator("#detalhes > summary").click();await page.locator("#codigo").scrollIntoViewIfNeeded();
- await expect.poll(()=>page.locator(".motion-reading-progress").evaluate(n=>new DOMMatrixReadOnly(getComputedStyle(n).transform).a)).toBeGreaterThan(0);
+ await expect(page.locator("#codigo h2")).toBeInViewport();await expect(page.locator("#codigo .case-source-list a").first()).toBeVisible();
  await expect(page.locator(".next-product-link")).toHaveAttribute("href",prefix+"/projetos/bevans/");
 });
 test("Static catalog and case retain essential content without JavaScript",async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:393,height:700}});
- try{const page=await context.newPage();await page.goto("/projetos");await expect(page.locator(".showcase-card")).toHaveCount(6);await page.locator(".secondary-discovery").last().locator("summary").click();await expect(page.locator(".catalog-card")).toHaveCount(7);await page.locator(".showcase-card a").first().click();await expect(page.locator(".case-product-preview img").first()).toBeVisible();await expect(page.locator(".product-actions a[href*=github]")).toBeVisible();await page.locator("#detalhes > summary").click();await expect(page.locator("#codigo a").first()).toBeVisible();await expect(page.locator("#detalhes .case-diagram svg")).toBeVisible();await expect(page.locator("#telas noscript a").first()).toBeVisible();await expect(page.locator("#telas noscript a")).toHaveCount(12);}finally{await context.close();}
+ try{const page=await context.newPage();await page.goto("/projetos");await expect(page.locator(".studio-spread")).toHaveCount(6);await page.locator(".secondary-discovery").last().locator("summary").click();await expect(page.locator(".catalog-card")).toHaveCount(7);await page.locator(".studio-spread h3 a").first().click();await expect(page.locator(".case-product-preview img").first()).toBeVisible();await expect(page.locator(".product-actions a[href*=github]")).toBeVisible();await page.locator("#detalhes > summary").click();await expect(page.locator("#codigo a").first()).toBeVisible();await expect(page.locator("#detalhes .case-diagram svg")).toBeVisible();await expect(page.locator("#telas noscript a").first()).toBeVisible();await expect(page.locator("#telas noscript a")).toHaveCount(12);}finally{await context.close();}
 });
 
 for(const en of [false,true])test("Current BeVans CI evidence and physical acceptance boundary "+(en?"EN":"PT"),async({page})=>{
