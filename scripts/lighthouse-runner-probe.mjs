@@ -8,6 +8,7 @@ import { performance } from "node:perf_hooks";
 import { Worker } from "node:worker_threads";
 import { chromium } from "@playwright/test";
 import { evaluateReadiness, evaluateSample } from "./lighthouse-runner-policy.mjs";
+import {ioPolicy,waitForIOQuiet} from "./lighthouse-io-readiness.mjs";
 
 const output = process.argv[2] || ".runner-diagnostics";
 const mode = process.argv[3] || "diagnostic";
@@ -56,6 +57,17 @@ async function probe(label) {
     row.chromeVersion=browser.version();
     await page.goto("about:blank");
     row.launchMs=Math.round(performance.now()-start);
+    if(label==="startup"){
+      // Exercise the cold Chrome font/layout/raster subsystem, not the site.
+      // A fresh profile is destroyed afterwards; no HTTP request is made.
+      const neutral="<!doctype html><meta charset=utf-8><style>body{font:18px system-ui,sans-serif;margin:24px}main{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}section{padding:20px;border:1px solid #777}h1{font:700 32px system-ui}p{line-height:1.6}</style><h1>Browser readiness</h1><main>"+Array.from({length:12},(_,i)=>"<section><h2>Sample "+i+"</h2><p>Independent rendering probe 0123456789</p></section>").join("")+"</main>";
+      const renderStart=performance.now();
+      await page.goto("data:text/html;charset=utf-8,"+encodeURIComponent(neutral));
+      await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+      await page.screenshot({type:"png"});
+      row.neutralRenderMs=Math.round(performance.now()-renderStart);
+      await page.goto("about:blank");
+    }
     const t=performance.now();
     row.benchmarkIndex=await page.evaluate(pageFunctions.computeBenchmarkIndex);
     row.benchmarkMs=Math.round(performance.now()-t);
@@ -98,6 +110,11 @@ try {
     console.log("CONTROLLED_CONTENTION "+JSON.stringify(report.controlledContention));
     console.log("RECOVERY "+JSON.stringify(report.recovery));
     if(!report.readiness.passed||report.controlledContention.passed||!report.recovery.passed)throw new Error("Diagnostic experiment did not demonstrate readiness discrimination");
+  }else if(report.readiness.passed){
+    report.ioReadiness={policy:ioPolicy,samples:[],passed:false};save();
+    await waitForIOQuiet(sample=>{report.ioReadiness.samples.push(sample);save();});
+    report.ioReadiness.passed=true;save();
+    console.log("IO_READINESS "+JSON.stringify(report.ioReadiness));
   }else if(!report.readiness.passed){
     console.error("Runner not ready; official collection must not start. "+report.readiness.errors.join("; "));
     process.exitCode=1;
