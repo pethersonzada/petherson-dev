@@ -1,0 +1,79 @@
+name: Confirmar SHA da prévia pública
+on:
+  push:
+    branches: [indice-vivo-impeccable]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Confirmar SHA efetivamente servido
+        env:
+          PREVIEW_URL: https://petherson-fold-overdrive-preview.onrender.com
+        run: |
+          mkdir -p public-evidence
+          for attempt in $(seq 1 48); do
+            if curl -fsS --max-time 15 -H 'Cache-Control: no-cache' "$PREVIEW_URL/version.json?sha=$GITHUB_SHA" -o public-evidence/version.json && node -e 'const v=require("./public-evidence/version.json");if(v.commit!==process.env.GITHUB_SHA)process.exit(1);console.log("SHA público:",v.commit)'; then break; fi
+            if [ "$attempt" = 48 ]; then exit 1; fi
+            sleep 8
+          done
+          node --input-type=module <<'JS'
+          import { chromium } from '@playwright/test';
+          import { writeFile } from 'node:fs/promises';
+          const browser=await chromium.launch();
+          const results=[];
+          try{
+            for(const width of [1440,1024,768,390,320])for(const lang of ['pt','en']){
+              const page=await browser.newPage({viewport:{width,height:width<=768?844:900},reducedMotion:'no-preference'});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              const response=await page.goto(process.env.PREVIEW_URL+(lang==='en'?'/en/':'/'),{waitUntil:'networkidle'});
+              const hero=page.locator('.studio-opening');
+              await page.evaluate(()=>document.fonts.ready);
+              await hero.evaluate(async el=>{await Promise.allSettled(el.getAnimations({subtree:true}).map(a=>a.finished));});
+              await page.waitForTimeout(100);
+              const metrics=await hero.evaluate(el=>{
+                const mid=document.documentElement.clientWidth/2,delta=r=>Math.round((r.left+r.width/2-mid)*100)/100;
+                const centers={};
+                for(const selector of ['h1','.studio-role','.studio-location','.studio-hero-details p','.studio-opening-actions','.studio-hero-social']){
+                  const node=el.querySelector(selector),r=node.getBoundingClientRect();
+                  const item={box:delta(r)};
+                  if(!node.matches('.studio-opening-actions,.studio-hero-social')){
+                    const range=document.createRange();range.selectNodeContents(node);
+                    item.text=delta(range.getBoundingClientRect());
+                  }else{
+                    const children=[...node.children].map(c=>c.getBoundingClientRect());
+                    item.content=delta({left:Math.min(...children.map(r=>r.left)),width:Math.max(...children.map(r=>r.right))-Math.min(...children.map(r=>r.left))});
+                  }
+                  centers[selector]=item;
+                }
+                const group=el.querySelector('.studio-hero-content').getBoundingClientRect(),header=document.querySelector('body>header').getBoundingClientRect(),vertical=Math.round((group.top+group.height/2-(header.bottom+innerHeight)/2)*100)/100;
+                const computed={};
+                for(const selector of ['.studio-location','.studio-role']){
+                  const node=el.querySelector(selector),style=getComputedStyle(node);
+                  computed[selector]=Object.fromEntries(['display','width','max-width','margin-inline-start','margin-inline-end','padding-inline-start','padding-inline-end','text-align','align-self','text-indent','transform'].map(p=>[p,style.getPropertyValue(p)]));
+                }
+                return {computed,text:el.innerText,graphics:el.querySelectorAll('svg,canvas,img,input,figure,.fold-mark,.studio-surface').length,weight:getComputedStyle(el.querySelector('h1')).fontWeight,center:delta(el.getBoundingClientRect()),centers,vertical,overflow:document.documentElement.scrollWidth>innerWidth};
+              });
+              await page.screenshot({path:'public-evidence/'+lang+'-'+width+'.png'});
+              results.push({width,lang,status:response?.status(),...metrics,errors});
+              await page.close();
+            }
+          }finally{await browser.close();await writeFile('public-evidence/metrics.json',JSON.stringify(results,null,2));}
+          if(results.some(r=>r.status!==200||r.graphics!==0||r.weight!=='780'||Math.abs(r.center)>2||Math.abs(r.vertical)>2||Object.values(r.centers).some(v=>Object.values(v).some(n=>Math.abs(n)>2))||Object.values(r.computed).some(s=>s['text-align']!=='center'||s['max-width']!=='none'||s['text-indent']!=='0px'||s.display!=='block')||r.overflow||r.errors.length))throw Error(JSON.stringify(results));
+          JS
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: public-hero-verification
+          path: public-evidence/
+          if-no-files-found: warn
