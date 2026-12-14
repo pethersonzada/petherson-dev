@@ -1,0 +1,61 @@
+/* Fold choreography: progressive enhancement, native scroll, no scroll capture. */
+@media screen{
+ .fold-work .fold-scroll-frame{grid-column:2;grid-row:1;min-width:0}
+ .fold-work:is([data-product=devproof],[data-product=marketplace-de-servicos],[data-product=face-recognition]) .fold-scroll-frame{grid-column:1}
+ .fold-work .fold-work-image{grid-column:auto;grid-row:auto}
+ .fold-work .fold-image-plane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.68fr);align-items:center;gap:clamp(8px,2vw,30px);perspective:1100px;transform-style:preserve-3d}
+ .fold-work .fold-leaf{min-width:0;transform-origin:50% 50%;position:relative}
+ .fold-work .fold-leaf img{width:100%;height:auto;max-height:420px;object-fit:contain}
+ .fold-work[data-product=bevans] .fold-image-plane{grid-template-columns:repeat(3,minmax(0,1fr));max-width:630px}
+ .fold-work[data-product=bevans] .fold-leaf img{width:100%;max-height:420px;margin:0;border:4px solid #22282a;border-radius:16px}
+ .fold-work[data-product=bevans] .fold-leaf-1{margin-top:-24px}
+ .fold-work[data-product=bevans] .fold-leaf-2{margin-top:36px}
+ .fold-work[data-product=devproof] .fold-image-plane{grid-template-columns:1fr;grid-template-rows:1fr}
+ .fold-work[data-product=devproof] .fold-leaf{grid-area:1/1;width:78%}
+ .fold-work[data-product=devproof] .fold-leaf-1{justify-self:end;align-self:end;margin-top:22%;z-index:1}
+ .fold-work[data-product=rm-control] .fold-image-plane{grid-template-columns:1.4fr 1fr}
+ .fold-work[data-product=marketplace-de-servicos] .fold-image-plane{grid-template-columns:1.25fr .75fr}
+ .fold-work[data-product=helpdesk-ti] .fold-image-plane{grid-template-columns:1fr 1fr}
+ .fold-work[data-product=face-recognition] .fold-image-plane{grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,48px)}
+ .fold-work[data-product=face-recognition] .fold-leaf-1{align-self:end;margin-top:20%}
+ @media(prefers-reduced-motion:no-preference){
+ html[data-fold-motion] .fold-work-image{animation:none;clip-path:polygon(0 0,100% 0,100% calc(87% - var(--fold-in,0)*12%),calc(92% - var(--fold-in,0)*15%) 100%,0 100%)}
+ html[data-fold-motion] .fold-work .fold-leaf{will-change:transform;backface-visibility:hidden}
+ html[data-fold-motion] .fold-work[data-product=bevans] .fold-leaf-0{transform:translateX(calc(var(--fold-in,0)*75%)) rotateY(calc(var(--fold-in,0)*-58deg)) rotateZ(calc(var(--fold-in,0)*-11deg))}
+ html[data-fold-motion] .fold-work[data-product=bevans] .fold-leaf-1{transform:translateY(calc(var(--fold-in,0)*18%)) rotateX(calc(var(--fold-in,0)*22deg));z-index:2}
+ html[data-fold-motion] .fold-work[data-product=bevans] .fold-leaf-2{transform:translateX(calc(var(--fold-in,0)*-75%)) rotateY(calc(var(--fold-in,0)*58deg)) rotateZ(calc(var(--fold-in,0)*11deg))}
+ html[data-fold-motion] .fold-work[data-product=devproof] .fold-leaf-0{transform:translateY(calc(var(--fold-in,0)*12%)) rotateX(calc(var(--fold-in,0)*18deg))}
+ html[data-fold-motion] .fold-work[data-product=devproof] .fold-leaf-1{transform-origin:top left;transform:translate(-12%,calc(var(--fold-in,0)*-22%)) rotateY(calc(var(--fold-in,0)*-72deg)) rotateZ(calc(var(--fold-in,0)*-8deg))}
+ html[data-fold-motion] .fold-work[data-product=rm-control] .fold-leaf-0{transform-origin:right center;transform:rotateY(calc(var(--fold-in,0)*-48deg))}
+ html[data-fold-motion] .fold-work[data-product=rm-control] .fold-leaf-1{transform-origin:left center;transform:rotateY(calc(var(--fold-in,0)*64deg))}
+ html[data-fold-motion] .fold-work[data-product=marketplace-de-servicos] .fold-leaf-0{transform:translateX(calc(var(--fold-in,0)*-12%)) rotateZ(calc(var(--fold-in,0)*-5deg))}
+ html[data-fold-motion] .fold-work[data-product=marketplace-de-servicos] .fold-leaf-1{transform:translate(calc(var(--fold-in,0)*-55%),calc(var(--fold-in,0)*36%)) rotateX(calc(var(--fold-in,0)*48deg))}
+ html[data-fold-motion] .fold-work[data-product=helpdesk-ti] .fold-leaf-0{transform:translateY(calc(var(--fold-in,0)*-25%));clip-path:inset(0 0 calc(var(--fold-in,0)*35%) 0)}
+ html[data-fold-motion] .fold-work[data-product=helpdesk-ti] .fold-leaf-1{transform:translateY(calc(var(--fold-in,0)*25%));clip-path:inset(calc(var(--fold-in,0)*35%) 0 0 0)}
+ html[data-fold-motion] .fold-work[data-product=face-recognition] .fold-leaf-0{transform:translateX(calc(var(--fold-in,0)*40%)) rotateY(calc(var(--fold-in,0)*-35deg))}
+ html[data-fold-motion] .fold-work[data-product=face-recognition] .fold-leaf-1{transform:translateX(calc(var(--fold-in,0)*-40%)) rotateY(calc(var(--fold-in,0)*35deg))}
+ html[data-fold-motion] .fold-mark svg{transform-origin:50% 65%;transform:perspective(1000px) rotateX(calc(var(--fold-p,0)*18deg)) rotateZ(calc(var(--fold-p,0)*-8deg))}
+ html[data-fold-motion] .story-panel .story-images{perspective:900px}
+ html[data-fold-motion] .story-panel .story-screen{transform-origin:top center;transform:rotateX(calc(var(--fold-in,0)*22deg)) translateY(calc(var(--fold-in,0)*20px))}
+ html[data-fold-motion] .story-panel:nth-child(even) .story-screen{transform-origin:bottom center;transform:rotateX(calc(var(--fold-in,0)*-22deg)) translateY(calc(var(--fold-in,0)*-20px))}
+ html[data-fold-motion] .fold-work:focus-within .fold-leaf,html[data-fold-motion] .fold-work:focus-within .fold-work-image{transform:none;clip-path:none}
+ @media(min-width:901px) and (pointer:fine){
+ html[data-fold-motion=wide] .fold-work:is([data-product=bevans],[data-product=devproof],[data-product=rm-control]){min-height:calc(100vh + 210px);align-items:start}
+ html[data-fold-motion=wide] .fold-work:is([data-product=bevans],[data-product=devproof],[data-product=rm-control]) .fold-scroll-frame{position:sticky;top:clamp(24px,12vh,110px)}
+ html[data-fold-motion=wide] .fold-work:is([data-product=bevans],[data-product=devproof]) .fold-work-copy{position:sticky;top:clamp(60px,35vh,300px);padding-top:20px}
+ html[data-fold-motion=wide] .fold-work[data-product=rm-control]{display:grid;grid-template-columns:1fr;grid-template-rows:1fr auto}
+ html[data-fold-motion=wide] .fold-work[data-product=rm-control] .fold-scroll-frame{grid-column:1;grid-row:1}
+ html[data-fold-motion=wide] .fold-work[data-product=rm-control] .fold-work-copy{grid-column:1;grid-row:2}
+ }
+ @view-transition{navigation:auto}
+ ::view-transition-group(*){animation-duration:650ms;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+ }
+ @media(max-width:640px){
+ .fold-work .fold-scroll-frame{width:100%}
+ .fold-work .fold-leaf img{max-height:240px}
+ .fold-work[data-product=bevans] .fold-leaf img{border-width:3px;border-radius:10px}
+ .fold-work[data-product=devproof] .fold-leaf{width:85%}
+ .fold-work[data-product=rm-control] .fold-work-image{aspect-ratio:auto}
+ }
+ @media(prefers-reduced-motion:reduce){.fold-work .fold-leaf,.fold-mark svg,.story-panel .story-screen{transform:none!important;clip-path:none!important}.fold-work-image{animation:none!important}}
+}
