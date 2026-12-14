@@ -26,5 +26,13 @@ export default function CaseLinks({project,en=false}){
 }
 export function FullTechnologyStack({slug,en=false}){
  const data=caseTechnologies[slug];if(!data)return null;
- return <ul className="case-technology-inventory">{Object.keys(technologyGroups).filter(group=>data[group].length).map(group=><li key={group}><strong>{technologyGroups[group][en?1:0]}: </strong>{data[group].join(" · ")}</li>)}</ul>;
+ const primary={
+  bevans:["React Native","Java","Spring Boot","PostgreSQL","Next.js"],
+  devproof:["Next.js","TypeScript","GitHub REST API"],
+  "rm-control":["React","TypeScript","Python","FastAPI","PostgreSQL"],
+  "marketplace-de-servicos":["Next.js","TypeScript","Prisma","PostgreSQL"],
+  "helpdesk-ti":["Python","FastAPI","SQLite","Docker Compose"],
+  "face-recognition":["Python","OpenCV","SQLite","Next.js","FastAPI","PostgreSQL"]
+ }[slug]??data.summary;
+ return <ul className="case-technology-inventory"><li><strong>{en?"Main stack":"Stack principal"}: </strong>{primary.join(" · ")}</li><li><strong>{en?"Complementary technologies":"Tecnologias complementares"}</strong><ul>{Object.keys(technologyGroups).map(group=>({group,items:data[group].filter(t=>!primary.includes(t))})).filter(x=>x.items.length).map(({group,items})=><li key={group}><strong>{technologyGroups[group][en?1:0]}: </strong>{items.join(" · ")}</li>)}</ul></li></ul>;
 }
