@@ -47,7 +47,7 @@ for(const en of [false,true])test("Product selector, gallery and next case "+(en
  const dialog=page.locator(".gallery-dialog");await expect(dialog).toBeVisible();
  await page.keyboard.press("ArrowRight");await expect(dialog.getByRole("status")).toContainText(en?"2 of 3":"2 de 3");
  await page.keyboard.press("Escape");await expect(trigger).toBeFocused();
- await page.locator("#detalhes > summary").click();await page.locator("#codigo").scrollIntoViewIfNeeded();
+ await page.locator("#detalhes > summary").click();await page.locator("#codigo h2").scrollIntoViewIfNeeded();
  await expect(page.locator("#codigo h2")).toBeInViewport();await expect(page.locator("#codigo .case-source-list a").first()).toBeVisible();
  await expect(page.locator(".next-product-link")).toHaveAttribute("href",prefix+"/projetos/bevans/");
 });
