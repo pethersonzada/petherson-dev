@@ -38,3 +38,20 @@ for(const width of [390,1440])for(const theme of ["light","dark"])test("Approved
  for(const v of [metrics.date,metrics.entry]){expect(v).toBeGreaterThanOrEqual(14);expect(v).toBeLessThanOrEqual(16);}
  expect(metrics.contact).toBeGreaterThanOrEqual(32);expect(metrics.contact).toBeLessThanOrEqual(36);expect(metrics.email).toBeGreaterThanOrEqual(mobile?17:22);expect(metrics.email).toBeLessThanOrEqual(mobile?22:26);expect(metrics.padding).toBe(mobile?24:32);
 });
+
+for(const en of [false,true])test("Catalog prioritizes the opening montage and loads distant screenshots when approached "+(en?"EN":"PT"),async({page,browser,baseURL})=>{
+ const path=(en?"/en":"")+"/projetos";
+ await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:"reduce"});
+ const requests=[];page.on("request",r=>{if(r.url().includes("/cases/"))requests.push(r.url());});
+ await page.goto(path);await page.evaluate(()=>document.fonts.ready);
+ const opening=page.locator(".spread-phones .spread-art img"),last=page.locator(".spread-parallel .spread-screen-0 img");
+ await expect(opening).toHaveCount(3);
+ for(const img of await opening.all()){await expect(img).toHaveAttribute("loading","eager");await expect.poll(()=>img.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);}
+ await expect(last).toHaveClass("case-deferred-placeholder");
+ expect(requests.some(url=>url.includes("face-recognition-desktop"))).toBe(false);
+ const before=await last.boundingBox();await last.scrollIntoViewIfNeeded();await expect(last).toHaveAttribute("srcset",/\/cases\/optimized\//);await expect.poll(()=>last.evaluate(n=>n.complete&&n.naturalWidth>0&&!n.classList.contains("case-deferred-placeholder"))).toBe(true);
+ const after=await last.boundingBox();expect(Math.abs(before.width-after.width)).toBeLessThanOrEqual(1);expect(Math.abs(before.height-after.height)).toBeLessThanOrEqual(1);
+ expect(requests.some(url=>url.includes("face-recognition-desktop"))).toBe(true);
+ const context=await browser.newContext({baseURL,javaScriptEnabled:false,viewport:{width:390,height:844}});
+ try{const staticPage=await context.newPage();await staticPage.goto(path);const images=staticPage.locator(".studio-catalog .spread-parallel img:visible");await expect(images).toHaveCount(2);for(const img of await images.all()){await img.scrollIntoViewIfNeeded();await expect(img).toHaveAttribute("srcset",/\/cases\/optimized\//);await expect.poll(()=>img.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);}}finally{await context.close();}
+});

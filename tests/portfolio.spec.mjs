@@ -31,7 +31,7 @@ for (const route of routes) {
     for (const img of await page.locator("main img:visible").all()) {
       await img.scrollIntoViewIfNeeded();
       await expect
-        .poll(() => img.evaluate((i) => i.complete && i.naturalWidth > 0))
+        .poll(() => img.evaluate((i) => i.complete && i.naturalWidth > 0 && !i.classList.contains("case-deferred-placeholder")))
         .toBe(true);
     }
     const result = await new AxeBuilder({ page })

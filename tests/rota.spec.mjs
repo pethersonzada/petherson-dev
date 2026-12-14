@@ -20,6 +20,7 @@ test("Motion is disabled under reduced motion and product screens remain availab
 test("Six cases share the warm identity and retain their own screenshots",async({page})=>{
  const cards=page.locator(".studio-spread");
  for(const scheme of ["light","dark"]){await page.emulateMedia({colorScheme:scheme});await page.goto("/projetos");await expect(cards).toHaveCount(6);await expect(page.locator("html")).toHaveAttribute("data-theme",scheme);await expect(page.locator("body")).toHaveCSS("background-color",scheme==="dark"?"rgb(20, 20, 25)":"rgb(244, 245, 247)");}
+ for(const img of await cards.locator(".spread-screen-0 img").all()){await img.scrollIntoViewIfNeeded();await expect(img).toHaveAttribute("srcset",/\/cases\/optimized\//);}
  const coverURLs=await cards.locator(".spread-screen-0 img").evaluateAll(images=>images.map(image=>image.src));expect(new Set(coverURLs).size).toBe(6);
 });
 

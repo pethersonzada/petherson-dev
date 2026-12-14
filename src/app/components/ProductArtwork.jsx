@@ -1,8 +1,10 @@
 import StaticImage from "./StaticImage";
+import DeferredGalleryImage from "./DeferredGalleryImage";
 import {caseImage} from "../data/caseImages";
 import {productExperience} from "../data/productExperience";
-export function ProductScreen({project,name,eager=false,priority=eager,secondaryPriority="low",sizes="(max-width: 760px) 90vw, 850px"}){
+export function ProductScreen({project,name,eager=false,priority=eager,secondaryPriority="low",defer=false,sizes="(max-width: 760px) 90vw, 850px"}){
  const caption=project.images.find(([file])=>file===name)?.[1]??project.name;
+ if(defer)return <DeferredGalleryImage {...caseImage(name,project.slug==="bevans")} alt={caption} sizes={sizes} rootMargin="400px 0px" fetchPriority="low" decoding="async"/>;
  return <StaticImage preloadImage={priority} naturalRatio {...caseImage(name,project.slug==="bevans")} alt={caption} sizes={sizes} loading={eager?"eager":"lazy"} fetchPriority={priority?"high":secondaryPriority} decoding={priority?"sync":"async"}/>;
 }
 export default function ProductArtwork({project,en=false,eager=false,shared=false,hero=false}){
