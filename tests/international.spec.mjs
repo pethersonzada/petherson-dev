@@ -55,6 +55,8 @@ for(const prefix of ["","/en"]) {
   // Audit in a fresh document after the functional navigation. Firefox has
   // crashed when changing documents immediately after Axe instrumentation.
   await page.goto(prefix||"/");
+  await page.evaluate(()=>document.fonts.ready);
+  await page.locator(".studio-opening").evaluate(async el=>{await Promise.allSettled(el.getAnimations({subtree:true}).map(a=>a.finished));});
   const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
   expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
  });

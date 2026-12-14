@@ -15,14 +15,15 @@ for(const en of [false,true])for(const width of [390,1440])test("Anchor navigati
 });
 for(const en of [false,true])test("Phone image dimensions are reserved before loading "+(en?"EN":"PT"),async({page})=>{
  await page.setViewportSize({width:412,height:823});await page.emulateMedia({reducedMotion:"reduce"});
- let release;const gate=new Promise(resolve=>{release=resolve;});
- await page.route("**/cases/optimized/bevans-*.webp",async route=>{await gate;await route.continue();});
+ let release,blocked=0;const gate=new Promise(resolve=>{release=resolve;});
+ await page.route("**/cases/optimized/bevans-*.webp",async route=>{blocked++;await gate;await route.continue();});
  try{
-  await page.goto((en?"/en":"")+"/projetos",{waitUntil:"domcontentloaded"});await page.evaluate(()=>document.fonts.ready);
+  await page.goto((en?"/en":"")+"/projetos",{waitUntil:"domcontentloaded"});await expect.poll(()=>blocked).toBeGreaterThan(0);
+  // WebKit can defer FontFaceSet.ready until blocked image requests finish. The test measures explicit image boxes, independent of font metrics.
   const images=page.locator(".spread-phones .spread-screen img");await expect(images).toHaveCount(3);
   const dimensions=()=>images.evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return [r.width,r.height];}));
   const before=await dimensions();expect(before.every(([w,h])=>w>0&&h>w*1.8)).toBe(true);
-  release();
+  release();await page.evaluate(()=>document.fonts.ready);
   for(const image of await images.all()){await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);}
   const after=await dimensions();
   for(let i=0;i<before.length;i++)for(let j=0;j<2;j++)expect(Math.abs(before[i][j]-after[i][j])).toBeLessThanOrEqual(1);
