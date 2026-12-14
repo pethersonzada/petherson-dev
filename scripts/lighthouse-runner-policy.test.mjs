@@ -1,3 +1,4 @@
+import "./lighthouse-io-readiness.test.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {cpuBusyPercent,evaluateReadiness,evaluateSample} from "./lighthouse-runner-policy.mjs";
