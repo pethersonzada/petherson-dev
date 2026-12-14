@@ -18,10 +18,6 @@
  .fold-stack{color:var(--dim);line-height:1.6}
  .fold-introduction .actions{justify-content:flex-start;margin:26px 0 18px;flex-wrap:wrap}
  .fold-social{display:flex;gap:20px;flex-wrap:wrap}.fold-social a{color:var(--ink);display:inline-flex;min-height:44px;align-items:center}
- .fold-mark{margin:0;min-width:0;background:light-dark(#e5e3f5,#211d38);padding:clamp(12px,3vw,40px);clip-path:polygon(0 0,100% 0,100% 87%,87% 100%,0 100%)}
- .fold-mark svg{width:100%;height:auto;display:block;max-height:490px}
- .fold-mark figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--ink);font-size:.85rem;margin-top:8px;padding-bottom:12px}
- .fold-mark label{display:flex;gap:10px;align-items:center;font-size:.9rem}.fold-mark input{width:clamp(80px,12vw,170px);accent-color:var(--amber);min-height:44px}
  .fold-works{padding:64px 0 0}
  .fold-section-title{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:36px}
  .fold-section-title h2{font-size:clamp(1.7rem,3vw,2.6rem);margin:0}.fold-section-title a{color:var(--ink);min-height:44px;display:flex;align-items:center}
@@ -95,7 +91,6 @@
  }
  @media(max-width:640px){
  .fold-opening{grid-template-columns:1fr;gap:20px;padding:18px 0 12px}.fold-location{margin-bottom:20px}.fold-opening h1{font-size:clamp(3rem,12.5vw,5.1rem)}
- .fold-mark svg{max-height:330px}.fold-mark figcaption{font-size:.8rem}.fold-works{padding:48px 0 0}
  .fold-work,.fold-work[data-product]{display:flex;flex-direction:column;align-items:stretch;gap:14px}
  .fold-work-copy,.fold-work[data-product=rm-control] .fold-work-copy{display:block;padding:0}.fold-work-copy h2{margin:8px 0}
  .fold-work-image{min-height:220px}.fold-work[data-product=rm-control] .fold-work-image{aspect-ratio:1.5}
