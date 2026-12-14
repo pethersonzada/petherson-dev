@@ -4,12 +4,12 @@ import {ProductScreen} from "./ProductArtwork";
 export default function WorkEdition({projects,en=false}){
  const prefix=en?"/en":"";
  return <div className="fold-edition">{projects.map((p,i)=>{
- const info=productExperience(p.slug,en),url=assetPath(prefix+"/projetos/"+p.slug+"/");
+ const info=productExperience(p.slug,en),url=assetPath(prefix+"/projetos/"+p.slug+"/"),screens=info.cover;
  return <article className="fold-work" data-product={p.slug} key={p.slug}>
- <a className="fold-work-image" href={url} aria-label={(en?"Explore ":"Explorar ")+p.name}>
- <div className="fold-image-plane"><ProductScreen project={p} name={info.cover[0]} eager={i===0} sizes="(max-width: 760px) 88vw, 960px"/>{p.slug==="bevans"&&<ProductScreen project={p} name={info.cover[1]} priority={false} sizes="(max-width: 760px) 35vw, 300px"/>}</div>
+ <div className="fold-scroll-frame"><a className="fold-work-image" href={url} aria-label={(en?"Explore ":"Explorar ")+p.name} style={{viewTransitionName:"product-"+p.slug}}>
+ <div className="fold-image-plane">{screens.map((name,j)=><div className={"fold-leaf fold-leaf-"+j} key={name}><ProductScreen project={p} name={name} eager={i===0&&j===0} priority={i===0&&j===0} sizes={p.slug==="bevans"?"(max-width: 760px) 30vw, 300px":"(max-width: 760px) 88vw, 850px"}/></div>)}</div>
  <span className="fold-image-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span>
- </a>
+ </a></div>
  <div className="fold-work-copy"><p>{info.kind}</p><h2><a href={url}>{p.name} <span aria-hidden="true">↗</span></a></h2><p>{info.summary}</p></div>
  </article>})}</div>;
 }

@@ -1,5 +1,6 @@
 import { Geist } from "next/font/google";
 import Medicao from "./components/Medicao";
+import FoldMotion from "./components/FoldMotion";
 
 import { cases } from "./data/cases";
 import { Header, Contact, Footer } from "./components/LanguageChrome";
@@ -17,6 +18,7 @@ import "./road-layout.css";
 import "./motion.css";
 import "./experience.css";
 import "./fold.css";
+import "./fold-motion.css";
 
 import { origin } from "./data/site";
 const geist = Geist({subsets:["latin"],variable:"--font-geist",display:"swap",preload:true});
@@ -41,6 +43,7 @@ export default function Layout({ children }) {
         </main>
         <Footer/>
         
+        <FoldMotion/>
         <Medicao slugs={cases.map(p => p.slug)} />
       </body>
     </html>
