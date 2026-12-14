@@ -1,0 +1,27 @@
+name: Proporções de Sobre e Contato
+on:
+  push:
+    branches: [ajustes-proporcao-sobre-contato]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: node scripts/verify-section-spacing.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: section-spacing-evidence
+          path: section-spacing-evidence/
+          if-no-files-found: warn
