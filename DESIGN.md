@@ -1,17 +1,6 @@
-# Índice vivo
-
-Modo: Experience. Proposta autoral para apresentar os produtos reais de Miguel Petherson, em vez de usar uma composição genérica de cards. Público: recrutadores, gestores técnicos e desenvolvedores. O visitante precisa identificar o profissional, explorar o trabalho e encontrar código, demonstrações, currículo e contato.
-
-## Direção
-- Um índice funcional de projetos ocupa a abertura: escolher um projeto troca a prancha de capturas e o destino do link. O índice é a assinatura visual, não um menu de comandos.
-- Tinta verde-petróleo, papel mineral e coral queimado; superfícies claras e escuras com contraste. Cores originais dos produtos preservadas.
-- Nome: família, peso e escala anteriores. Geist Sans para o restante.
-- Catálogo em pranchas horizontais alternadas, sem caixas arredondadas repetidas. Capturas alinhadas e legíveis; a imagem real é a prova.
-- Nos casos, manter narrativas específicas, controles e documentação técnica expansível; composição de pranchas limpa e ritmo marcado por linhas.
-- Movimento focal: substituição da prancha do índice por máscara; demais transições e navegação permanecem. Sem bloquear leitura, teclado ou movimento reduzido.
-
-## Limites
-Preservar fatos, conteúdo conciso, PT/EN, contatos, links, seis casos, exportação estática, currículo e impressão. Não publicar na main sem autorização.
-
-## Método
-Impeccable 4.13.8: leitura direta de SKILL.md, new-work, new-work-world, shape, init, critique-rubric, craft-floor e referências de refinamento. Launcher, concept-seed, instrumentos, hooks e captura oficial indisponíveis neste ambiente. A direção foi derivada do briefing sem a rodada automatizada de conceitos; a validação visual ainda depende do resultado renderizado.
+# Cartografia de Sistemas
+Modo Experience. Direção aprovada pelo proprietário: território digital autoral, com Cinema de Interfaces nos seis estudos de caso.
+A linha contínua e os pontos de parada são a assinatura: a escolha muda a captura real e o destino, e o traço acompanha a seleção. A composição não depende de movimento; a preferência reduzida mantém o estado estático. Papel mineral, tinta azul e sinal terracota. Preservar a família original do nome, Geist e todo conteúdo verificável.
+Catálogo: escalas e intervalos variáveis por produto. BeVans vertical, DevProof sobreposição de documentos, RM Control panorâmico, Marketplace deslocamento de planos, HelpDesk comparação de estados, Face Recognition separação de ambientes.
+Cinema: BeVans percurso guiado, DevProof transformação de evidência em currículo, RM Control painel panorâmico, Marketplace sequência de contratação, HelpDesk fila e resolução, Face Recognition separação visual local/web. Capturas reais; nenhuma sessão ativa ou resultado inventado.
+Método manual Impeccable 4.13.8 autorizado: new-work/new-work-world para substituir o mundo, critique baseada no código, layout para ritmo, bolder para escala e contraste, delight/overdrive para percurso, animate para continuidade, distill para reduzir chrome, polish e craft-floor para foco, temas e responsividade. Revisão renderizada ainda necessária. Sem execução do launcher ou detector.
