@@ -17,7 +17,7 @@ export async function heroContract(page,{fullFold=false}={}){
   const mid=document.documentElement.clientWidth/2;
   const delta=r=>r.left+r.width/2-mid;
   const selectors=["h1",".studio-location",".studio-role",".studio-hero-details p",".studio-opening-actions",".studio-hero-social"];
-  const centers=selectors.map(s=>{const n=el.querySelector(s),r=document.createRange();r.selectNodeContents(n);return {selector:s,box:delta(n.getBoundingClientRect()),text:delta(r.getBoundingClientRect())};});
+  const centers=selectors.map(s=>{const n=el.querySelector(s),r=document.createRange();r.selectNodeContents(n);let text=r.getBoundingClientRect();if(n.matches(".studio-opening-actions,.studio-hero-social")){const rects=[...n.children].map(c=>c.getBoundingClientRect()),left=Math.min(...rects.map(r=>r.left)),right=Math.max(...rects.map(r=>r.right));text={left,width:right-left};}return {selector:s,box:delta(n.getBoundingClientRect()),text:delta(text)};});
   const h=getComputedStyle(el.querySelector("h1"));
   return {centers,font:h.fontFamily,weight:h.fontWeight,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth};
  });

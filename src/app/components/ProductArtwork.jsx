@@ -16,7 +16,7 @@ export default function ProductArtwork({project,en=false,eager=false,shared=fals
  const cardFraction=(i)=>project.slug==="marketplace-de-servicos"?(i===0?.75:.62):project.slug==="devproof"?.92:project.slug==="rm-control"?(i===0?.89:.85):project.slug==="helpdesk-ti"?(i===0?.88:.76):(i===0?.86:.82);
  const sizes=(i)=>mobile
   ? hero?"(max-width: 600px) 29vw, (max-width: 900px) 26vw, 210px":"(max-width: 600px) calc(29vw - 18px), (max-width: 900px) calc(14.5vw - 18px), 205px"
-  : hero?"(max-width: 600px) 80vw, (max-width: 900px) 55vw, 800px":`(max-width: 600px) calc(${Math.round(cardFraction(i)*100)}vw - 36px), (max-width: 900px) calc(${Math.round(cardFraction(i)*50)}vw - 30px), ${Math.round(cardFraction(i)*cardWidth/12*1200)}px`;
+  : hero?"(max-width: 760px) 42vw, (max-width: 900px) 45vw, 480px":`(max-width: 600px) calc(${Math.round(cardFraction(i)*100)}vw - 36px), (max-width: 900px) calc(${Math.round(cardFraction(i)*50)}vw - 30px), ${Math.round(cardFraction(i)*cardWidth/12*1200)}px`;
  return <div className={"product-art fold-product-art studio-case-art"+(hero?" product-art-hero":"")} data-product={project.slug} style={shared?{viewTransitionName:"product-"+project.slug}:undefined}>
   <div className="art-grid" aria-hidden="true"/><div className="art-screens">
    {cover.map((name,i)=><div className={"product-screen screen-"+(i+1)} key={name}><ProductScreen project={project} name={name} eager={eager&&(firstMontage||i===0)} priority={eager&&i===priorityIndex} secondaryPriority={firstMontage?"auto":"low"} sizes={sizes(i)}/></div>)}
