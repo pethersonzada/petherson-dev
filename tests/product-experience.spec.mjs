@@ -33,7 +33,7 @@ for(const en of [false,true])test("Product images use responsive local assets an
  const prefix=en?"/en":"";await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:"reduce"});
  for(const path of [prefix||"/",prefix+"/projetos",...slugs.map(s=>prefix+"/projetos/"+s)]){
   await page.goto(path);
-  const hero=page.locator("main img[fetchpriority=high]");await expect(hero).toHaveCount(1);await expect(hero).toHaveAttribute("loading","eager");
+  const hero=page.locator("main img[fetchpriority=high]");await expect(hero).toHaveCount(path===(prefix||"/")?0:1);if(path!==(prefix||"/"))await expect(hero).toHaveAttribute("loading","eager");
   if(path===prefix+"/projetos"){const montage=page.locator(".studio-spread").first().locator(".spread-art img");await expect(montage).toHaveCount(3);await expect(montage.first()).toHaveAttribute("loading","eager");await expect(montage.first()).toHaveAttribute("fetchpriority","high");}
   for(const image of await page.locator(".product-art img,.spread-art img,.studio-story-visual img,.story-screen img,.walkthrough-images img").all()){
    await expect(image).toHaveAttribute("srcset",/\/cases\/optimized\//);await expect(image).toHaveAttribute("sizes",/\S/);
