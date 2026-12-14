@@ -1,5 +1,5 @@
 "use client";
-import {useState,useId} from "react";
+import {useState,useId,useEffect,useRef} from "react";
 // A single continuous folded strip: original geometry, no external asset.
 const ribbon=(phase)=>{
  const points=[];
@@ -7,6 +7,7 @@ const ribbon=(phase)=>{
  return points.slice(0,-1).map((p,i)=>{const q=points[i+1];return {d:"M"+(p.x-p.ax)+","+(p.y-p.ay)+" L"+(q.x-q.ax)+","+(q.y-q.ay)+" L"+(q.x+q.ax)+","+(q.y+q.ay)+" L"+(p.x+p.ax)+","+(p.y+p.ay)+" Z",z:(p.z+q.z)/2,shade:Math.round(50+40*Math.sin(i/144*Math.PI*4+phase))};}).sort((a,b)=>a.z-b.z);
 };
 export default function FoldMark({en=false}){
- const [phase,setPhase]=useState(0),id=useId();
- return <figure className="fold-mark"><svg viewBox="0 0 500 470" role="img" aria-labelledby={id}><title id={id}>{en?"A continuous folded ribbon, an interactive graphic":"Uma fita contínua dobrada, um gráfico interativo"}</title><ellipse cx="250" cy="407" rx="120" ry="13" fill="#0c0c18" opacity=".12"/>{ribbon(phase).map((p,i)=><path key={i} d={p.d} fill={"hsl(248 78% "+p.shade+"%)"} stroke={"hsl(248 78% "+p.shade+"%)"} strokeWidth=".7"/>)}</svg><figcaption><span>{en?"Form / transformation":"Forma / transformação"}</span><label>{en?"Twist":"Torcer"} <input type="range" min="0" max="6.28" step=".02" value={phase} onChange={e=>setPhase(Number(e.target.value))}/></label></figcaption></figure>;
+ const [phase,setPhase]=useState(0),[live,setLive]=useState(0),id=useId(),ref=useRef(null);
+ useEffect(()=>{const media=matchMedia("(prefers-reduced-motion: reduce)");let frame=0,last=-1,x=0;const tick=()=>{frame=0;if(media.matches){setLive(0);return;}const el=ref.current;if(!el)return;const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const s=Math.max(0,Math.min(1,scrollY/Math.max(innerHeight,1)));const value=Math.round((s*2.8+x*.9)*40)/40;if(value!==last){last=value;setLive(value);}};const schedule=()=>{if(!frame)frame=requestAnimationFrame(tick);};const move=e=>{const r=ref.current?.getBoundingClientRect();if(r&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){x=(e.clientX-r.left)/r.width-.5;schedule();}};const leave=()=>{x=0;schedule();};window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("pointermove",move,{passive:true});const node=ref.current;node?.addEventListener("pointerleave",leave);media.addEventListener("change",schedule);return()=>{window.removeEventListener("scroll",schedule);window.removeEventListener("pointermove",move);node?.removeEventListener("pointerleave",leave);media.removeEventListener("change",schedule);if(frame)cancelAnimationFrame(frame);};},[]);
+ return <figure className="fold-mark" ref={ref}><svg viewBox="0 0 500 470" role="img" aria-labelledby={id}><title id={id}>{en?"A continuous folded ribbon, an interactive graphic":"Uma fita contínua dobrada, um gráfico interativo"}</title><ellipse cx="250" cy="407" rx="120" ry="13" fill="#0c0c18" opacity=".12"/>{ribbon(phase+live).map((p,i)=><path key={i} d={p.d} fill={"hsl(248 78% "+p.shade+"%)"} stroke={"hsl(248 78% "+p.shade+"%)"} strokeWidth=".7"/>)}</svg><figcaption><span>{en?"Form / transformation":"Forma / transformação"}</span><label>{en?"Twist":"Torcer"} <input type="range" min="0" max="6.28" step=".02" value={phase} onChange={e=>setPhase(Number(e.target.value))}/></label></figcaption></figure>;
 }
