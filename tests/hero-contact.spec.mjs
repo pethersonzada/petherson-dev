@@ -5,12 +5,9 @@ for(const en of [false,true])test("Hero social links, contact and flagship budge
  const hero=page.locator(".home-intro"),contact=page.locator("#contato"),social=hero.locator(".route-profile-links");
  await expect(hero.locator(".route-portrait")).toHaveCount(0);
  await expect(hero.locator(".portrait-monogram")).toHaveCount(0);
- await expect(hero.locator(".intro-preview img")).toHaveCount(3);
- await expect(hero.locator(".living-index-controls button[aria-pressed=true]")).toContainText("BeVans");
- await expect(hero.locator(".intro-preview")).toHaveAttribute("href",/\/projetos\/bevans\/?$/);
- await hero.getByRole("button",{name:"DevProof"}).click();
- await expect(hero.locator(".intro-preview img").last()).toHaveAttribute("src",/devproof-resume/);
- await expect(hero.locator(".intro-preview")).toHaveAttribute("href",/\/projetos\/devproof\/?$/);
+ await expect(hero.locator(".intro-preview img")).toHaveCount(2);
+ await expect(hero.locator(".intro-web img")).toHaveAttribute("src",/devproof-resume/);
+ await expect(hero.locator(".intro-phone img")).toHaveAttribute("src",/bevans-navegacao-clara/);
  await expect(contact.locator('a[href="mailto:pethersonzada@gmail.com"]')).toBeVisible();
  await expect(hero.locator('a[href="https://github.com/pethersonzada"]')).toBeVisible();
  await expect(hero.locator('a[href*="linkedin.com"]')).toBeVisible();
@@ -26,9 +23,8 @@ for(const en of [false,true])test("Hero social links, contact and flagship budge
   await expect(page.locator(".route-progress,.route-channel,.route-van")).toHaveCount(0);
   await expect(hero.locator("h1")).toHaveCSS("text-align","left");
   const art=await hero.locator(".intro-preview").boundingBox(),copy=await hero.locator(".intro-contact").boundingBox(),index=await page.locator(".showcase-heading").boundingBox(),links=await social.boundingBox();
-  if(width<=900){expect(copy.y+copy.height).toBeLessThanOrEqual(art.y+1);}
-  else {expect(art.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);}
-  expect(art.width).toBeGreaterThan(100);expect(art.height).toBeGreaterThan(100);
+  if(width<=600){expect(copy.y+copy.height).toBeLessThanOrEqual(art.y+1);expect(art.height/art.width).toBeCloseTo(1/1.9,2);}
+  else {expect(art.x).toBeGreaterThanOrEqual(copy.x+copy.width-1);expect(art.height/art.width).toBeCloseTo(1/2.3,2);}
   expect(index.y-Math.max(art.y+art.height,links.y+links.height)).toBeGreaterThanOrEqual(24);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   if(width===390||width===1366){
@@ -61,10 +57,9 @@ for(const en of [false,true])for(const colorScheme of ["light","dark"])for(const
  // WebKit arredonda a área de interseção do SVG; verifique seus limites reais.
  const engraving=page.locator(".intro-preview");await expect(engraving).toBeVisible();
  const art=await engraving.boundingBox();expect(art).not.toBeNull();
- expect(art.y).toBeGreaterThanOrEqual(0);
+ expect(art.y).toBeGreaterThanOrEqual(0);expect(art.y+art.height).toBeLessThanOrEqual(height);
  expect(Math.round(art.x)).toBeGreaterThanOrEqual(0);expect(Math.round(art.x+art.width)).toBeLessThanOrEqual(width);
- await expect(page.locator(".living-index-controls button")).toHaveCount(3);
- await page.locator(".intro-preview").scrollIntoViewIfNeeded();await expect(page.locator(".intro-preview")).toBeInViewport();
+ expect(art.height/art.width).toBeCloseTo(width<=600?1/1.9:1/2.3,2);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  const projects=page.locator(".home-intro a[href=\"#projetos\"]");await projects.focus();await expect(projects).toBeFocused();await page.keyboard.press("Enter");await expect(page).toHaveURL(/#projetos$/);await expect(page.locator("#projects-title")).toBeInViewport({ratio:1});
 });
