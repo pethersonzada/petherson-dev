@@ -1,0 +1,105 @@
+name: Diagnóstico dirigido Lighthouse PR 60
+on:
+  push:
+    branches: [diagnostico-lighthouse-60]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: baseline
+            sha: 4c81ce4e9b3ae7e1d81ecf6c6507c93ffbb39879
+          - label: candidate
+            sha: 432731e279a6bb9744d244b372fcc221ccf2a548
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      REQUIRE_CHROMIUM: 1
+      CHROME_PATH: /usr/bin/google-chrome
+      LABEL: ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Preparar coleta dirigida sem alterar configurações oficiais
+        run: |
+          node - <<'JS'
+          const fs=require("node:fs"),c=require("./lighthouserc.cjs");
+          c.ci.collect.url=c.ci.collect.url.filter(u=>["/","/projetos/marketplace-de-servicos","/projetos"].includes(new URL(u).pathname));
+          if(c.ci.collect.url.length!==3||c.ci.collect.numberOfRuns!==3)throw Error("Unexpected diagnostic configuration");
+          c.ci.collect.settings.saveAssets=true;
+          fs.writeFileSync(".lighthouse-focused.cjs","module.exports="+JSON.stringify(c));
+          JS
+          npm exec --yes --package=@lhci/cli@0.15.1 -- node scripts/lighthouse-runner-probe.mjs .runner-diagnostics preflight
+      - name: Nove medições diagnósticas, todas preservadas
+        run: python3 scripts/observe-lighthouse.py npx --yes --package=@lhci/cli@0.15.1 lhci collect --config=.lighthouse-focused.cjs
+      - name: Conferir métricas de todas as medições
+        run: |
+          mkdir -p focused-evidence
+          node - <<'JS'
+          const fs=require("node:fs"),assert=require("node:assert/strict");
+          const reports=fs.readdirSync(".lighthouseci").filter(n=>/^lhr-.*\.json$/.test(n)).map(n=>JSON.parse(fs.readFileSync(".lighthouseci/"+n))).sort((a,b)=>a.fetchTime.localeCompare(b.fetchTime));
+          assert.equal(reports.length,9);
+          const rows=reports.map(r=>({url:new URL(r.finalDisplayedUrl??r.finalUrl).pathname,fetchTime:r.fetchTime,performance:r.categories.performance.score,accessibility:r.categories.accessibility.score,seo:r.categories.seo.score,bestPractices:r.categories["best-practices"].score,cls:r.audits["cumulative-layout-shift"].numericValue,tbt:r.audits["total-blocking-time"].numericValue,lcp:r.audits["largest-contentful-paint"].numericValue,headingOrder:r.audits["heading-order"].score,benchmark:r.environment.benchmarkIndex}));
+          fs.writeFileSync("focused-evidence/lighthouse.json",JSON.stringify(rows,null,2)); console.log(JSON.stringify(rows,null,2));
+          const groups=Object.groupBy(rows,r=>r.url);const summary=Object.entries(groups).map(([url,rs])=>({url,scores:rs.map(r=>r.performance),median:rs.map(r=>r.performance).sort((a,b)=>a-b)[1],pass:rs.length===3&&rs.every(r=>r.performance>=.85&&r.accessibility>=.95&&r.seo>=.95&&r.bestPractices>=.95&&r.cls===0)&&rs.map(r=>r.performance).sort((a,b)=>a-b)[1]>=.95}));
+          fs.writeFileSync("focused-evidence/summary.json",JSON.stringify(summary,null,2));console.log(summary);
+          JS
+      - name: Capturar aparência e geometria após a coleta
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3192 > /tmp/visual-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do if curl -fsS http://127.0.0.1:3192/ -o /dev/null; then break; fi; sleep 1; done
+          node --input-type=module <<'JS'
+          import { chromium } from "@playwright/test";
+          import {writeFile} from "node:fs/promises";
+          const browser=await chromium.launch(),results=[];
+          try{
+            for(const width of [390,1440])for(const theme of ["light","dark"])for(const route of ["/","/en","/projetos","/en/projetos","/projetos/marketplace-de-servicos","/en/projetos/marketplace-de-servicos"]){
+              const page=await browser.newPage({viewport:{width,height:width===390?844:900},colorScheme:theme,reducedMotion:"reduce"});
+              const errors=[];page.on("pageerror",e=>errors.push(e.message));
+              try{
+                await page.goto("http://127.0.0.1:3192"+route);await page.evaluate(()=>document.fonts.ready);
+                for(const image of await page.locator(".spread-art img:visible,.product-art img:visible,.studio-story-visual img:visible,.case-preview-stage>img:visible").all()){
+                  await image.scrollIntoViewIfNeeded();await image.evaluate(async img=>{for(let i=0;i<100&&(!img.complete||!img.naturalWidth||img.classList.contains("case-deferred-placeholder"));i++)await new Promise(r=>setTimeout(r,50));if(!img.naturalWidth||img.classList.contains("case-deferred-placeholder"))throw Error("Screenshot unavailable");await img.decode().catch(()=>{});});
+                }
+                await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(150);
+                const metric=await page.evaluate(()=>{const nodes=[...document.querySelectorAll(".studio-opening,.studio-opening h1,.studio-role,.studio-location,.studio-opening-actions,.studio-spread,.spread-heading :is(h2,h3),.spread-screen,.studio-profile,.studio-contact,.product-opening,.product-description,.product-art,.product-screen,.studio-story-chapter,.studio-story-visual figure")];return {overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,items:nodes.map(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {label:n.className||n.tagName,rect:[r.x,r.y+scrollY,r.width,r.height],font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,leading:s.lineHeight,color:s.color,background:s.backgroundColor}})};});
+                const name=route.replaceAll("/","-").replace(/^-|-$/g,"")||"home";await page.screenshot({path:"focused-evidence/"+name+"-"+width+"-"+theme+".png",fullPage:true,animations:"disabled"});
+                results.push({route,width,theme,errors,...metric});
+              }finally{await page.close();}
+            }
+          }finally{await browser.close();await writeFile("focused-evidence/geometry.json",JSON.stringify(results,null,2));}
+          if(results.some(r=>r.overflow||r.errors.length))throw Error("Visual diagnostic failed");
+          JS
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: focused-${{ matrix.label }}
+          path: |
+            .lighthouseci/
+            .runner-diagnostics/
+            .navigation-telemetry/
+            *.trace.json
+            *.devtoolslog.json
+            focused-evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Validar candidato antes da auditoria oficial
+        if: matrix.label == 'candidate'
+        run: node -e 'const s=require("./focused-evidence/summary.json");if(s.length!==3||s.some(r=>!r.pass))process.exit(1)'
