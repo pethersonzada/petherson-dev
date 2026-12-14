@@ -203,12 +203,13 @@ test("Temas respeitam o sistema e persistem as escolhas", async ({page,browser})
   // A fresh, light-theme context avoids retaining instrumented documents and media transitions.
   const url=page.url();
   await page.close();
-  const auditContext=await browser.newContext({colorScheme:"light",reducedMotion:"reduce"});
+  const auditContext=await browser.newContext({colorScheme:"light",reducedMotion:"no-preference"});
   try {
     const audit=await auditContext.newPage();
     await audit.goto(url);
     await expect(audit.locator("html")).toHaveAttribute("data-theme","light");
     await audit.evaluate(()=>document.fonts.ready);
+    await audit.locator(".studio-opening").evaluate(async el=>{await Promise.allSettled(el.getAnimations({subtree:true}).map(a=>a.finished));});
     const result=await new AxeBuilder({page:audit}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
     expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
   } finally { await auditContext.close(); }
