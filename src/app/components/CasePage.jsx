@@ -15,7 +15,7 @@ import CaseLinks,{FullTechnologyStack} from "./CaseLinks";
 import ProductArtwork from "./ProductArtwork";
 import ProductStory from "./ProductStory";
 import ProductInteractive from "./ProductInteractive";
-import {productExperience,productOrder} from "../data/productExperience";
+import {productExperience} from "../data/productExperience";
 import {assetPath} from "../data/assetPath";
 import "../project-editorial.css";
 export default function CasePage({project:p,projects,en=false}){
@@ -28,7 +28,7 @@ export default function CasePage({project:p,projects,en=false}){
  const label=p.slug==="helpdesk-ti"?(en?"Watch demonstration":"Assistir demonstração"):p.slug==="bevans"?(en?"Visit web platform":"Visitar plataforma web"):p.slug==="face-recognition"?(en?"Visit web platform":"Visitar plataforma web"):(en?"Try the demo":"Experimentar demo");
  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/><article className="case project-editorial-case experience-case" data-product={p.slug}>
  <header className="product-opening"><a className="experience-back case-breadcrumb" href={assetPath(prefix+"/projetos/")}>← {en?"All projects":"Todos os projetos"}</a>
- <div className="product-opening-title"><div><p className="experience-label">{String(productOrder.indexOf(p.slug)+1).padStart(2,"0")} / {info.kind}</p><h1>{p.name}</h1></div><div className="opening-aside"><p className="product-description">{info.summary}</p><p className="product-scope">{p.type} · {state.label}</p><p className="opening-role">{en?"My contribution":"Minha contribuição"}: {meta.role}</p><div className="actions product-actions">{demo&&<a className="button primary" href={demo} data-evento="demo_click">{label} ↗</a>}{repo&&<a className="button" href={repo} data-evento="github_click">{en?"Source code":"Código-fonte"} ↗</a>}<a className="textlink" href="#contribuicao">{en?"My contribution":"Minha contribuição"} ↓</a></div></div></div>
+ <div className="product-opening-title"><div><p className="experience-label">{info.kind}</p><h1>{p.name}</h1></div><div className="opening-aside"><p className="product-description">{info.summary}</p><p className="product-scope">{p.type} · {state.label}</p><p className="opening-role">{en?"My contribution":"Minha contribuição"}: {meta.role}</p><div className="actions product-actions">{demo&&<a className="button primary" href={demo} data-evento="demo_click">{label} ↗</a>}{repo&&<a className="button" href={repo} data-evento="github_click">{en?"Source code":"Código-fonte"} ↗</a>}<a className="textlink" href="#contribuicao">{en?"My contribution":"Minha contribuição"} ↓</a></div></div></div>
  <ProductArtwork project={p} en={en} shared hero eager/>
  </header>
  <nav className="product-jump-nav" aria-label={en?"Explore this project":"Explorar este projeto"}><a href="#contribuicao">{en?"Contribution":"Contribuição"}</a><a href="#problema">{en?"Product":"Produto"}</a><a href="#telas">{en?"Screens":"Telas"}</a><a href="#detalhes">{en?"Technical details":"Detalhes técnicos"}</a></nav>

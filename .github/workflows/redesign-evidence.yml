@@ -1,7 +1,7 @@
 name: Evidências visuais do redesign
 on:
   push:
-    branches: [experiencia-movimento, indice-vivo-impeccable]
+    branches: [experiencia-movimento]
   workflow_dispatch:
     inputs:
       external:
@@ -31,13 +31,11 @@ jobs:
       - run: npm run build
       - name: Validar a nova experiência PT/EN
         if: github.event_name != 'workflow_dispatch' || !inputs.external
-        run: PLAYWRIGHT_BROWSER=chromium npm test -- tests/product-experience.spec.mjs tests/evolution.spec.mjs tests/living-index.spec.mjs --grep "Product discovery|Finishing:|Product images use responsive|Compact mobile navigation|Mobile language switch|Índice vivo"
+        run: PLAYWRIGHT_BROWSER=chromium npm test -- tests/product-experience.spec.mjs tests/evolution.spec.mjs --grep "Product discovery|Finishing:|Product images use responsive|Compact mobile navigation|Mobile language switch"
       - run: node scripts/audit-redesign.mjs
-        env:
-          AUDIT_VIDEO: "1"
-        if: ${{ !cancelled() && (github.event_name != 'workflow_dispatch' || !inputs.external) }}
+        if: github.event_name != 'workflow_dispatch' || !inputs.external
       - name: Conferir commit e navegar na prévia pública
-        if: github.ref_name == 'experiencia-movimento' && (github.event_name == 'push' || inputs.external)
+        if: github.event_name == 'push' || inputs.external
         env:
           AUDIT_URL: https://petherson-dev-previa-movimento.onrender.com
         run: |
@@ -64,34 +62,6 @@ jobs:
         if: always()
         with:
           name: redesign-evidence
-          path: redesign-evidence/
-          if-no-files-found: error
-          retention-days: 14
-
-  baseline:
-    if: github.ref_name == 'indice-vivo-impeccable'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      NEXT_TELEMETRY_DISABLED: 1
-      REQUIRE_CHROMIUM: 1
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: 8999944742397f8c3065dbc3490adb66275b8065
-          persist-credentials: false
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run build
-      - run: node scripts/audit-redesign.mjs
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: cartografia-antes
           path: redesign-evidence/
           if-no-files-found: error
           retention-days: 14
