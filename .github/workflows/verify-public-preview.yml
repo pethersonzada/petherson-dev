@@ -1,0 +1,54 @@
+name: Confirmar SHA da prévia pública
+on:
+  push:
+    branches: [indice-vivo-impeccable]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Confirmar SHA efetivamente servido
+        env:
+          PREVIEW_URL: https://petherson-fold-overdrive-preview.onrender.com
+        run: |
+          mkdir -p public-evidence
+          for attempt in $(seq 1 48); do
+            if curl -fsS --max-time 15 -H 'Cache-Control: no-cache' "$PREVIEW_URL/version.json?sha=$GITHUB_SHA" -o public-evidence/version.json && node -e 'const v=require("./public-evidence/version.json");if(v.commit!==process.env.GITHUB_SHA)process.exit(1);console.log("SHA público:",v.commit)'; then break; fi
+            if [ "$attempt" = 48 ]; then exit 1; fi
+            sleep 8
+          done
+          node --input-type=module <<'JS'
+          import { chromium } from '@playwright/test';
+          import { writeFile } from 'node:fs/promises';
+          const browser=await chromium.launch();
+          const results=[];
+          try{
+            for(const width of [1440,390])for(const lang of ['pt','en']){
+              const page=await browser.newPage({viewport:{width,height:width===390?844:900},reducedMotion:'reduce'});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              const response=await page.goto(process.env.PREVIEW_URL+(lang==='en'?'/en/':'/'),{waitUntil:'networkidle'});
+              const hero=page.locator('.studio-opening');
+              const metrics=await hero.evaluate(el=>({text:el.innerText,graphics:el.querySelectorAll('svg,canvas,img,input,figure,.fold-mark,.studio-surface').length,weight:getComputedStyle(el.querySelector('h1')).fontWeight,center:Math.round(el.getBoundingClientRect().left+el.getBoundingClientRect().width/2-innerWidth/2),overflow:document.documentElement.scrollWidth>innerWidth}));
+              await page.screenshot({path:'public-evidence/'+lang+'-'+width+'.png'});
+              results.push({width,lang,status:response?.status(),...metrics,errors});
+              await page.close();
+            }
+          }finally{await browser.close();await writeFile('public-evidence/metrics.json',JSON.stringify(results,null,2));}
+          if(results.some(r=>r.status!==200||r.graphics!==0||r.weight!=='780'||r.center!==0||r.overflow||r.errors.length))throw Error(JSON.stringify(results));
+          JS
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: public-hero-verification
+          path: public-evidence/
+          if-no-files-found: warn

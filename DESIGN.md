@@ -28,3 +28,4 @@ Impeccable Experience: replace visual world, artifact-first. Taste: real UI, cle
 
 ## Opening refinement
 The parametric surface is removed entirely. Name is the sole visual protagonist, system-ui 780, centered with role, technologies, location, existing download and project links. Violet remains the accent. Header preferences are borderless with a visible active-language underline, native links and accessible theme control. Motion uses a short typographic reveal and a scroll-linked handoff at the project heading, with reduced-motion fallback. No product layouts or case components changed.
+The hero contains only the requested profile text, two actions and two social links, location first. SignatureSurface and FoldMark removed. No replacement visual.

@@ -13,8 +13,8 @@ export default function PortfolioHome({projects,en=false}){
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
  <section className="studio-opening" aria-label={en?"Professional profile":"Apresentação profissional"}>
  <div className="studio-hero-content">
- <div className="studio-nameplate"><h1><span className="studio-name-word"><span>Miguel</span></span>{" "}<span className="studio-name-word"><span>Petherson<span className="studio-dot">.</span></span></span></h1><p className="studio-role">{en?"Junior full-stack developer":"Desenvolvedor Full Stack Júnior"}</p></div>
- <div className="studio-hero-details"><p>React Native · Java · Spring Boot · TypeScript</p><p>{en?"Pernambuco, Brazil":"Pernambuco, Brasil"}</p></div>
+ <div className="studio-nameplate"><p className="studio-location">{en?"Pernambuco, Brazil":"Pernambuco, Brasil"}</p><h1><span className="studio-name-word"><span>Miguel</span></span>{" "}<span className="studio-name-word"><span>Petherson<span className="studio-dot">.</span></span></span></h1><p className="studio-role">{en?"Junior full-stack developer":"Desenvolvedor Full Stack Júnior"}</p></div>
+ <div className="studio-hero-details"><p>React Native · Java · Spring Boot · TypeScript</p></div>
  <div className="studio-opening-actions"><a href="#projetos" className="button primary studio-explore">{en?"Explore projects":"Explorar projetos"} <span aria-hidden="true">↓</span></a><ResumeDownload en={en} compact/></div>
  <div className="studio-hero-social"><a href="https://github.com/pethersonzada" data-evento="github_click">GitHub ↗</a><a href="https://www.linkedin.com/in/pethersonzada/" data-evento="linkedin_click">LinkedIn ↗</a></div>
  </div>
