@@ -4,8 +4,8 @@ for(const en of [false,true])for(const width of [390,1366])test("Índice vivo: s
  await page.emulateMedia({reducedMotion:"reduce"});
  await page.goto(en?"/en":"/");
  const index=page.locator(".living-index"),buttons=index.getByRole("button"),preview=index.locator(".intro-preview");
- await expect(buttons).toHaveCount(3);
- for(const [i,slug] of ["bevans","devproof","marketplace-de-servicos"].entries()){
+ await expect(buttons).toHaveCount(6);
+ for(const [i,slug] of ["bevans","devproof","rm-control","marketplace-de-servicos","helpdesk-ti","face-recognition"].entries()){
   await buttons.nth(i).focus();await page.keyboard.press("Enter");
   await expect(buttons.nth(i)).toHaveAttribute("aria-pressed","true");
   await expect(index.locator("button[aria-pressed=true]")).toHaveCount(1);
@@ -15,6 +15,6 @@ for(const en of [false,true])for(const width of [390,1366])test("Índice vivo: s
   for(const img of await preview.locator("img").all()){await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);}
  }
  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
- await preview.focus();await page.keyboard.press("Enter");await expect(page).toHaveURL(/\/projetos\/marketplace-de-servicos\/?$/);
- await expect(page.locator(".experience-case")).toHaveAttribute("data-product","marketplace-de-servicos");
+ await preview.focus();await page.keyboard.press("Enter");await expect(page).toHaveURL(/\/projetos\/face-recognition\/?$/);
+ await expect(page.locator(".experience-case")).toHaveAttribute("data-product","face-recognition");
 });
