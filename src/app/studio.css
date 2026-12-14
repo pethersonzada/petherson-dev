@@ -91,13 +91,32 @@
  .spread-diptych .spread-art{grid-template-columns:1fr 1fr;background:#b6c8f1;padding:clamp(16px,3vw,44px)}
  .spread-parallel .spread-art{grid-template-columns:1fr 1fr;background:#292934;padding:clamp(16px,3vw,44px)}
  .spread-parallel .spread-screen-1{align-self:end;margin-top:14%}
- .studio-profile{margin:clamp(70px,10vw,140px) 0;display:grid;grid-template-columns:1fr 2fr;gap:var(--studio-gap);padding:clamp(24px,4vw,60px) 0;border-top:1px solid var(--line)!important}
- .studio-profile h2,.studio-contact h2{font-size:clamp(1.8rem,3.5vw,3.5rem);line-height:1.1;margin:0}
- .studio-profile>div>p{font-size:clamp(1.1rem,1.9vw,1.55rem);line-height:1.55;color:var(--ink)}
- .studio-contact{padding:clamp(24px,5vw,72px);background:var(--panel)}
- .studio-contact .hero-contact{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0}
- .studio-contact .hero-contact>a{color:var(--ink);font-size:clamp(1rem,2.8vw,2.5rem);overflow-wrap:anywhere;min-width:0}
- .studio-contact-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.studio-contact-links>a{color:var(--ink)}
+ .studio-home .studio-profile{margin:clamp(48px,6vw,80px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--studio-gap);padding:clamp(24px,3vw,36px) 0;border-top:1px solid var(--line)!important}
+ .studio-home .studio-profile h2,.studio-home .studio-contact h2{font-size:clamp(32px,2.5vw,36px);line-height:1.15;margin:0}
+ .studio-home .studio-profile>div{min-width:0}
+ .studio-home .studio-profile>div>p{font-size:17px;line-height:1.6;color:var(--ink);max-width:62ch;margin:0}
+ .studio-home .studio-profile>div>p+p{margin-top:12px}
+ .studio-home .studio-profile .trajectory{max-width:62ch;margin-top:20px}
+ .studio-home .studio-profile .timeline{margin:0;gap:0}
+ .studio-home .studio-profile .timeline li{grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:12px;padding:10px 0;font-size:15px;line-height:1.55}
+ .studio-home .studio-profile .timeline-date{font-size:14px;line-height:1.55}
+ .studio-home .studio-contact{padding:32px;background:var(--panel)}
+ .studio-home .studio-contact .hero-contact{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 8px}
+ .studio-home .studio-contact .hero-contact>a{color:var(--ink);font-size:clamp(22px,1.8vw,26px);overflow-wrap:anywhere;min-width:0}
+ .studio-home .studio-contact .studio-contact-links{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+ .studio-home .studio-contact .studio-contact-links>a{color:var(--ink)}
+ @media(max-width:760px){
+ .studio-home .studio-profile{grid-template-columns:minmax(0,1fr);gap:16px;margin:40px 0;padding:24px 0}
+ .studio-home .studio-profile h2{font-size:28px}
+ .studio-home .studio-profile>div>p{font-size:16px}
+ .studio-home .studio-profile .trajectory{margin-top:16px}
+ .studio-home .studio-profile .timeline li{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 0}
+ .studio-home .studio-contact{padding:24px}
+ .studio-home .studio-contact h2{font-size:32px}
+ .studio-home .studio-contact .hero-contact{margin:10px 0 8px;gap:8px}
+ .studio-home .studio-contact .hero-contact>a{font-size:clamp(17px,5vw,22px)}
+ .studio-home .studio-contact .studio-contact-links{gap:10px}
+ }
  .studio-catalog .catalog-intro{padding-bottom:32px}
  .experience-case .studio-case-art.product-art-hero{clip-path:none;background:var(--panel);aspect-ratio:auto;min-height:clamp(220px,42vw,600px);padding:clamp(20px,4vw,60px)}
  .experience-case .studio-case-art .art-screens{position:relative;inset:auto;width:100%;align-items:center}
