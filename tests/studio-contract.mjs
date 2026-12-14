@@ -30,8 +30,9 @@ export async function projectContract(page,catalog=false){
  const cards=page.locator(".studio-spread");
  expect(await cards.evaluateAll(nodes=>nodes.map(n=>n.dataset.product))).toEqual(catalog?allCases:featured);
  for(const card of await cards.all()){
-  await expect(card.locator("h3 a")).toBeVisible();
-  const href=await card.locator("h3 a").getAttribute("href");
+  expect(await card.locator(".spread-title").evaluate(n=>n.tagName)).toBe(catalog?"H2":"H3");
+  await expect(card.locator(".spread-title a")).toBeVisible();
+  const href=await card.locator(".spread-title a").getAttribute("href");
   expect(href).toMatch(/\/projetos\/[^/]+\/$/);
   await expect(card.locator(".spread-art")).toHaveAttribute("href",href);
   await expect(card.locator(".spread-link")).toHaveAttribute("href",href);

@@ -28,8 +28,14 @@ export function Header(){
  useEffect(()=>{
   const header=headerRef.current;if(pt!=="/"||!header)return;
   const hero=document.querySelector(".studio-opening");if(!hero)return;
-  const measure=()=>hero.style.setProperty("--studio-header-height",header.getBoundingClientRect().height+"px");
-  measure();const observer=new ResizeObserver(measure);observer.observe(header);
+  // The observer already supplies a completed layout measurement. Avoid a
+  // synchronous geometry read during hydration and redundant style writes.
+  let last=-1;
+  const observer=new ResizeObserver(entries=>{
+   const entry=entries[0],size=entry.borderBoxSize?.[0]?.blockSize??header.getBoundingClientRect().height;
+   if(size===last)return;
+   last=size;hero.style.setProperty("--studio-header-height",size+"px");
+  });observer.observe(header,{box:"border-box"});
   return()=>{observer.disconnect();hero.style.removeProperty("--studio-header-height");};
  },[pt,en]);
  return <>
