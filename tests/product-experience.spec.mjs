@@ -34,10 +34,10 @@ for(const en of [false,true])test("Product images use responsive local assets an
  for(const path of [prefix||"/",prefix+"/projetos",...slugs.map(s=>prefix+"/projetos/"+s)]){
   await page.goto(path);
   const hero=page.locator("main img[fetchpriority=high]");await expect(hero).toHaveCount(path===(prefix||"/")?0:1);if(path!==(prefix||"/"))await expect(hero).toHaveAttribute("loading","eager");
-  if(path===prefix+"/projetos"){const montage=page.locator(".studio-spread").first().locator(".spread-art img");await expect(montage).toHaveCount(3);await expect(montage.first()).toHaveAttribute("loading","eager");await expect(montage.first()).toHaveAttribute("fetchpriority","high");}
+  if(path===prefix+"/projetos"){const montage=page.locator(".studio-spread").first().locator(".spread-art img");await expect(montage).toHaveCount(3);for(const img of await montage.all())await expect(img).toHaveAttribute("loading","eager");await expect(montage.first()).toHaveAttribute("fetchpriority","high");}
   for(const image of await page.locator(".product-art img,.spread-art img,.studio-story-visual img,.story-screen img,.walkthrough-images img").all()){
-   await expect(image).toHaveAttribute("srcset",/\/cases\/optimized\//);await expect(image).toHaveAttribute("sizes",/\S/);
-   await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);
+   await image.scrollIntoViewIfNeeded();await expect(image).toHaveAttribute("srcset",/\/cases\/optimized\//);await expect(image).toHaveAttribute("sizes",/\S/);
+   await expect.poll(()=>image.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);
    const src=await image.evaluate(n=>n.currentSrc);expect(src).toContain("/cases/optimized/");expect((await page.request.get(src)).ok()).toBe(true);
   }
   if(path.includes("/projetos/")){await expect(page.locator(".case-preview-stage > img")).toHaveAttribute("loading","lazy");await expect(page.locator(".case-preview-stage > img")).toHaveAttribute("fetchpriority","low");}
