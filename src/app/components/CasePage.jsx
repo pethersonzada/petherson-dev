@@ -14,7 +14,6 @@ import CaseProductPreview from "./CaseProductPreview";
 import CaseLinks,{FullTechnologyStack} from "./CaseLinks";
 import ProductArtwork from "./ProductArtwork";
 import ProductStory from "./ProductStory";
-import FoldCaseReel from "./FoldCaseReel";
 import ProductInteractive from "./ProductInteractive";
 import {productExperience} from "../data/productExperience";
 import {assetPath} from "../data/assetPath";
@@ -34,7 +33,7 @@ export default function CasePage({project:p,projects,en=false}){
  </header>
  <nav className="product-jump-nav" aria-label={en?"Explore this project":"Explorar este projeto"}><a href="#contribuicao">{en?"Contribution":"Contribuição"}</a><a href="#problema">{en?"Product":"Produto"}</a><a href="#telas">{en?"Screens":"Telas"}</a><a href="#detalhes">{en?"Technical details":"Detalhes técnicos"}</a></nav>
  <section id="contribuicao" className="contribution-band"><div><p className="experience-label">{en?"My contribution":"Minha contribuição"}</p><h2>{meta.role}</h2></div><p>{p.sections[1][1]}</p></section>
- <FoldCaseReel project={p} en={en}/><ProductStory project={p} en={en}/>
+ <ProductStory project={p} en={en}/>
  {(mobile||p.slug==="helpdesk-ti")&&<ProductInteractive slug={p.slug} en={en}/>}
  <section className="case-gallery-section"><div className="showcase-heading"><h2>{en?"Explore the screens":"Explore as telas"}</h2><p>{en?"Actual product screenshots":"Capturas reais do produto"}</p></div><CaseProductPreview images={p.images} slug={p.slug} en={en}/></section>
  <section id="estado-atual" className="scope-band"><div><p className="experience-label">{en?"Current state":"Estado atual"}</p><h2>{state.label}</h2></div><p>{state.next}</p></section>
