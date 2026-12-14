@@ -3,3 +3,5 @@ Nova proposta independente, baseada na árvore publicada para preservar funciona
 
 ## Coreografia
 Refinamento autorizado sobre Fold 9c2008a, sem troca de paleta ou tipografia. Scroll nativo com requestAnimationFrame e variáveis CSS, equivalente leve a um scrub de ScrollTrigger: leque de telas BeVans, folha articulada DevProof, abertura bilateral RM Control, planos em profundidade Marketplace, corte de estados HelpDesk, separação local/web Face Recognition. Sticky somente em três trabalhos no desktop; móvel sem pin, preferência reduzida estática. Transição compartilhada por identificador do produto. Captura e vídeo em workflow independente. Aplicação manual de animate, overdrive, delight e polish; revisão renderizada pendente.
+
+Overdrive: planos da abertura abrem com a rolagem, fita SVG responde a cursor e scroll, três cenas panorâmicas sticky, sequências de produto adicionais nas páginas individuais, transições geométricas de composição. Paleta e tipografia mantidas. Comparação gravada a partir de 4e146c2 e HEAD em jobs independentes. Validação visual pendente.
