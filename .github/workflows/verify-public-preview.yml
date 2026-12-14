@@ -33,18 +33,36 @@ jobs:
           const browser=await chromium.launch();
           const results=[];
           try{
-            for(const width of [1440,390])for(const lang of ['pt','en']){
-              const page=await browser.newPage({viewport:{width,height:width===390?844:900},reducedMotion:'reduce'});
+            for(const width of [1440,1024,768,390,320])for(const lang of ['pt','en']){
+              const page=await browser.newPage({viewport:{width,height:width<=768?844:900},reducedMotion:'reduce'});
               const errors=[];page.on('pageerror',e=>errors.push(e.message));
               const response=await page.goto(process.env.PREVIEW_URL+(lang==='en'?'/en/':'/'),{waitUntil:'networkidle'});
               const hero=page.locator('.studio-opening');
-              const metrics=await hero.evaluate(el=>({text:el.innerText,graphics:el.querySelectorAll('svg,canvas,img,input,figure,.fold-mark,.studio-surface').length,weight:getComputedStyle(el.querySelector('h1')).fontWeight,center:Math.round(el.getBoundingClientRect().left+el.getBoundingClientRect().width/2-innerWidth/2),overflow:document.documentElement.scrollWidth>innerWidth}));
+              await page.evaluate(()=>document.fonts.ready);
+              const metrics=await hero.evaluate(el=>{
+                const mid=document.documentElement.clientWidth/2,delta=r=>Math.round((r.left+r.width/2-mid)*100)/100;
+                const centers={};
+                for(const selector of ['h1','.studio-role','.studio-location','.studio-hero-details p','.studio-opening-actions','.studio-hero-social']){
+                  const node=el.querySelector(selector),r=node.getBoundingClientRect();
+                  const item={box:delta(r)};
+                  if(!node.matches('.studio-opening-actions,.studio-hero-social')){
+                    const range=document.createRange();range.selectNodeContents(node);
+                    item.text=delta(range.getBoundingClientRect());
+                  }else{
+                    const children=[...node.children].map(c=>c.getBoundingClientRect());
+                    item.content=delta({left:Math.min(...children.map(r=>r.left)),width:Math.max(...children.map(r=>r.right))-Math.min(...children.map(r=>r.left))});
+                  }
+                  centers[selector]=item;
+                }
+                const group=el.querySelector('.studio-hero-content').getBoundingClientRect(),header=document.querySelector('body>header').getBoundingClientRect(),vertical=Math.round((group.top+group.height/2-(header.bottom+innerHeight)/2)*100)/100;
+                return {text:el.innerText,graphics:el.querySelectorAll('svg,canvas,img,input,figure,.fold-mark,.studio-surface').length,weight:getComputedStyle(el.querySelector('h1')).fontWeight,center:delta(el.getBoundingClientRect()),centers,vertical,overflow:document.documentElement.scrollWidth>innerWidth};
+              });
               await page.screenshot({path:'public-evidence/'+lang+'-'+width+'.png'});
               results.push({width,lang,status:response?.status(),...metrics,errors});
               await page.close();
             }
           }finally{await browser.close();await writeFile('public-evidence/metrics.json',JSON.stringify(results,null,2));}
-          if(results.some(r=>r.status!==200||r.graphics!==0||r.weight!=='780'||r.center!==0||r.overflow||r.errors.length))throw Error(JSON.stringify(results));
+          if(results.some(r=>r.status!==200||r.graphics!==0||r.weight!=='780'||Math.abs(r.center)>2||Math.abs(r.vertical)>2||Object.values(r.centers).some(v=>Object.values(v).some(n=>Math.abs(n)>2))||r.overflow||r.errors.length))throw Error(JSON.stringify(results));
           JS
       - uses: actions/upload-artifact@v6
         if: always()

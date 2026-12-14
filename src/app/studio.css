@@ -2,20 +2,20 @@
 @media screen{
  body:has(.studio-home,.studio-catalog,.experience-case) main.wrap{width:min(1480px,calc(100% - clamp(32px,7vw,112px)))}
  .studio-home,.studio-catalog{--studio-gap:clamp(20px,4vw,60px)}
- .studio-opening{position:relative;display:grid;place-items:center;min-height:calc(100svh - 80px);padding:clamp(40px,7vh,88px) 0;box-sizing:border-box;text-align:center}
- .studio-hero-content{width:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(20px,3.6vh,34px)}
- .studio-nameplate{width:100%}
- .studio-location{font-size:.88rem;font-weight:500;color:var(--dim);margin:0 0 clamp(16px,3vh,28px);line-height:1.5}
- .studio-nameplate h1{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:clamp(3rem,8.4vw,8rem);font-weight:780;line-height:1.12;letter-spacing:-.075em;margin:0;overflow:visible;color:var(--ink)}
+ .studio-opening{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100svh - var(--studio-header-height,80px));padding:clamp(40px,7vh,88px) 0;box-sizing:border-box;text-align:center}
+ .studio-hero-content{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(20px,3.6vh,34px)}
+ .studio-nameplate{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+ .studio-location{font-size:.88rem;font-weight:500;color:var(--dim);margin:0 auto clamp(16px,3vh,28px);max-width:100%;text-align:center;line-height:1.5}
+ .studio-nameplate h1{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:clamp(3rem,8.4vw,8rem);font-weight:780;line-height:1.12;letter-spacing:-.075em;margin:0 auto;max-width:100%;text-align:center;overflow:visible;color:var(--ink)}
  .studio-name-word{display:inline-block;vertical-align:bottom;overflow:hidden;padding:0 .055em .10em;margin:0 -.055em -.10em}
  .studio-name-word>span{display:block}.studio-dot{color:var(--amber)}
- .studio-role{font-size:clamp(1.05rem,1.65vw,1.45rem);font-weight:550;color:var(--ink);margin:20px 0 0;line-height:1.4}
- .studio-hero-details{display:grid;gap:6px;color:var(--dim)}
- .studio-hero-details p{margin:0;font-size:clamp(.86rem,1.15vw,1rem);line-height:1.6}
- .studio-opening-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+ .studio-role{font-size:clamp(1.05rem,1.65vw,1.45rem);font-weight:550;color:var(--ink);margin:20px auto 0;max-width:100%;text-align:center;line-height:1.4}
+ .studio-hero-details{display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:100%;gap:6px;text-align:center;color:var(--dim)}
+ .studio-hero-details p{margin:0 auto;max-width:100%;text-align:center;font-size:clamp(.86rem,1.15vw,1rem);line-height:1.6}
+ .studio-opening-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%;margin-inline:auto;text-align:center}
  .studio-opening-actions .button{min-height:48px;padding:12px 20px}
  .studio-explore{display:inline-flex;gap:14px;align-items:center;justify-content:center}
- .studio-hero-social{display:flex;gap:24px;justify-content:center;align-items:center;flex-wrap:wrap}
+ .studio-hero-social{display:flex;gap:24px;justify-content:center;align-items:center;flex-wrap:wrap;max-width:100%;margin-inline:auto;text-align:center}
  .studio-hero-social a{display:inline-flex;min-height:44px;align-items:center;color:var(--dim);font-size:.9rem;text-decoration:none}
  .studio-hero-social a:hover{color:var(--amber);text-decoration:underline;text-underline-offset:4px}
  /* Quiet preferences; keep actual links and the existing three-state theme control. */
@@ -119,7 +119,7 @@
  .spread-link span{transition:transform 180ms cubic-bezier(.2,0,0,1)}.spread-link:hover span{transform:translate(3px,-3px)}
  }
  @media(max-width:760px){
- .studio-opening{min-height:calc(100svh - 80px);padding:32px 0;display:grid}
+ .studio-opening{padding:32px 0}
  .studio-hero-content{gap:24px}
  .studio-nameplate h1{font-size:clamp(2.65rem,12.5vw,5.1rem);line-height:1.12}
  .studio-name-word{display:block;padding-bottom:.10em;margin-bottom:-.10em}
