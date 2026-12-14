@@ -1,7 +1,7 @@
 name: Prévia interativa do portfólio
 on:
   push:
-    branches: [experiencia-movimento, indice-vivo-impeccable]
+    branches: [experiencia-movimento]
   workflow_dispatch:
 permissions:
   contents: read
