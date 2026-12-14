@@ -7,10 +7,16 @@ permissions:
   contents: read
 jobs:
   capture:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [before, after]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.version == 'before' && '70696ae3576e2cf4152d457efc8120787ea00c84' || github.sha }}
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -22,6 +28,6 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: home-fold-visual
+          name: studio-visual-${{ matrix.version }}
           path: home-evidence/
           if-no-files-found: error

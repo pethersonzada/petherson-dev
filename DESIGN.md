@@ -1,4 +1,26 @@
-# Fold
-Nova proposta independente, baseada na árvore publicada para preservar funcionalidades e dados. Modo Experience, aplicação manual das referências Impeccable previamente recuperadas. A assinatura é uma superfície dobrável calculada em SVG, manipulável por controle nativo; a dobra também recorta os campos de imagem e a transição entre páginas. Sem índice interativo, cartografia, bancada, palco ou contraponto. Contraste frio, violeta, tipografia original do nome e cores de produto. Home com seis trabalhos, catálogo compartilhando a composição, seis casos com pranchas renovadas e narrativas e ferramentas originais, currículo e impressão preservados. A inspeção renderizada e o aceite artístico são pendentes.
+---
+name: Miguel Petherson
+colors:
+  primary: "#4930ce"
+  primary-dark: "#c2b7ff"
+  neutral: "#f4f5f7"
+  neutral-dark: "#141419"
+  ink: "#171724"
+  ink-dark: "#f2f1f8"
+typography:
+  name:
+    fontFamily: system-ui
+    fontWeight: 780
+  body:
+    fontFamily: Geist
+    fontSize: 1rem
+spacing:
+  small: 16px
+  medium: 24px
+  large: 60px
+---
+# Visual language
+Keep Fold's cool neutral and violet semantic palette, original name font and real product colors. Replace repeated framed scenes with an edge-aligned typographic opening, a continuous interactive ruled surface, and six distinct product spreads. BeVans: mobile triptych; DevProof: overlapping document; RM Control: panorama and supporting screens; Marketplace: sequential composition; HelpDesk: diptych; Face Recognition: independent parallel systems. No scroll locking. Actual screens are the primary artifacts, text never covers them. Native controls, reduced motion, PT/EN and themes remain.
 
-Home refinada após reprovação do Overdrive. Revisão dos fotogramas de 4e146c2 e 6e41ce3: textos sobrepostos às telas, campos vazios, repetição e fixação excessiva. Retorno à árvore 9c2008a, sem reescrever histórico. Home com campos maiores, legendas fora da imagem, seis arranjos distintos, máscaras discretas sem sticky ou scroll artificial. Casos e catálogo restaurados exatamente ao Fold original.
+# References applied manually
+Impeccable Experience: replace visual world, artifact-first. Taste: real UI, clear edge alignment, one strong visual moment rather than repeated effects. Jakub: grouping, responsive constraints, weight hierarchy, motion that explains relationships. Vercel: shared composition component and native shared-element identifiers. UI Design Brain: hierarchy, clear links and native control. UX/UI Principles: reduce scroll fatigue and redundant navigation. Ibelick: accessible names, reduced motion, avoid measuring layout on scroll; selective constraints rather than stack migration. Google DESIGN.md: tokens and rationale. Awesome CursorRules README consulted only; no specific Next.js rule executed. No automated skill installation or gates claimed. Emil unavailable. Prior rendered evidence is available from 70696ae; this version requires independent visual review.
