@@ -8,12 +8,12 @@ test("Compact mobile navigation supports keyboard and direct links",async({page}
  const result=await new AxeBuilder({page}).include("header.bar").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  expect(result.violations.map(v=>v.id)).toEqual([]);
  await page.keyboard.press("Escape");await expect(nav).toBeHidden();await expect(button).toBeFocused();
- await button.click();await nav.getByRole("link",{name:"Projetos",exact:true}).click();await expect(page).toHaveURL(/\/projetos\/?$/);
+ await button.click();await nav.getByRole("link",{name:"Projetos",exact:true}).click();await expect(page).toHaveURL(/#projetos$/);await expect(page.locator("#projects-title")).toBeInViewport();
 });
 test("Mobile language switch and resume download remain available",async({page})=>{
  await page.setViewportSize({width:360,height:800});await page.goto("/");
  await page.locator(".mobile-menu-toggle").click();await page.getByRole("link",{name:"EN English"}).click();await expect(page).toHaveURL(/\/en\/?$/);
- const pending=page.waitForEvent("download");await page.locator("a[download]").click();
+ const pending=page.waitForEvent("download");await page.locator(".studio-opening a[download]").click();
  expect((await pending).suggestedFilename()).toBe("Miguel-Petherson-Resume.pdf");
 });
 test("Canonical sharing supports clipboard and fallback",async({page})=>{
