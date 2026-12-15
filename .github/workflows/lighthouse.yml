@@ -32,7 +32,7 @@ jobs:
           git rev-parse HEAD > lighthouse-build/commit.txt
           tar -czf lighthouse-build/production.tar.gz .next public
           (cd lighthouse-build && sha256sum production.tar.gz > SHA256SUMS)
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: lighthouse-production-${{ github.sha }}
           path: lighthouse-build/
@@ -87,7 +87,7 @@ jobs:
       - name: Validar mediana por rota e todas as medições individuais
         if: always() && steps.preflight.outcome == 'success'
         run: node scripts/verify-lighthouse.mjs
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always() && steps.preflight.outcome == 'success'
         with:
           name: lighthouse-reports
@@ -95,7 +95,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: lighthouse-runner-preflight
@@ -103,7 +103,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always() && steps.preflight.outcome == 'success'
         with:
           name: lighthouse-navigation-telemetry

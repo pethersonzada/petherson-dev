@@ -71,7 +71,7 @@ jobs:
           }finally{await browser.close();await writeFile('public-evidence/metrics.json',JSON.stringify(results,null,2));}
           if(results.some(r=>r.status!==200||r.graphics!==0||r.weight!=='780'||Math.abs(r.center)>2||Math.abs(r.vertical)>2||Object.values(r.centers).some(v=>Object.values(v).some(n=>Math.abs(n)>2))||Object.values(r.computed).some(s=>s['text-align']!=='center'||s['max-width']!=='none'||s['text-indent']!=='0px'||s.display!=='block')||r.overflow||r.errors.length))throw Error(JSON.stringify(results));
           JS
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: public-hero-verification
