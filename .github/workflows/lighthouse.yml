@@ -77,6 +77,25 @@ jobs:
             free -m
             cat /proc/pressure/cpu /proc/pressure/io /proc/pressure/memory
           } > .runner-diagnostics/artifact-and-environment.txt
+      - name: Isolar temporários do navegador em memória
+        run: |
+          set -eu
+          browser_tmp="$(mktemp -d /dev/shm/portfolio-lighthouse.XXXXXXXX)"
+          chmod 700 "$browser_tmp"
+          test "$(findmnt -n -o FSTYPE --target "$browser_tmp")" = tmpfs
+          # Finaliza escritas da restauração antes da coleta. Perfis do Chrome
+          # continuam novos e independentes; nenhum recurso do site é visitado.
+          sync
+          {
+            printf 'TMPDIR=%s\n' "$browser_tmp"
+            printf 'TMP=%s\n' "$browser_tmp"
+            printf 'TEMP=%s\n' "$browser_tmp"
+          } >> "$GITHUB_ENV"
+          {
+            printf '\nArmazenamento temporário do Chrome:\n'
+            findmnt --target "$browser_tmp"
+            df -h "$browser_tmp"
+          } >> .runner-diagnostics/artifact-and-environment.txt
       - name: Testar critérios do preflight
         run: node --test scripts/lighthouse-runner-policy.test.mjs
       - name: Verificar estabilidade do runner (sem acessar a aplicação)
