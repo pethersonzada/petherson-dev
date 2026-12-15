@@ -59,7 +59,7 @@ jobs:
           node scripts/capture-project-editorial.mjs candidate --home-only
       - name: Capturas e geometria BeVans
         run: node scripts/capture-bevans-lcp.mjs
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: bevans-lcp-comparison

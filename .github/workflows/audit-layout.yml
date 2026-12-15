@@ -39,7 +39,7 @@ jobs:
         working-directory: baseline
       - run: node scripts/compare-portfolio-layout.mjs
         if: github.ref_name == 'refinar-gravura-editorial'
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: layout-evidence
