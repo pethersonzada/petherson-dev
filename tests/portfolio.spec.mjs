@@ -31,7 +31,7 @@ for (const route of routes) {
     for (const img of await page.locator("main img:visible").all()) {
       await img.scrollIntoViewIfNeeded();
       await expect
-        .poll(() => img.evaluate((i) => i.complete && i.naturalWidth > 0))
+        .poll(() => img.evaluate((i) => i.complete && i.naturalWidth > 0 && !i.classList.contains("case-deferred-placeholder")))
         .toBe(true);
     }
     const result = await new AxeBuilder({ page })
@@ -47,7 +47,7 @@ test("Navegação por teclado e retorno ao catálogo", async ({ page }) => {
   await expect(page.getByText("Pular para o conteúdo")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/}).click();
+  await page.locator('.studio-spread[data-product="bevans"]').locator(".spread-title a").click();
   await expect(page).toHaveURL(/\/projetos\/bevans$/);
   await page.locator(".case-breadcrumb").click();
   await expect(page).toHaveURL(/\/projetos$/);
@@ -56,14 +56,14 @@ test("Navegação por teclado e retorno ao catálogo", async ({ page }) => {
 // A segunda jornada começa em uma página nova, sem misturar goto com navegação SPA pendente.
 test("Catálogo, filtro e retorno ao case", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".showcase-heading")).toBeVisible();
+  await expect(page.locator(".studio-work-heading")).toBeVisible();
   await page.getByRole("link", { name: /Todos os projetos/ }).click();
   await expect(page).toHaveURL(/\/projetos$/);
   await expect(page.locator("h1")).toHaveText("Projetos.");
   await page.locator(".secondary-discovery").last().locator("summary").click();
   await page.getByRole("button", { name: "Automação" }).click();
   await expect(page.locator(".catalog-browser").getByRole("status")).toHaveText("2 projetos");
-  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/}).click();
+  await page.locator('.studio-spread[data-product="bevans"]').locator(".spread-title a").click();
   await expect(page.locator("h1")).toHaveText("BeVans");
   await page.locator(".case-breadcrumb").click();
   await expect(page.locator("h1")).toHaveText("Projetos.");
@@ -107,7 +107,7 @@ test("Sinais locais usam apenas o nome da ação e o slug conhecido", async ({ p
     window.addEventListener("portfolio:evento", event => {window.sinais.push(event.detail);sessionStorage.setItem("test-signals",JSON.stringify(window.sinais));});
   });
   await page.goto("/projetos?email=dado-privado");
-  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/}).click();
+  await page.locator('.studio-spread[data-product="bevans"]').locator(".spread-title a").click();
   await expect.poll(()=>page.evaluate(()=>window.sinais.map(e=>e.nome))).toEqual(["project_view","case_study_view"]);
   await page.getByRole("link", { name: "Contato", exact: true }).click();
   expect(await page.evaluate(() => window.sinais)).toEqual([
@@ -155,7 +155,7 @@ test("Ativações de canais emitem um sinal por ação", async ({ page, context,
   expect(await page.evaluate(() => window.sinais)).toEqual([
     "contact_click", "email_click", "linkedin_click", "github_click", "email_copy",
   ]);
-  await page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/}).click();
+  await page.locator('.studio-spread[data-product="bevans"]').locator(".spread-title a").click();
   await expect.poll(()=>page.evaluate(()=>window.sinais.at(-1))).toBe("case_study_view");
   await page.locator('a[data-evento="demo_click"]').first().click();
   expect(await page.evaluate(() => window.sinais.slice(-2))).toEqual(["case_study_view","demo_click"]);
@@ -163,12 +163,12 @@ test("Ativações de canais emitem um sinal por ação", async ({ page, context,
 
 test("Home apresenta perfil e projeto principal com links funcionais", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".home-intro h1")).toHaveText("Miguel Petherson.");
-  await expect(page.locator(".route-profile-links a")).toHaveCount(2);
-  await expect(page.locator(".route-profile-links a").first()).toHaveAttribute("href", "https://github.com/pethersonzada");
-  await expect(page.locator('.showcase-card[data-product="bevans"]')).toContainText("BeVans");
-  await expect(page.locator('.showcase-card[data-product="bevans"]').getByRole("link",{name:/BeVans/})).toHaveAttribute("href", "/projetos/bevans/");
-  await expect(page.locator("p.home-skills")).toHaveCount(0);await expect(page.locator(".hero-stack-line")).toHaveText("React Native · Java · Spring Boot · TypeScript");
+  await expect(page.locator(".studio-opening h1")).toHaveText("Miguel Petherson.");
+  await expect(page.locator(".studio-hero-social a")).toHaveCount(2);
+  await expect(page.locator(".studio-hero-social a").first()).toHaveAttribute("href", "https://github.com/pethersonzada");
+  await expect(page.locator('.studio-spread[data-product="bevans"]')).toContainText("BeVans");
+  await expect(page.locator('.studio-spread[data-product="bevans"]').locator(".spread-title a")).toHaveAttribute("href", "/projetos/bevans/");
+  await expect(page.locator("p.home-skills")).toHaveCount(0);await expect(page.locator(".studio-hero-details p")).toHaveText("React Native · Java · Spring Boot · TypeScript");
 });
 
 test("Tipografia editorial usa famílias distintas com fontes carregadas", async ({page}) => {
@@ -203,11 +203,13 @@ test("Temas respeitam o sistema e persistem as escolhas", async ({page,browser})
   // A fresh, light-theme context avoids retaining instrumented documents and media transitions.
   const url=page.url();
   await page.close();
-  const auditContext=await browser.newContext({colorScheme:"light"});
+  const auditContext=await browser.newContext({colorScheme:"light",reducedMotion:"no-preference"});
   try {
     const audit=await auditContext.newPage();
     await audit.goto(url);
     await expect(audit.locator("html")).toHaveAttribute("data-theme","light");
+    await audit.evaluate(()=>document.fonts.ready);
+    await audit.locator(".studio-opening").evaluate(async el=>{await Promise.allSettled(el.getAnimations({subtree:true}).map(a=>a.finished));});
     const result=await new AxeBuilder({page:audit}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
     expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
   } finally { await auditContext.close(); }
@@ -245,13 +247,13 @@ test("Demonstração BeVans representa identidade, presença, viagem e localiza�
 test("Destaque BeVans mostra capturas reais do painel e GPS", async ({page}) => {
   for (const route of ["/", "/en"]) {
     await page.goto(route);
-    const showcase=page.locator('.showcase-card[data-product="bevans"] .product-art');
+    const showcase=page.locator('.studio-spread[data-product="bevans"] .spread-art');
     await expect(showcase).toHaveCount(1);await expect(showcase.locator("img")).toHaveCount(3);
     for(const name of ["bevans-painel-atual-demo.jpg","bevans-navegacao-clara-demo.jpg","bevans-rota-escura-demo.jpg"]){
       const img=showcase.locator('img[src$="/'+name+'"]');await expect(img).toHaveCount(1);await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);
     }
-    await expect(page.locator('.showcase-card[data-product="bevans"] a')).toHaveAttribute("href",route==="/" ? "/projetos/bevans/" : "/en/projetos/bevans/");
+    await expect(page.locator('.studio-spread[data-product="bevans"] .spread-title a')).toHaveAttribute("href",route==="/" ? "/projetos/bevans/" : "/en/projetos/bevans/");
     await expect(showcase.locator("figcaption")).toHaveCount(0);
-    for(const width of [1366,390]){await page.setViewportSize({width,height:width===1366?768:844});const frames=await showcase.locator(".product-screen").evaluateAll(nodes=>nodes.map(n=>({w:n.offsetWidth,h:n.offsetHeight,angle:getComputedStyle(n).transform})));expect(frames).toHaveLength(3);expect(frames.every(n=>n.w>0&&n.h>n.w)).toBe(true);expect(new Set(frames.map(n=>n.angle)).size).toBe(3);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);}
+    for(const width of [1366,390]){await page.setViewportSize({width,height:width===1366?768:844});const frames=await showcase.locator(".spread-screen img").evaluateAll(nodes=>nodes.map(n=>({w:n.offsetWidth,h:n.offsetHeight,angle:getComputedStyle(n).transform})));expect(frames).toHaveLength(3);expect(frames.every(n=>n.w>0&&n.h>n.w)).toBe(true);expect(frames.every(n=>n.h/n.w>1.8&&n.h/n.w<2.4)).toBe(true);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);}
   }
 });
