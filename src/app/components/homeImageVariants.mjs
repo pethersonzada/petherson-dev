@@ -9,7 +9,7 @@ export const homeImageVariants=Object.freeze({
 // Product derivatives share the same original files and quality as the existing home set.
 const mobile=[160,224,256,320,384,448,560,640];
 const compact=[160,224,320,384,443];
-const web=[256,320,384,480,560,640,768,960,1280];
+const web=[256,320,384,480,560,640,672,768,960,1280];
 const desktop=[256,320,384,480,560,640,768,960,1170];
 export const productImageVariants=Object.freeze({
  ...homeImageVariants,

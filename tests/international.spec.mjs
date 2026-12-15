@@ -51,10 +51,12 @@ for(const prefix of ["","/en"]) {
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   await page.locator(".mobile-menu-toggle").click();
   await page.locator("#main-navigation").getByRole("link",{name:prefix?"Projects":"Projetos",exact:true}).click();
-  await expect(page).toHaveURL(new RegExp(prefix+"/projetos$"));
+  await expect(page).toHaveURL(/#projetos$/);await expect(page.locator("#projects-title")).toBeInViewport();
   // Audit in a fresh document after the functional navigation. Firefox has
   // crashed when changing documents immediately after Axe instrumentation.
   await page.goto(prefix||"/");
+  await page.evaluate(()=>document.fonts.ready);
+  await page.locator(".studio-opening").evaluate(async el=>{await Promise.allSettled(el.getAnimations({subtree:true}).map(a=>a.finished));});
   const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
   expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
  });
@@ -111,15 +113,15 @@ test("PT/EN share each route, evidence link and contact function",async({page})=
     if(en)expect({links,navigation}).toEqual(ptCase);else ptCase={links,navigation};
    }
    if(path==="/"){
-    await expect(page.locator(".home-intro .hero-ci-line,.home-intro .lead")).toHaveCount(0);
-    await expect(page.locator("#sobre > div > p")).toHaveText(en?["I study Systems Analysis and Development and am a qualified Computer Networks technician, with a focus on full-stack development.","I develop web and mobile applications, working with interfaces, APIs and databases. I also have experience in IT support."]:["Sou estudante de Análise e Desenvolvimento de Sistemas e técnico em Redes de Computadores, com foco em desenvolvimento full stack.","Desenvolvo aplicações web e mobile, trabalhando com interfaces, APIs e bancos de dados. Também tenho experiência com suporte em TI."]);
+    await expect(page.locator(".studio-opening .hero-ci-line,.studio-opening .lead")).toHaveCount(0);
+    await expect(page.locator("#sobre > div > p")).toHaveText(en?["I am a Computer Networks technician and a Systems Analysis and Development student at UNINASSAU Caruaru. I work as an apprentice in goods receiving at Novo Atacarejo and have also provided temporary on-site IT support.","In my projects, I build web and mobile applications, from interfaces to APIs and databases. I am looking for an internship or a junior full-stack development role."]:["Sou técnico em Redes de Computadores e curso Análise e Desenvolvimento de Sistemas na UNINASSAU Caruaru. Trabalho como jovem aprendiz no recebimento de mercadorias do Novo Atacarejo e também tive uma experiência temporária com suporte presencial em TI.","Nos meus projetos, desenvolvo aplicações web e mobile, da interface à API e ao banco de dados. Busco uma oportunidade de estágio ou uma vaga de desenvolvimento full stack júnior."]);
     await expect(page.locator("#sobre a")).toHaveCount(0);
     await expect(page.locator("#trajetoria .timeline-date")).toHaveText(en?["2022–2024","2025–present","2026–present","2026"]:["2022–2024","2025–atual","2026–atual","2026"]);
     await expect(page.locator("#trajetoria li").last().locator("strong")).toHaveText(en?"IT support coverage":"Cobertura em TI");
    }
    if(path==="/projetos/bevans") await expect(page.locator('a[href="https://github.com/pethersonzada/bevans-backend/actions/runs/48108361796"]').first()).toBeAttached();
    if(path==="/projetos"){
-    await expect(page.locator("#ci-publico")).toHaveCount(0);await expect(page.locator(".showcase-card")).toHaveCount(6);
+    await expect(page.locator("#ci-publico")).toHaveCount(0);await expect(page.locator(".studio-spread")).toHaveCount(6);
    }
   }
  }

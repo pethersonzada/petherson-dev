@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  audit:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -25,6 +25,58 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
+      - name: Empacotar build e recursos públicos da mesma revisão
+        run: |
+          test -s .next/BUILD_ID
+          mkdir -p lighthouse-build
+          git rev-parse HEAD > lighthouse-build/commit.txt
+          tar -czf lighthouse-build/production.tar.gz .next public
+          (cd lighthouse-build && sha256sum production.tar.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v6
+        with:
+          name: lighthouse-production-${{ github.sha }}
+          path: lighthouse-build/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+  audit:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      REQUIRE_CHROMIUM: 1
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v6
+        with:
+          name: lighthouse-production-${{ github.sha }}
+          path: lighthouse-build/
+      - name: Restaurar e verificar build sem recompilar
+        run: |
+          test "$(cat lighthouse-build/commit.txt)" = "$(git rev-parse HEAD)"
+          (cd lighthouse-build && sha256sum -c SHA256SUMS)
+          tar -xzf lighthouse-build/production.tar.gz
+          test -s .next/BUILD_ID
+          mkdir -p .runner-diagnostics
+          {
+            git rev-parse HEAD
+            cat .next/BUILD_ID
+            cat lighthouse-build/SHA256SUMS
+            node --version
+            /usr/bin/google-chrome --version
+            lscpu
+            free -m
+            cat /proc/pressure/cpu /proc/pressure/io /proc/pressure/memory
+          } > .runner-diagnostics/artifact-and-environment.txt
       - name: Testar critérios do preflight
         run: node --test scripts/lighthouse-runner-policy.test.mjs
       - name: Verificar estabilidade do runner (sem acessar a aplicação)
