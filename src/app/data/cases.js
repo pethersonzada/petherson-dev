@@ -59,7 +59,7 @@ const originalCases = [
       ["Código do app", github + "bevans-frontend"],
       ["Código da API", github + "bevans-backend"],
       ["CI do backend", "https://github.com/pethersonzada/bevans-backend/actions/runs/48062353956"],
-      ["Código do webapp", github + "bevans-webapp"],
+      ["Código do webapp", github + "bevans-frontend/tree/main/apps/web"],
       ["Agente de suporte", github + "bevans-agente"],
       [
         "Registro da validação em emuladores",
@@ -68,9 +68,9 @@ const originalCases = [
       ["CI do app Android", github + "bevans-frontend/actions/runs/48108327727"],
       ["Build do APK de prévia", github + "bevans-frontend/actions/runs/48108794996"],
       ["Contrato de navegação backend/app", github + "bevans-backend/actions/runs/48108361796"],
-      ["CI de qualidade web", github + "bevans-webapp/actions/runs/46485416148"],
-      ["Testes de navegador web com mocks", github + "bevans-webapp/actions/runs/46485415741"],
-      ["Verificação HTTP web (somente leitura)", github + "bevans-webapp/actions/runs/46485415881"],
+      ["CI de qualidade web", github + "bevans-frontend/actions/runs/49596735032"],
+      ["Testes de navegador web com mocks", github + "bevans-frontend/actions/runs/49596734946"],
+      ["Workflow de verificação HTTP web (somente leitura)", github + "bevans-frontend/actions/workflows/deploy-http-smoke.yml"],
     ],
   },
   {
