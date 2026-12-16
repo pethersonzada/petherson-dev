@@ -31,7 +31,7 @@ export const resumes = {
         "items": [
           {
             "title": null,
-            "body": "Estudante de ADS na UNINASSAU Caruaru, buscando estágio ou vaga júnior. Desenvolvo aplicações web e mobile com Java, Spring Boot, React Native e Next.js."
+            "body": "Estudante de ADS na UNINASSAU Caruaru, buscando estágio ou vaga júnior. Desenvolvo aplicações web e mobile, APIs e automações de infraestrutura Linux."
           }
         ]
       },
@@ -40,7 +40,7 @@ export const resumes = {
         "items": [
           {
             "title": "BeVans | Transporte universitário",
-            "body": "Criei o BeVans e desenvolvi a base técnica: app Android em React Native, API Spring Boot, PostgreSQL, Firebase e painel Next.js."
+            "body": "App React Native, API Spring Boot, PostgreSQL, Firebase e Web Next.js. MCP administrativo em Oracle Cloud; ensaio de restauração PostgreSQL registrado com sucesso."
           },
           {
             "title": "Face Recognition | Web e desktop",
@@ -61,7 +61,7 @@ export const resumes = {
         "items": [
           {
             "title": null,
-            "body": "Uso frequente: TypeScript, JavaScript, React, Next.js, React Native (Expo), Java, Spring Boot, PostgreSQL, Git, GitHub Actions, Docker. Aplicado em projetos: Python (OpenCV, MediaPipe, Pandas), Firebase, Supabase, Mapbox, Oracle Cloud."
+            "body": "Uso frequente: TypeScript, JavaScript, React, Next.js, React Native (Expo), Java, Spring Boot, PostgreSQL, Git, GitHub Actions, Docker. Aplicado em projetos: Python (OpenCV, MediaPipe, Pandas), Firebase, Supabase, Mapbox, Oracle Cloud, Linux, systemd, OAuth 2.0, MCP."
           }
         ]
       },
@@ -119,7 +119,7 @@ export const resumes = {
         "items": [
           {
             "title": null,
-            "body": "Systems Analysis and Development student seeking an internship or junior full-stack role. Java, Spring Boot, React Native and Next.js."
+            "body": "Systems Analysis and Development student seeking an internship or junior full-stack role. Web and mobile applications, APIs and Linux infrastructure automation."
           }
         ]
       },
@@ -128,7 +128,7 @@ export const resumes = {
         "items": [
           {
             "title": "BeVans | University transportation",
-            "body": "Created BeVans and built its technical foundation: React Native Android app, Spring Boot API, PostgreSQL, Firebase and Next.js dashboard."
+            "body": "React Native app, Spring Boot API, PostgreSQL, Firebase and Next.js web. Administrative MCP on Oracle Cloud; successful PostgreSQL restore rehearsal recorded."
           },
           {
             "title": "Face Recognition | Web and desktop",
