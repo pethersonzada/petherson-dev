@@ -56,13 +56,13 @@ const studies = [
       "AI Video Creator: processamento audiovisual",
       "Projeto pessoal em desenvolvimento para organizar roteiros, cenas e geração audiovisual. Trabalho com persistência, integração de provedores e validação de saídas.",
       "Python, FastAPI, PostgreSQL, FFmpeg e renderização em navegador. Há código de renderização offline com narração e validação de storyboard, além de experimentos 3D. A API de persistência limita recursos e requisições.",
-      "Backend e verificações de saúde respondem. Diagnósticos recentes mostram etapas de storyboard concluídas e falhas de provedores; exportação integral atual não foi confirmada. Aprendizado: readiness da API não equivale à conclusão do processamento audiovisual."
+      "Uma execução histórica de CI concluiu a renderização de um filme completo e verificações de vídeo, áudio e decodificação; o binário não está disponível para inspeção nesta revisão. Backend e verificações de saúde respondem. Diagnósticos recentes mostram etapas de storyboard concluídas e falhas de provedores; exportação integral atual não foi confirmada. Aprendizado: readiness da API não equivale à conclusão do processamento audiovisual."
     ],
     "en": [
       "AI Video Creator: audiovisual processing",
       "Personal project under development to organize scripts, scenes and audiovisual generation. I work on persistence, provider integration and output validation.",
       "Python, FastAPI, PostgreSQL, FFmpeg and browser rendering. Offline narrated rendering and storyboard validation code exist alongside 3D experiments. The persistence API limits resources and request size.",
-      "The backend responds to health checks. Recent diagnostics show successful storyboard stages and provider failures; current full export is not confirmed. API readiness does not prove completion of audiovisual processing."
+      "A historical CI run completed full-film rendering and video, audio and decode verification; the binary was not available for inspection in this review. The backend responds to health checks. Recent diagnostics show successful storyboard stages and provider failures; current full export is not confirmed. API readiness does not prove completion of audiovisual processing."
     ],
     "links": []
   },
