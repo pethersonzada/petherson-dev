@@ -46,7 +46,7 @@ export async function projectContract(page,catalog=false){
  expect(await cards.evaluateAll(nodes=>nodes.map(n=>n.dataset.product))).toEqual(featured);
  for(const card of await cards.all()){
   const link=card.locator("h3 a");await expect(link).toBeVisible();
-  const href=await link.getAttribute("href");expect(href).toMatch(/\\/projetos\\/[^/]+\\/$/);
+  const href=await link.getAttribute("href");expect(href).toMatch(new RegExp("/projetos/[^/]+/$"));
   await expect(card.locator(".home-project-thumbnail")).toHaveAttribute("href",href);
   await expect(card.locator(".home-project-icon img")).toHaveCount(2);
  }
