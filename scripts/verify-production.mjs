@@ -29,7 +29,7 @@ try{
     await page.emulateMedia({reducedMotion:"reduce"});
     await page.goto(origin+path,{waitUntil:"load"});await page.locator(".studio-explore").click();await page.waitForFunction(()=>location.hash==="#projetos",null,{timeout:400});
     const prefix=lang==="en"?"/en":"";
-    assert.equal((await page.goto(origin+prefix+"/projetos/",{waitUntil:"load"})).status(),200);assert.equal(await page.locator(".studio-spread").count(),6);
+    assert.equal((await page.goto(origin+prefix+"/projetos/",{waitUntil:"load"})).status(),200);assert.deepEqual(await page.locator(".catalog-compact-projects .home-project-row").evaluateAll(nodes=>nodes.map(n=>n.dataset.product)),["bevans","foreword","guardsent","mercavilo","rm-control","devproof","face-recognition"]);
     for(const slug of slugs){const response=await page.goto(origin+prefix+"/projetos/"+slug+"/",{waitUntil:"load"});assert.equal(response.status(),200);assert.equal(await page.locator(".experience-case").getAttribute("data-product"),slug);assert.ok(await page.locator(".product-opening h1").isVisible());assert.ok(await page.locator(".product-actions a[href*='github.com']").isVisible());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);results.push({lang,viewport,slug,status:response.status()});}
     assert.deepEqual(errors,[]);
     results.push({lang,viewport,centers,scroll,errors});await page.close();

@@ -38,20 +38,17 @@ export async function projectContract(page,catalog=false){
    const theme=await page.locator("html").getAttribute("data-theme");
    await expect(card.locator(".home-project-icon-"+theme)).toBeVisible();
    await expect(card.locator(".home-project-icon-"+(theme==="dark"?"light":"dark"))).toBeHidden();
-   const box=await card.boundingBox();expect(box.height).toBeLessThan(150);
+   const box=await card.boundingBox();expect(box.height).toBeGreaterThan(120);expect(box.height).toBeLessThan(280);
   }
   return;
  }
- const cards=page.locator(".studio-spread");
- expect(await cards.evaluateAll(nodes=>nodes.map(n=>n.dataset.product))).toEqual(catalog?allCases:featured);
+ const cards=page.locator(".catalog-compact-projects .home-project-row");
+ expect(await cards.evaluateAll(nodes=>nodes.map(n=>n.dataset.product))).toEqual(featured);
  for(const card of await cards.all()){
-  expect(await card.locator(".spread-title").evaluate(n=>n.tagName)).toBe(catalog?"H2":"H3");
-  await expect(card.locator(".spread-title a")).toBeVisible();
-  const href=await card.locator(".spread-title a").getAttribute("href");
-  expect(href).toMatch(/\/projetos\/[^/]+\/$/);
-  await expect(card.locator(".spread-art")).toHaveAttribute("href",href);
-  await expect(card.locator(".spread-link")).toHaveAttribute("href",href);
-  expect(await card.locator(".spread-art img").count()).toBeGreaterThan(0);
+  const link=card.locator("h3 a");await expect(link).toBeVisible();
+  const href=await link.getAttribute("href");expect(href).toMatch(/\\/projetos\\/[^/]+\\/$/);
+  await expect(card.locator(".home-project-thumbnail")).toHaveAttribute("href",href);
+  await expect(card.locator(".home-project-icon img")).toHaveCount(2);
  }
 }
 export async function featuredGap(page){
