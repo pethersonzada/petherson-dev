@@ -121,7 +121,7 @@ test("PT/EN share each route, evidence link and contact function",async({page})=
    }
    if(path==="/projetos/bevans") await expect(page.locator('a[href="https://github.com/pethersonzada/bevans-backend/actions/runs/48108361796"]').first()).toBeAttached();
    if(path==="/projetos"){
-    await expect(page.locator("#ci-publico")).toHaveCount(0);await expect(page.locator(".studio-spread")).toHaveCount(6);
+    await expect(page.locator("#ci-publico")).toHaveCount(0);await expect(page.locator(".catalog-compact-projects .home-project-row")).toHaveCount(7);
    }
   }
  }
