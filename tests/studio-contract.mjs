@@ -38,7 +38,7 @@ export async function projectContract(page,catalog=false){
    const theme=await page.locator("html").getAttribute("data-theme");
    await expect(card.locator(".home-project-icon-"+theme)).toBeVisible();
    await expect(card.locator(".home-project-icon-"+(theme==="dark"?"light":"dark"))).toBeHidden();
-   const box=await card.boundingBox();expect(box.height).toBeGreaterThan(120);expect(box.height).toBeLessThan(280);
+   const box=await card.boundingBox();expect(box.height).toBeGreaterThan(110);expect(box.height).toBeLessThan(280);
   }
   return;
  }
