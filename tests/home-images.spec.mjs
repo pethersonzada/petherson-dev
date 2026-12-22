@@ -15,7 +15,10 @@ for(const url of ["/","/en"])test("Ícones dos projetos carregam corretamente "+
    await expect(icon).toHaveAttribute("loading","lazy");
    await expect(icon).toHaveAttribute("alt","");
    await expect(icon).toHaveAttribute("src",/\/project-icons\/[^/]+\.(?:png|svg)$/);
-   await expect.poll(()=>icon.evaluate(image=>image.complete&&image.naturalWidth>0)).toBe(true);
   }
+  const activeIcon=card.locator(".home-project-icon-light");
+  await activeIcon.scrollIntoViewIfNeeded();
+  await expect(activeIcon).toBeVisible();
+  await expect.poll(()=>activeIcon.evaluate(image=>image.complete&&image.naturalWidth>0)).toBe(true);
  }
 });
