@@ -193,3 +193,11 @@
  .studio-home .home-project-information p{font-size:.81rem}
  .studio-home .home-project-category{margin-top:4px}
 }
+/* Official repository marks: one asset per active color theme, never app screenshots. */
+.studio-home .home-project-icon{display:grid;place-items:center;width:100%;height:100%;padding:9px;box-sizing:border-box}
+.studio-home .home-project-icon img{width:100%;height:100%;object-fit:contain;display:block}
+.studio-home .home-project-icon-dark{display:none!important}
+html[data-theme="dark"] .studio-home .home-project-icon-light{display:none!important}
+html[data-theme="dark"] .studio-home .home-project-icon-dark{display:block!important}
+.studio-home .home-project-thumbnail{background:transparent}
+@media(max-width:760px){.studio-home .home-project-icon{padding:7px}}
