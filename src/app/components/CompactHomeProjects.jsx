@@ -13,9 +13,9 @@ function ProjectIcon({slug}){
  return <span className="home-project-icon" aria-hidden="true"><img className="home-project-icon-light" src={assetPath("/project-icons/"+slug+"-"+lightAsset+"."+extension)} alt="" width="64" height="64" loading="lazy"/><img className="home-project-icon-dark" src={assetPath("/project-icons/"+slug+"-"+darkAsset+"."+extension)} alt="" width="64" height="64" loading="lazy"/></span>;
 }
 const external={foreword:"Foreword",guardsent:"Guardsent",mercavilo:"Mercavilo"};
-export default function CompactHomeProjects({projects,en=false}){
+export default function CompactHomeProjects({projects,en=false,slugs=homeProjectSlugs,compact=false}){
  const other=en?englishProjects:projetos,prefix=en?"/en":"";
- return <div className="home-project-list">{homeProjectSlugs.map(slug=>{
+ return <div className={"home-project-list"+(compact?" home-project-list-small":"")}>{slugs.map(slug=>{
   const project=projects.find(p=>p.slug===slug),extra=external[slug]&&other.find(p=>p.nome===external[slug]);
   if(!project&&!extra)throw Error("Missing project "+slug);
   const info=project?productExperience(slug,en):null,title=project?project.name:extra.nome;

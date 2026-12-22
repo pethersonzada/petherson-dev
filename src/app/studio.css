@@ -201,3 +201,17 @@ html[data-theme="dark"] .studio-home .home-project-icon-light{display:none!impor
 html[data-theme="dark"] .studio-home .home-project-icon-dark{display:block!important}
 .studio-home .home-project-thumbnail{background:transparent}
 @media(max-width:760px){.studio-home .home-project-icon{padding:7px}}
+
+/* Smaller project rows on both the home and the complete catalog. */
+.studio-home .home-project-row{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:11px 0}
+.studio-home .home-project-thumbnail{width:62px;height:62px}
+.studio-home .home-project-information h3{font-size:1.03rem;margin-bottom:3px}
+.studio-home .home-project-information p{font-size:.81rem}
+.studio-home .home-project-category{font-size:.72rem;margin-top:4px}
+.studio-catalog .catalog-compact-projects{margin-bottom:28px}
+.studio-catalog .catalog-compact-projects .home-project-list{border-top:1px solid var(--line)}
+.studio-catalog .catalog-extra-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.studio-catalog .catalog-extra-cases .catalog-card{min-width:0}
+.studio-catalog .editorial-secondary-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.studio-catalog .editorial-secondary-list .catalog-card{padding:14px}
+@media(max-width:760px){.studio-home .home-project-row{grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 0}.studio-home .home-project-thumbnail{width:52px;height:52px}.studio-home .home-project-icon{padding:5px}.studio-catalog .catalog-extra-cases,.studio-catalog .editorial-secondary-list{grid-template-columns:1fr}}
