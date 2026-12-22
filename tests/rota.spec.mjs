@@ -13,15 +13,26 @@ for(const scheme of ["light","dark"])for(const url of ["/","/projetos","/projeto
 test("Motion is disabled under reduced motion and product screens remain available",async({page})=>{
  await page.setViewportSize({width:393,height:700});await page.emulateMedia({reducedMotion:"reduce"});await page.goto("/");
  await expect(page.locator(".studio-opening img")).toHaveCount(0);await expect(page.locator(".studio-name-word>span").first()).toHaveCSS("animation-name","none");
- await page.evaluate(()=>scrollTo(0,180));await expect(page.locator(".spread-phones .spread-screen-0")).toHaveCSS("animation-name","none");
+ await page.evaluate(()=>scrollTo(0,180));await expect(page.locator(".studio-work-heading")).toHaveCSS("animation-name","none");
  await page.goto("/projetos/devproof");await expect(page.locator(".experience-home")).toHaveCount(0);
  await expect(page.locator(".experience-case[data-product=devproof] .case-product-preview")).toBeVisible();await page.locator("#detalhes > summary").click();await expect(page.locator(".experience-case .case-diagram")).toBeVisible();
 });
-test("Six cases share the warm identity and retain their own screenshots",async({page})=>{
- const cards=page.locator(".studio-spread");
- for(const scheme of ["light","dark"]){await page.emulateMedia({colorScheme:scheme});await page.goto("/projetos");await expect(cards).toHaveCount(6);await expect(page.locator("html")).toHaveAttribute("data-theme",scheme);await expect(page.locator("body")).toHaveCSS("background-color",scheme==="dark"?"rgb(20, 20, 25)":"rgb(244, 245, 247)");}
- for(const img of await cards.locator(".spread-screen-0 img").all()){await img.scrollIntoViewIfNeeded();await expect(img).toHaveAttribute("srcset",/\/cases\/optimized\//);}
- const coverURLs=await cards.locator(".spread-screen-0 img").evaluateAll(images=>images.map(image=>image.src));expect(new Set(coverURLs).size).toBe(6);
+test("Sete projetos mantêm identidade visual e ícones próprios",async({page})=>{
+ const cards=page.locator(".catalog-compact-projects .home-project-row");
+ for(const scheme of ["light","dark"]){
+  await page.emulateMedia({colorScheme:scheme});
+  await page.goto("/projetos");
+  await expect(cards).toHaveCount(7);
+  await expect(page.locator("html")).toHaveAttribute("data-theme",scheme);
+  await expect(page.locator("body")).toHaveCSS("background-color",scheme==="dark"?"rgb(20, 20, 25)":"rgb(244, 245, 247)");
+  for(const card of await cards.all()){
+   const icon=card.locator(".home-project-icon-"+scheme);
+   await expect(icon).toBeVisible();
+   await expect.poll(()=>icon.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+  }
+ }
+ const paths=await cards.locator(".home-project-icon-light").evaluateAll(images=>images.map(img=>img.getAttribute("src")));
+ expect(new Set(paths).size).toBe(7);
 });
 
 // Cada combinação tem um contexto novo e seu próprio orçamento de tempo.
@@ -31,9 +42,9 @@ for(const width of [360,390,430,1366])for(const lang of ["/","/en"])for(const co
  await page.goto(lang,{waitUntil:"domcontentloaded"});
  await expect(page.locator("html")).toHaveAttribute("data-theme",colorScheme);
  await expect(page.locator(".studio-work-heading")).toBeVisible();
- await expect(page.locator('.studio-spread[data-product="bevans"]')).toBeVisible();
+ await expect(page.locator('.home-project-row[data-product="bevans"]')).toBeVisible();
  await page.evaluate(()=>document.fonts.ready);
- const head=await page.locator(".studio-work-heading").boundingBox(),card=await page.locator('.studio-spread[data-product="bevans"]').boundingBox();
+ const head=await page.locator(".studio-work-heading").boundingBox(),card=await page.locator('.home-project-row[data-product="bevans"]').boundingBox();
  const gap=24;
  await expect(page.locator(".studio-work-heading")).toHaveCSS("margin-bottom",`${gap}px`);
  // DOMRect no Firefox pode devolver 23.99994 para um intervalo CSS de 24 px.
@@ -46,7 +57,7 @@ for(const width of [360,390,430,1366])for(const lang of ["/","/en"])for(const co
 for(const [width,height] of [[1366,768],[390,844],[360,800]])test("RM Control through contact and footer remain reachable "+width,async({page})=>{
  await page.setViewportSize({width,height});await page.goto("/");
  await expect(page.locator(".route-van,.route-progress,.route-channel")).toHaveCount(0);
- for(const selector of [".studio-spread[data-product=rm-control] h3 a",".studio-work-heading > a","#contato a[href^='mailto:']","#contato .copy-email-button","footer a"]){const target=page.locator(selector);await target.scrollIntoViewIfNeeded();await expect(target).toBeInViewport();await expect(target).toBeVisible();}
+ for(const selector of [".home-project-row[data-product=rm-control] h3 a",".studio-work-heading > a","#contato a[href^='mailto:']","#contato .copy-email-button","footer a"]){const target=page.locator(selector);await target.scrollIntoViewIfNeeded();await expect(target).toBeInViewport();await expect(target).toBeVisible();}
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
 
