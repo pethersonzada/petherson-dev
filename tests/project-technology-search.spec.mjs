@@ -16,7 +16,7 @@ for(const en of [false,true])test("Catálogo mantém navegação por tecnologia 
   const link=page.locator('.catalog-compact-projects .home-project-row[data-product="'+slug+'"] h3 a');
   await expect(link).toHaveAttribute("href",new RegExp(prefix+"/projetos/"+slug+"/$"));
  }
- await rows.locator('[data-product="bevans"] h3 a').click();
+ await page.locator('.catalog-compact-projects .home-project-row[data-product="bevans"] h3 a').click();
  await expect(page).toHaveURL(new RegExp(prefix+"/projetos/bevans/?$"));
  await expect(page.locator("h1")).toHaveText("BeVans");
 });
