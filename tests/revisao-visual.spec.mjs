@@ -7,7 +7,7 @@ for(const en of [false,true])for(const [width,height] of [[1366,768],[1577,917],
   const prefix=en?"/en":"";
   await page.goto(prefix||"/");
   await heroContract(page,{fullFold:true});await projectContract(page);await featuredGap(page);
-  await expect(page.getByRole("heading",{name:en?"Selected projects":"Projetos em destaque",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:en?"Projects":"Projetos",exact:true})).toBeVisible();
   await expect(page.getByRole("link",{name:en?/All projects/:/Todos os projetos/})).toBeVisible();
   const checkGap=()=>featuredGap(page);
   const checkMobileHero=()=>heroContract(page);

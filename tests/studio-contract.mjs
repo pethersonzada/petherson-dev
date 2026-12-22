@@ -1,6 +1,6 @@
 import {expect} from "@playwright/test";
-export const featured=["bevans","devproof","rm-control"];
-export const allCases=[...featured,"marketplace-de-servicos","helpdesk-ti","face-recognition"];
+export const featured=["bevans","foreword","guardsent","mercavilo","rm-control","devproof","face-recognition"];
+export const allCases=["bevans","devproof","rm-control","marketplace-de-servicos","helpdesk-ti","face-recognition"];
 export const palette={light:"rgb(244, 245, 247)",dark:"rgb(20, 20, 25)"};
 export async function settled(page){
  await page.evaluate(()=>document.fonts.ready);
@@ -27,6 +27,18 @@ export async function heroContract(page,{fullFold=false}={}){
  if(fullFold)for(const selector of ["h1",".studio-location",".studio-role",".studio-hero-details",".studio-opening-actions",".studio-hero-social"]){await expect(hero.locator(selector)).toBeInViewport({ratio:.98});}
 }
 export async function projectContract(page,catalog=false){
+ if(!catalog){
+  const cards=page.locator(".home-project-row");
+  expect(await cards.evaluateAll(nodes=>nodes.map(n=>n.dataset.product))).toEqual(featured);
+  for(const card of await cards.all()){
+   await expect(card.locator("h3 a")).toBeVisible();
+   const href=await card.locator("h3 a").getAttribute("href");
+   await expect(card.locator(".home-project-thumbnail")).toHaveAttribute("href",href);
+   await expect(card.locator(".home-project-thumbnail img,.home-project-monogram")).toHaveCount(1);
+   const box=await card.boundingBox();expect(box.height).toBeLessThan(150);
+  }
+  return;
+ }
  const cards=page.locator(".studio-spread");
  expect(await cards.evaluateAll(nodes=>nodes.map(n=>n.dataset.product))).toEqual(catalog?allCases:featured);
  for(const card of await cards.all()){
@@ -40,7 +52,7 @@ export async function projectContract(page,catalog=false){
  }
 }
 export async function featuredGap(page){
- const heading=page.locator(".studio-work-heading"),card=page.locator('.studio-spread[data-product="bevans"]');
+ const heading=page.locator(".studio-work-heading"),card=page.locator('.home-project-row[data-product="bevans"]');
  await expect(heading).toBeVisible();await expect(card).toBeVisible();
  const a=await heading.boundingBox(),b=await card.boundingBox();expect(b.y-a.y-a.height).toBeGreaterThanOrEqual(23.9);
  await expect(heading.locator("a")).toHaveCount(1);

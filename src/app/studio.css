@@ -170,3 +170,26 @@
  .experience-case .studio-case-art .art-screens{gap:8px}
  }
 }
+
+.studio-home .home-project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;border-top:1px solid var(--line)}
+.studio-home .home-project-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;min-width:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.studio-home .home-project-thumbnail{width:76px;height:76px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:var(--panel);text-decoration:none}
+.studio-home .home-project-thumbnail img{width:100%;height:100%;object-fit:contain;display:block;box-shadow:none}
+.studio-home .home-project-monogram{width:44px;height:44px;display:grid;place-items:center;border-radius:11px;font-size:1.45rem;font-weight:800;color:#fff;background:#303849}
+.studio-home .monogram-foreword{background:#642e4a}.studio-home .monogram-guardsent{background:#252d37}.studio-home .monogram-mercavilo{background:#176c56}
+.studio-home .home-project-information{min-width:0}
+.studio-home .home-project-information h3{font-size:clamp(1.02rem,1.45vw,1.25rem);line-height:1.25;margin:0 0 5px;letter-spacing:-.02em}
+.studio-home .home-project-information h3 a{color:var(--ink);text-decoration:none}
+.studio-home .home-project-information h3 span{font-size:.75em;color:var(--amber)}
+.studio-home .home-project-information p{font-size:.86rem;line-height:1.4;color:var(--dim);margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.studio-home .home-project-category{display:block;color:var(--dim);font-size:.76rem;margin-top:7px}
+.studio-home .home-project-row a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:760px){
+ .studio-home .home-project-list{grid-template-columns:minmax(0,1fr)}
+ .studio-home .home-project-row{grid-template-columns:60px minmax(0,1fr);gap:12px;padding:12px 0}
+ .studio-home .home-project-thumbnail{width:60px;height:60px;border-radius:9px}
+ .studio-home .home-project-monogram{width:38px;height:38px;font-size:1.2rem}
+ .studio-home .home-project-information h3{font-size:1rem}
+ .studio-home .home-project-information p{font-size:.81rem}
+ .studio-home .home-project-category{margin-top:4px}
+}

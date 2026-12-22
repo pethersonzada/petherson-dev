@@ -7,7 +7,7 @@ for(const en of [false,true])for(const width of [360,393])test("Compact mobile r
  const brand=await header.locator(".brand").boundingBox(),trigger=await menu.boundingBox();expect(Math.abs(brand.y+brand.height/2-trigger.y-trigger.height/2)).toBeLessThanOrEqual(2);expect(trigger.height).toBeGreaterThanOrEqual(44);
  await heroContract(page);await projectContract(page);
  await expect(hero.locator("a[download]")).toHaveCount(1);await expect(hero.locator(".studio-hero-social a")).toHaveText(["GitHub ↗","LinkedIn ↗"]);
- await expect(page.locator("#projects-title")).toHaveText(en?"Selected projects":"Projetos em destaque");await expect(page.locator(".studio-work-heading > a")).toHaveCount(1);
+ await expect(page.locator("#projects-title")).toHaveText(en?"Projects":"Projetos");await expect(page.locator(".studio-work-heading > a")).toHaveCount(1);
  await expect(page.locator("main a[href^='mailto:']")).toHaveCount(1);await expect(page.locator(".copy-email-button")).toHaveCount(1);
  await expect(page.locator("#sobre > div > p")).toHaveCount(2);await expect(page.locator("#trajetoria li")).toHaveCount(4);
  await expect(page.locator("footer a")).toHaveText("GitHub");await page.locator("footer").scrollIntoViewIfNeeded();await expect(page.locator("footer")).toBeInViewport();
