@@ -6,9 +6,10 @@ export const homeProjectSlugs=["bevans","foreword","guardsent","mercavilo","rm-c
 const iconExtension={foreword:"svg",guardsent:"svg",devproof:"svg"};
 function ProjectIcon({slug}){
  const extension=iconExtension[slug]||"png";
- // Prefer contrasting icon variants against the portfolio background.
- const lightAsset="dark";
- const darkAsset="light";
+ // BeVans and Face Recognition name their asset variants by background theme.
+ const themeNamedAsset=slug==="bevans"||slug==="face-recognition";
+ const lightAsset=themeNamedAsset?"light":"dark";
+ const darkAsset=themeNamedAsset?"dark":"light";
  return <span className="home-project-icon" aria-hidden="true"><img className="home-project-icon-light" src={assetPath("/project-icons/"+slug+"-"+lightAsset+"."+extension)} alt="" width="64" height="64" loading="lazy"/><img className="home-project-icon-dark" src={assetPath("/project-icons/"+slug+"-"+darkAsset+"."+extension)} alt="" width="64" height="64" loading="lazy"/></span>;
 }
 const external={foreword:"Foreword",guardsent:"Guardsent",mercavilo:"Mercavilo"};
