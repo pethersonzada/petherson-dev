@@ -15,7 +15,6 @@ for(const url of ["/","/en"])test("Ícones dos projetos carregam corretamente "+
    await expect(icon).toHaveAttribute("loading","lazy");
    await expect(icon).toHaveAttribute("alt","");
    await expect(icon).toHaveAttribute("src",/\/project-icons\/[^/]+\.(?:png|svg)$/);
-   await icon.scrollIntoViewIfNeeded();
    await expect.poll(()=>icon.evaluate(image=>image.complete&&image.naturalWidth>0)).toBe(true);
   }
  }
