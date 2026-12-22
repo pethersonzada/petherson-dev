@@ -256,3 +256,11 @@ html[data-theme="dark"] .studio-home .home-project-icon-dark{display:block!impor
 .studio-home:not(.catalog-compact-projects) .home-project-category{font-size:.86rem;margin-top:16px}
 .studio-home:not(.catalog-compact-projects) .home-project-icon{padding:0}
 @media(max-width:760px){.studio-home:not(.catalog-compact-projects) .home-project-row{grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px 0}.studio-home:not(.catalog-compact-projects) .home-project-thumbnail{width:72px;height:72px}.studio-home:not(.catalog-compact-projects) .home-project-information h3{font-size:1.1rem;margin-bottom:6px}.studio-home:not(.catalog-compact-projects) .home-project-information p{font-size:.88rem}.studio-home:not(.catalog-compact-projects) .home-project-category{font-size:.76rem;margin-top:8px}}
+
+/* Match the compact reference: home rows only. The catalog keeps its own sizing. */
+.studio-home:not(.catalog-compact-projects) .home-project-row{grid-template-columns:76px minmax(0,1fr);gap:36px;padding:17px 0}
+.studio-home:not(.catalog-compact-projects) .home-project-thumbnail{width:76px;height:76px}
+.studio-home:not(.catalog-compact-projects) .home-project-information h3{font-size:1.16rem;margin-bottom:7px}
+.studio-home:not(.catalog-compact-projects) .home-project-information p{font-size:.88rem;line-height:1.5;-webkit-line-clamp:3}
+.studio-home:not(.catalog-compact-projects) .home-project-category{font-size:.77rem;margin-top:10px}
+@media(max-width:760px){.studio-home:not(.catalog-compact-projects) .home-project-row{grid-template-columns:60px minmax(0,1fr);gap:14px;padding:14px 0}.studio-home:not(.catalog-compact-projects) .home-project-thumbnail{width:60px;height:60px}.studio-home:not(.catalog-compact-projects) .home-project-information h3{font-size:1rem;margin-bottom:5px}.studio-home:not(.catalog-compact-projects) .home-project-information p{font-size:.81rem;line-height:1.45}.studio-home:not(.catalog-compact-projects) .home-project-category{font-size:.72rem;margin-top:6px}}
