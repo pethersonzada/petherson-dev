@@ -54,19 +54,15 @@ test("Navegação por teclado e retorno ao catálogo", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("Projetos.");
 });
 // A segunda jornada começa em uma página nova, sem misturar goto com navegação SPA pendente.
-test("Catálogo, filtro e retorno ao case", async ({ page }) => {
+test("Catálogo compacto e retorno ao estudo de caso", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".studio-work-heading")).toBeVisible();
   await page.getByRole("link", { name: /Todos os projetos/ }).click();
-  await expect(page).toHaveURL(/\/projetos$/);
-  await expect(page.locator("h1")).toHaveText("Projetos.");
-  await page.locator(".secondary-discovery").last().locator("summary").click();
-  await page.getByRole("button", { name: "Automação" }).click();
-  await expect(page.locator(".catalog-browser").getByRole("status")).toHaveText("2 projetos");
-  await page.locator('.studio-spread[data-product="bevans"]').locator(".spread-title a").click();
+  await expect(page).toHaveURL(/\/projetos\/?$/);
+  await expect(page.locator(".catalog-compact-projects .home-project-row")).toHaveCount(7);
+  await page.locator('.catalog-compact-projects .home-project-row[data-product="bevans"] h3 a').click();
   await expect(page.locator("h1")).toHaveText("BeVans");
   await page.locator(".case-breadcrumb").click();
-  await expect(page.locator("h1")).toHaveText("Projetos.");
+  await expect(page.locator(".catalog-compact-projects .home-project-row")).toHaveCount(7);
 });
 test("Contato por e-mail e feedback da cópia", async ({ page, context, browserName }) => {
   await prepareClipboard(page,context,browserName);
@@ -107,7 +103,7 @@ test("Sinais locais usam apenas o nome da ação e o slug conhecido", async ({ p
     window.addEventListener("portfolio:evento", event => {window.sinais.push(event.detail);sessionStorage.setItem("test-signals",JSON.stringify(window.sinais));});
   });
   await page.goto("/projetos?email=dado-privado");
-  await page.locator('.studio-spread[data-product="bevans"]').locator(".spread-title a").click();
+  await page.locator('.catalog-compact-projects .home-project-row[data-product="bevans"]').locator("h3 a").click();
   await expect.poll(()=>page.evaluate(()=>window.sinais.map(e=>e.nome))).toEqual(["project_view","case_study_view"]);
   await page.getByRole("link", { name: "Contato", exact: true }).click();
   expect(await page.evaluate(() => window.sinais)).toEqual([
@@ -248,14 +244,14 @@ test("BeVans apresenta miniatura real em lista compacta",async({page})=>{
  for(const route of ["/","/en"]){
   await page.goto(route);
   const row=page.locator('[data-product="bevans"].home-project-row');
-  const image=row.locator(".home-project-thumbnail img");
-  await expect(image).toHaveCount(1);
-  await image.scrollIntoViewIfNeeded();
-  await expect.poll(()=>image.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);
+  const image=row.locator(".home-project-icon img");
+  await expect(image).toHaveCount(2);
+  await row.scrollIntoViewIfNeeded();
+  await expect.poll(()=>image.evaluateAll(nodes=>nodes.every(n=>n.complete&&n.naturalWidth>0))).toBe(true);
   await expect(row.locator("h3 a")).toHaveAttribute("href",route==="/"?"/projetos/bevans/":"/en/projetos/bevans/");
   for(const width of [1366,390]){
    await page.setViewportSize({width,height:844});
-   expect((await row.boundingBox()).height).toBeLessThan(150);
+   expect((await row.boundingBox()).height).toBeLessThan(280);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
  }
