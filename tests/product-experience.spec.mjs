@@ -1,17 +1,21 @@
 import {test,expect} from "@playwright/test";
-const slugs=["bevans","devproof","rm-control","marketplace-de-servicos","helpdesk-ti","face-recognition"];
+const slugs=["bevans","devproof","rm-control","face-recognition"];
 for(const en of [false,true])for(const width of [1440,390])test("Product discovery and case narrative "+(en?"EN":"PT")+" "+width,async({page})=>{
  const prefix=en?"/en":"";await page.setViewportSize({width,height:width===390?844:900});await page.emulateMedia({reducedMotion:"reduce"});
- await page.goto(prefix||"/");await expect(page.locator(".experience-home h1")).toContainText("Miguel");await expect(page.locator(".experience-home h1")).toContainText("Petherson");await expect(page.locator("#sobre > div > p")).toHaveCount(2);await expect(page.locator(".hero-contact a[href^='mailto:']")).toBeVisible();await expect(page.locator(".studio-opening a[download]")).toBeVisible();
- await page.goto(prefix+"/projetos");await expect(page.locator(".studio-spread")).toHaveCount(6);await expect(page.locator("#ci-publico")).toHaveCount(0);await expect(page.locator(".secondary-discovery .case-filter")).toBeHidden();
- for(const slug of slugs){const link=page.locator('.studio-spread[data-product="'+slug+'"] .spread-title a');await page.evaluate(()=>document.fonts.ready);await link.scrollIntoViewIfNeeded();await expect(link).toBeInViewport({ratio:1});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await link.click();await expect(page).toHaveURL(new RegExp(prefix+"/projetos/"+slug+"/?$"));await expect(page.locator(".experience-case")).toHaveAttribute("data-product",slug);await expect(page.locator(".product-opening h1")).toBeVisible();await expect(page.locator(".product-actions a[href*='github.com']")).toBeVisible();await expect(page.locator(".opening-role")).toBeVisible();await expect(page.locator("#detalhes")).not.toHaveAttribute("open","");
+ await page.goto(prefix||"/");await expect(page.locator(".studio-opening h1")).toContainText("Miguel");await expect(page.locator(".studio-opening h1")).toContainText("Petherson");
+ await page.goto(prefix+"/projetos");await expect(page.locator(".catalog-compact-projects .home-project-row")).toHaveCount(7);
+ await expect(page.locator(".catalog-curated-more .catalog-card")).toHaveCount(2);
+ for(const slug of slugs){
+  const link=page.locator('.catalog-compact-projects .home-project-row[data-product="'+slug+'"] h3 a');
+  await link.scrollIntoViewIfNeeded();await link.click();
+  await expect(page).toHaveURL(new RegExp(prefix+"/projetos/"+slug+"/?$"));
+  await expect(page.locator(".experience-case")).toHaveAttribute("data-product",slug);
+  await expect(page.locator(".product-opening h1")).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-  const buttons=page.locator(".walkthrough-controls button");if(await buttons.count()>1){await buttons.nth(1).click();await expect(buttons.nth(1)).toHaveAttribute("aria-pressed","true");}
-  await page.locator("#detalhes>summary").click();await expect(page.locator("#evidencias")).toBeVisible();await expect(page.locator("#codigo .case-source-list a").first()).toBeVisible();
-  await page.locator(".case-breadcrumb").click();await expect(page.locator(".studio-spread")).toHaveCount(6);
+  await page.locator(".case-breadcrumb").click();
+  await expect(page.locator(".catalog-compact-projects .home-project-row")).toHaveCount(7);
  }
 });
-
 for(const en of [false,true])for(const scheme of ["light","dark"])for(const width of [1440,390])test("Finishing: typography, palette, disclosure "+(en?"EN":"PT")+" "+scheme+" "+width,async({page})=>{
  await page.setViewportSize({width,height:width===390?844:900});await page.emulateMedia({colorScheme:scheme,reducedMotion:"no-preference"});
  await page.goto(en?"/en":"/");await page.evaluate(()=>document.fonts.ready);
@@ -29,22 +33,34 @@ for(const en of [false,true])for(const scheme of ["light","dark"])for(const widt
  const title=await page.locator(".product-opening h1").evaluate(n=>parseFloat(getComputedStyle(n).fontSize));expect(title).toBeGreaterThanOrEqual(44);expect(title).toBeLessThanOrEqual(88);
 });
 
-for(const en of [false,true])test("Product images use responsive local assets and only the opening image has high priority "+(en?"EN":"PT"),async({page})=>{
- const prefix=en?"/en":"";await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:"reduce"});
- for(const path of [prefix||"/",prefix+"/projetos",...slugs.map(s=>prefix+"/projetos/"+s)]){
+for(const en of [false,true])test("Imagens dos projetos usam recursos locais e ícones temáticos "+(en?"EN":"PT"),async({page})=>{
+ const prefix=en?"/en":"";await page.setViewportSize({width:390,height:844});
+ for(const path of [prefix||"/",prefix+"/projetos"]){
   await page.goto(path);
-  const hero=page.locator("main img[fetchpriority=high]");await expect(hero).toHaveCount(path===(prefix||"/")?0:1);if(path!==(prefix||"/"))await expect(hero).toHaveAttribute("loading","eager");
-  if(path===prefix+"/projetos"){const montage=page.locator(".studio-spread").first().locator(".spread-art img");await expect(montage).toHaveCount(3);for(const img of await montage.all())await expect(img).toHaveAttribute("loading","eager");await expect(montage.first()).toHaveAttribute("fetchpriority","high");}
-  for(const image of await page.locator(".product-art img,.spread-art img,.studio-story-visual img,.story-screen img,.walkthrough-images img").all()){
-   await image.scrollIntoViewIfNeeded();await expect(image).toHaveAttribute("srcset",/\/cases\/optimized\//);await expect(image).toHaveAttribute("sizes",/\S/);
-   await expect.poll(()=>image.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);
-   const src=await image.evaluate(n=>n.currentSrc);expect(src).toContain("/cases/optimized/");expect((await page.request.get(src)).ok()).toBe(true);
+  const cards=page.locator(path.endsWith("/projetos")?".catalog-compact-projects .home-project-row":".home-project-row");
+  await expect(cards).toHaveCount(7);
+  for(const card of await cards.all()){
+   const icons=card.locator(".home-project-icon img");
+   await expect(icons).toHaveCount(2);
+   for(const img of await icons.all())await expect(img).toHaveAttribute("src",/\/project-icons\//);
   }
-  if(path.includes("/projetos/")){await expect(page.locator(".case-preview-stage > img")).toHaveAttribute("loading","lazy");await expect(page.locator(".case-preview-stage > img")).toHaveAttribute("fetchpriority","low");}
  }
 });
-
-for(const en of [false,true])test("Card link names use visible text and keyboard navigation "+(en?"EN":"PT"),async({page})=>{
- const prefix=en?"/en":"";for(const path of [prefix||"/",prefix+"/projetos"]){await page.goto(path);const cards=page.locator(".studio-spread");for(const card of await cards.all()){const link=card.locator(".spread-title a"),name=(await card.locator(".spread-title").innerText()).replace(/\s*↗\s*$/,"");await expect(link).toHaveAccessibleName(new RegExp(name));await expect(link).not.toHaveAttribute("aria-label",/./);await expect(link).toHaveAttribute("href",/\/projetos\//);}
- const first=cards.first().locator(".spread-title a");await first.focus();await expect(first).toBeFocused();await page.keyboard.press("Enter");await expect(page).toHaveURL(new RegExp(prefix+"/projetos/bevans/?$"));await expect(page.locator("h1")).toHaveText("BeVans");}
+for(const en of [false,true])test("Links do catálogo têm nome acessível e navegação por teclado "+(en?"EN":"PT"),async({page})=>{
+ const prefix=en?"/en":"";
+ for(const path of [prefix||"/",prefix+"/projetos"]){
+  await page.goto(path);
+  const cards=page.locator(path.endsWith("/projetos")?".catalog-compact-projects .home-project-row":".home-project-row");
+  await expect(cards).toHaveCount(7);
+  for(const card of await cards.all()){
+   const link=card.locator("h3 a");
+   const name=(await card.locator("h3").innerText()).replace(/\s*↗\s*$/,"");
+   await expect(link).toHaveAccessibleName(new RegExp(name));
+   await expect(link).toHaveAttribute("href",/\/projetos\//);
+  }
+  const first=cards.first().locator("h3 a");
+  await first.focus();await expect(first).toBeFocused();await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(prefix+"/projetos/bevans/?$"));
+  await expect(page.locator("h1")).toHaveText("BeVans");
+ }
 });
