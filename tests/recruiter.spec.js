@@ -1,16 +1,9 @@
 import { test, expect } from "@playwright/test";
-test("Estudos de caso podem ser filtrados por tecnologia e busca", async ({page}) => {
-  await page.goto("/projetos");
-  await page.locator(".secondary-discovery").first().locator(":scope > summary").click();
-  const filter=page.locator(".case-filter");
-  await expect(filter.getByRole("article")).toHaveCount(6);
-  await filter.getByRole("button",{name:"Spring Boot",exact:true}).click();
-  await expect(filter.getByRole("article")).toHaveCount(1);
-  await expect(filter.getByRole("heading",{name:"BeVans"})).toBeVisible();
-  await page.getByLabel("Buscar estudos de caso").fill("projeto inexistente");
-  await expect(filter.getByRole("status")).toHaveText("0 estudos de caso encontrados");
-  await page.getByRole("button",{name:"Limpar filtros"}).click();
-  await expect(filter.getByRole("article")).toHaveCount(6);
+test("Catálogo apresenta projetos selecionados e estudos adicionais", async ({page}) => {
+ await page.goto("/projetos");
+ await expect(page.locator(".catalog-compact-projects .home-project-row")).toHaveCount(7);
+ await expect(page.locator(".catalog-curated-more .catalog-card")).toHaveCount(2);
+ await expect(page.locator('.catalog-compact-projects [data-product="bevans"] h3 a')).toHaveAttribute("href","/projetos/bevans/");
 });
 test("BeVans oferece navegação técnica em telas pequenas", async ({page}) => {
   await page.setViewportSize({width:390,height:844});
@@ -43,15 +36,11 @@ test("Fluxo técnico demonstra a falha documentada do inventário", async ({page
   await lab.getByRole("button",{name:"Operação independente"}).click();
   await expect(lab.getByText(/Listar chamados e abrir um chamado sem equipamento/)).toBeVisible();
 });
-test("Catálogo combina busca textual e categorias", async ({page}) => {
-  await page.goto("/projetos");
-  await page.locator(".secondary-discovery").last().locator("summary").click();
-  const catalog=page.locator(".catalog-browser");
-  await catalog.getByRole("button",{name:"Automação",exact:true}).click();
-  await catalog.getByLabel("Pesquisar outros projetos").fill("OCI Instance Hunter");
-  await expect(catalog.locator(".catalog-card")).toHaveCount(1);
-  await catalog.getByLabel("Pesquisar outros projetos").fill("sem correspondência");
-  await expect(catalog.locator(".catalog-card")).toHaveCount(0);
-  await catalog.getByRole("button",{name:"Limpar busca"}).click();
-  await expect(catalog.locator(".catalog-card")).toHaveCount(7);
+test("Catálogo permite abrir os estudos adicionais", async ({page}) => {
+ await page.goto("/projetos");
+ const links=page.locator(".catalog-curated-more .catalog-card h3 a");
+ await expect(links).toHaveCount(2);
+ await expect(links.first()).toHaveAttribute("href",/\/projetos\/(helpdesk-ti|marketplace-de-servicos)\/$/);
+ await links.first().click();
+ await expect(page).toHaveURL(/\/projetos\/(helpdesk-ti|marketplace-de-servicos)\/?$/);
 });
