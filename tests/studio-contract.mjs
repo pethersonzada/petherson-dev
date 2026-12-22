@@ -34,7 +34,10 @@ export async function projectContract(page,catalog=false){
    await expect(card.locator("h3 a")).toBeVisible();
    const href=await card.locator("h3 a").getAttribute("href");
    await expect(card.locator(".home-project-thumbnail")).toHaveAttribute("href",href);
-   await expect(card.locator(".home-project-thumbnail img,.home-project-monogram")).toHaveCount(1);
+   await expect(card.locator(".home-project-icon img")).toHaveCount(2);
+   const theme=await page.locator("html").getAttribute("data-theme");
+   await expect(card.locator(".home-project-icon-"+theme)).toBeVisible();
+   await expect(card.locator(".home-project-icon-"+(theme==="dark"?"light":"dark"))).toBeHidden();
    const box=await card.boundingBox();expect(box.height).toBeLessThan(150);
   }
   return;
