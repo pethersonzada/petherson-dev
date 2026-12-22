@@ -9,6 +9,9 @@ const translated={
 };
 export const englishCases=cases.map(p=>{const t=translated[p.slug];if(!t)return p.slug===englishFaceCase.slug?englishFaceCase:additionalEnglishCases.find(c=>c.slug===p.slug);return {...p,name:t.name||p.name,type:t.type,summary:t.summary,sections:t.sections,images:p.images.map(([file],i)=>[file,t.images[i]]),links:p.links.map(([,url],i)=>[t.links[i],url])};});
 const catalog=[
+ ["Guardsent","Applications","Native Android app built with Kotlin and Jetpack Compose for experimental app protection. Usage-event monitoring, overlays and verified updates; not a security barrier."],
+ ["Foreword","Applications","Vertical-video studio with 3D scenes, narration, captions and MP4 export in the browser. Editable storyboards and local rendering."],
+ ["Mercavilo","Applications","Shopping app built with React Native and Expo, local SQLite and a NestJS API. The current stage covers navigation, infrastructure and connectivity; shopping lists and prices remain in development."],
  ["Credit score model","Data","Python experiment estimating credit-score categories from customer records."],
  ["Customer churn","Data","Notebook and Python script exploring cancellation records."],
  ["Sales dashboard","Data","Power BI dashboard with its source spreadsheet and PDF export."],
