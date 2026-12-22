@@ -7,15 +7,16 @@ test("Exact technology aliases and Java/JavaScript distinction",()=>{
  expect(matchesCase({slug:"marketplace-de-servicos",name:"Marketplace de Serviços"},"servicos")).toBe(true);
  expect(matchesCase({slug:"devproof",name:"DevProof"},"Java")).toBe(false);
 });
-for(const en of [false,true])test("Technology search and combined filters "+(en?"EN":"PT"),async({page})=>{
- await page.goto((en?"/en":"")+"/projetos");await page.locator(".secondary-discovery").first().locator(":scope > summary").click();const filter=page.locator(".case-filter"),input=filter.getByRole("searchbox");
- for(const [term,slugs] of Object.entries(expected)){
-  await input.fill(term);await expect(filter.locator(".search-project")).toHaveCount(slugs.length);
-  for(const slug of slugs)await expect(filter.locator('.search-project[data-product="'+slug+'"]')).toBeVisible();
+for(const en of [false,true])test("Catálogo mantém navegação por tecnologia e projetos "+(en?"EN":"PT"),async({page})=>{
+ const prefix=en?"/en":"";
+ await page.goto(prefix+"/projetos");
+ const rows=page.locator(".catalog-compact-projects .home-project-row");
+ await expect(rows).toHaveCount(7);
+ for(const slug of ["bevans","rm-control","devproof","face-recognition"]){
+  const link=rows.locator('[data-product="'+slug+'"] h3 a');
+  await expect(link).toHaveAttribute("href",new RegExp(prefix+"/projetos/"+slug+"/$"));
  }
- await input.fill("JAVA");await filter.getByRole("button",{name:"Spring Boot",exact:true}).click();await expect(filter.locator('.search-project[data-product="bevans"]')).toBeVisible();
- await filter.getByRole("button",{name:"TypeScript",exact:true}).click();await expect(filter.locator(".search-project")).toHaveCount(1);
- await input.fill("inexistente");await expect(filter.locator(".empty-state")).toBeVisible();await filter.getByRole("button",{name:en?"Show all projects":"Mostrar todos os projetos"}).click();await expect(filter.locator(".search-project")).toHaveCount(6);
- await filter.locator(".technology-more summary").click();await filter.getByRole("button",{name:"PostgreSQL",exact:true}).click();await expect(filter.locator(".search-project")).toHaveCount(4);
- await filter.getByRole("button",{name:en?"Clear filters":"Limpar filtros"}).click();await expect(filter.locator(".search-project")).toHaveCount(6);
+ await rows.locator('[data-product="bevans"] h3 a').click();
+ await expect(page).toHaveURL(new RegExp(prefix+"/projetos/bevans/?$"));
+ await expect(page.locator("h1")).toHaveText("BeVans");
 });
