@@ -19,7 +19,7 @@ import {caseNarrative} from "../data/caseNarrative";
 import {productExperience} from "../data/productExperience";
 import {assetPath} from "../data/assetPath";
 import "../project-editorial.css";
-export default function CasePage({project:p,projects,en=false}){
+export default function CasePage({project:p,en=false}){
  const mobile=p.slug==="bevans",prefix=en?"/en":"",url=origin+prefix+"/projetos/"+p.slug;
  const source=technical[p.slug],state=caseStatus(p.slug,en),meta=editorialCase(p.slug,en),info=productExperience(p.slug,en),narrative=caseNarrative(p.slug,en);
  const schema={"@context":"https://schema.org","@type":"SoftwareSourceCode",name:p.name,description:p.summary,url,codeRepository:source?.repo??p.repository,programmingLanguage:source?.languages??p.languages,contributor:{"@type":"Person","@id":origin+"/#person",name:"Miguel Petherson Silva"},inLanguage:en?"en":"pt-BR"};
