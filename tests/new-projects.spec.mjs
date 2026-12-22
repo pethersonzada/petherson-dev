@@ -29,15 +29,14 @@ for(const en of [false,true]){
  const prefix=en?"/en":"";
  test("Catálogo apresenta Guardsent, Foreword, Mercavilo e estudo de caso Face Recognition "+(en?"EN":"PT"),async({page})=>{
   await page.goto(prefix+"/projetos");
-  const secondary=page.locator(".secondary-discovery").last();
-  await secondary.locator("summary").click();
-  for(const [name,repo] of additions){
-   const card=secondary.locator(".catalog-card").filter({has:page.getByRole("link",{name,exact:true})});
+  for(const [name] of additions){
+   const card=page.locator(".catalog-compact-projects .home-project-row").filter({has:page.getByRole("heading",{name,exact:true})});
    await expect(card).toHaveCount(1);
-   await expect(card.getByRole("link",{name,exact:true})).toHaveAttribute("href","https://github.com/pethersonzada/"+repo);
+   await expect(card.locator("h3 a")).toHaveAttribute("href",new RegExp("/projetos/(guardsent|foreword|mercavilo)/$"));
   }
-  await expect(page.locator('.studio-spread[data-product="face-recognition"]')).toHaveCount(1);
-  await page.locator('.studio-spread[data-product="face-recognition"] .spread-title a').click();
+  const face=page.locator('.catalog-compact-projects .home-project-row[data-product="face-recognition"]');
+  await expect(face).toHaveCount(1);
+  await face.locator("h3 a").click();
   await expect(page).toHaveURL(new RegExp(prefix+"/projetos/face-recognition/?$"));
   await expect(page.getByRole("heading",{level:1,name:"Face Recognition"})).toBeVisible();
  });
