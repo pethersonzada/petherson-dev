@@ -6,7 +6,10 @@ export const homeProjectSlugs=["bevans","foreword","guardsent","mercavilo","rm-c
 const iconExtension={foreword:"svg",guardsent:"svg",devproof:"svg"};
 function ProjectIcon({slug}){
  const extension=iconExtension[slug]||"png";
- return <span className="home-project-icon" aria-hidden="true"><img className="home-project-icon-light" src={assetPath("/project-icons/"+slug+"-light."+extension)} alt="" width="64" height="64" loading="lazy"/><img className="home-project-icon-dark" src={assetPath("/project-icons/"+slug+"-dark."+extension)} alt="" width="64" height="64" loading="lazy"/></span>;
+ const invertAssetTheme=slug==="bevans"||slug==="face-recognition";
+ const lightAsset=invertAssetTheme?"dark":"light";
+ const darkAsset=invertAssetTheme?"light":"dark";
+ return <span className="home-project-icon" aria-hidden="true"><img className="home-project-icon-light" src={assetPath("/project-icons/"+slug+"-"+lightAsset+"."+extension)} alt="" width="64" height="64" loading="lazy"/><img className="home-project-icon-dark" src={assetPath("/project-icons/"+slug+"-"+darkAsset+"."+extension)} alt="" width="64" height="64" loading="lazy"/></span>;
 }
 const external={foreword:"Foreword",guardsent:"Guardsent",mercavilo:"Mercavilo"};
 export default function CompactHomeProjects({projects,en=false}){

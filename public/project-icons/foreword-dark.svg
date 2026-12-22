@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#1C1B25"/><g fill="none" stroke="#F4F0FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20h10M14 20v10m36-10H40m10 0v10M14 44V34m0 10h10m26 0H40m10 0V34"/></g><path d="m28 24 14 8-14 8z" fill="#C6A7F6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <title>AVC Motion</title>
+  <defs>
+    <linearGradient id="motion" gradientUnits="userSpaceOnUse" x1="42" y1="29" x2="77" y2="79">
+      <stop offset="0" stop-color="#FF9D66"/>
+      <stop offset="1" stop-color="#F43F75"/>
+    </linearGradient>
+  </defs>
+  <rect id="background" width="108" height="108" fill="#1C111C"/>
+  <path id="primary" fill="url(#motion)" d="M44 29 L78 54 L44 79 L44 64.5 L57 54 L44 43.5 Z"/>
+  <path id="secondary" fill="#F43F75" opacity=".56" d="M30 32 L55 54 L30 76 L30 61 L38 54 L30 47 Z"/>
+</svg>
