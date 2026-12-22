@@ -13,7 +13,7 @@ for(const en of [false,true])test("Catálogo mantém navegação por tecnologia 
  const rows=page.locator(".catalog-compact-projects .home-project-row");
  await expect(rows).toHaveCount(7);
  for(const slug of ["bevans","rm-control","devproof","face-recognition"]){
-  const link=rows.locator('[data-product="'+slug+'"] h3 a');
+  const link=page.locator('.catalog-compact-projects .home-project-row[data-product="'+slug+'"] h3 a');
   await expect(link).toHaveAttribute("href",new RegExp(prefix+"/projetos/"+slug+"/$"));
  }
  await rows.locator('[data-product="bevans"] h3 a').click();
