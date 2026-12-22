@@ -247,7 +247,7 @@ test("BeVans apresenta miniatura real em lista compacta",async({page})=>{
   const image=row.locator(".home-project-icon img");
   await expect(image).toHaveCount(2);
   await row.scrollIntoViewIfNeeded();
-  await expect.poll(()=>image.evaluateAll(nodes=>nodes.every(n=>n.complete&&n.naturalWidth>0))).toBe(true);
+  await expect.poll(()=>image.filter({visible:true}).evaluateAll(nodes=>nodes.length===1&&nodes.every(n=>n.complete&&n.naturalWidth>0))).toBe(true);
   await expect(row.locator("h3 a")).toHaveAttribute("href",route==="/"?"/projetos/bevans/":"/en/projetos/bevans/");
   for(const width of [1366,390]){
    await page.setViewportSize({width,height:844});
