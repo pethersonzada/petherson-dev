@@ -5,14 +5,14 @@ for(const en of [false,true]){
   await page.setViewportSize({width:1366,height:768});await page.goto(prefix||"/");
   await expect(page.locator("h1")).toHaveText("Miguel Petherson.");
   await expect(page.locator(".studio-opening .studio-opening-actions .button")).toHaveCount(2);
-  await expect(page.locator("#projetos .studio-spread")).toHaveCount(3);
-  expect(await page.locator("#projetos .studio-spread").evaluateAll(nodes=>nodes.map(n=>n.dataset.product))).toEqual(["bevans","devproof","rm-control"]);
-  await expect(page.locator("#projetos a[href$='/bevans/']")).toHaveCount(3);
+  await expect(page.locator("#projetos .home-project-row")).toHaveCount(7);
+  expect(await page.locator("#projetos .home-project-row").evaluateAll(nodes=>nodes.map(n=>n.dataset.product))).toEqual(["bevans","foreword","guardsent","mercavilo","rm-control","devproof","face-recognition"]);
+  await expect(page.locator("#projetos a[href$='/bevans/']")).toHaveCount(2);
   await expect(page.locator("#servicos,.github-card")).toHaveCount(0);
   const order=await page.locator(".experience-home > section").evaluateAll(nodes=>nodes.map(n=>n.id||"hero"));
   expect(order).toEqual(["hero","projetos","sobre","contato"]);
   await expect(page.locator("#contato a[href^='mailto:']")).toBeVisible();
-  const projects=page.locator('.studio-opening a[href="#projetos"]');await expect(projects).toBeInViewport({ratio:1});await projects.focus();await page.keyboard.press("Enter");await expect(page).toHaveURL(/#projetos$/);await expect(page.locator("#projects-title")).toBeInViewport({ratio:1});await expect(page.locator("#projetos .studio-spread").first()).toBeInViewport();
+  const projects=page.locator('.studio-opening a[href="#projetos"]');await expect(projects).toBeInViewport({ratio:1});await projects.focus();await page.keyboard.press("Enter");await expect(page).toHaveURL(/#projetos$/);await expect(page.locator("#projects-title")).toBeInViewport({ratio:1});await expect(page.locator("#projetos .home-project-row").first()).toBeInViewport();
   await page.setViewportSize({width:360,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
  });
  test("Case narratives precede closed engineering details "+prefix,async({page})=>{
