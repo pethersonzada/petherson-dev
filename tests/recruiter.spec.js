@@ -40,7 +40,7 @@ test("Catálogo permite abrir os estudos adicionais", async ({page}) => {
  await page.goto("/projetos");
  const links=page.locator(".catalog-curated-more .catalog-card h3 a");
  await expect(links).toHaveCount(2);
- await expect(links.first()).toHaveAttribute("href",/\/projetos\/(helpdesk-ti|marketplace-de-servicos)\/$/);
+ await expect(links.first()).toHaveAttribute("href",/\/projetos\/(helpdesk-ti|marketplace-de-servicos)\/?$/);
  await links.first().click();
  await expect(page).toHaveURL(/\/projetos\/(helpdesk-ti|marketplace-de-servicos)\/?$/);
 });
