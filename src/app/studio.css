@@ -247,3 +247,12 @@ html[data-theme="dark"] .studio-home .home-project-icon-dark{display:block!impor
 .project-brief-grid a,.project-brief-return{color:var(--ink)}
 .project-brief-return{display:inline-block;margin-top:40px}
 @media(max-width:760px){.project-brief-grid{grid-template-columns:1fr}.project-brief-header{padding:24px 0}}
+
+/* Home: restore the approved larger two-column layout from the reference. */
+.studio-home:not(.catalog-compact-projects) .home-project-row{grid-template-columns:92px minmax(0,1fr);gap:36px;padding:28px 0}
+.studio-home:not(.catalog-compact-projects) .home-project-thumbnail{width:92px;height:92px}
+.studio-home:not(.catalog-compact-projects) .home-project-information h3{font-size:1.35rem;margin-bottom:12px}
+.studio-home:not(.catalog-compact-projects) .home-project-information p{font-size:1rem;line-height:1.55;-webkit-line-clamp:3}
+.studio-home:not(.catalog-compact-projects) .home-project-category{font-size:.86rem;margin-top:16px}
+.studio-home:not(.catalog-compact-projects) .home-project-icon{padding:0}
+@media(max-width:760px){.studio-home:not(.catalog-compact-projects) .home-project-row{grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px 0}.studio-home:not(.catalog-compact-projects) .home-project-thumbnail{width:72px;height:72px}.studio-home:not(.catalog-compact-projects) .home-project-information h3{font-size:1.1rem;margin-bottom:6px}.studio-home:not(.catalog-compact-projects) .home-project-information p{font-size:.88rem}.studio-home:not(.catalog-compact-projects) .home-project-category{font-size:.76rem;margin-top:8px}}
