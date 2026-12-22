@@ -15,11 +15,11 @@ function ProjectIcon({slug}){
 const external={foreword:"Foreword",guardsent:"Guardsent",mercavilo:"Mercavilo"};
 export default function CompactHomeProjects({projects,en=false,slugs=homeProjectSlugs,compact=false}){
  const other=en?englishProjects:projetos,prefix=en?"/en":"";
- return <div className={"home-project-list"+(compact?" home-project-list-small":"")}>{slugs.map(slug=>{
+ return <div className={"home-project-list"+(compact?" home-project-list-catalog":"")}>{slugs.map(slug=>{
   const project=projects.find(p=>p.slug===slug),extra=external[slug]&&other.find(p=>p.nome===external[slug]);
   if(!project&&!extra)throw Error("Missing project "+slug);
   const info=project?productExperience(slug,en):null,title=project?project.name:extra.nome;
-  const href=project?assetPath(prefix+"/projetos/"+slug+"/"):extra.url;
+  const href=assetPath(prefix+"/projetos/"+slug+"/");
   return <article className="home-project-row" data-product={slug} key={slug}>
    <a className="home-project-thumbnail" href={href} aria-label={(en?"Open ":"Abrir ")+title}><ProjectIcon slug={slug}/></a>
    <div className="home-project-information"><h3><a href={href}>{title}<span aria-hidden="true"> ↗</span></a></h3><p>{project?info.summary:extra.resumo}</p><span className="home-project-category">{project?info.kind:extra.grupo}</span></div>

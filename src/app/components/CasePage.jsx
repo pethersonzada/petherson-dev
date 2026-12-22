@@ -23,7 +23,6 @@ export default function CasePage({project:p,projects,en=false}){
  const mobile=p.slug==="bevans",prefix=en?"/en":"",url=origin+prefix+"/projetos/"+p.slug;
  const source=technical[p.slug],state=caseStatus(p.slug,en),meta=editorialCase(p.slug,en),info=productExperience(p.slug,en),narrative=caseNarrative(p.slug,en);
  const schema={"@context":"https://schema.org","@type":"SoftwareSourceCode",name:p.name,description:p.summary,url,codeRepository:source?.repo??p.repository,programmingLanguage:source?.languages??p.languages,contributor:{"@type":"Person","@id":origin+"/#person",name:"Miguel Petherson Silva"},inLanguage:en?"en":"pt-BR"};
- const next=projects[(projects.findIndex(c=>c.slug===p.slug)+1)%projects.length];
  const demo=p.slug==="helpdesk-ti"?"https://youtu.be/XTesqtbclFo":p.slug==="rm-control"?"https://rm-control-frontend.vercel.app/demo":p.links.find(([,u])=>!u.includes("github.com")&&!u.endsWith("/health"))?.[1];
  const repo=p.links.find(([,u])=>/^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(u))?.[1];
  const label=p.slug==="helpdesk-ti"?(en?"Watch demonstration":"Assistir demonstração"):p.slug==="bevans"?(en?"Visit web platform":"Visitar plataforma web"):p.slug==="face-recognition"?(en?"Visit web platform":"Visitar plataforma web"):(en?"Try the demo":"Experimentar demo");
@@ -45,5 +44,5 @@ export default function CasePage({project:p,projects,en=false}){
  </div></AdvancedDetails>
  {source&&<CaseDossier project={p} en={en} url={url}/>}
  <div className="actions case-actions"><ProjectShare url={url} en={en}/><PrintCase en={en}/></div>
- </article><nav className="next-product" aria-label={en?"Other case studies":"Outros estudos de caso"}><a href={assetPath(prefix+"/projetos/"+next.slug+"/")} className="next-product-link"><span>{en?"Next project":"Próximo projeto"}</span><strong>{next.name}</strong><span aria-hidden="true">↗</span></a><Link prefetch={false} className="textlink case-return" href={prefix+"/projetos"}>{en?"All projects":"Todos os projetos"}</Link></nav></>;
+ </article><nav className="next-product" aria-label={en?"Back to projects":"Voltar aos projetos"}><Link prefetch={false} className="textlink case-return" href={prefix+"/projetos"}>← {en?"Back to all projects":"Voltar para todos os projetos"}</Link></nav></>;
 }

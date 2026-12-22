@@ -215,3 +215,21 @@ html[data-theme="dark"] .studio-home .home-project-icon-dark{display:block!impor
 .studio-catalog .editorial-secondary-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .studio-catalog .editorial-secondary-list .catalog-card{padding:14px}
 @media(max-width:760px){.studio-home .home-project-row{grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 0}.studio-home .home-project-thumbnail{width:52px;height:52px}.studio-home .home-project-icon{padding:5px}.studio-catalog .catalog-extra-cases,.studio-catalog .editorial-secondary-list{grid-template-columns:1fr}}
+
+/* Curated catalog: visibly more detailed than the compact home. */
+.studio-catalog .home-project-list-catalog{gap:0 30px}
+.studio-catalog .home-project-list-catalog .home-project-row{grid-template-columns:92px minmax(0,1fr);gap:20px;padding:22px 0}
+.studio-catalog .home-project-list-catalog .home-project-thumbnail{width:92px;height:92px}
+.studio-catalog .home-project-list-catalog .home-project-information h3{font-size:1.25rem;margin-bottom:8px}
+.studio-catalog .home-project-list-catalog .home-project-information p{font-size:.94rem;line-height:1.55;-webkit-line-clamp:3}
+.studio-catalog .home-project-list-catalog .home-project-category{font-size:.82rem;margin-top:10px}
+.studio-catalog .catalog-curated-more{margin-top:44px}
+.studio-catalog .catalog-curated-more h2{font-size:1.5rem}
+.experience-case .studio-story-visual{max-width:760px;justify-self:center;width:100%}
+.experience-case .studio-story-chapter{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,3vw,42px)}
+.experience-case .studio-story-chapter[data-product=rm-control]{grid-template-columns:1fr}
+.experience-case .studio-story-chapter[data-product=rm-control] .studio-story-visual{max-width:760px;margin:auto}
+.experience-case .case-preview-stage{max-height:430px;aspect-ratio:16/8}
+.experience-case .case-product-mobile .case-preview-stage{max-height:500px}
+.experience-case .studio-case-art.product-art-hero{min-height:220px;max-height:450px;padding:clamp(16px,3vw,36px)}
+@media(max-width:760px){.studio-catalog .home-project-list-catalog .home-project-row{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px 0}.studio-catalog .home-project-list-catalog .home-project-thumbnail{width:72px;height:72px}.studio-catalog .home-project-list-catalog .home-project-information h3{font-size:1.1rem}.studio-catalog .home-project-list-catalog .home-project-information p{font-size:.87rem}.experience-case .studio-story-chapter{grid-template-columns:1fr}.experience-case .case-preview-stage{aspect-ratio:4/3;max-height:340px}}
