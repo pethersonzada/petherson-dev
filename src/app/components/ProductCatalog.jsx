@@ -1,7 +1,7 @@
 import Link from "next/link";
 import CompactHomeProjects from "./CompactHomeProjects";
 import {productOrder} from "../data/productExperience";
-export default function ProductCatalog({projects,en=false}){
+export default function ProductCatalog({en=false}){
  const ordered=productOrder.map(slug=>projects.find(p=>p.slug===slug)).filter(Boolean);
  const selected=ordered.filter(p=>["helpdesk-ti","marketplace-de-servicos"].includes(p.slug));
  return <div className="experience-catalog studio-catalog"><header className="catalog-intro"><Link prefetch={false} href={en?"/en":"/"} className="experience-back">← {en?"Home":"Início"}</Link><h1>{en?"Projects":"Projetos"}<span aria-hidden="true">.</span></h1><p>{en?"Selected projects, with their purpose, implementation and technical decisions.":"Projetos selecionados, com suas propostas, implementações e decisões técnicas."}</p></header>
