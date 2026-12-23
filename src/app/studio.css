@@ -279,7 +279,7 @@ html[data-theme="dark"] .studio-home .home-project-icon-dark{display:block!impor
 .catalog-visual .project-visual-grid .project-visual-art .home-project-icon img{width:100%;height:100%;box-shadow:none}
 .catalog-visual .project-visual-grid .project-visual-art-arrow{position:absolute;right:16px;top:12px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-size:1.15rem}
 .catalog-visual .project-visual-grid .project-visual-art:hover{border-color:var(--amber)}
-.catalog-visual .project-visual-grid .home-project-thumbnail{display:none}
+.catalog-visual .project-visual-grid .home-project-thumbnail{width:44px;height:44px;margin-top:16px;display:grid;place-items:center}
 .catalog-visual .project-visual-grid .home-project-information{padding:18px 2px 0}
 .catalog-visual .project-visual-grid .home-project-information h3{font-size:clamp(1.35rem,2.2vw,1.9rem);margin:0 0 10px}
 .catalog-visual .project-visual-grid .home-project-information p{font-size:.96rem;line-height:1.6;-webkit-line-clamp:3}
