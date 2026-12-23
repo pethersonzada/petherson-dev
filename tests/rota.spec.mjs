@@ -27,6 +27,7 @@ test("Sete projetos mantêm identidade visual e ícones próprios",async({page})
   await expect(page.locator("body")).toHaveCSS("background-color",scheme==="dark"?"rgb(20, 20, 25)":"rgb(244, 245, 247)");
   for(const card of await cards.all()){
    const icon=card.locator(".home-project-icon-"+scheme);
+   await icon.scrollIntoViewIfNeeded();
    await expect(icon).toBeVisible();
    await expect.poll(()=>icon.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
   }
