@@ -34,7 +34,7 @@ for(const en of [false,true])test("Engineering case layout and content "+(en?"EN
   }
  }
 });
-for(const en of [false,true])test("Product selector, gallery and next case "+(en?"EN":"PT"),async({page})=>{
+for(const en of [false,true])test("Product selector, gallery and source links "+(en?"EN":"PT"),async({page})=>{
  const prefix=en?"/en":"";
  await page.setViewportSize({width:393,height:700});await page.goto(prefix+"/projetos/face-recognition");
  const preview=page.locator(".case-product-preview"),first=preview.locator("img").first();
