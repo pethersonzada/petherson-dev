@@ -264,3 +264,32 @@ html[data-theme="dark"] .studio-home .home-project-icon-dark{display:block!impor
 .studio-home:not(.catalog-compact-projects) .home-project-information p{font-size:.88rem;line-height:1.5;-webkit-line-clamp:3}
 .studio-home:not(.catalog-compact-projects) .home-project-category{font-size:.77rem;margin-top:10px}
 @media(max-width:760px){.studio-home:not(.catalog-compact-projects) .home-project-row{grid-template-columns:60px minmax(0,1fr);gap:14px;padding:14px 0}.studio-home:not(.catalog-compact-projects) .home-project-thumbnail{width:60px;height:60px}.studio-home:not(.catalog-compact-projects) .home-project-information h3{font-size:1rem;margin-bottom:5px}.studio-home:not(.catalog-compact-projects) .home-project-information p{font-size:.81rem;line-height:1.45}.studio-home:not(.catalog-compact-projects) .home-project-category{font-size:.72rem;margin-top:6px}}
+
+
+/* Visual project catalog: scoped to /projetos, leaving the approved home untouched. */
+.catalog-visual .catalog-intro{max-width:860px;padding:clamp(24px,5vw,64px) 0 48px}
+.catalog-visual .catalog-intro h1{font-size:clamp(3.5rem,8vw,7rem);line-height:1;letter-spacing:-.075em}
+.catalog-visual .catalog-intro>p{font-size:clamp(1.05rem,1.7vw,1.35rem);max-width:56ch;line-height:1.6}
+.catalog-visual .catalog-compact-projects{padding:0 0 48px;margin:0}
+.catalog-visual .project-visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);border:0}
+.catalog-visual .project-visual-grid .home-project-row{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.catalog-visual .project-visual-grid .project-visual-art{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;width:100%;aspect-ratio:16/10;padding:clamp(18px,3vw,44px);overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none}
+.catalog-visual .project-visual-grid .project-visual-art img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 14px 38px rgba(0,0,0,.12);border-radius:7px}
+.catalog-visual .project-visual-grid .project-visual-art .home-project-icon{width:clamp(100px,13vw,180px);height:clamp(100px,13vw,180px);padding:0}
+.catalog-visual .project-visual-grid .project-visual-art .home-project-icon img{width:100%;height:100%;box-shadow:none}
+.catalog-visual .project-visual-grid .project-visual-art-arrow{position:absolute;right:16px;top:12px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-size:1.15rem}
+.catalog-visual .project-visual-grid .project-visual-art:hover{border-color:var(--amber)}
+.catalog-visual .project-visual-grid .home-project-thumbnail{display:none}
+.catalog-visual .project-visual-grid .home-project-information{padding:18px 2px 0}
+.catalog-visual .project-visual-grid .home-project-information h3{font-size:clamp(1.35rem,2.2vw,1.9rem);margin:0 0 10px}
+.catalog-visual .project-visual-grid .home-project-information p{font-size:.96rem;line-height:1.6;-webkit-line-clamp:3}
+.catalog-visual .project-visual-grid .home-project-category{font-size:.8rem;margin-top:14px}
+.catalog-visual .catalog-curated-more{margin:20px 0 72px}
+@media(max-width:760px){
+ .catalog-visual .catalog-intro{padding:20px 0 32px}
+ .catalog-visual .project-visual-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+ .catalog-visual .project-visual-grid .project-visual-art{aspect-ratio:16/10;padding:24px}
+ .catalog-visual .project-visual-grid .home-project-information{padding-top:14px}
+ .catalog-visual .project-visual-grid .home-project-information h3{font-size:1.35rem}
+ .catalog-visual .project-visual-grid .home-project-information p{font-size:.91rem}
+}
