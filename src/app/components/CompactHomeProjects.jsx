@@ -23,7 +23,7 @@ export default function CompactHomeProjects({projects,en=false,slugs=homeProject
   const href=assetPath(prefix+"/projetos/"+slug+"/");
   const preview=project&&["bevans","devproof","rm-control","face-recognition"].includes(slug)?info.cover[0]:null;
   return <article className="home-project-row" data-product={slug} key={slug}>
-   {visual&&<a className={"project-visual-art"+(preview?" has-preview":"")} href={href} aria-label={(en?"Explore ":"Explorar ")+title}>{preview?<ProductScreen project={project} name={preview} sizes="(max-width: 760px) 90vw, (max-width: 1200px) 45vw, 520px"/>:<ProjectIcon slug={slug}/>}<span className="project-visual-art-arrow" aria-hidden="true">↗</span></a>}
+   {visual&&<a className={"project-visual-art"+(preview?" has-preview":"")} href={href} aria-label={(en?"Explore ":"Explorar ")+title}>{preview?<ProductScreen project={project} name={preview} sizes="(max-width: 760px) 90vw, (max-width: 1200px) 45vw, 520px"/>:<span className="project-visual-monogram" aria-hidden="true">{title.slice(0,2).toUpperCase()}</span>}<span className="project-visual-art-arrow" aria-hidden="true">↗</span></a>}
    <a className="home-project-thumbnail" href={href} aria-label={(en?"Open ":"Abrir ")+title}><ProjectIcon slug={slug}/></a>
    <div className="home-project-information"><h3><a href={href}>{title}<span aria-hidden="true"> ↗</span></a></h3><p>{project?info.summary:extra.resumo}</p><span className="home-project-category">{project?info.kind:extra.grupo}</span></div>
   </article>;
