@@ -293,3 +293,5 @@ html[data-theme="dark"] .studio-home .home-project-icon-dark{display:block!impor
  .catalog-visual .project-visual-grid .home-project-information h3{font-size:1.35rem}
  .catalog-visual .project-visual-grid .home-project-information p{font-size:.91rem}
 }
+
+.catalog-visual .project-visual-monogram{display:grid;place-items:center;width:clamp(110px,15vw,190px);aspect-ratio:1;border-radius:28px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:700 clamp(2.5rem,5vw,4.5rem)/1 var(--mono);letter-spacing:-.08em}
