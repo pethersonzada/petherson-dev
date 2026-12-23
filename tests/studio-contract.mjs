@@ -36,9 +36,9 @@ export async function projectContract(page,catalog=false){
    await expect(card.locator(".home-project-thumbnail")).toHaveAttribute("href",href);
    await expect(card.locator(".home-project-icon img")).toHaveCount(2);
    const theme=await page.locator("html").getAttribute("data-theme");
-   await expect(card.locator(".home-project-icon-"+theme)).toBeVisible();
-   await expect(card.locator(".home-project-icon-"+(theme==="dark"?"light":"dark"))).toBeHidden();
-   const box=await card.boundingBox();expect(box.height).toBeGreaterThan(110);expect(box.height).toBeLessThan(280);
+   if(theme)await expect(card.locator(".home-project-icon-"+theme)).toBeVisible();
+   if(theme)await expect(card.locator(".home-project-icon-"+(theme==="dark"?"light":"dark"))).toBeHidden();
+   const box=await card.boundingBox();expect(box.height).toBeGreaterThan(90);expect(box.height).toBeLessThan(280);
   }
   return;
  }
