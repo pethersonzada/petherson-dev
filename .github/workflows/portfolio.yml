@@ -42,7 +42,7 @@ jobs:
       - run: npm test -- --shard=${{ matrix.shard }}/4
         env:
           REVIEW_SCREENSHOTS: ${{ (github.ref_name == 'revisao-portfolio' || github.ref_name == 'simplificar-destaque-bevans') && matrix.browser == 'chromium' && '1' || '0' }}
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always() && (github.ref_name == 'revisao-portfolio' || github.ref_name == 'simplificar-destaque-bevans')
         with:
           name: revisao-visual-${{ matrix.browser }}-${{ matrix.shard }}
@@ -57,7 +57,7 @@ jobs:
             test-results/**/case-dark.png
           if-no-files-found: ignore
           retention-days: 7
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-failures-${{ matrix.browser }}-${{ matrix.shard }}
