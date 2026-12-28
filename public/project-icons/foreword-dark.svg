@@ -1,8 +1,2 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
-  <title>Foreword</title>
-  <rect width="108" height="108" rx="24" fill="#111114"/>
-  <g transform="translate(18 18) scale(3)" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 5h5M4 5v5m16-5h-5m5 0v5M4 19v-5m0 5h5m11 0h-5m5 0v-5"/>
-    <path d="m10 8 6 4-6 4z" fill="#FFFFFF" stroke="none"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><title>Foreword</title><rect width="100" height="100" fill="#e9b579"/><path fill="#121314" d="M30.2 38.1 46.1 31.25V68.75L30.2 61.9ZM50 31.25H69.8V68.75H50Z"/></svg>
+
