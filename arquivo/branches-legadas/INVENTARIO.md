@@ -26,3 +26,14 @@ Branch de origem: `main`. Objetivo: preservar somente materiais aproveitáveis s
 ## Política
 
 Esta branch é um arquivo seletivo, não um backup integral de todas as branches. Não excluir em massa as branches pendentes de revisão com base apenas neste inventário. Não realizar merge automático desta branch na main: scripts preservados são referências históricas e podem depender de arquivos que não foram copiados.
+
+## Revisão complementar de 29/12/2026
+
+- `editorial-project-ux/docs/project-ux-editorial.md` e `docs/project-technology-inventory.md` já são idênticos aos arquivos da main. Não duplicados.
+- `lighthouse-runner-stability/scripts/lighthouse-runner-policy.mjs` e `lighthouse-first-render-diagnostics/scripts/lighthouse-runner-probe.mjs` também são idênticos aos da main.
+- Recuperados adicionalmente `arquivo/branches-legadas/scripts/audit-portfolio-layout.mjs` da `revisao-portfolio` e `arquivo/branches-legadas/docs/lighthouse-runner-stability.md`.
+- `docs/bilingual-release-check` contém checklist de publicação bilíngue, verificação de downloads, canonical e hreflang; `docs/local-preview` acrescenta inspeção local por teclado e PT/EN. Os README completos são históricos, com domínio Vercel e catálogo antigo, portanto não substituem o README atual.
+- `revisao/atualizar-react` e `revisao/atualizar-dependencias-desenvolvimento` contêm versões de React, tipos, Playwright e eslint-config-next já superadas na main.
+- `dependabot/npm_and_yarn/next-16.5.3` propõe Next 16.5.3 enquanto main está em 16.4.6; requer atualização nova e testes, não cherry-pick cego.
+- `dependabot/npm_and_yarn/development-4449b61565` propõe @playwright/test 1.66.1, @types/react 19.3.4 e eslint-config-next 16.5.3, acima da main; avaliar como atualização independente.
+- Não há evidência suficiente para descartar todos os commits exclusivos das demais branches. Não declarar a exclusão em massa como segura até revisar esses diffs.
