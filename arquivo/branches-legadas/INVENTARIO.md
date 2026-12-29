@@ -44,3 +44,11 @@ Esta branch é um arquivo seletivo, não um backup integral de todas as branches
 - `refinar-gravura-editorial/scripts/compare-portfolio-layout.mjs` preservado sob `arquivo/branches-legadas/refinar-gravura-editorial/scripts/` como referência de comparação visual.
 - `scripts/observe-lighthouse.py`, `scripts/capture-bevans-lcp.mjs` e `scripts/capture-project-editorial.mjs` já são idênticos aos arquivos atuais na main.
 - Ainda não foram avaliados integralmente os diffs de componentes, CSS e workflows das branches antigas altamente divergentes. Esta branch preserva material selecionado, mas não representa garantia de recuperação completa.
+
+## Diagnósticos e testes adicionais
+
+- `diagnostico-lighthouse-io-60/scripts/lighthouse-io-readiness.mjs` e `lighthouse-io-readiness.test.mjs`: scripts ausentes da main, arquivados como referência; não ativados em CI.
+- `revisao/estudos-tecnicos-2026/tests/approved-interactions.spec.mjs`: versão histórica divergente dos testes atuais, arquivada para comparação.
+- `experiencia-movimento/tests/motion-experience.spec.mjs`: versão histórica divergente dos testes atuais, arquivada para comparação.
+- `docs/recuperacao-qualidade.md`, `docs/simplificacao-home.md`, `docs/restauracao-estrutural.md`, `scripts/verify-lighthouse.mjs` e `scripts/verify-anchor-navigation.mjs` são idênticos à main nas branches inspecionadas.
+- Branches legadas com dezenas de commits próprios continuam exigindo inspeção de diferenças em componentes, CSS e workflows antes de recomendar exclusão irrestrita. Não aplicar merges dessas versões antigas sobre a homepage atual.
