@@ -52,3 +52,12 @@ Esta branch é um arquivo seletivo, não um backup integral de todas as branches
 - `experiencia-movimento/tests/motion-experience.spec.mjs`: versão histórica divergente dos testes atuais, arquivada para comparação.
 - `docs/recuperacao-qualidade.md`, `docs/simplificacao-home.md`, `docs/restauracao-estrutural.md`, `scripts/verify-lighthouse.mjs` e `scripts/verify-anchor-navigation.mjs` são idênticos à main nas branches inspecionadas.
 - Branches legadas com dezenas de commits próprios continuam exigindo inspeção de diferenças em componentes, CSS e workflows antes de recomendar exclusão irrestrita. Não aplicar merges dessas versões antigas sobre a homepage atual.
+
+## Auditoria complementar de componentes React
+
+- `editorial-project-ux/src/app/components/CaseProductPreview.jsx`: variante histórica de prévia, imagens responsivas e botão de ampliação. Preservada isoladamente, sem substituir componente atual.
+- `editorial-projetos-cordel/src/app/components/LazyEngineering.jsx`: variante de carregamento sob demanda e tratamento de falha, preservada isoladamente.
+- `editorial-projetos-cordel/src/app/components/GalleryDialog.jsx`: variante histórica do diálogo de galeria com navegação por toque, preservada isoladamente.
+- `DeferredGalleryImage.jsx`, `EngineeringLab.jsx`, `SystemBoard.jsx` e `CaseNavigation.jsx` conferidos como idênticos à main nas branches consultadas.
+- `revisao-portfolio/src/app/components/RoadArtwork.jsx` diverge substancialmente do componente atual e representa arte antiga da homepage. Não recuperado por decisão de preservar o layout aprovado.
+- Pendem inspeção dos demais componentes, estilos CSS e workflows. A classificação de recuperação é seletiva e não implica autorização técnica para exclusão irreversível de todo o histórico.
