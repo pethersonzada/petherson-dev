@@ -37,3 +37,10 @@ Esta branch é um arquivo seletivo, não um backup integral de todas as branches
 - `dependabot/npm_and_yarn/next-16.5.3` propõe Next 16.5.3 enquanto main está em 16.4.6; requer atualização nova e testes, não cherry-pick cego.
 - `dependabot/npm_and_yarn/development-4449b61565` propõe @playwright/test 1.66.1, @types/react 19.3.4 e eslint-config-next 16.5.3, acima da main; avaliar como atualização independente.
 - Não há evidência suficiente para descartar todos os commits exclusivos das demais branches. Não declarar a exclusão em massa como segura até revisar esses diffs.
+
+## Recuperação adicional de testes e diagnóstico
+
+- `editorial-project-ux/tests/case-gallery-ux.spec.mjs`, `case-links.spec.mjs`, `project-technology-search.spec.mjs` e `system-simulation.spec.mjs` preservados sob `arquivo/branches-legadas/editorial-project-ux/tests/` como variantes históricas; não substituir testes atuais sem revisão.
+- `refinar-gravura-editorial/scripts/compare-portfolio-layout.mjs` preservado sob `arquivo/branches-legadas/refinar-gravura-editorial/scripts/` como referência de comparação visual.
+- `scripts/observe-lighthouse.py`, `scripts/capture-bevans-lcp.mjs` e `scripts/capture-project-editorial.mjs` já são idênticos aos arquivos atuais na main.
+- Ainda não foram avaliados integralmente os diffs de componentes, CSS e workflows das branches antigas altamente divergentes. Esta branch preserva material selecionado, mas não representa garantia de recuperação completa.
