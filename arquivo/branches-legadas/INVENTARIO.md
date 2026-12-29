@@ -69,3 +69,10 @@ Esta branch é um arquivo seletivo, não um backup integral de todas as branches
 - `indice-vivo-impeccable/src/app/components/AnchorNavigation.jsx` e `ajustes-proporcao-sobre-contato/src/app/components/HomeWorkSequence.jsx` já correspondem à main.
 - `refinamento-editorial/src/app/components/PortfolioHome.jsx` e `revisao-portfolio/src/app/editorial.css` divergem da main, mas pertencem à homepage antiga; não restaurar sobre o visual aprovado.
 - Esta auditoria permanece seletiva: diferenças entre arquivos não provam melhorias, e nenhuma branch foi excluída.
+
+## Verificação de branches de lançamento e componentes legados
+
+- `feat/portfolio-launch/docs/lancamento.md` e `tests/transporte.spec.mjs` preservados como referências históricas.
+- `simplificar-home-recrutamento/src/app/components/ProjectStampMotion.jsx` preservado como experimento visual não incorporado à homepage.
+- `feat/portfolio-finalization/docs/auditoria-final.md`, `dependabot/github_actions/actions/upload-artifact-7/DESIGN.md` e `lighthouse-bevans-visual-check/src/app/components/bevansPreviewImages.mjs` já são idênticos à main.
+- A auditoria ainda não abrangeu todos os diffs de commits exclusivos. A recuperação é seletiva e a exclusão das branches remanescentes pode perder variantes não preservadas.
