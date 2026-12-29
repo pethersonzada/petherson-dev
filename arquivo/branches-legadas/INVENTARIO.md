@@ -61,3 +61,11 @@ Esta branch é um arquivo seletivo, não um backup integral de todas as branches
 - `DeferredGalleryImage.jsx`, `EngineeringLab.jsx`, `SystemBoard.jsx` e `CaseNavigation.jsx` conferidos como idênticos à main nas branches consultadas.
 - `revisao-portfolio/src/app/components/RoadArtwork.jsx` diverge substancialmente do componente atual e representa arte antiga da homepage. Não recuperado por decisão de preservar o layout aprovado.
 - Pendem inspeção dos demais componentes, estilos CSS e workflows. A classificação de recuperação é seletiva e não implica autorização técnica para exclusão irreversível de todo o histórico.
+
+## Nova verificação do acesso e dos componentes
+
+- A conexão GitHub foi restabelecida e a listagem confirmou 38 branches atuais: main, 36 branches legadas e esta branch de recuperação.
+- `editorial-project-ux/src/app/components/CasePage.jsx` e `editorial-projetos-cordel/src/app/components/Catalogo.jsx` foram preservados como variantes editoriais para referência, sem alterar os componentes ativos.
+- `indice-vivo-impeccable/src/app/components/AnchorNavigation.jsx` e `ajustes-proporcao-sobre-contato/src/app/components/HomeWorkSequence.jsx` já correspondem à main.
+- `refinamento-editorial/src/app/components/PortfolioHome.jsx` e `revisao-portfolio/src/app/editorial.css` divergem da main, mas pertencem à homepage antiga; não restaurar sobre o visual aprovado.
+- Esta auditoria permanece seletiva: diferenças entre arquivos não provam melhorias, e nenhuma branch foi excluída.
